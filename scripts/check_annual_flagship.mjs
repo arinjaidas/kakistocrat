@@ -33,6 +33,14 @@ if(s56.length!==1||s56[0].date!=='2026-10-10'||!s56[0].articles.some(a=>a.id===1
 if(!review.series.find(x=>x.id==='oil')?.events.includes('S56'))throw Error('S56 missing from the oil-shock series');
 const s56entry=register.entries.filter(e=>e.event_id==='S56'&&e.post_id===1841&&e.post_url===s56url&&e.actual_publication_date==='2026-11-25'&&e.word_count===1995);
 if(s56entry.length!==1)throw Error('S56 research register does not match the confirmed publication');
+
+const s29url='https://thekakisto.wordpress.com/2026/11/30/india-gold-duty-six-months-official-unofficial-imports-q3-2026/';
+const s29=review.events.filter(e=>e.id==='S29');
+if(s29.length!==1||s29[0].date!=='2026-05-13'||!s29[0].articles.some(a=>a.id===1843&&a.url===s29url))throw Error('S29 chronology and WordPress publication do not reconcile');
+if(!review.series.find(x=>x.id==='oil')?.events.includes('S29'))throw Error('S29 missing from the oil-shock series');
+const s29entry=register.entries.filter(e=>e.event_id==='S29'&&e.post_id===1843&&e.post_url===s29url&&e.actual_publication_date==='2026-11-30'&&e.word_count===1686);
+if(s29entry.length!==1)throw Error('S29 research register does not match the confirmed publication');
+
 const page=readFileSync('lib/year-review.mjs','utf8'),renderer=readFileSync('lib/outcome-scorecard.mjs','utf8'),build=readFileSync('build.mjs','utf8');
 for(const [name,txt] of [['review',page],['build',build]]){
  if(!txt.includes(target))throw Error('Canonical flagship not linked by '+name);
