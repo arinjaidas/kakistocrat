@@ -15,6 +15,7 @@ if(s54.length!==1||s54[0].date!=='2026-10-20'||!s54[0].articles.some(a=>a.id===1
 if(!review.series.find(x=>x.id==='trade-deals')?.events.includes('S54'))throw Error('S54 missing from the trade-deals series');
 const keys=register.entries.map(e=>e.key);
 if(new Set(keys).size!==keys.length)throw Error('Historical research register contains duplicate keys');
+if(register.version!==review.asOf)throw Error('Historical research register date and chronology asOf diverge');
 for(const entry of register.entries.filter(e=>e.status==='published-verified')){
  const event=review.events.find(e=>e.id===entry.event_id);
  if(!event||!event.articles.some(a=>a.id===entry.post_id&&a.url===entry.post_url))throw Error('Published research register entry does not match chronology: '+entry.key);
