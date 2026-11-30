@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-28",
+  "version": "2026-11-30",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
