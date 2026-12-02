@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-02",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -100,9 +100,10 @@
         "S33",
         "S39",
         "S47",
-        "S49"
+        "S49",
+        "S57"
       ],
-      "next": "Compare the next GDP release on the same base and keep the advance estimate and subsequent vintages distinct.",
+      "next": "Compare the 7 January 2027 First Advance Estimates with the 30 November Q2 vintage and the 26 February Q3 release; preserve the 2022-23 base and track subsequent revisions.",
       "tool": "/economy/divergence/"
     },
     {
@@ -889,6 +890,20 @@
         {
           "id": 1789,
           "url": "https://thekakisto.wordpress.com/2026/11/13/india-october-2026-trade-deficit-imports-services/"
+        }
+      ]
+    },
+    {
+      "id": "S57",
+      "date": "2026-11-30",
+      "when": "2026-11-30 / release after 16:00 IST",
+      "detail": "MoSPI released Q2 FY2026-27 national accounts on the 2022-23 base: real GDP grew 7.9%, with stronger fixed investment and exports, contracting government final consumption, and divergent sectoral performance. Preserve the 30 November data vintage and distinguish real output, nominal growth and distribution.",
+      "priority": 1,
+      "source": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+      "articles": [
+        {
+          "id": 1844,
+          "url": "https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/"
         }
       ]
     }
