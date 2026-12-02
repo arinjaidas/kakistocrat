@@ -42,6 +42,13 @@ if(!review.series.find(x=>x.id==='oil')?.events.includes('S29'))throw Error('S29
 const s29entry=register.entries.filter(e=>e.event_id==='S29'&&e.post_id===1843&&e.post_url===s29url&&e.actual_publication_date==='2026-11-30'&&e.word_count===1686);
 if(s29entry.length!==1)throw Error('S29 research register does not match the confirmed publication');
 
+const s57url='https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/';
+const s57=review.events.filter(e=>e.id==='S57');
+if(s57.length!==1||s57[0].date!=='2026-11-30'||!s57[0].articles.some(a=>a.id===1844&&a.url===s57url))throw Error('S57 chronology and WordPress publication do not reconcile');
+if(!review.series.find(x=>x.id==='measurement')?.events.includes('S57'))throw Error('S57 missing from the measurement series');
+const s57entry=register.entries.filter(e=>e.event_id==='S57'&&e.post_id===1844&&e.post_url===s57url&&e.actual_publication_date==='2026-12-02'&&e.word_count===1704);
+if(s57entry.length!==1)throw Error('S57 research register does not match the confirmed publication');
+
 const page=readFileSync('lib/year-review.mjs','utf8'),renderer=readFileSync('lib/outcome-scorecard.mjs','utf8'),build=readFileSync('build.mjs','utf8');
 for(const [name,txt] of [['review',page],['build',build]]){
  if(!txt.includes(target))throw Error('Canonical flagship not linked by '+name);
