@@ -8,7 +8,7 @@ if(!c||c.status!=='published-anchor'||c.related_wp_ids.length!==1||c.related_wp_
 if(c.publication_url!==target||c.published_on!=='2026-11-14')throw Error('C18 publication link or date drift');
 if(s.flagship?.id!==1814||s.flagship.url!==target||s.flagship.date!==c.published_on)throw Error('Five-outcome ledger and C18 disagree');
 if(s.status.includes('Not a causal ranking and not the completed'))throw Error('Source ledger still calls annual flagship unpublished');
-if(s.dimensions.length!==5||review.events.length!==51)throw Error('Unexpected annual evidence baseline');
+if(s.dimensions.length!==5||review.events.length!==52)throw Error('Unexpected annual evidence baseline');
 const s54url='https://thekakisto.wordpress.com/2026/11/21/india-new-zealand-fta-entry-into-force-rules-origin-quotas-2026/';
 const s54=review.events.filter(e=>e.id==='S54');
 if(s54.length!==1||s54[0].date!=='2026-10-20'||!s54[0].articles.some(a=>a.id===1835&&a.url===s54url))throw Error('S54 chronology and WordPress publication do not reconcile');
@@ -55,4 +55,4 @@ for(const [name,txt] of [['review',page],['build',build]]){
 }
 if(!renderer.includes("data.flagship"))throw Error('Outcome page has no flagship reader entry');
 if(!build.includes('1814: [['))throw Error('Canonical annual article lacks research companions');
-console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 51 milestones and five outcomes remain distinct.');
+console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 52 milestones and five outcomes remain distinct.');
