@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02",
+  "version": "2026-12-05",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -227,6 +227,25 @@
         "https://www.mospi.gov.in/advance-release-calendar"
       ],
       "editorial_note": "Uses MoSPI's 30 November 2026 Q2 FY2026-27 release vintage on the 2022-23 base, including Statements 1-8 and the stated methodology. Expenditure contributions are arithmetic changes divided by prior-year GDP, not causal estimates. GFCF is not equated with private corporate capex; GFCE is not equated with total government spending; the implicit GDP deflator is not CPI. No household welfare or policy causation is inferred from aggregate GDP."
+    },
+    {
+      "key": "S58|2026-12-04-december-mpc-50bp-tightening",
+      "event_id": "S58",
+      "scope": "December 4 2026 MPC decision: 50 bp repo increase to 6.00%, split vote, inflation breadth and forecast path, policy transmission and borrower/saver distributional incidence",
+      "status": "published-verified",
+      "post_id": 1845,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/05/india-december-2026-rbi-repo-rate-hike-mpc-inflation-transmission/",
+      "historical_event_date": "2026-12-04",
+      "actual_publication_date": "2026-12-05",
+      "verified_at": "2026-12-05",
+      "word_count": 1548,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64080",
+        "https://www.rbi.org.in/Scripts/Annualpolicy.aspx"
+      ],
+      "editorial_note": "Differentiated from S44's October 7 first 25 bp hike and C07's February rate-hold retrospective. Uses the December 4 resolution and November bank-rate release as a pre-decision baseline. EMI example is a transparent sensitivity, not an observed pass-through estimate. Minutes are due 18 December; no claim about realised effects of the December decision."
     }
   ]
 }
