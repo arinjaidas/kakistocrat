@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-30",
+  "version": "2026-12-02",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -209,6 +209,24 @@
         "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/notes-definitions"
       ],
       "editorial_note": "Distinct from post 1094's initial tariff benchmark and forward-looking test. Uses WGC/Metals Focus Q3 supply estimates and WGC's October import estimates, with explicit seasonal and price confounders. The unofficial-flow estimate is not an audited customs quantity, and the article makes no causal attribution to the duty. The previously deferred raw TradeStat HS 7108 monthly series remains unverified and is not used as a substitute for the published WGC estimates."
+    },
+    {
+      "key": "S57|2026-11-30-q2-gdp-spending-mix-vintage",
+      "event_id": "S57",
+      "scope": "Q2 FY2026-27 national accounts release: expenditure-side contributions, real versus nominal growth, sectoral divergence, statistical methodology and the limits of aggregate GDP for distributional inference",
+      "status": "published-verified",
+      "post_id": 1844,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/",
+      "historical_event_date": "2026-11-30",
+      "actual_publication_date": "2026-12-02",
+      "verified_at": "2026-12-02",
+      "word_count": 1704,
+      "primary_sources": [
+        "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+        "https://www.mospi.gov.in/publications-reports/innerpage/2861",
+        "https://www.mospi.gov.in/advance-release-calendar"
+      ],
+      "editorial_note": "Uses MoSPI's 30 November 2026 Q2 FY2026-27 release vintage on the 2022-23 base, including Statements 1-8 and the stated methodology. Expenditure contributions are arithmetic changes divided by prior-year GDP, not causal estimates. GFCF is not equated with private corporate capex; GFCE is not equated with total government spending; the implicit GDP deflator is not CPI. No household welfare or policy causation is inferred from aggregate GDP."
     }
   ]
 }

@@ -8,7 +8,7 @@ if(!c||c.status!=='published-anchor'||c.related_wp_ids.length!==1||c.related_wp_
 if(c.publication_url!==target||c.published_on!=='2026-11-14')throw Error('C18 publication link or date drift');
 if(s.flagship?.id!==1814||s.flagship.url!==target||s.flagship.date!==c.published_on)throw Error('Five-outcome ledger and C18 disagree');
 if(s.status.includes('Not a causal ranking and not the completed'))throw Error('Source ledger still calls annual flagship unpublished');
-if(s.dimensions.length!==5||review.events.length!==51)throw Error('Unexpected annual evidence baseline');
+if(s.dimensions.length!==5||review.events.length!==52)throw Error('Unexpected annual evidence baseline');
 const s54url='https://thekakisto.wordpress.com/2026/11/21/india-new-zealand-fta-entry-into-force-rules-origin-quotas-2026/';
 const s54=review.events.filter(e=>e.id==='S54');
 if(s54.length!==1||s54[0].date!=='2026-10-20'||!s54[0].articles.some(a=>a.id===1835&&a.url===s54url))throw Error('S54 chronology and WordPress publication do not reconcile');
@@ -42,10 +42,17 @@ if(!review.series.find(x=>x.id==='oil')?.events.includes('S29'))throw Error('S29
 const s29entry=register.entries.filter(e=>e.event_id==='S29'&&e.post_id===1843&&e.post_url===s29url&&e.actual_publication_date==='2026-11-30'&&e.word_count===1686);
 if(s29entry.length!==1)throw Error('S29 research register does not match the confirmed publication');
 
+const s57url='https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/';
+const s57=review.events.filter(e=>e.id==='S57');
+if(s57.length!==1||s57[0].date!=='2026-11-30'||!s57[0].articles.some(a=>a.id===1844&&a.url===s57url))throw Error('S57 chronology and WordPress publication do not reconcile');
+if(!review.series.find(x=>x.id==='measurement')?.events.includes('S57'))throw Error('S57 missing from the measurement series');
+const s57entry=register.entries.filter(e=>e.event_id==='S57'&&e.post_id===1844&&e.post_url===s57url&&e.actual_publication_date==='2026-12-02'&&e.word_count===1704);
+if(s57entry.length!==1)throw Error('S57 research register does not match the confirmed publication');
+
 const page=readFileSync('lib/year-review.mjs','utf8'),renderer=readFileSync('lib/outcome-scorecard.mjs','utf8'),build=readFileSync('build.mjs','utf8');
 for(const [name,txt] of [['review',page],['build',build]]){
  if(!txt.includes(target))throw Error('Canonical flagship not linked by '+name);
 }
 if(!renderer.includes("data.flagship"))throw Error('Outcome page has no flagship reader entry');
 if(!build.includes('1814: [['))throw Error('Canonical annual article lacks research companions');
-console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 51 milestones and five outcomes remain distinct.');
+console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 52 milestones and five outcomes remain distinct.');
