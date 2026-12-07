@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-07",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -68,9 +68,10 @@
         "S38",
         "S42",
         "S44",
-        "S58"
+        "S58",
+        "S59"
       ],
-      "next": "Compare December and January inflation, MPC minutes on 18 December, and fresh versus outstanding lending and deposit rates after the 50 bp increase.",
+      "next": "Track final bank-bond directions after the 25 December consultation deadline, first eligible issuance from 1 April 2027, and foreign holdings, turnover and pricing under the Single Access Route.",
       "tool": "/research/repo-transmission/"
     },
     {
@@ -921,7 +922,21 @@
           "url": "https://thekakisto.wordpress.com/2026/12/05/india-december-2026-rbi-repo-rate-hike-mpc-inflation-transmission/"
         }
       ]
+    },
+    {
+      "id": "S59",
+      "date": "2026-12-04",
+      "when": "2026-12-04 / RBI Developmental and Regulatory Policies",
+      "detail": "RBI issued immediate Single Access Route for eligible non-resident corporate-debt investment, removing the 15% aggregate FPI cap, issue-wise and minimum residual-maturity limits; separately published draft general-purpose bank-bond directions for consultation, proposed from 2027-04-01. Distinguish binding debt-investment directions from draft bank-bond rules and track issuance, foreign holdings and liquidity.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/scriptS/BS_PressReleaseDisplay.aspx?prid=64118",
+      "articles": [
+        {
+          "id": 1846,
+          "url": "https://thekakisto.wordpress.com/2026/12/07/india-rbi-december-2026-corporate-bond-market-foreign-investment-bank-funding/"
+        }
+      ]
     }
   ],
-  "coverageLinkedThrough": "2026-11-23"
+  "coverageLinkedThrough": "2026-12-07"
 }
