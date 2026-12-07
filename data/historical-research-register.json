@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-05",
+  "version": "2026-12-07",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -246,6 +246,28 @@
         "https://www.rbi.org.in/Scripts/Annualpolicy.aspx"
       ],
       "editorial_note": "Differentiated from S44's October 7 first 25 bp hike and C07's February rate-hold retrospective. Uses the December 4 resolution and November bank-rate release as a pre-decision baseline. EMI example is a transparent sensitivity, not an observed pass-through estimate. Minutes are due 18 December; no claim about realised effects of the December decision."
+    },
+    {
+      "key": "S59|2026-12-04-rbi-corporate-debt-access-bank-bond-framework",
+      "event_id": "S59",
+      "scope": "RBI December 4 2026 financing-channel package: immediate Single Access Route for non-resident corporate-debt investment, transition from General Route and VRR, direct individual PROI access, and draft domestic general-purpose bank-bond framework",
+      "status": "published-verified",
+      "post_id": 1846,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/07/india-rbi-december-2026-corporate-bond-market-foreign-investment-bank-funding/",
+      "historical_event_date": "2026-12-04",
+      "actual_publication_date": "2026-12-07",
+      "verified_at": "2026-12-07",
+      "word_count": 1790,
+      "primary_sources": [
+        "https://www.rbi.org.in/scriptS/BS_PressReleaseDisplay.aspx?prid=64118",
+        "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=13778&Mode=0&fn=6",
+        "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=13779&Mode=0&fn=6",
+        "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5244",
+        "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5243",
+        "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=10598",
+        "https://www.rbi.org.in/scripts/Annualpolicy.aspx"
+      ],
+      "editorial_note": "Distinct from S58's repo-rate decision and S56's FERR derivative restrictions. The Single Access Route directions took effect immediately on 4 December; the bank general-purpose bond framework remained a draft for comments through 25 December with proposed commencement on 1 April 2027. The article does not claim realised inflows, lower borrowing costs or actual bank bond issuance. The Account Aggregator amendment was announced for future consultation, not treated as operative."
     }
   ]
 }
