@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-05",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -67,9 +67,10 @@
         "S32",
         "S38",
         "S42",
-        "S44"
+        "S44",
+        "S58"
       ],
-      "next": "Check the next lending and deposit release for both new and outstanding loans.",
+      "next": "Compare December and January inflation, MPC minutes on 18 December, and fresh versus outstanding lending and deposit rates after the 50 bp increase.",
       "tool": "/research/repo-transmission/"
     },
     {
@@ -904,6 +905,20 @@
         {
           "id": 1844,
           "url": "https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/"
+        }
+      ]
+    },
+    {
+      "id": "S58",
+      "date": "2026-12-04",
+      "when": "2026-12-04 / MPC meeting 12-02 to 12-04",
+      "detail": "MPC raised the repo rate by 50 bps to 6.00% after October's 25 bps increase, retaining calibrated tightening. October CPI reached 6.1%, core excluding precious metals 3.8%; growth projection for FY27 was raised to 7.5%. Distinguish the recorded 5-1 rate vote and 5-1 stance vote from the minutes due 18 December; loan pass-through remains to be measured.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "articles": [
+        {
+          "id": 1845,
+          "url": "https://thekakisto.wordpress.com/2026/12/05/india-december-2026-rbi-repo-rate-hike-mpc-inflation-transmission/"
         }
       ]
     }
