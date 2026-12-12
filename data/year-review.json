@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-09",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -68,9 +68,11 @@
         "S38",
         "S42",
         "S44",
-        "S58"
+        "S58",
+        "S59",
+        "S60"
       ],
-      "next": "Compare December and January inflation, MPC minutes on 18 December, and fresh versus outstanding lending and deposit rates after the 50 bp increase.",
+      "next": "Track the 29 December consultation close and final April 2027 disclosure directions; compare lender-published product ranges and weighted-average rates with borrower-level pricing, complaints and access after implementation.",
       "tool": "/research/repo-transmission/"
     },
     {
@@ -921,7 +923,35 @@
           "url": "https://thekakisto.wordpress.com/2026/12/05/india-december-2026-rbi-repo-rate-hike-mpc-inflation-transmission/"
         }
       ]
+    },
+    {
+      "id": "S59",
+      "date": "2026-12-04",
+      "when": "2026-12-04 / RBI Developmental and Regulatory Policies",
+      "detail": "RBI issued the Single Access Route for eligible non-resident corporate-debt investment and separately consulted on general-purpose bank-bond directions. Distinguish immediate binding access changes from the bank-bond draft.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/scriptS/BS_PressReleaseDisplay.aspx?prid=64118",
+      "articles": [
+        {
+          "id": 1846,
+          "url": "https://thekakisto.wordpress.com/2026/12/07/india-rbi-december-2026-corporate-bond-market-foreign-investment-bank-funding/"
+        }
+      ]
+    },
+    {
+      "id": "S60",
+      "date": "2026-12-08",
+      "when": "2026-12-08 / nine draft amendment directions",
+      "detail": "RBI proposed harmonised public loan-rate disclosures across nine categories of regulated entities, including product-level current rate ranges, previous-quarter weighted averages, benchmark/reset/spread details and microfinance rate publication through SROs. Consultation closes 2026-12-29; proposed commencement 2027-04-01. Draft only, not operative.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64150",
+      "articles": [
+        {
+          "id": 1847,
+          "url": "https://thekakisto.wordpress.com/2026/12/09/rbi-december-2026-loan-rate-disclosure-comparison-apr/"
+        }
+      ]
     }
   ],
-  "coverageLinkedThrough": "2026-11-23"
+  "coverageLinkedThrough": "2026-12-09"
 }
