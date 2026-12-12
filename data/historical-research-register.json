@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09",
+  "version": "2026-12-12",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -288,6 +288,26 @@
         "https://www.rbi.org.in/scripts/Bs_Connect2Regulate.aspx"
       ],
       "editorial_note": "Distinct from the November 2025 digital-lending offer-ranking article and the December 2026 repo-rate retrospective. Focuses on lender-level product categories, current ranges versus prior-quarter actual weighted averages, benchmark/reset/spread disclosure and microfinance SRO publication. The nine amendments are drafts as at 9 December, comments close 29 December 2026 and proposed commencement is 1 April 2027. No claim that disclosure has reduced borrowing costs or that the draft is already binding."
+    },
+    {
+      "key": "S61|2026-12-10-rbi-responsible-ai-financial-sector-guidance",
+      "event_id": "S61",
+      "scope": "RBI's 3 December 2026 model-risk guidance and 10 December 2026 RAAI Guidance: distinct legal status and coverage, lifecycle and third-party accountability, AI-enabled credit screening, distributional incidence and evidence required to assess outcomes",
+      "status": "published-verified",
+      "post_id": 1849,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/12/rbi-ai-financial-sector-governance-model-risk-credit-2026/",
+      "historical_event_date": "2026-12-10",
+      "actual_publication_date": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "word_count": 1913,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5240",
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+        "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1306",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61018"
+      ],
+      "editorial_note": "Distinct from the BIS AI infrastructure credit-market article and S60's loan-rate disclosure consultation. The 3 December Model Risk Management Guidance applies to specified RBI-regulated entities and includes third-party and AI models; it supersedes Chapter 3 on Credit Risk Models in the 2002 Guidance Note. The 10 December RAAI Guidance is expressly voluntary and non-prescriptive, with ecosystem-wide scope; it does not create a new binding regulation or deadline. No claim is made about measured adoption, lower lending costs, improved inclusion or realised borrower outcomes. No matching editorial commission existed."
     }
   ]
 }
