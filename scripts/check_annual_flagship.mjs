@@ -8,7 +8,7 @@ if(!c||c.status!=='published-anchor'||c.related_wp_ids.length!==1||c.related_wp_
 if(c.publication_url!==target||c.published_on!=='2026-11-14')throw Error('C18 publication link or date drift');
 if(s.flagship?.id!==1814||s.flagship.url!==target||s.flagship.date!==c.published_on)throw Error('Five-outcome ledger and C18 disagree');
 if(s.status.includes('Not a causal ranking and not the completed'))throw Error('Source ledger still calls annual flagship unpublished');
-if(s.dimensions.length!==5||review.events.length!==56)throw Error('Unexpected annual evidence baseline');
+if(s.dimensions.length!==5||review.events.length!==57)throw Error('Unexpected annual evidence baseline');
 const s54url='https://thekakisto.wordpress.com/2026/11/21/india-new-zealand-fta-entry-into-force-rules-origin-quotas-2026/';
 const s54=review.events.filter(e=>e.id==='S54');
 if(s54.length!==1||s54[0].date!=='2026-10-20'||!s54[0].articles.some(a=>a.id===1835&&a.url===s54url))throw Error('S54 chronology and WordPress publication do not reconcile');
@@ -79,10 +79,18 @@ const s61entry=register.entries.filter(e=>e.event_id==='S61'&&e.post_id===1849&&
 if(s61entry.length!==1)throw Error('S61 research register does not match the confirmed publication');
 
 
+
+const s62url='https://thekakisto.wordpress.com/2026/12/14/rbi-rural-cooperative-banks-concentration-risk-management-directions-2026/';
+const s62=review.events.filter(e=>e.id==='S62');
+if(s62.length!==1||s62[0].date!=='2026-12-10'||!s62[0].articles.some(a=>a.id===1850&&a.url===s62url))throw Error('S62 chronology and WordPress publication do not reconcile');
+if(!review.series.find(x=>x.id==='rates')?.events.includes('S62'))throw Error('S62 missing from the rates series');
+const s62entry=register.entries.filter(e=>e.event_id==='S62'&&e.post_id===1850&&e.post_url===s62url&&e.actual_publication_date==='2026-12-14'&&e.word_count===1876);
+if(s62entry.length!==1)throw Error('S62 research register does not match the confirmed publication');
+
 const page=readFileSync('lib/year-review.mjs','utf8'),renderer=readFileSync('lib/outcome-scorecard.mjs','utf8'),build=readFileSync('build.mjs','utf8');
 for(const [name,txt] of [['review',page],['build',build]]){
  if(!txt.includes(target))throw Error('Canonical flagship not linked by '+name);
 }
 if(!renderer.includes("data.flagship"))throw Error('Outcome page has no flagship reader entry');
 if(!build.includes('1814: [['))throw Error('Canonical annual article lacks research companions');
-console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 56 milestones and five outcomes remain distinct.');
+console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 57 milestones and five outcomes remain distinct.');
