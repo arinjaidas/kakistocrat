@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-12",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -70,9 +70,10 @@
         "S44",
         "S58",
         "S59",
-        "S60"
+        "S60",
+        "S61"
       ],
-      "next": "Track the 29 December consultation close and final April 2027 disclosure directions; compare lender-published product ranges and weighted-average rates with borrower-level pricing, complaints and access after implementation.",
+      "next": "Track the 29 December loan-disclosure consultation and final April 2027 directions; measure uptake of the 3 December model-risk and 10 December voluntary RAAI practices through model inventories, validation, complaints, overrides, incidents and third-party concentration. Do not equate publication with compliance or better borrower outcomes.",
       "tool": "/research/repo-transmission/"
     },
     {
@@ -951,7 +952,21 @@
           "url": "https://thekakisto.wordpress.com/2026/12/09/rbi-december-2026-loan-rate-disclosure-comparison-apr/"
         }
       ]
+    },
+    {
+      "id": "S61",
+      "date": "2026-12-10",
+      "when": "2026-12-10 / RAAI Guidance issued; follows 2026-12-03 Model Risk Management Guidance",
+      "detail": "RBI published voluntary, non-prescriptive RAAI Guidance for entities across the AI financial-services value chain, following 3 December Model Risk Management Guidance for specified RBI-regulated entities covering internal and third-party models, including AI, and superseding the 2002 Chapter 3 credit-risk model guidance. Distinguish legal status; test adoption and outcomes, not publication alone.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
+      "articles": [
+        {
+          "id": 1849,
+          "url": "https://thekakisto.wordpress.com/2026/12/12/rbi-ai-financial-sector-governance-model-risk-credit-2026/"
+        }
+      ]
     }
   ],
-  "coverageLinkedThrough": "2026-12-09"
+  "coverageLinkedThrough": "2026-12-12"
 }
