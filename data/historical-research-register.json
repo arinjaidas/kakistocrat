@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12",
+  "version": "2026-12-14",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -308,6 +308,29 @@
         "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61018"
       ],
       "editorial_note": "Distinct from the BIS AI infrastructure credit-market article and S60's loan-rate disclosure consultation. The 3 December Model Risk Management Guidance applies to specified RBI-regulated entities and includes third-party and AI models; it supersedes Chapter 3 on Credit Risk Models in the 2002 Guidance Note. The 10 December RAAI Guidance is expressly voluntary and non-prescriptive, with ecosystem-wide scope; it does not create a new binding regulation or deadline. No claim is made about measured adoption, lower lending costs, improved inclusion or realised borrower outcomes. No matching editorial commission existed."
+    },
+    {
+      "key": "S62|2026-12-10-rbi-rural-cooperative-bank-concentration-framework",
+      "event_id": "S62",
+      "scope": "RBI's 10 December 2026 final concentration-risk and credit-facilities framework for State and Central Co-operative Banks: transition from 2025 rating-linked unit/sector ceilings to core/non-core segments, deposit-tiered individual limits, PACS and group exposure, real-estate/unsecured/inter-bank caps, housing-loan flexibility and transition incidence",
+      "status": "published-verified",
+      "post_id": 1850,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/14/rbi-rural-cooperative-banks-concentration-risk-management-directions-2026/",
+      "historical_event_date": "2026-12-10",
+      "actual_publication_date": "2026-12-14",
+      "verified_at": "2026-12-14",
+      "word_count": 1876,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13783&Mode=0",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13784&Mode=0",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13785&Mode=0",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63306",
+        "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5136",
+        "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5137",
+        "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12998"
+      ],
+      "editorial_note": "Distinct from the December RBI repo-rate, corporate-debt access, loan-rate disclosure and AI governance articles. Compares the November 2025 RCB framework, August 2026 draft and December 10 final directions. Legal scope is State Co-operative Banks and Central Co-operative Banks, not Regional Rural Banks. Main effective date is 1 April 2027; one proviso begins 1 April 2028. The illustrative ₹800 crore deposit/₹40 crore Tier 1 calculation is not an observed bank portfolio. No claim is made about realised credit growth, losses, or distributional outcomes before implementation. No matching open editorial commission existed."
     }
   ]
 }
