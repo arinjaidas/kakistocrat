@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-12",
+  "asOf": "2026-12-16",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -71,9 +71,11 @@
         "S58",
         "S59",
         "S60",
-        "S61"
+        "S61",
+        "S62",
+        "S63"
       ],
-      "next": "Track the 29 December loan-disclosure consultation and final April 2027 directions; measure uptake of the 3 December model-risk and 10 December voluntary RAAI practices through model inventories, validation, complaints, overrides, incidents and third-party concentration. Do not equate publication with compliance or better borrower outcomes.",
+      "next": "From 1 April 2027 monitor rural co-operative bank core/non-core exposures, PACS finance, concentration and transition plans; for Payments Banks track BC-BO and BC-BT counts, service hours, agent remuneration, transaction failures, complaints and rural outlet shares. Do not equate regulatory publication with implementation or improved access.",
       "tool": "/research/repo-transmission/"
     },
     {
@@ -964,6 +966,34 @@
         {
           "id": 1849,
           "url": "https://thekakisto.wordpress.com/2026/12/12/rbi-ai-financial-sector-governance-model-risk-credit-2026/"
+        }
+      ]
+    },
+    {
+      "id": "S62",
+      "date": "2026-12-10",
+      "when": "2026-12-10 / final directions; effective 2027-04-01",
+      "detail": "RBI finalised a redesigned concentration-risk framework for State and Central Co-operative Banks, separating core and non-core borrowers, setting deposit-tiered agricultural and unsecured limits, retaining real-estate, group and inter-bank caps, and amending housing-credit rules. Replaces the November 2025 directions from 1 April 2027; one proviso begins 1 April 2028.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173",
+      "articles": [
+        {
+          "id": 1850,
+          "url": "https://thekakisto.wordpress.com/2026/12/14/rbi-rural-cooperative-banks-concentration-risk-management-directions-2026/"
+        }
+      ]
+    },
+    {
+      "id": "S63",
+      "date": "2026-12-15",
+      "when": "2026-12-15 / Payments Banks Branch Authorisation Amendment Directions; effective 2027-04-01",
+      "detail": "RBI replaced the Payments Banks' separate Business Facilitator/Business Correspondent chapter with two BC service formats: fixed-point BC-BOs and digitally mediated BC-BTs. The directions define eligibility, exclusivity, service scope, rural-outlet counting, bank liability, agent remuneration, training and customer safeguards. Effective 1 April 2027; do not infer actual access or income effects before implementation.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13789&Mode=0",
+      "articles": [
+        {
+          "id": 1853,
+          "url": "https://thekakisto.wordpress.com/2026/12/16/rbi-payments-bank-business-correspondent-outlet-touchpoint-reform-2026/"
         }
       ]
     }
