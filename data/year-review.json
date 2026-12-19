@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-19",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -73,9 +73,10 @@
         "S60",
         "S61",
         "S62",
-        "S63"
+        "S63",
+        "S64"
       ],
-      "next": "From 1 April 2027 monitor rural co-operative bank core/non-core exposures, PACS finance, concentration and transition plans; for Payments Banks track BC-BO and BC-BT counts, service hours, agent remuneration, transaction failures, complaints and rural outlet shares. Do not equate regulatory publication with implementation or improved access.",
+      "next": "Track December and January CPI breadth, inflation expectations, rural demand, bank lending and deposit rates, and credit by borrower class before the 3–5 February 2027 MPC meeting. Separate the 4 December instrument decision from the stance signal and do not infer causal transmission from simple before/after movements.",
       "tool": "/research/repo-transmission/"
     },
     {
@@ -996,7 +997,21 @@
           "url": "https://thekakisto.wordpress.com/2026/12/16/rbi-payments-bank-business-correspondent-outlet-touchpoint-reform-2026/"
         }
       ]
+    },
+    {
+      "id": "S64",
+      "date": "2026-12-18",
+      "when": "2026-12-18 / statutory MPC minutes for 2–4 December meeting",
+      "detail": "RBI published the 64th MPC meeting minutes under Section 45ZL of the RBI Act. The 5–1 repo-quantum vote and 5–1 stance vote had different dissenters: Nagesh Kumar preferred 25 bps but supported calibrated tightening; Ram Singh backed 50 bps but preferred neutral. Distinguish instrument choice from forward stance; assess member arguments, inflation breadth, rural/capex risks and transmission without treating minutes as a new policy decision.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+      "articles": [
+        {
+          "id": 1856,
+          "url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/"
+        }
+      ]
     }
   ],
-  "coverageLinkedThrough": "2026-12-12"
+  "coverageLinkedThrough": "2026-12-19"
 }
