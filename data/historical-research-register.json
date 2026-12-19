@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16",
+  "version": "2026-12-19",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -350,6 +350,26 @@
         "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13104&Mode=0"
       ],
       "editorial_note": "Applies only to Payments Banks. Distinguishes fixed-point BC-BOs from end-to-end digital BC-BTs, and preserves the 1 April 2027 commencement date. The 20-hour BC-BO schedule is a direct calculation from four hours on five days, not observed coverage. Does not claim that the amendment has already improved financial inclusion, agent pay or rural outlet counts. Differentiated from the rural co-operative bank concentration reform and prior digital lending offer-comparison article."
+    },
+    {
+      "key": "S64|2026-12-18-mpc-minutes-two-distinct-dissents",
+      "event_id": "S64",
+      "scope": "Statutory publication of the RBI's 2–4 December 2026 MPC minutes: distinct 5–1 votes on repo-rate quantum and stance, member-by-member reasoning, inflation breadth, rural/capex trade-offs, statutory disclosure and distributional transmission limits",
+      "status": "published-verified",
+      "post_id": 1856,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/",
+      "historical_event_date": "2026-12-18",
+      "actual_publication_date": "2026-12-19",
+      "verified_at": "2026-12-19",
+      "word_count": 1947,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+        "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+        "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+        "https://www.incometaxindia.gov.in/w/section-45zl"
+      ],
+      "editorial_note": "Distinct from S58's 4 December policy-resolution retrospective. S58 reported the two split votes and deferred full member reasoning until the statutory minutes. S64 analyses the 18 December Section 45ZL publication and establishes that the repo-quantum dissenter (Nagesh Kumar) and stance dissenter (Ram Singh) were different members. Uses the minutes and the 2024=100 October CPI vintage. Five of six votes equals 83.3% in each ballot, but the minority coalitions differ. Saugata Bhattacharya explicitly describes his transmission framework as assembled from studies across different periods and contexts, not a single current-period causal model. No post-4-December transmission effect is claimed; the article identifies subsequent data needed to test the policy."
     }
   ]
 }
