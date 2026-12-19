@@ -94,10 +94,18 @@ if(!review.series.find(x=>x.id==='rates')?.events.includes('S63'))throw Error('S
 const s63entry=register.entries.filter(e=>e.event_id==='S63'&&e.post_id===1853&&e.post_url===s63url&&e.actual_publication_date==='2026-12-16'&&e.word_count===1995);
 if(s63entry.length!==1)throw Error('S63 research register does not match the confirmed publication');
 
+
+const s64url='https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/';
+const s64=review.events.filter(e=>e.id==='S64');
+if(s64.length!==1||s64[0].date!=='2026-12-18'||!s64[0].articles.some(a=>a.id===1856&&a.url===s64url))throw Error('S64 chronology and WordPress publication do not reconcile');
+if(!review.series.find(x=>x.id==='rates')?.events.includes('S64'))throw Error('S64 missing from the rates series');
+const s64entry=register.entries.filter(e=>e.event_id==='S64'&&e.post_id===1856&&e.post_url===s64url&&e.actual_publication_date==='2026-12-19'&&e.word_count===1947);
+if(s64entry.length!==1)throw Error('S64 research register does not match the confirmed publication');
+
 const page=readFileSync('lib/year-review.mjs','utf8'),renderer=readFileSync('lib/outcome-scorecard.mjs','utf8'),build=readFileSync('build.mjs','utf8');
 for(const [name,txt] of [['review',page],['build',build]]){
  if(!txt.includes(target))throw Error('Canonical flagship not linked by '+name);
 }
 if(!renderer.includes("data.flagship"))throw Error('Outcome page has no flagship reader entry');
 if(!build.includes('1814: [['))throw Error('Canonical annual article lacks research companions');
-console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, 58 milestones and five outcomes remain distinct.');
+console.log('Annual flagship integration OK: WordPress 1814 is canonical, C18 completed at article level, '+review.events.length+' milestones and five outcomes remain distinct.');
