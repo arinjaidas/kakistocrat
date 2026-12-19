@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12",
+  "version": "2026-12-19",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -308,6 +308,68 @@
         "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61018"
       ],
       "editorial_note": "Distinct from the BIS AI infrastructure credit-market article and S60's loan-rate disclosure consultation. The 3 December Model Risk Management Guidance applies to specified RBI-regulated entities and includes third-party and AI models; it supersedes Chapter 3 on Credit Risk Models in the 2002 Guidance Note. The 10 December RAAI Guidance is expressly voluntary and non-prescriptive, with ecosystem-wide scope; it does not create a new binding regulation or deadline. No claim is made about measured adoption, lower lending costs, improved inclusion or realised borrower outcomes. No matching editorial commission existed."
+    },
+    {
+      "key": "S62|2026-12-10-rbi-rural-cooperative-bank-concentration-framework",
+      "event_id": "S62",
+      "scope": "RBI's 10 December 2026 final concentration-risk and credit-facilities framework for State and Central Co-operative Banks: transition from 2025 rating-linked unit/sector ceilings to core/non-core segments, deposit-tiered individual limits, PACS and group exposure, real-estate/unsecured/inter-bank caps, housing-loan flexibility and transition incidence",
+      "status": "published-verified",
+      "post_id": 1850,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/14/rbi-rural-cooperative-banks-concentration-risk-management-directions-2026/",
+      "historical_event_date": "2026-12-10",
+      "actual_publication_date": "2026-12-14",
+      "verified_at": "2026-12-14",
+      "word_count": 1876,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13783&Mode=0",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13784&Mode=0",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13785&Mode=0",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63306",
+        "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5136",
+        "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5137",
+        "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12998"
+      ],
+      "editorial_note": "Distinct from the December RBI repo-rate, corporate-debt access, loan-rate disclosure and AI governance articles. Compares the November 2025 RCB framework, August 2026 draft and December 10 final directions. Legal scope is State Co-operative Banks and Central Co-operative Banks, not Regional Rural Banks. Main effective date is 1 April 2027; one proviso begins 1 April 2028. The illustrative ₹800 crore deposit/₹40 crore Tier 1 calculation is not an observed bank portfolio. No claim is made about realised credit growth, losses, or distributional outcomes before implementation. No matching open editorial commission existed."
+    },
+    {
+      "key": "S63|2026-12-15-rbi-payments-bank-bc-outlet-touchpoint-framework",
+      "event_id": "S63",
+      "scope": "RBI 15 December 2026 Payments Banks Branch Authorisation Amendment Directions: transition from BF/BC chapter to BC-BO and BC-BT, rural outlet classification, eligibility and exclusivity, bank liability, agent remuneration, training, customer safeguards and distributional incidence",
+      "status": "published-verified",
+      "post_id": 1853,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/16/rbi-payments-bank-business-correspondent-outlet-touchpoint-reform-2026/",
+      "historical_event_date": "2026-12-15",
+      "actual_publication_date": "2026-12-16",
+      "verified_at": "2026-12-16",
+      "word_count": 1995,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13789&Mode=0",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13102&Mode=0",
+        "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13164",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13104&Mode=0"
+      ],
+      "editorial_note": "Applies only to Payments Banks. Distinguishes fixed-point BC-BOs from end-to-end digital BC-BTs, and preserves the 1 April 2027 commencement date. The 20-hour BC-BO schedule is a direct calculation from four hours on five days, not observed coverage. Does not claim that the amendment has already improved financial inclusion, agent pay or rural outlet counts. Differentiated from the rural co-operative bank concentration reform and prior digital lending offer-comparison article."
+    },
+    {
+      "key": "S64|2026-12-18-mpc-minutes-two-distinct-dissents",
+      "event_id": "S64",
+      "scope": "Statutory publication of the RBI's 2–4 December 2026 MPC minutes: distinct 5–1 votes on repo-rate quantum and stance, member-by-member reasoning, inflation breadth, rural/capex trade-offs, statutory disclosure and distributional transmission limits",
+      "status": "published-verified",
+      "post_id": 1856,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/",
+      "historical_event_date": "2026-12-18",
+      "actual_publication_date": "2026-12-19",
+      "verified_at": "2026-12-19",
+      "word_count": 1947,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+        "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+        "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+        "https://www.incometaxindia.gov.in/w/section-45zl"
+      ],
+      "editorial_note": "Distinct from S58's 4 December policy-resolution retrospective. S58 reported the two split votes and deferred full member reasoning until the statutory minutes. S64 analyses the 18 December Section 45ZL publication and establishes that the repo-quantum dissenter (Nagesh Kumar) and stance dissenter (Ram Singh) were different members. Uses the minutes and the 2024=100 October CPI vintage. Five of six votes equals 83.3% in each ballot, but the minority coalitions differ. Saugata Bhattacharya explicitly describes his transmission framework as assembled from studies across different periods and contexts, not a single current-period causal model. No post-4-December transmission effect is claimed; the article identifies subsequent data needed to test the policy."
     }
   ]
 }
