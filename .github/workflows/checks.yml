@@ -21,28 +21,6 @@ jobs:
         run: node scripts/check_chronology.mjs
       - name: Editorial research source checks
         run: node scripts/check_editorial_research.mjs
-      - name: Commute model and Python reproduction
-        run: |
-          node scripts/check_getting_to_work.mjs
-          node --check src/getting-to-work.js
-          python -m py_compile scripts/getting_to_work_analysis.py
-          python scripts/getting_to_work_analysis.py static/research/getting-to-work/field-template.csv --output /tmp/gw-results.csv
-      - name: Historical reading-path source and arithmetic checks
-        run: |
-          node scripts/check_four_labs.mjs
-          node --check src/china-inputs.js
-          node --check src/thali.js
-          node --check src/dollar-cushion.js
-      - name: Annual economic outcome evidence checks
-        run: |
-          node scripts/check_outcomes.mjs
-          node --check src/outcomes.js
-      - name: Historical 52-week archive source integrity
-        run: |
-          node scripts/check_oil_weekly.mjs
-          node --check src/oil-weekly.js
-      - name: Canonical annual flagship integration
-        run: node scripts/check_annual_flagship.mjs
       - name: RBI FCNR and net-financing source checks
         run: |
           node scripts/check_fcnr_financing.mjs

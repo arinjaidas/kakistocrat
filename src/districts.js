@@ -19,7 +19,7 @@
         visualMap: { type: 'piecewise', pieces: pieces.map((p, i) => ({ ...p, color: ramp[i + 1], label: `${fmt(K, p.min)} – ${fmt(K, p.max)}` })), left: 6, bottom: 6, itemWidth: 14, itemHeight: 10, textStyle: { color: MUTE, fontFamily: MONO, fontSize: 10 }, outOfRange: { color: '#E6EAE2' } },
         series: [{ type: 'map', map: mapName, roam: true, scaleLimit: { min: 0.8, max: 20 }, selectedMode: 'single', itemStyle: { borderColor: '#fff', borderWidth: 0.4, areaColor: '#E6EAE2' }, emphasis: { label: { show: false }, itemStyle: { areaColor: '#D4A03A' } }, select: { label: { show: false }, itemStyle: { areaColor: '#D4A03A', borderColor: INK, borderWidth: 1 } },
           data: Object.keys(D.districts).filter(c => !st || D.districts[c].st === st).map(c => ({ name: c, value: I.values[c] ?? NaN })) }] }, true);
-      $('ds-src').textContent = `${I.label}, ${I.unit}. Source: ${I.source}. Grey: no data. Darker = ${BAD.has(K) ? 'worse' : 'higher'}. Scroll to zoom, drag to pan.`;
+      $('ds-src').textContent = `${I.label}, ${I.unit}. Source: ${I.source}. Grey: no data. Darker = ${BAD.has(K) ? 'worse' : 'higher'}. Choose a state above to zoom in.`;
       const ranked = Object.entries(I.values).filter(([c]) => !st || D.districts[c]?.st === st).sort((a, b) => b[1] - a[1]);
       const li = ([c, v]) => `<li><a href="#d=${c}" data-c="${c}">${D.districts[c].n}</a><small>${st ? '' : `<a href="/state/${slug(D.districts[c].st)}/" style="color:inherit">${D.districts[c].st}</a>`}</small><b>${fmt(K, v)}</b></li>`;
       $('ds-top').innerHTML = ranked.slice(0, 8).map(li).join(''); $('ds-bot').innerHTML = ranked.slice(-8).reverse().map(li).join('');

@@ -32,7 +32,7 @@
 
   /* ---------- MARKETS ---------- */
   if ($('#mk-chart')) waitE(async () => {
-    const [I, S, F, X, C] = await Promise.all(['indices', 'stocks', 'fred', 'fx', 'crypto'].map(n => J(`/api/markets/${n}.json`)));
+    const [I, S] = await Promise.all(['indices', 'stocks'].map(n => J(`/api/markets/${n}.json`)));
     // main chart
     const ch = mk($('#mk-chart')); let range = '1Y';
     const draw = () => {
@@ -44,7 +44,7 @@
       ch.setOption({ ...base(), legend: b ? { top: 0, textStyle: { fontFamily: FONT } } : { show: false }, xAxis: { type: 'category', data: d, boundaryGap: false, ...axis() }, yAxis: { type: log ? 'log' : 'value', scale: true, ...axis() },
         dataZoom: [{ type: 'inside' }, { type: 'slider', height: 22, bottom: 8, borderColor: RULE, fillerColor: 'rgba(181,54,122,.08)', handleStyle: { color: DN }, textStyle: { fontFamily: MONO, fontSize: 10 } }], series: ser }, true);
       const v = I.series[a], L = v.length - 1, chg = (v[L] / v[s0] - 1) * 100;
-      $('#mk-chart-note').textContent = `${a}: ${nf(v[L])} on ${I.dates[L]}, ${chg >= 0 ? 'up' : 'down'} ${Math.abs(chg).toFixed(1)}% over the range.${b ? ' Both series rebased to 100 at the start of the range.' : ''} Drag the slider or scroll to zoom.`;
+      $('#mk-chart-note').textContent = `${a}: ${nf(v[L])} on ${I.dates[L]}, ${chg >= 0 ? 'up' : 'down'} ${Math.abs(chg).toFixed(1)}% over the range.${b ? ' Both series rebased to 100 at the start of the range.' : ''}`;
     };
     ['#mk-idx', '#mk-cmp', '#mk-log'].forEach(s => $(s).addEventListener('change', draw));
     seg($('#mk-range'), r => { range = r; draw(); });
@@ -69,26 +69,6 @@
       series: [{ type: 'line', name: 'P/E', data: pe, showSymbol: false, lineStyle: { color: INK, width: 1.8 }, itemStyle: { color: INK },
         markLine: { symbol: 'none', label: { fontFamily: MONO, fontSize: 10, formatter: p => p.name }, data: [{ yAxis: +m.toFixed(2), name: `Avg ${m.toFixed(1)}`, lineStyle: { color: MUTE } }, { yAxis: +(m + sd).toFixed(2), name: `+1σ ${(m + sd).toFixed(1)}`, lineStyle: { color: DN, type: 'dashed' } }, { yAxis: +(m - sd).toFixed(2), name: `−1σ ${(m - sd).toFixed(1)}`, lineStyle: { color: UP, type: 'dashed' } }] } }] });
 
-    // yield curve
-    const tenors = [['3M', 'DGS3MO'], ['2Y', 'DGS2'], ['10Y', 'DGS10'], ['30Y', 'DGS30']];
-    const lastOf = id => F[id].pts.at(-1)[1], yAgo = id => { const p = F[id].pts, t = new Date(p.at(-1)[0]); t.setFullYear(t.getFullYear() - 1); const iso = t.toISOString().slice(0, 10); return (p.find(x => x[0] >= iso) || p[0])[1]; };
-    mk($('#mk-curve')).setOption({ ...base(), grid: { left: 44, right: 16, top: 30, bottom: 28 }, legend: { top: 0, textStyle: { fontFamily: FONT } }, xAxis: { type: 'category', data: tenors.map(t => t[0]), ...axis() }, yAxis: { type: 'value', scale: true, axisLabel: { formatter: '{value}%', color: MUTE, fontFamily: MONO }, splitLine: { lineStyle: { color: '#E6EAE2' } } },
-      series: [{ name: 'Latest (' + F.DGS10.pts.at(-1)[0] + ')', type: 'line', data: tenors.map(t => lastOf(t[1])), lineStyle: { color: DN, width: 2.4 }, itemStyle: { color: DN }, symbolSize: 7, label: { show: true, position: 'top', formatter: '{c}%', fontFamily: MONO, fontSize: 11 } },
-        { name: 'A year earlier', type: 'line', data: tenors.map(t => yAgo(t[1])), lineStyle: { color: MUTE, type: 'dashed' }, itemStyle: { color: MUTE }, symbolSize: 5 }] });
-
-    // INR
-    mk($('#mk-inr')).setOption({ ...base(), grid: { left: 48, right: 16, top: 16, bottom: 48 }, xAxis: { type: 'category', data: X.dates, boundaryGap: false, ...axis() }, yAxis: { type: 'value', scale: true, ...axis() }, dataZoom: [{ type: 'inside', start: 60 }, { type: 'slider', height: 18, bottom: 6, start: 60 }],
-      series: [{ type: 'line', name: '₹ per $', data: X.rates.INR, showSymbol: false, lineStyle: { color: '#1C7C99', width: 1.8 }, itemStyle: { color: '#1C7C99' } }] });
-
-    // FX race (dollar price of each currency, rebased)
-    const race = mk($('#mk-race')); const CUR = ['INR', 'CNY', 'KRW', 'IDR', 'MYR', 'PHP', 'THB', 'BRL', 'MXN', 'ZAR', 'TRY'];
-    const drawRace = r => { const s0 = startFor(X.dates, r); race.setOption({ ...base(), grid: { left: 44, right: 70, top: 16, bottom: 28 }, tooltip: { ...base().tooltip, order: 'valueDesc' }, xAxis: { type: 'category', data: X.dates.slice(s0), boundaryGap: false, ...axis() }, yAxis: { type: 'value', scale: true, ...axis() },
-      series: CUR.map((c, k) => { const a = X.rates[c].slice(s0), f = a.find(v => v); return { name: c, type: 'line', showSymbol: false, data: a.map(v => v ? +(f / v * 100).toFixed(2) : null), lineStyle: { width: c === 'INR' ? 3 : 1.2, color: c === 'INR' ? DN : ['#17202C', '#1C7C99', '#5F7F14', '#B87708', '#6D5BA8', '#5E6B4E', '#555A61', '#7B4B2A', '#4B5563', '#C9CFC3'][k % 10] }, itemStyle: { color: c === 'INR' ? DN : undefined }, endLabel: { show: true, formatter: '{a}', fontFamily: MONO, fontSize: 10 }, emphasis: { focus: 'series' } }; }) }, true); };
-    seg($('#fx-range'), drawRace); drawRace('1Y');
-
-    // BTC
-    mk($('#mk-btc')).setOption({ ...base(), grid: { left: 64, right: 16, top: 16, bottom: 28 }, xAxis: { type: 'category', data: C.bitcoin.map(p => p[0]), boundaryGap: false, ...axis() }, yAxis: { type: 'value', scale: true, ...axis() },
-      series: [{ type: 'line', name: 'Bitcoin $', data: C.bitcoin.map(p => p[1]), showSymbol: false, lineStyle: { color: '#B87708', width: 1.8 }, itemStyle: { color: '#B87708' }, areaStyle: { color: 'rgba(184,119,8,.08)' } }] });
   });
 
   /* ---------- COMMODITIES ---------- */

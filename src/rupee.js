@@ -2,7 +2,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif';
-  const INK = '#17202C', RULE = '#D9DED3', MUTE = '#555A61', UP = '#5F7F14', DN = '#B5367A', BLUE = '#1C7C99', SAFF = '#E8730C';
+  const INK = '#17202C', RULE = '#D9DED3', MUTE = '#555A61', UP = '#5F7F14', DN = '#B5367A', BLUE = '#1C7C99', SAFF = '#A32C6B';
   const PAL = ['#1C7C99', '#B5367A', '#5F7F14', '#B87708', '#6D5BA8', '#5E6B4E', '#1C7C99', '#8A2457', '#57534E', '#B87708', '#6D5BA8', '#5F7F14', '#BE123C', '#64748B'];
   const nf = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
   const NAME = { INR: 'Indian rupee', EUR: 'Euro', GBP: 'British pound', JPY: 'Japanese yen', CNY: 'Chinese yuan', KRW: 'Korean won', IDR: 'Indonesian rupiah', MYR: 'Malaysian ringgit', PHP: 'Philippine peso', THB: 'Thai baht', SGD: 'Singapore dollar', BRL: 'Brazilian real', MXN: 'Mexican peso', ZAR: 'South African rand', TRY: 'Turkish lira' };
@@ -42,17 +42,16 @@
     const drawRace = () => {
       const s = startIdx(dates, rr), ds = dates.slice(s);
       const val = c => { const a = R[c].slice(s); const b = a.find(Boolean); return a.map(x => x ? +(b / x * 100).toFixed(2) : null); };
-      const series = codes.map((c, i) => { const isI = c === 'INR'; return { name: NAME[c] || c, type: 'line', data: val(c), showSymbol: false, z: isI ? 10 : 2, lineStyle: { width: isI ? 3.2 : 1.2, color: isI ? SAFF : PAL[i % PAL.length], opacity: isI ? 1 : 0.7 }, itemStyle: { color: isI ? SAFF : PAL[i % PAL.length] },
+      const series = codes.map((c, i) => { const isI = c === 'INR'; return { name: NAME[c] || c, type: 'line', data: val(c), showSymbol: false, z: isI ? 10 : 2, lineStyle: { width: isI ? 3.2 : 1.2, color: isI ? SAFF : '#A9B1BA', opacity: isI ? 1 : 0.75 }, itemStyle: { color: isI ? SAFF : '#A9B1BA' },
         endLabel: isI ? { show: true, formatter: '₹ {c}', color: SAFF, fontWeight: 700, fontFamily: MONO } : { show: false } }; });
-      race.setOption({ ...base(), grid: { left: 48, right: 64, top: 96, bottom: 40 }, tooltip: tip({ order: 'valueDesc', valueFormatter: v => nf(v, 1) }),
-        legend: { top: 0, left: 0, right: 0, textStyle: { color: MUTE, fontSize: 11 }, itemWidth: 12, itemGap: 8 },
+      race.setOption({ ...base(), grid: { left: 48, right: 64, top: 14, bottom: 40 }, tooltip: tip({ order: 'valueDesc', valueFormatter: v => nf(v, 1) }),
         xAxis: axis({ type: 'category', data: ds, boundaryGap: false }), yAxis: axis({ type: 'value', scale: true }),
         series: [...series, { type: 'line', data: [], markLine: { silent: true, symbol: 'none', lineStyle: { color: MUTE, type: 'dotted' }, data: [{ yAxis: 100 }], label: { show: false } } }] }, true);
       const ch = codes.map(c => { const a = R[c], b = a.slice(s).find(Boolean), e = a.at(-1); return { c, v: +((b / e - 1) * 100).toFixed(2) }; }).sort((a, b) => a.v - b.v);
       bars.setOption({ ...base(), grid: { left: 130, right: 56, top: 20, bottom: 30 }, tooltip: tip({ trigger: 'item', formatter: p => `${p.name}: ${p.value > 0 ? '+' : ''}${nf(p.value, 1)}% against the dollar` }),
         xAxis: axis({ type: 'value', axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11, formatter: v => v + '%' } }),
         yAxis: axis({ type: 'category', data: ch.map(x => NAME[x.c] || x.c), axisLabel: { color: INK, fontSize: 11, fontFamily: FONT, formatter: n => n === 'Indian rupee' ? `{b|${n}}` : n, rich: { b: { fontWeight: 700, color: SAFF } } } }),
-        series: [{ type: 'bar', data: ch.map(x => ({ value: x.v, itemStyle: { color: x.c === 'INR' ? SAFF : x.v >= 0 ? UP : DN, borderRadius: 2 } })), barWidth: '62%', label: { show: true, position: 'right', fontFamily: MONO, fontSize: 10, color: MUTE, formatter: p => (p.value > 0 ? '+' : '') + nf(p.value, 1) + '%' } }] }, true);
+        series: [{ type: 'bar', data: ch.map(x => ({ value: x.v, itemStyle: { color: x.c === 'INR' ? SAFF : '#A9B1BA', borderRadius: 2 } })), barWidth: '62%', label: { show: true, position: 'right', fontFamily: MONO, fontSize: 10, color: MUTE, formatter: p => (p.value > 0 ? '+' : '') + nf(p.value, 1) + '%' } }] }, true);
     };
     seg($('#rc-range'), r => { rr = r; drawRace(); }); drawRace();
 
@@ -102,7 +101,7 @@
       exB.setOption({ ...base(), grid: { left: 110, right: 56, top: 10, bottom: 30 }, tooltip: tip({ trigger: 'item', formatter: p => `${p.name}: ${nf(p.value, 1)} ${e.unit}` }),
         xAxis: axis({ type: 'value' }),
         yAxis: axis({ type: 'category', data: rows.map(r => C[r.c] || r.c), axisLabel: { color: INK, fontSize: 11, formatter: n => n === 'India' ? `{b|${n}}` : n, rich: { b: { fontWeight: 700, color: SAFF } } } }),
-        series: [{ type: 'bar', barWidth: '62%', data: rows.map(r => ({ value: r.v, itemStyle: { color: r.c === 'IND' ? SAFF : (id === 'BCA_NGDPD' ? (r.v >= 0 ? UP : DN) : '#9AA0A8'), borderRadius: 2 } })), label: { show: true, position: 'right', fontFamily: MONO, fontSize: 10, color: MUTE, formatter: p => nf(p.value, 1) } }] }, true);
+        series: [{ type: 'bar', barWidth: '62%', data: rows.map(r => ({ value: r.v, itemStyle: { color: r.c === 'IND' ? SAFF : '#A9B1BA', borderRadius: 2 } })), label: { show: true, position: 'right', fontFamily: MONO, fontSize: 10, color: MUTE, formatter: p => nf(p.value, 1) } }] }, true);
     };
     const first = $('#ex-tabs button'); seg($('#ex-tabs'), drawExt); if (first) drawExt(first.dataset.x);
   });
