@@ -8,7 +8,17 @@
 
   /* ---------- mobile menu ---------- */
   const mb = $('.menu-btn');
-  if (mb) mb.addEventListener('click', () => { const n = $('.nav'); const open = n.classList.toggle('open'); mb.setAttribute('aria-expanded', open); });
+  if (mb) mb.addEventListener('click', () => { const open = $('.menu').classList.toggle('open'); mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; });
+  // the current tab and section are scrolled into view on narrow screens
+  $$('.tabs [aria-current], .secbar [aria-current]').forEach(a => { const w = a.parentElement; if (w.scrollWidth > w.clientWidth) w.scrollLeft = a.offsetLeft - w.offsetLeft - 24; });
+
+  /* ---------- long lists: show a first batch, then more on request ---------- */
+  $$('[data-more]').forEach(box => {
+    const step = +box.dataset.more || 25, rows = [...box.children].filter(x => !x.matches('.meta,script')); if (rows.length <= step + 5) return;
+    let n = step; const host = box.closest('.tbl-wrap') || box, b = document.createElement('button'); b.type = 'button'; b.className = 'more-btn';
+    const paint = () => { rows.forEach((r, i) => r.toggleAttribute('data-more-off', i >= n)); const left = rows.length - n; b.hidden = left <= 0; b.textContent = `Show ${Math.min(step, left)} more of ${rows.length}`; };
+    b.addEventListener('click', () => { n += step; paint(); }); host.after(b); paint();
+  });
 
   /* ---------- charts ---------- */
   function drawChart(el, pts, opts = {}) {
@@ -75,19 +85,21 @@
     const state = { topic: '', format: '', year: '', q: new URLSearchParams(location.search).get('q') || '' };
     const qInput = $('#q'); if (qInput) qInput.value = state.q;
     const out = $('#results'), count = $('#count');
+    let shown = 25;
     const render = () => {
       const q = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const rows = IDX.filter(a => (!state.topic || a.topic === state.topic) && (!state.format || a.format === state.format) && (!state.year || a.date.startsWith(state.year)) && q.every(w => (a.title + ' ' + a.excerpt + ' ' + a.topicName + ' ' + (a.series || '')).toLowerCase().includes(w)));
       count.textContent = `${rows.length} ${rows.length === 1 ? 'piece' : 'pieces'}`;
-      out.innerHTML = rows.map(a => `<a class="row-story story" href="${a.url}"><div class="when">${dateFmt(a.date)}<br><span style="color:${a.color}">${esc(a.topicName)}</span></div><div><span class="fmt ${a.format.toLowerCase()}">${esc(a.format)}</span>${a.series ? ` <span class="meta">${esc(a.series)}</span>` : ''}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join('') || '<p>No pieces match. Try fewer words or clear a filter.</p>';
+      out.innerHTML = rows.slice(0, shown).map(a => `<a class="row-story story" href="${a.url}"><div class="when">${dateFmt(a.date)}<br><span style="color:${a.color}">${esc(a.topicName)}</span></div><div><span class="fmt ${a.format.toLowerCase()}">${esc(a.format)}</span>${a.series ? ` <span class="meta">${esc(a.series)}</span>` : ''}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join('') || '<p>No pieces match. Try fewer words or clear a filter.</p>';
+      if (rows.length > shown) { const b = document.createElement('button'); b.type = 'button'; b.className = 'more-btn'; b.textContent = `Show ${Math.min(25, rows.length - shown)} more of ${rows.length}`; b.addEventListener('click', () => { shown += 25; render(); }); out.append(b); }
     };
     fetch('/search.json').then(r => r.json()).then(d => { IDX = d; render(); });
     $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
-      const k = b.dataset.filter, v = b.dataset.value; state[k] = state[k] === v ? '' : v;
+      const k = b.dataset.filter, v = b.dataset.value; state[k] = state[k] === v ? '' : v; shown = 25;
       $$(`[data-filter="${k}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.value === state[k] && state[k] !== '' ? 'true' : 'false'));
       render();
     }));
-    if (qInput) qInput.addEventListener('input', () => { state.q = qInput.value; history.replaceState(null, '', state.q ? '?q=' + encodeURIComponent(state.q) : location.pathname); render(); });
+    if (qInput) qInput.addEventListener('input', () => { state.q = qInput.value; shown = 25; history.replaceState(null, '', state.q ? '?q=' + encodeURIComponent(state.q) : location.pathname); render(); });
   }
 
   /* ---------- shock lab: oil & rupee ---------- */

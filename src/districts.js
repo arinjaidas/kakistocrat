@@ -1,6 +1,6 @@
 /* District explorer. Loads /geo/india-districts.json and /api/districts.json. */
 (function () {
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', INK = '#17202C', MUTE = '#555A61';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61';
   const RAMP = ['#F5F0E9', '#E6D6C3', '#CDAE8C', '#A67D57', '#7B4B2A', '#4E2E18'], RAMP_BAD = ['#F7EFF3', '#EDCFDE', '#DB9CBD', '#C4689A', '#A23E76', '#6F1F4D'];
   const BAD = new Set(['stunt', 'anae', 'agri']);
   const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

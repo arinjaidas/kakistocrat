@@ -173,6 +173,19 @@
     "nse-nifty-10-yr-benchmark-g-sec"
    ],
    "source": "https://www.business-standard.com/finance/news/rbi-mpc-repo-rate-october-2026-last-hikes-sanjay-malhotra-gdp-inflation-126100700290_1.html"
+  },
+  {
+   "date": "2026-12-04",
+   "short": "RBI +50bp",
+   "label": "RBI raises the repo rate by half a point to 6.00%, its largest rise since September 2022",
+   "series": [
+    "india-repo",
+    "nse-*",
+    "fx-usdinr",
+    "fred-dexinus",
+    "nse-nifty-10-yr-benchmark-g-sec"
+   ],
+   "source": "https://www.forbesindia.com/business/economy/rbi-mpc-live-repo-rate-inflation-gdp-december-2026-governor-sanjay-malhotra-rate-decision-liveblog/3001352"
   }
  ]
 }

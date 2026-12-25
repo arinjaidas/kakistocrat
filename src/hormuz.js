@@ -1,7 +1,7 @@
 /* Chokepoint watch charts (Apache ECharts). Data: /api/markets/portwatch.json and /api/markets/fred.json */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3';
   const TYPE = [['tanker', 'Tankers', '#B5367A'], ['container', 'Container ships', '#1C7C99'], ['bulk', 'Dry bulk', '#B87708'], ['other', 'Other cargo', '#9AA0A8']];
   const SH = { 'Strait of Hormuz': 'Hormuz', 'Bab el-Mandeb Strait': 'Bab el-Mandeb', 'Suez Canal': 'Suez', 'Cape of Good Hope': 'Cape of Good Hope', 'Malacca Strait': 'Malacca' };
   const COL = { 'Strait of Hormuz': '#B5367A', 'Bab el-Mandeb Strait': '#B87708', 'Suez Canal': '#1C7C99', 'Cape of Good Hope': '#5F7F14', 'Malacca Strait': '#555A61' };

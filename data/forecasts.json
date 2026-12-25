@@ -1,4 +1,90 @@
 {
-  "method": "A call is recorded only when it is made, with the date it was made. Each call states a clearly defined event, a probability, the evidence that would change the view and the date it will be resolved. Revisions are added beside the original; nothing is overwritten.",
-  "calls": []
+  "method": "Each call names a defined event, a probability, a date and the data that will settle it. Calls marked “Base-rate model” are mechanical: they ask how often the same size of move happened in the series’ own past, and use no judgement about the present. They are the benchmark that signed calls have to beat. Revisions sit beside the original; nothing is overwritten.",
+  "calls": [
+    {
+      "id": "cpi-dec-2026",
+      "made": "2026-12-25",
+      "author": "Base-rate model",
+      "call": "CPI inflation for December 2026 is above 6%",
+      "probability": 0.62,
+      "resolves": "2027-01-12",
+      "rule": {
+        "series": "india-cpi",
+        "op": ">",
+        "value": 6,
+        "period": "2026-12"
+      },
+      "ruleLabel": "CPI inflation above 6 for December 2026",
+      "basis": "Applied to November’s 6.17%, 62% of the 155 one-month changes since 2013 would leave inflation above 6%.",
+      "changeMind": "A clear fall in vegetable prices in the December mandi data."
+    },
+    {
+      "id": "repo-feb-2027",
+      "made": "2026-12-25",
+      "author": "Base-rate model",
+      "call": "The RBI raises the repo rate again at its February 2027 meeting",
+      "probability": 0.78,
+      "resolves": "2027-02-05",
+      "rule": {
+        "series": "india-repo",
+        "op": ">",
+        "value": 6,
+        "period": "2027-02"
+      },
+      "ruleLabel": "repo rate above 6.00 for February 2027",
+      "basis": "In the 2022–23 and 2026 tightening cycles, six of seven rises were followed by another at the next scheduled meeting. The small sample is pulled towards 50% by adding one success and one failure.",
+      "changeMind": "A December inflation reading back inside the 2–6% band."
+    },
+    {
+      "id": "inr-mar-2027",
+      "made": "2026-12-25",
+      "author": "Base-rate model",
+      "call": "The rupee is weaker than 95 to the dollar on 31 March 2027",
+      "probability": 0.3,
+      "resolves": "2027-03-31",
+      "rule": {
+        "series": "fx-usdinr",
+        "op": ">",
+        "value": 95,
+        "on": "2027-03-31"
+      },
+      "ruleLabel": "rupees per dollar above 95 on 31 March 2027",
+      "basis": "30% of the 66-trading-day moves since December 2021, applied to 92.89, end above 95. The windows overlap, so the effective sample is small.",
+      "changeMind": "A reversal of the record foreign inflows seen in November."
+    },
+    {
+      "id": "brent-mar-2027",
+      "made": "2026-12-25",
+      "author": "Base-rate model",
+      "call": "Brent closes at $100 or more at least once by 31 March 2027",
+      "probability": 0.61,
+      "resolves": "2027-03-31",
+      "rule": {
+        "series": "fred-dcoilbrenteu",
+        "op": ">=",
+        "value": 100,
+        "by": "2027-03-31"
+      },
+      "ruleLabel": "Brent at or above 100 at any point by 31 March 2027",
+      "basis": "61% of 68-day windows since December 2021, applied to $93.05, touch $100. That period includes two supply shocks, so the past may overstate the risk.",
+      "changeMind": "Normal traffic through Hormuz for several weeks."
+    },
+    {
+      "id": "nifty-mar-2027",
+      "made": "2026-12-25",
+      "author": "Base-rate model",
+      "call": "The Nifty 50 closes above 26,000 on 31 March 2027",
+      "probability": 0.41,
+      "resolves": "2027-03-31",
+      "rule": {
+        "series": "nse-nifty-50",
+        "op": ">",
+        "value": 26000,
+        "on": "2027-03-31"
+      },
+      "ruleLabel": "Nifty 50 above 26,000 on 31 March 2027",
+      "basis": "41% of the 65-day moves since December 2023, applied to 25,280, end above 26,000. The history covers only three years.",
+      "changeMind": "A further rate rise, or another month of heavy foreign buying."
+    }
+  ]
 }

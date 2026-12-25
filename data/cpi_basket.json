@@ -1,139 +1,143 @@
 {
- "month": "October 2026",
+ "month": "November 2026",
  "status": "Provisional",
- "headline": 6.09,
- "checked": "2026-11-13",
+ "headline": 6.17,
+ "checked": "2026-12-25",
  "note": "Weights are All India Combined, CPI base 2024=100, from the Household Consumption Expenditure Survey 2023-24. Inflation is year on year for the month shown.",
  "divisions": [
   {
    "name": "Food and beverages",
    "short": "Food & drink",
    "weight": 36.753,
-   "inflation": 8.51
+   "inflation": 8.64
   },
   {
    "name": "Housing, water, electricity, gas and other fuels",
    "short": "Housing & utilities",
    "weight": 17.665,
-   "inflation": 2.9
+   "inflation": 3.22
   },
   {
    "name": "Transport",
    "short": "Transport",
    "weight": 8.796,
-   "inflation": 5.84
+   "inflation": 5.98
   },
   {
    "name": "Clothing and footwear",
    "short": "Clothing",
    "weight": 6.383,
-   "inflation": 4.96
+   "inflation": 5.7
   },
   {
    "name": "Health",
    "short": "Health",
    "weight": 6.1,
-   "inflation": 2.05
+   "inflation": 2.47
   },
   {
    "name": "Personal care, social protection and miscellaneous goods and services",
    "short": "Personal care & misc. (incl. jewellery)",
    "weight": 5.038,
-   "inflation": 10.14
+   "inflation": 6.87
   },
   {
    "name": "Furnishings, household equipment and routine household maintenance",
    "short": "Household goods",
    "weight": 4.469,
-   "inflation": 3.94
+   "inflation": 4.6
   },
   {
    "name": "Information and communication",
    "short": "Phones & internet",
    "weight": 3.609,
-   "inflation": 3.16
+   "inflation": 3.42
   },
   {
    "name": "Restaurants and accommodation services",
    "short": "Eating out & hotels",
    "weight": 3.348,
-   "inflation": 10.06
+   "inflation": 10.73
   },
   {
    "name": "Education services",
    "short": "Education",
    "weight": 3.333,
-   "inflation": 4.02
+   "inflation": 3.86
   },
   {
    "name": "Paan, tobacco and intoxicants",
    "short": "Paan & tobacco",
    "weight": 2.989,
-   "inflation": 4.93
+   "inflation": 5.15
   },
   {
    "name": "Recreation, sport and culture",
    "short": "Recreation",
    "weight": 1.516,
-   "inflation": 2.52
+   "inflation": 2.98
   }
  ],
  "items": [
   {
    "name": "Onion",
    "weight": 0.7006,
-   "inflation": 116.22
+   "inflation": 117.87
   },
   {
    "name": "Garlic",
    "weight": 0.3738,
-   "inflation": 60.74
-  },
-  {
-   "name": "Silver jewellery",
-   "weight": 0.3127,
-   "inflation": 52.39
-  },
-  {
-   "name": "Ginger",
-   "weight": 0.2556,
-   "inflation": 48.32
+   "inflation": 65.84
   },
   {
    "name": "Lemon",
    "weight": 0.1367,
-   "inflation": 47.3
+   "inflation": 42.48
   },
   {
-   "name": "Potato",
-   "weight": 0.7549,
-   "inflation": -14.24
+   "name": "Ginger",
+   "weight": 0.2556,
+   "inflation": 36.01
+  },
+  {
+   "name": "Sugar",
+   "weight": 0.4966,
+   "inflation": 32.64
+  },
+  {
+   "name": "Tomato",
+   "weight": 0.4961,
+   "inflation": -19.23
   },
   {
    "name": "Cauliflower",
    "weight": 0.233,
-   "inflation": -10.57
+   "inflation": -18.0
   },
   {
-   "name": "Coconut",
-   "weight": 0.1931,
-   "inflation": -5.6
+   "name": "Potato",
+   "weight": 0.7549,
+   "inflation": -16.73
+  },
+  {
+   "name": "Lady's finger",
+   "weight": 0.2488,
+   "inflation": -13.03
   },
   {
    "name": "Brinjal",
    "weight": 0.2912,
-   "inflation": -3.34
-  },
-  {
-   "name": "Cabbage",
-   "weight": 0.1518,
-   "inflation": -1.92
+   "inflation": -13.0
   }
  ],
  "sources": [
   {
-   "name": "MoSPI, Press release of CPI on base 2024=100 for October 2026 (PIB, 12 Nov 2026), Annexures I and IV; text as reproduced by indiangovtscheme.com",
-   "url": "https://www.indiangovtscheme.com/indias-cpi-inflation-rises-to-6-09-in-october-2026-rural-inflation-at-6-63-urban-at-5-41/"
+   "name": "MoSPI, Press release of CPI on base 2024=100 for November 2026 (14 December 2026)",
+   "url": "https://mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"
+  },
+  {
+   "name": "PIB, Press release of Consumer Price Index for November 2026",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348&reg=48&lang=2"
   },
   {
    "name": "MoSPI eSankhyiki portal",
