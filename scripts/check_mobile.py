@@ -3,7 +3,7 @@
 import sys, asyncio, os
 from playwright.async_api import async_playwright
 PAGES = ['/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/desk/', '/markets/', '/companies/', '/commodities/', '/terminal/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
-         '/states/', '/districts/', '/world/', '/what-if/', '/what-if/pump-price/', '/charts/', '/explore/', '/stories/hormuz/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/trade-external-sector/', '/research/oil-rupee/']
+         '/states/', '/districts/', '/world/', '/what-if/', '/what-if/pump-price/', '/what-if/my-inflation/', '/ledger/', '/charts/', '/explore/', '/stories/hormuz/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/trade-external-sector/', '/research/oil-rupee/']
 
 async def check_scenario(pg, base):
     await pg.goto(base + '/what-if/', wait_until='domcontentloaded')
@@ -43,6 +43,8 @@ async def main(base):
             await pg.wait_for_timeout(700)
             w = await pg.evaluate('document.documentElement.scrollWidth')
             if w > 365: bad.append((u, f'scrolls sideways: {w}px wide'))
+            cut = await pg.evaluate("[...document.querySelectorAll('main .ip-tw, main .tbl-wrap, main article, main button, main input')].filter(e => { const r = e.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 4) return false; for (let a = e.parentElement; a && a.id !== 'main'; a = a.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(a).overflowX)) return false; return true; }).length")
+            if cut: bad.append((u, f'{cut} boxes or controls cut off at the right edge'))
             if errs: bad.append((u, 'script error: ' + errs[0][:120]))
         try:
             scenario_problem = await check_scenario(pg, base)

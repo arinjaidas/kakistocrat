@@ -15,7 +15,7 @@
       [
         "Real GVA",
         7.8,
-        null
+        8.3
       ],
       [
         "Nominal GDP",
@@ -25,67 +25,67 @@
       [
         "Private final consumption",
         7.1,
-        null
+        6.4
       ],
       [
         "Government final consumption",
-        null,
-        null
+        -0.9,
+        4.4
       ],
       [
         "Gross fixed capital formation",
         10.4,
-        null
+        7.2
       ],
       [
         "Exports of goods and services",
-        null,
-        null
+        15.3,
+        9.7
       ],
       [
         "Imports of goods and services",
-        null,
-        null
+        1.6,
+        5.0
       ],
       [
         "Primary sector GVA",
         1.2,
-        null
+        5.1
       ],
       [
         "Agriculture and allied GVA",
         2.1,
-        null
+        3.2
       ],
       [
         "Mining and quarrying GVA",
         -5.2,
-        null
+        21.6
       ],
       [
         "Secondary sector GVA",
         9.6,
-        null
+        8.7
       ],
       [
         "Manufacturing GVA",
         9.3,
-        null
+        10.0
       ],
       [
         "Construction GVA",
         9.8,
-        null
+        7.8
       ],
       [
         "Tertiary sector GVA",
         8.8,
-        null
+        9.1
       ],
       [
         "Trade, hotels, transport and communication GVA",
         6.9,
-        null
+        10.6
       ]
     ],
     "cols": [
