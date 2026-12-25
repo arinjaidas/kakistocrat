@@ -1,0 +1,156 @@
+{
+ "checked": "2026-12-26",
+ "monsoon": {
+  "years": {
+   "2019": 110,
+   "2020": 109,
+   "2021": 99,
+   "2022": 106,
+   "2023": 94,
+   "2024": 108,
+   "2025": 108,
+   "2026": 87
+  },
+  "regions": [
+   [
+    "Northwest",
+    94
+   ],
+   [
+    "Central",
+    97
+   ],
+   [
+    "South Peninsula",
+    76
+   ],
+   [
+    "East and Northeast",
+    74
+   ]
+  ],
+  "months": [
+   [
+    "June",
+    65
+   ],
+   [
+    "July",
+    101
+   ],
+   [
+    "August",
+    84
+   ],
+   [
+    "September",
+    92
+   ]
+  ],
+  "mm": 759.4,
+  "normal": 868.6,
+  "url": "https://www.imdpune.gov.in/latestnews/features_9_2026.pdf"
+ },
+ "reservoirs": {
+  "n": 178,
+  "capacity": 184.762,
+  "readings": [
+   [
+    "2026-10-01",
+    71.84
+   ],
+   [
+    "2026-10-15",
+    68.58
+   ],
+   [
+    "2026-10-22",
+    66.7
+   ],
+   [
+    "2026-11-05",
+    65.99
+   ],
+   [
+    "2026-11-12",
+    63.25
+   ],
+   [
+    "2026-11-19",
+    61.56
+   ],
+   [
+    "2026-11-26",
+    60.19
+   ],
+   [
+    "2026-12-17",
+    55.52
+   ]
+  ],
+  "ofLastYear": 67.05,
+  "ofNormal": 77.49,
+  "regions": [
+   [
+    "South",
+    34.62
+   ],
+   [
+    "North",
+    44.5
+   ],
+   [
+    "West",
+    61.11
+   ],
+   [
+    "Central",
+    71.94
+   ],
+   [
+    "East",
+    72.55
+   ]
+  ],
+  "url": "https://www.chinimandi.com/rabi-sowing-falls-5-6-year-on-year-in-week-to-december-18-2026-upag/",
+  "source": "Central Water Commission weekly bulletin, as reported by ChiniMandi and Down To Earth"
+ },
+ "sowing": {
+  "season": "Rabi 2026-27",
+  "date": "2026-12-18",
+  "rows": [
+   [
+    "All rabi crops",
+    554.06,
+    586.66
+   ],
+   [
+    "Wheat",
+    281.98,
+    302.26
+   ],
+   [
+    "Pulses",
+    113.16,
+    124.79
+   ],
+   [
+    "Oilseeds",
+    106.28,
+    101.17
+   ],
+   [
+    "Coarse cereals",
+    40.99,
+    43.67
+   ],
+   [
+    "Rice",
+    11.66,
+    14.79
+   ]
+  ],
+  "source": "Unified Portal for Agricultural Statistics (UPAg), as reported by ChiniMandi",
+  "url": "https://www.chinimandi.com/rabi-sowing-falls-5-6-year-on-year-in-week-to-december-18-2026-upag/"
+ }
+}

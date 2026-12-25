@@ -22,6 +22,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install openpyxl xlrd matplotlib
       - run: python scripts/fetch_markets.py --years 3
+      - name: Jobs, GST, bank rates and RBI projections
+        run: python scripts/fetch_public.py || true
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Save today's Daily Desk
@@ -33,7 +35,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Commit if data changed
         run: |
-          for p in data/markets data/desk data/ogd data/repo_history.json data/notified.json; do [ -e "$p" ] && git add "$p"; done
+          for p in data/markets data/public data/desk data/ogd data/repo_history.json data/notified.json; do [ -e "$p" ] && git add "$p"; done
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "kakistocrat-data"
           git config user.email "actions@users.noreply.github.com"
