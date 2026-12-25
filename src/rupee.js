@@ -1,7 +1,7 @@
 /* Rupee & external sector page: interactive charts (Apache ECharts). Data from /api/rupee.json. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif';
   const INK = '#17202C', RULE = '#D9DED3', MUTE = '#555A61', UP = '#5F7F14', DN = '#B5367A', BLUE = '#1C7C99', SAFF = '#E8730C';
   const PAL = ['#1C7C99', '#B5367A', '#5F7F14', '#B87708', '#6D5BA8', '#5E6B4E', '#1C7C99', '#8A2457', '#57534E', '#B87708', '#6D5BA8', '#5F7F14', '#BE123C', '#64748B'];
   const nf = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });

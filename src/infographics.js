@@ -1,7 +1,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wait = fn => window.echarts ? fn() : setTimeout(() => wait(fn), 60);
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', SERIF = '"Newsreader", Georgia, serif', INK = '#17202C', MUTE = '#555A61';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', SERIF = '"Newsreader", Georgia, serif', INK = '#17202C', MUTE = '#555A61';
   const Y = window.__IGYEAR, charts = {};
   const FLAG = { IND: '#B5367A', CHN: '#B87708', USA: '#1C7C99', IDN: '#5F7F14', VNM: '#5E6B4E', BRA: '#6D5BA8', MEX: '#4B5563', ZAF: '#7B4B2A', TUR: '#555A61', BGD: '#5F7F14', PHL: '#16506A', DEU: '#17202C', JPN: '#B5367A', GBR: '#4B5563' };
   wait(async () => {
@@ -72,7 +72,7 @@
 /* Inflation basket treemap, contributions and item movers */
 (function () {
   const el = document.getElementById('ig-cpi'); if (!el) return;
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', INK = '#17202C', MUTE = '#555A61';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61';
   const scale = v => { // diverging: low = teal, ~4% target = sand, high = deep red
     const stops = [[0, [15, 118, 110]], [2, [94, 160, 150]], [4, [232, 224, 205]], [7, [222, 120, 90]], [10, [180, 35, 24]], [14, [110, 20, 14]]];
     const x = Math.max(0, Math.min(14, v)); let i = 0; while (i < stops.length - 2 && x > stops[i + 1][0]) i++;

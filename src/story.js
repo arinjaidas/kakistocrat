@@ -1,7 +1,7 @@
 /* Scrolling story: one sticky chart, redrawn as each step scrolls into view. Data: window.__ST */
 (function () {
   const S = window.__ST; if (!S) return;
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', INK = '#17202C', MUTE = '#555A61', RED = '#B5367A', RULE = '#D9DED3';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61', RED = '#B5367A', RULE = '#D9DED3';
   const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAE2' } }, ...x });
   const ma = (v, n = 7) => v.map((_, i) => { const w = v.slice(Math.max(0, i - n + 1), i + 1).filter(x => x != null); return w.length ? +(w.reduce((a, b) => a + b, 0) / w.length).toFixed(1) : null; });
   const cut = (o, a, b = '9999') => { const I = o.d.map((d, i) => d >= a && d <= b ? i : -1).filter(i => i >= 0); return { d: I.map(i => o.d[i]), v: I.map(i => (o.v || o.t)[i]), k: o.k ? I.map(i => o.k[i]) : null }; };

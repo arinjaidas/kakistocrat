@@ -1,6 +1,6 @@
 /* Company pages (window.__CO) and the companies hub (window.__CM). */
 (function () {
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3';
   const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAE2' } }, ...x });
   // sortable, filterable table (no charts needed)
   const t = document.getElementById('cm-t');
@@ -9,6 +9,10 @@
       const rows = [...tb.rows].sort((a, b) => { const A = a.cells[k], B = b.cells[k]; const x = A.dataset.v != null ? +A.dataset.v : A.textContent, y = B.dataset.v != null ? +B.dataset.v : B.textContent; return (x > y ? 1 : x < y ? -1 : 0) * dir[k]; });
       rows.forEach(r => tb.appendChild(r)); });
     const q = document.getElementById('cm-q');
+    // 25 rows at a time unless the reader is filtering
+    let shown = 25; const more = document.createElement('button'); more.type = 'button'; more.className = 'more-btn'; t.closest('.tbl-wrap').after(more);
+    const page = () => { const f = q && q.value.trim(); let k = 0; for (const r of tb.rows) { if (r.hidden) continue; r.toggleAttribute('data-more-off', !f && k++ >= shown); } more.hidden = !!f || shown >= tb.rows.length; more.textContent = `Show 25 more of ${tb.rows.length}`; };
+    more.addEventListener('click', () => { shown += 25; page(); }); t.tHead.addEventListener('click', () => setTimeout(page)); q && q.addEventListener('input', () => setTimeout(page)); page();
     const byHash = () => { const a = location.hash && document.querySelector(`[data-ind][href="${location.hash}"]`); if (a && q) { q.value = a.dataset.ind; q.dispatchEvent(new Event('input')); document.getElementById('list').scrollIntoView(); } };
     addEventListener('hashchange', byHash); setTimeout(byHash, 50);
     q && q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); for (const r of tb.rows) r.hidden = v && !(r.dataset.n.includes(v) || r.dataset.i.toLowerCase().includes(v)); }); }

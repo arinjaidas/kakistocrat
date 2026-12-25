@@ -2,7 +2,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PAL = ['#17202C', '#B5367A', '#1C7C99', '#5F7F14', '#B87708', '#6D5BA8'];
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Mono", monospace', MUTE = '#555A61', RULE = '#D9DED3';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', MUTE = '#555A61', RULE = '#D9DED3';
   let EVENTS = []; fetch('/api/events.json').then(r => r.json()).then(j => { EVENTS = j.events.map(e => [e.date, e.short]); }).catch(() => {});
   const TF = { lvl: 'Level', yoy: 'Change on a year earlier, %', rb: 'Rebased, start = 100' };
   let CAT = [], byId = {}, cache = {}, sel = [], range = '3Y', chart;
