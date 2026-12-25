@@ -50,12 +50,12 @@
       <h3>${esc(ind.label)}</h3>
       <div class="big">${val(ind.latest.value)}</div>
       <div class="meta">${esc(ind.latest.period)}</div>
-      <div class="spark-wrap" style="height:70px;margin-top:8px"></div>
+      <div class="spark-wrap" style="height:130px;margin-top:8px"></div>
       <table><tr><th>Previous</th><th>Latest</th></tr>
         <tr><td>${val(ind.previous.value)} <span class="meta">${esc(ind.previous.period)}</span></td><td>${val(ind.latest.value)}</td></tr>
         ${rev ? `<tr><th colspan="2">Revised</th></tr>${rev}` : ''}
-        <tr><td>Next release</td><td>${dateFmt(ind.next.date)}</td></tr></table>
-      <div class="meta" style="text-transform:none;letter-spacing:0">${esc(ind.next.what)}</div>
+        ${ind.next ? `<tr><td>Next release</td><td>${dateFmt(ind.next.date)}</td></tr>` : ''}</table>
+      <div class="meta" style="text-transform:none;letter-spacing:0">${ind.next ? esc(ind.next.what) : ''}</div>
       <div class="links"><a href="/s/${({ cpi: 'india-cpi', repo: 'india-repo', inr: 'fx-usdinr', g10: 'nse-nifty-10-yr-benchmark-g-sec', brent: 'fred-dcoilbrenteu', nifty: 'nse-nifty-50' })[ind.id]}/">Full data page →</a><a href="${esc(ind.sources[0].url)}" rel="noopener">Source</a></div>`;
     document.body.appendChild(pop);
     const r = btn.getBoundingClientRect();
