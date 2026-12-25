@@ -15,7 +15,6 @@ import { marketsPage, commoditiesPage } from './lib/markets.mjs';
 import { workbenchPage } from './lib/workbench.mjs';
 import { emiPage } from './lib/emi.mjs';
 import { chartlePage } from './lib/chartle.mjs';
-import { todayPage } from './lib/today.mjs';
 import { infographicsPage } from './lib/infographics.mjs';
 import { rupeePage, rupeeData } from './lib/rupee.mjs';
 import { terminalPage } from './lib/terminal.mjs';
@@ -40,7 +39,8 @@ import { chronologyPage } from './lib/chronology.mjs';
 import { capexAuditPage, capexAuditCsv } from './lib/capex-audit.mjs';
 import { chinaInputsData, chinaInputsCsv, chinaInputsPage } from './lib/china-inputs.mjs';
 import { fcnrFinancingPage, fcnrCsv, financingCsv } from './lib/fcnr-financing.mjs';
-import { deskSnapshot, deskPage, deskArchive } from './lib/desk.mjs';
+import { deskSnapshot, deskPage, deskArchive, weekPage, weekOf, scoreboardHTML } from './lib/desk.mjs';
+import { publicSeries, payTable, jobStates, gstLead, gstStates, badLoans, rbiPage, foodPage, governPage, sortJs, gstMonths } from './lib/public.mjs';
 import { slugify, cleanCountry, mentions, correlations, seriesPage as entitySeriesPage, statePage, countryPage, explorePage, STATE_ALIAS, COUNTRY_ALIAS, SKIP_COUNTRY, SERIES_KW, rx, unusualMoves, movesHTML, autolink, storyCards } from './lib/entities.mjs';
 let MK = null;
 
@@ -68,16 +68,22 @@ const ARTICLE_RESEARCH = {
   1809: [['/research/fy26-capex/', 'The FY26 capital spending audit']], 1079: [['/research/fy26-capex/', 'The FY26 capital spending audit']],
   1097: [['/research/fcnr-2026/', 'NRI deposits and the RBI swap facility']], 1613: [['/research/china-inputs/', 'India’s imports from China, chapter by chapter']],
 };
-let HAS_CALLS = false, DESK = null;
+let HAS_CALLS = false, DESK = null, DESKS = null;
 export const TAPE_S = { cpi: 'india-cpi', repo: 'india-repo', inr: 'fx-usdinr', g10: 'nse-nifty-10-yr-benchmark-g-sec', brent: 'fred-dcoilbrenteu', nifty: 'nse-nifty-50' };
 const TOOLS = [
-  { url: '/desk/', kicker: 'The Daily Desk', title: 'What moved today', blurb: 'The day in numbers, written from the data: markets, releases, unusual moves, what is coming up, and the big picture on one page.' },
+  { url: '/desk/', kicker: 'The Desk', title: 'What moved today', blurb: 'What moved, how unusual it was, where the economy stands, and what is released next.' },
   { url: '/markets/', kicker: 'Markets', title: 'Indices, heatmap, rates and currencies', blurb: 'NSE closes for 28 indices, a Nifty 50 heatmap, valuations, yield curves, currencies and crypto.' },
   { url: '/companies/', kicker: 'Companies', title: 'The Nifty 500, company by company', blurb: 'A market map of India’s 500 largest listed companies and a page for each.' },
   { url: '/commodities/', kicker: 'Commodities', title: 'Energy, metals, fertilisers and food', blurb: '35 world prices with five-year ranges and comparisons.' },
   { url: '/terminal/', kicker: 'Terminal', title: 'Everything on one screen', blurb: 'Every market and macro number on one dense screen, with a command bar that charts any series.' },
   { url: '/economy/', kicker: 'Economy', title: 'India macro dashboard', blurb: 'Every headline indicator in one table: growth, industry, inflation, rates, credit, the budget and the external accounts.' },
   { url: '/economy/prices/', kicker: 'Prices', title: 'What’s in the inflation basket', blurb: 'The CPI basket by group, what is driving inflation, and the month’s biggest movers.' },
+  { url: '/economy/jobs/', kicker: 'Jobs', title: 'Jobs and pay', blurb: 'Unemployment every month, women at work, youth unemployment and what pay buys after inflation.' },
+  { url: '/economy/gst/', kicker: 'GST', title: 'GST collections', blurb: 'What the tax brings in before and after refunds, at home and from imports, by state.' },
+  { url: '/economy/food/', kicker: 'Food & water', title: 'Rain, reservoirs, sowing and food prices', blurb: 'The chain that ends in food inflation, on one page.' },
+  { url: '/economy/banks/', kicker: 'Banks', title: 'Loan and deposit rates', blurb: 'What banks charge and pay, and how far it follows the RBI.' },
+  { url: '/economy/rbi-forecasts/', kicker: 'RBI forecasts', title: 'How good are the RBI’s forecasts?', blurb: 'Every projection since 2021 against what happened.' },
+  { url: '/states/government/', kicker: 'Who governs', title: 'Who governs each state, and what it owes', blurb: 'Chief ministers, time in office, state debt since, and cash transfers.' },
   { url: '/economy/budget/', kicker: 'Budget', title: 'The Union Budget, line by line', blurb: 'Receipts, spending and the deficit against the full-year plan, and where the Budget rupee comes from and goes.' },
   { url: '/external/', kicker: 'External', title: 'The rupee, the reserves and the price of dollars', blurb: 'The rupee against 14 currencies, weekly reserves, money-market rates, the rate gap, and the 2013 and 2026 FCNR(B) episodes.' },
   { url: '/trade/', kicker: 'Trade', title: 'Who India trades with, and what', blurb: 'Every partner and product since 2015 from UN Comtrade.' },
@@ -104,12 +110,13 @@ const SECTIONS = [
   { area: 'Articles', cls: 'read', name: 'Series', url: '/series/', blurb: 'One question followed across several pieces', tabs: [], match: ['/series/'] },
   { area: 'Articles', cls: 'read', name: 'Research', url: '/research/', blurb: 'Longer studies with their data and method', tabs: [['/research/', 'Overview'], ['/research/fy26-capex/', 'Public capex'], ['/research/china-inputs/', 'Imports from China'], ['/research/fcnr-2026/', 'NRI deposits'], ['/research/repo-transmission/', 'Rate transmission'], ['/stories/hormuz/', 'Hormuz']], match: ['/research/', '/stories/'] },
   { area: 'Articles', cls: 'read', name: 'Timeline', url: '/desk/chronology/', blurb: 'Every big economic decision since April 2025, with its source', tabs: [], match: ['/desk/chronology/'] },
-  { area: 'Articles', cls: 'read', name: 'Track record', url: '/ledger/', blurb: 'Promises and forecasts, checked against results', tabs: [['/ledger/', 'Policy Ledger'], ['/forecasts/', 'Forecast Book']], match: ['/ledger/', '/forecasts/'] },
-  { area: 'Desk', cls: 'desk', name: 'Desk', url: '/desk/', blurb: 'What moved today, and what comes next', tabs: [['/desk/', 'Today'], ['/desk/calendar/', 'Calendar'], ['/desk/archive/', 'Every day']], match: ['/desk/'] },
-  { area: 'Data', cls: 'economy', name: 'Economy', url: '/economy/', blurb: 'Growth, prices, credit, rates and the budget', tabs: [['/economy/', 'Overview'], ['/economy/growth/', 'Growth'], ['/economy/activity/', 'Activity'], ['/economy/industry/', 'Industry'], ['/economy/prices/', 'Inflation'], ['/economy/money/', 'Money & credit'], ['/economy/rates/', 'Rates'], ['/economy/mpc/', 'MPC votes'], ['/economy/budget/', 'Budget & debt']], match: ['/economy/'] },
+  { area: 'Articles', cls: 'read', name: 'Track record', url: '/ledger/', blurb: 'Promises and forecasts, checked against results', tabs: [['/ledger/', 'Policy Ledger'], ['/forecasts/', 'Forecast Book'], ['/corrections/', 'Corrections']], match: ['/ledger/', '/forecasts/', '/corrections/'] },
+  { area: 'Desk', cls: 'desk', name: 'Desk', url: '/desk/', blurb: 'What moved today, and what comes next', tabs: [['/desk/', 'Today'], ['/desk/week/', 'This week'], ['/desk/calendar/', 'Calendar'], ['/desk/archive/', 'Every day']], match: ['/desk/'] },
+  { area: 'Data', cls: 'economy', name: 'Economy', url: '/economy/', blurb: 'Growth, jobs, prices, food and the budget', tabs: [['/economy/', 'Overview'], ['/economy/growth/', 'Growth'], ['/economy/jobs/', 'Jobs & pay'], ['/economy/prices/', 'Inflation'], ['/economy/food/', 'Food & water'], ['/economy/budget/', 'Budget'], ['/economy/gst/', 'GST'], ['/economy/activity/', 'Activity'], ['/economy/industry/', 'Industry']], match: ['/economy/'] },
+  { area: 'Data', cls: 'money', name: 'Money', url: '/economy/money/', blurb: 'The RBI, interest rates, banks and credit', tabs: [['/economy/money/', 'Money & credit'], ['/economy/banks/', 'Loan & deposit rates'], ['/economy/rates/', 'Policy & bond rates'], ['/economy/mpc/', 'MPC votes'], ['/economy/rbi-forecasts/', 'RBI forecasts']], match: ['/economy/money/', '/economy/banks/', '/economy/rates/', '/economy/mpc/', '/economy/rbi-forecasts/'] },
   { area: 'Data', cls: 'markets', name: 'Markets', url: '/markets/', blurb: 'Prices, valuations, flows and 500 companies', tabs: [['/markets/', 'Equities'], ['/markets/flows/', 'Flows'], ['/companies/', 'Companies'], ['/commodities/', 'Commodities']], match: ['/markets/', '/companies/', '/company/', '/commodities/'] },
   { area: 'Data', cls: 'external', name: 'External', url: '/external/', blurb: 'The rupee, reserves, trade and shipping', tabs: [['/external/', 'Rupee & reserves'], ['/external/balance-of-payments/', 'Balance of payments'], ['/trade/', 'Trade'], ['/hormuz/', 'Shipping & oil']], match: ['/external/', '/trade/', '/hormuz/'] },
-  { area: 'Data', cls: 'places', name: 'Places', url: '/states/', blurb: 'States, districts and countries compared', tabs: [['/states/', 'States'], ['/states/fiscal-room/', 'State budgets'], ['/districts/', 'Districts'], ['/world/', 'World']], match: ['/states/', '/state/', '/districts/', '/world/', '/country/'] },
+  { area: 'Data', cls: 'places', name: 'Places', url: '/states/', blurb: 'States, districts and countries compared', tabs: [['/states/', 'States'], ['/states/government/', 'Who governs'], ['/states/fiscal-room/', 'State budgets'], ['/districts/', 'Districts'], ['/world/', 'World']], match: ['/states/', '/state/', '/districts/', '/world/', '/country/'] },
   { area: 'Data', cls: 'explore', name: 'All series', url: '/explore/', blurb: 'The full directory, downloads and the data API', tabs: [['/explore/', 'Directory'], ['/api/', 'Data API'], ['/external/data/', 'External data files']], match: ['/explore/', '/api/', '/s/', '/external/data/'] },
   { area: 'Tools', cls: 'charts', name: 'Charts', url: '/charts/', blurb: 'Plot any series against any other', tabs: [], match: ['/charts/'] },
   { area: 'Tools', cls: 'terminal', name: 'Terminal', url: '/terminal/', blurb: 'Every number on one screen', tabs: [], match: ['/terminal/'] },
@@ -317,7 +324,7 @@ const pageHead = (kick, title, p, cards = '') => `<div class="mk-top ip-top ph-t
 
 // ---------------------------------------------------------------- pages
 // One line of the economy: latest value, change and period. Only market prices take a colour.
-const STAND = [['india-cpi', 'Inflation', '%', '/economy/prices/'], ['gdp-q', 'GDP growth', '%', '/economy/growth/'], ['india-repo', 'RBI repo rate', '%', '/economy/rates/'], ['rbi-gsec10', '10-year bond yield', '%', '/economy/rates/#gsec'], ['iip-general', 'Industrial output', '%', '/economy/industry/'],
+const STAND = [['india-cpi', 'Inflation', '%', '/economy/prices/'], ['gdp-q', 'GDP growth', '%', '/economy/growth/'], ['jobs-ur', 'Unemployment', '%', '/economy/jobs/'], ['india-repo', 'RBI repo rate', '%', '/economy/rates/'], ['rbi-gsec10', '10-year bond yield', '%', '/economy/rates/#gsec'], ['iip-general', 'Industrial output', '%', '/economy/industry/'],
   ['fx-usdinr', 'Rupees per dollar', '', '/external/'], ['rbi-fx-total', 'Foreign reserves', 'bn', '/external/#xt-res'], ['nse-nifty-50', 'Nifty 50', '', '/markets/', 1], ['fred-dcoilbrenteu', 'Brent crude', '$', null, 1]];
 function standing({ SD, byId }, ids = STAND) {
   const CO = globalThis.__CONCEPT_OF || {};
@@ -718,6 +725,10 @@ async function main() {
       await addSeries('oil-consumption-yoy', 'Consumption of petroleum products, year on year', 'India: energy', '% y/y', 'monthly', 'Derived from PPAC data via data.gov.in', yoy.map(x => x[0]), yoy.map(x => x[1]), { short: 'Fuel demand growth' }); }
   }
   if (existsSync('data/gdp_q.json')) { const G = JSON.parse(await readFile('data/gdp_q.json', 'utf8')); await addSeries('gdp-q', 'Real GDP growth, quarterly (2022-23 base)', 'India: national accounts', '% y/y', 'quarterly', 'MoSPI quarterly estimates', G.quarters.map(q => q[0]), G.quarters.map(q => q[1]), { short: 'Real GDP growth, quarterly' }); }
+  // jobs (MoSPI), GST (GSTN) and bank rates (RBI press releases): data/public, refreshed by scripts/fetch_public.py
+  const PUB = {}; for (const n of ['plfs', 'gst', 'bank_rates', 'rbi_projections']) PUB[n] = existsSync(`data/public/${n}.json`) ? JSON.parse(await readFile(`data/public/${n}.json`, 'utf8')) : null;
+  PUB.flash = existsSync('data/gst_flash.json') ? JSON.parse(await readFile('data/gst_flash.json', 'utf8')) : null;
+  for (const x of publicSeries({ plfs: PUB.plfs, gst: PUB.gst, flash: PUB.flash, bank: PUB.bank_rates })) await addSeries(x.id, x.name, x.group, x.unit, 'monthly', x.source, x.d, x.v, { short: x.short });
   // UPI (NPCI) and FPI flows (NSDL)
   { const yoyOf = (ds, vs) => { const m = new Map(ds.map((d, k) => [d, vs[k]])); return ds.map((d, k) => { const p = `${+d.slice(0, 4) - 1}${d.slice(4)}`; return m.get(p) ? [d, +((vs[k] / m.get(p) - 1) * 100).toFixed(2)] : null; }).filter(Boolean); };
     if (existsSync('data/markets/upi.json')) { const U = JSON.parse(await readFile('data/markets/upi.json', 'utf8')).months, ds = Object.keys(U).sort();
@@ -809,10 +820,9 @@ async function main() {
     await writeFile(`data/desk/${deskDay}.json`, JSON.stringify(snap)); DESK = snap;
     if (process.env.DESK_BACKFILL) { const ds = SD['nse-nifty-50'].d, n = +process.env.DESK_BACKFILL; for (let k = ds.length - 1 - n; k < ds.length - 1; k++) if (!existsSync(`data/desk/${ds[k]}.json`)) { await writeFile(`data/desk/${ds[k]}.json`, JSON.stringify(deskSnapshot({ SD, byId, unusual: [], tape: { indicators: [] }, articles: m.articles, events: evs.events || evs, date: ds[k], prevDate: ds[k - 1] }))); saved.push(ds[k]); } saved.sort(); }
     const snaps = [...await Promise.all(saved.map(async d => JSON.parse(await readFile(`data/desk/${d}.json`, 'utf8')))), snap].sort((a, b) => b.date.localeCompare(a.date));
-    const days = snaps.map(x => x.date);
-    for (const x of snaps) await write(`desk/${x.date}/index.html`, P({ title: `The Daily Desk, ${x.date}`, path: `/desk/${x.date}/`, ogImage: `/img/desk/${x.date}.png`, description: `What moved in India’s markets and economy on ${x.date}: the Nifty, the rupee, oil, yields, reserves and the day’s data releases.`, body: deskPage(x, { pageHead, archive: days, movesHTML }) }));
-    await write('desk/index.html', P({ title: 'The Daily Desk', path: '/desk/', ogImage: `/img/desk/${snap.date}.png`, description: 'What moved in India’s markets and economy today, written from the numbers: the Nifty, the rupee, oil, yields, reserves and the day’s releases.', body: deskPage(snap, { pageHead, archive: days, movesHTML, extra: (() => { const T = todayPage({ pageHead, tape, budget, MK, BUILT, embed: true }); return '<div class="yr-desk-link"><a href="/desk/india-year-in-review/">What shaped India’s economy →</a><p>Eight timelines connect today’s releases to the decisions that preceded them.</p></div>' + T.tiles + T.heat; })() }) }));
-    await write('desk/archive/index.html', P({ title: 'The Daily Desk: every day', path: '/desk/archive/', description: 'Every Daily Desk page, by month.', body: deskArchive(snaps, { pageHead }) }));
+    // past days are recomputed from today's series, so figures that arrived late (oil, US yields) are filled in
+    for (const x of snaps.slice(1)) { const l = deskSnapshot({ SD, byId, tape: null, articles: [], events: [], date: x.date }).lines; if (l.length) x.lines = l; }
+    DESKS = { snaps, evs: evs.events || evs };   // pages are written below, once the release calendar is known
     await write('api/desk.json', JSON.stringify(snap)); api['desk'] = 'Today’s Daily Desk as data: closing levels and changes for the main Indian and world markets, releases, events and what is coming up';
   }
   const SC = JSON.parse(await readFile('data/states_countries.json', 'utf8'));
@@ -971,6 +981,39 @@ async function main() {
       ],
       method: '<ul><li>Current MoSPI releases use base 2022-23=100; earlier months are on the 2011-12 base. Growth rates before 2012 are MoSPI’s spliced series on the 2004-05 base; the use-based groups for primary and infrastructure goods start in 2012.</li><li>2020-21 growth rates are distorted by the lockdown base; 2021-22 by its rebound.</li></ul>',
       related: [['/economy/growth/', 'Growth and output'], ['/economy/money/', 'Money and credit'], ['/companies/', 'Listed companies']] },
+    { path: '/economy/jobs/', title: 'Jobs and pay', kicker: 'Economy', desc: 'India’s unemployment rate every month, the share of women and men at work, youth unemployment, average pay after inflation, and jobs state by state.',
+      dek: 'Who has work, who is looking, and whether pay keeps up with prices. Monthly, from the government’s labour force survey.',
+      key: ['jobs-ur', 'jobs-ur-youth', 'jobs-lfpr-female', 'jobs-wpr'], labels: { 'jobs-ur-youth': 'Unemployed, age 15–29', 'jobs-lfpr-female': 'Women in the workforce' },
+      panels: [
+        { anchor: 'unemployment', title: 'Unemployment', ids: ['jobs-ur', 'jobs-ur-urban', 'jobs-ur-rural'], range: 'All', note: 'Share of people in the workforce who looked for work and found none in the past week. Age 15 and over.' },
+        { anchor: 'participation', title: 'Who is in the workforce', ids: ['jobs-lfpr-male', 'jobs-lfpr', 'jobs-lfpr-female'], range: 'All', note: 'Share of people aged 15 and over who are working or looking for work.' },
+        { anchor: 'youth', title: 'Unemployment among the young', ids: ['jobs-ur-youth', 'jobs-ur'], range: 'All', note: 'Age 15 to 29, against everyone.' },
+        { anchor: 'gender', title: 'Unemployment, women and men', ids: ['jobs-ur-female', 'jobs-ur-male'], range: 'All' },
+      ],
+      method: '<ul><li>Monthly figures began in April 2025, when the survey was redesigned; they are not comparable with older quarterly figures.</li><li>They are not adjusted for the seasons, so farm work moves them. Compare a month with the same month a year earlier.</li><li>A person counts as working if they worked for at least one hour in the week, including unpaid work in a family farm or shop.</li></ul>',
+      related: [['/economy/growth/', 'Growth'], ['/economy/prices/', 'Inflation'], ['/districts/', 'Women at work, by district']] },
+    { path: '/economy/gst/', title: 'GST collections', kicker: 'Economy', desc: 'India’s GST collections every month before and after refunds, split into sales within India and imports, with growth by state.',
+      dek: 'What the goods and services tax brings in, what is paid back in refunds, and how much comes from imports. Without the compensation cess, so the years compare.',
+      key: ['gst-gross-yoy', 'gst-net-yoy', 'gst-home-yoy', 'gst-imports-yoy'], labels: { 'gst-gross-yoy': 'Growth before refunds', 'gst-net-yoy': 'Growth after refunds', 'gst-home-yoy': 'Growth, sold in India', 'gst-imports-yoy': 'Growth, imports' },
+      panels: [
+        { anchor: 'level', title: 'Collected each month', ids: ['gst-gross', 'gst-net'], range: 'All', note: '₹ lakh crore. April is always high: it includes the year-end returns for March.' },
+        { anchor: 'growth', title: 'Growth, before and after refunds', ids: ['gst-net-yoy', 'gst-gross-yoy'], line: 0, range: '3Y', note: 'Change on the same month a year earlier.' },
+        { anchor: 'source', title: 'Growth, India and imports', ids: ['gst-home-yoy', 'gst-imports-yoy'], line: 0, range: '3Y', note: 'Tax on imports grows when imports, their prices or the dollar rise, so it says little about spending at home. Sales in India are after refunds.' },
+        { anchor: 'refunds', title: 'Refunds', ids: ['gst-refunds'], range: 'All', note: '₹ lakh crore. Refunds move between months, which is why one month’s net growth can mislead.' },
+      ],
+      method: '<ul><li>The month is when the tax was paid, mostly on sales made the month before.</li><li>The compensation cess is left out throughout, so totals before 2025-26 are lower than the headline figures announced at the time.</li><li>Rates were cut in September 2025, which holds down growth for the year that follows.</li></ul>',
+      related: [['/economy/budget/', 'The Union Budget'], ['/states/fiscal-room/', 'State budgets'], ['/trade/', 'Trade']] },
+    { path: '/economy/banks/', title: 'Loan and deposit rates', kicker: 'Money', desc: 'What Indian banks charge on new and existing loans and pay on fixed deposits, every month since 2022, with the gap between them and the RBI’s policy rate.',
+      dek: 'What banks charge, what they pay savers, and how much of the RBI’s rate changes reach either. Monthly averages across all commercial banks.',
+      key: ['bank-loan-new', 'bank-dep-new', 'bank-gap', 'bank-mclr'], labels: { 'bank-gap': 'Gap, in points' },
+      panels: [
+        { anchor: 'new', title: 'New loans, new deposits and the RBI’s rate', ids: ['bank-loan-new', 'bank-dep-new', 'india-repo'], range: '5Y', note: 'New loans and deposits show what a borrower or saver gets today.' },
+        { anchor: 'old', title: 'All existing loans and deposits', ids: ['bank-loan-old', 'bank-dep-old'], range: 'All', note: 'Everything on the books, including deposits made years ago, so these move slowly.' },
+        { anchor: 'gap', title: 'The gap between them', ids: ['bank-gap'], range: 'All', note: 'New loan rate minus new deposit rate, in percentage points.' },
+        { anchor: 'mclr', title: 'One-year MCLR', ids: ['bank-mclr'], range: 'All', note: 'The benchmark many older company and home loans are tied to; the middle bank’s rate.' },
+      ],
+      method: '<ul><li>Averages are weighted by the size of each loan or deposit, so big companies pull the loan rate down.</li><li>Later releases revise earlier months; the latest figure is used.</li></ul>',
+      related: [['/economy/rates/', 'Policy and bond rates'], ['/research/repo-transmission/', 'How far rate cuts reached borrowers'], ['/economy/money/', 'Money and credit']] },
     { path: '/economy/money/', title: 'Money and credit', kicker: 'Economy · Money and credit', desc: 'India’s bank credit, deposits, money supply (M3), currency with the public and credit to the commercial sector, fortnightly from the RBI, with the credit-deposit ratio.',
       dek: 'How fast banks are lending and raising deposits, how much money is in the system, and how stretched balance sheets are. Fortnightly, from the RBI Weekly Statistical Supplement.',
       key: ['rbi-credit-yoy', 'rbi-deposits-yoy', 'rbi-m3-yoy', 'rbi-cd-ratio'],
@@ -1021,6 +1064,32 @@ async function main() {
   const CAL = JSON.parse(await readFile('data/calendar.json', 'utf8')), EVENTS = calendarEvents(CAL, new Date(Date.UTC(BUILT.getUTCFullYear(), BUILT.getUTCMonth(), BUILT.getUTCDate())));
   globalThis.__EVENTS = EVENTS;
   await write('desk/calendar/index.html', P({ title: 'Release calendar', path: '/desk/calendar/', description: 'When India’s CPI, WPI, IIP, GDP, trade data, RBI policy decisions and reserves are released over the next ten weeks.', body: calendarPage(EVENTS, CAL.note) }));
+  if (DESKS) { const { snaps, evs } = DESKS, S = snaps[0], link = conceptUrl, nextUp = EVENTS.filter(e => e.rule !== 'weekday' && !/Weekly Statistical/.test(e.name)).slice(0, 6);
+    const R = id => SD[id] && byId[id] ? readings(byId[id], SD[id]) : null, pc = (v, d = 1) => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}%`;
+    const row = (id, label, fmt, href, note) => { const r = R(id); return r && { label, href: href || conceptUrl(id), v: fmt(r.last), was: r.prev == null ? '' : fmt(r.prev), per: period(r.at, byId[id].freq), note: typeof note === 'function' ? note(r.last, r) : note || '', spark: actuals(byId[id], SD[id]).v }; };
+    const F = existsSync('data/food.json') ? JSON.parse(readFileSync('data/food.json', 'utf8')) : null, bn = v => `$${(v / 1000).toFixed(1)}bn`, fd = budget.items.find(i => i.id === 'fd');
+    const groups = [
+      { name: 'Prices', rows: [row('india-cpi', 'Inflation', v => pc(v, 2), null, v => v > 6 ? 'Above the RBI’s 2–6% limit; its target is 4%' : v > 4 ? 'Inside the RBI’s limit, above its 4% target' : 'At or below the RBI’s 4% target'), row('cpi-food', 'Food inflation', v => pc(v), null, ''), row('wpi', 'Wholesale inflation', v => pc(v), null, '')] },
+      { name: 'Growth and jobs', rows: [row('gdp-q', 'Economic growth', v => pc(v), '/economy/growth/', 'Change on a year earlier, after inflation'), row('jobs-ur', 'Unemployment', v => pc(v), null, () => { const f = R('jobs-lfpr-female'); return f ? `${f.last.toFixed(0)}% of women work or are looking for work` : ''; }), row('iip-general', 'Industrial output', v => pc(v), null, 'Change on a year earlier')] },
+      { name: 'Money', rows: [row('india-repo', 'RBI policy rate', v => pc(v, 2), null, () => { const c = R('india-cpi'), p = R('india-repo'); return c && p ? `${Math.abs(p.last - c.last).toFixed(1)} points ${p.last < c.last ? 'below' : 'above'} inflation` : ''; }), row('bank-loan-new', 'Average rate on new loans', v => pc(v, 2), null, () => { const d = R('bank-dep-new'); return d ? `New fixed deposits pay ${d.last.toFixed(2)}%` : ''; }), row('rbi-credit-yoy', 'Bank lending growth', v => pc(v), null, () => { const d = R('rbi-deposits-yoy'); return d ? `Deposits are growing ${d.last.toFixed(1)}%` : ''; })] },
+      { name: 'Government', rows: [row('gst-net-yoy', 'GST growth, after refunds', v => pc(v), '/economy/gst/', () => { const g = R('gst-home-yoy'); return g ? `${g.last.toFixed(0)}% on things sold within India` : ''; }), fd && { label: 'Union deficit, share of year’s plan', href: '/economy/budget/', v: pc(fd.actual / fd.be * 100), was: '', per: `to ${budget.through}`, note: `${fd.prevPct}% at the same point last year`, spark: budget.fdPath.fy27 }] },
+      { name: 'Outside world', rows: [row('rbi-fx-total', 'Foreign reserves', bn, null, ''), row('fx-usdinr', 'Rupees per dollar', v => `₹${v.toFixed(2)}`, null, () => { const l = S.lines.find(l => l.id === 'fx-usdinr'); return l?.ytd != null ? `The rupee is ${l.ytd > 0 ? 'down' : 'up'} ${Math.abs(l.ytd).toFixed(1)}% this year` : ''; }), row('fpi-equity', 'Foreign money in shares, month', v => `${v < 0 ? '−' : ''}₹${Math.round(Math.abs(v)).toLocaleString('en-IN')} cr`, null, '')] },
+      { name: 'Food and water', rows: F ? [{ label: 'Reservoirs', href: '/economy/food/', v: `${F.reservoirs.readings.at(-1)[1].toFixed(0)}% full`, was: `${F.reservoirs.readings.at(-2)[1].toFixed(0)}%`, per: longDate(F.reservoirs.readings.at(-1)[0]), note: `${Math.round(100 - F.reservoirs.ofNormal)}% below normal for the time of year`, spark: F.reservoirs.readings.map(r => r[1]) }, { label: 'Monsoon', href: '/economy/food/', v: `${Object.values(F.monsoon.years).at(-1)}%`, was: `${Object.values(F.monsoon.years).at(-2)}%`, per: `June–September ${Object.keys(F.monsoon.years).at(-1)}`, note: 'Rainfall as a share of the long-run average', spark: Object.values(F.monsoon.years) }] : [] },
+    ].map(g => ({ ...g, rows: g.rows.filter(Boolean) }));
+    const D = { pageHead, snaps, SD, link };
+    for (const x of snaps) await write(`desk/${x.date}/index.html`, P({ title: `The Desk, ${longDate(x.date)}`, path: `/desk/${x.date}/`, ogImage: `/img/desk/${x.date}.png`, description: `What moved in India’s markets on ${longDate(x.date)}, and how unusual it was: the Nifty, the rupee, bond yields and oil.`, body: deskPage(x, D) }));
+    await write('desk/index.html', P({ title: 'The Desk: India’s economy today', path: '/desk/', ogImage: `/img/desk/${S.date}.png`, description: 'What moved in India’s markets today, how unusual it was, where the economy stands on every number that matters, and what is released next.', body: deskPage(S, { ...D, today: true, events: nextUp, scoreboard: scoreboardHTML(groups), latest: m.articles.slice(0, 4).map(a => ({ title: a.title, url: a.url, date: a.date.slice(0, 10) })) }) }));
+    const weeks = [...new Set(snaps.map(x => weekOf(x.date)))]; let cur = null;
+    for (const w of weeks) { const X = weekPage(w, { ...D, weeks, articles: m.articles, events: nextUp, current: w === weeks[0], evs }), o = { title: `Week of ${longDate(w)}: ${X.title}`, description: `${X.title}. The week in India’s markets and economy: moves, releases, decisions and articles.`, body: X.html };
+      await write(`desk/week/${w}/index.html`, P({ ...o, path: `/desk/week/${w}/` })); if (w === weeks[0]) await write('desk/week/index.html', P({ ...o, title: 'This week in India’s economy', path: '/desk/week/', canonical: `${BASE_URL}/desk/week/${w}/` })); }
+    await write('desk/archive/index.html', P({ title: 'The Desk: every day', path: '/desk/archive/', description: 'Every trading day on the Desk, coloured by the Nifty’s move, and every week.', body: deskArchive(snaps, { pageHead, weeks }) })); }
+  // the RBI's record, food and water, who governs, and corrections
+  if (PUB.rbi_projections && SD['india-cpi']) { const G = SD['gdp-q'], q = G ? G.d.map((d, k) => { const y = +d.slice(0, 4), mo = +d.slice(5, 7), fy = mo > 3 ? y : y - 1; return [`${fy}-${String((fy + 1) % 100).padStart(2, '0')} Q${Math.floor(((mo + 8) % 12) / 3) + 1}`, G.v[k]]; }) : [];
+    await write('api/rbi-projections.json', JSON.stringify(PUB.rbi_projections)); api['rbi-projections'] = 'Every quarterly projection of inflation and growth in the RBI’s Monetary Policy Committee resolutions, with the sentence each came from';
+    await write('economy/rbi-forecasts/index.html', P({ title: 'How good are the RBI’s forecasts?', path: '/economy/rbi-forecasts/', description: 'Every RBI projection of inflation and growth since April 2021, checked against what happened, with the typical miss at each distance.', body: rbiPage(PUB.rbi_projections, SD['india-cpi'], q, { pageHead }) })); }
+  if (existsSync('data/food.json') && SD['cpi-food']) await write('economy/food/index.html', P({ title: 'Food and water: rain, reservoirs, sowing and prices', path: '/economy/food/', description: 'India’s monsoon, reservoir levels, winter sowing and wholesale food prices on one page: the early warning for food inflation.', body: foodPage(JSON.parse(await readFile('data/food.json', 'utf8')), { pageHead, food: SD['cpi-food'], mandi: existsSync('data/markets/mandi.json') ? JSON.parse(await readFile('data/markets/mandi.json', 'utf8')) : null }) }));
+  if (existsSync('data/state_politics.json')) { const names = new Set(states.states.map(x => x.name)); await write('states/government/index.html', P({ title: 'Who governs each state, and what it owes', path: '/states/government/', description: 'Every Indian state’s chief minister, time in office, state debt before and since, cash transfers as a share of revenue, and when the assembly is next due.', body: governPage(JSON.parse(await readFile('data/state_politics.json', 'utf8')), { pageHead, today: BUILT.toISOString().slice(0, 10), hasState: n => names.has(n.replace('&', 'and')) || names.has(n) }) + sortJs })); }
+  { const C = JSON.parse(await readFile('data/corrections.json', 'utf8')).items; await write('corrections/index.html', P({ title: 'Corrections', path: '/corrections/', description: 'What The Kakistocrat got wrong, what is right, and when it was fixed.', body: pageHead('Track record', 'Corrections', 'What was wrong, what is right, and when it was fixed. Entries are never removed.') + `<div class="wrap"><div class="cor">${C.map(c => `<article><time datetime="${c.date}">${esc(longDate(c.date))}</time><div><h2><a href="${esc(c.url)}">${esc(c.where)}</a></h2><p><b>Wrong:</b> ${esc(c.was)}</p><p><b>Right:</b> ${esc(c.now)}</p></div></article>`).join('')}</div><p class="pb-body">Seen a mistake? <a href="https://thekakisto.wordpress.com/contact/">Tell us</a>, with the page and what you think is right.</p></div>` })); }
   // feeds: latest readings as RSS, the release calendar as iCalendar, and embeddable charts for every series
   { const xe = t => String(t).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
     const ids = ['india-cpi', 'wpi', 'iip-general', 'india-repo', 'rbi-gsec10', 'rbi-credit-yoy', 'rbi-fx-total', 'in-exports', 'in-imports', 'oil-crude-bill', 'upi-value', 'fpi-equity', 'mf-equity', 'activity-index', 'cpi-core', 'imf-ngdp-rpch-ind'].filter(id => SD[id] && byId[id]);
@@ -1072,7 +1141,10 @@ async function main() {
       return `<section class="xr-sec" id="quarterly"><h2 class="col-title">Quarterly GDP: ${esc(L.quarter)}</h2><p class="meta">Released ${esc(L.released)} by MoSPI; the next estimate (${esc('the following quarter')}) is due ${esc(L.next)}. ${esc(G.note)}</p>
         <div class="ip-tw"><table class="ip-t"><thead><tr><th>Year-on-year growth, %</th>${L.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${L.rows.map(r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map(v => `<td>${v == null ? '—' : `<b>${v.toFixed(1)}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
         <p class="meta">Sources: ${G.sources.map(x => `<a href="${esc(x.url)}">${esc(x.name)}</a>`).join('; ')}. A dash: not stated in the sources used. Updated by a scheduled task after each release.</p></section>`; })() : '';
-    const extra = gdpHTML + mandiHTML + (C.path === '/economy/prices/' ? infographicsPage({ pageHead, year: BUILT.getUTCFullYear(), basket: JSON.parse(await readFile('data/cpi_basket.json', 'utf8')), only: ['cpi'], head: false }) : '');
+    const cpiYear = y => { const c = JSON.parse(readFileSync('data/markets/cpi_hist.json', 'utf8')), k = Object.keys(c.series).find(k => /^Combined\|General/i.test(k)), v = (c.series[k] || []).filter(r => r[0].startsWith(y) && r[1] != null).map(r => r[1]); return v.length === 12 ? v.reduce((a, b) => a + b, 0) / 12 : null; };
+    const pubHTML = C.path === '/economy/jobs/' ? payTable(PUB.plfs, cpiYear) + jobStates(PUB.plfs) + sortJs : C.path === '/economy/gst/' ? gstStates(PUB.gst, PUB.flash) + sortJs : C.path === '/economy/banks/' ? badLoans : '';
+    if (C.path === '/economy/gst/') C.extraTop = gstLead(PUB.gst, PUB.flash);
+    const extra = pubHTML + gdpHTML + mandiHTML + (C.path === '/economy/prices/' ? infographicsPage({ pageHead, year: BUILT.getUTCFullYear(), basket: JSON.parse(await readFile('data/cpi_basket.json', 'utf8')), only: ['cpi'], head: false }) : '');
     await write(C.path.slice(1) + 'index.html', P({ title: C.title, path: C.path, description: C.desc, body: conceptPage({ ...C, extraBottom: extra }, { SD, byId }) }));
   }
   for (const c of catalog) if (!CONCEPT_OF[c.id]) await write(`s/${c.id}/index.html`, P({ jsonld: { '@context': 'https://schema.org', '@type': 'Dataset', name: c.name, description: `${c.name}${c.unit ? ', ' + c.unit : ''}, ${c.freq}. Source: ${c.source}. Updated automatically.`, url: `${BASE_URL}/s/${c.id}/`, creator: { '@type': 'Person', name: 'Arinjai Das' }, isAccessibleForFree: true, temporalCoverage: c.first && c.last ? `${c.first}/${c.last}` : undefined, distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${BASE_URL}/api/series/${c.id}.json` }] }, title: c.name, path: `/s/${c.id}/`, ogImage: TAPE_INV[c.id] ? `/img/release/${TAPE_INV[c.id]}.png` : undefined, description: `${c.name}: ${c.unit}, ${c.freq}, ${c.first} to ${c.last}. Chart, history, what moves with it, and the articles that mention it.`, body: entitySeriesPage(c, SD[c.id], { catalog, corr, ment, byId, crumbsFor, tapeBy }) }));
@@ -1176,7 +1248,7 @@ async function main() {
     await write('api/companies.json', JSON.stringify({ date: CO.date, companies: Object.values(CO.C).map(({ c, t, dp, ...x }) => x) })); api['companies'] = 'Nifty 500 companies: name, industry, ISIN, market value (₹ crore), last close, returns over a day, week, month, quarter, six months, a year and the year to date, 52-week range, turnover and delivery share (NSE)';
   }
   { const L = id => (globalThis.__CONCEPT_OF || {})[id] || `/s/${id}/`;
-    const G = [['Activity', [['gdp-q', '/economy/growth/', 'Real GDP growth'], ['activity-index'], ['upi-value-yoy'], ['iip-general'], ['iip-manufacturing'], ['iip-capital'], ['oil-consumption-yoy']]], ['Prices', [['india-cpi'], ['cpi-core'], ['cpi-food'], ['wpi'], ['imf-pcpipch-ind']]],
+    const G = [['Activity', [['gdp-q', '/economy/growth/', 'Real GDP growth'], ['activity-index'], ['upi-value-yoy'], ['iip-general'], ['iip-manufacturing'], ['iip-capital'], ['oil-consumption-yoy'], ['gst-net-yoy', '/economy/gst/', 'GST growth, after refunds']]], ['Jobs', [['jobs-ur', '/economy/jobs/', 'Unemployment'], ['jobs-ur-youth', '/economy/jobs/', 'Unemployment, age 15 to 29'], ['jobs-lfpr-female', '/economy/jobs/', 'Women in the workforce']]], ['Prices', [['india-cpi'], ['cpi-core'], ['cpi-food'], ['wpi'], ['imf-pcpipch-ind']]],
       ['Money, credit and rates', [['india-repo'], ['rbi-call'], ['rbi-gsec10'], ['spread-in-us-10y'], ['rbi-credit-yoy'], ['rbi-deposits-yoy'], ['rbi-m3-yoy'], ['rbi-cd-ratio']]],
       ['Public finance', [['imf-ggxcnl-ngdp-ind'], ['imf-ggxwdg-ngdp-ind']]],
       ['External', [['imf-bca-ngdpd-ind'], ['in-exports'], ['in-imports'], ['oil-crude-bill'], ['rbi-fx-total', null, 'Foreign exchange reserves'], ['fx-usdinr', null, 'Rupee per US dollar'], ['wdi-dt-dod-dect-gn-zs-ind']]],

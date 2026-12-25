@@ -1,0 +1,6 @@
+{"note": "Add the newest first. Say what was wrong, what is right, and where. Never delete an entry.",
+ "items": [
+  {"date": "2026-12-25", "where": "Homepage, inflation page and the Desk", "url": "/economy/prices/", "was": "The site still showed October’s inflation rate after the statistics ministry had published November’s.", "now": "Inflation was 6.17% in November 2026. The page now updates within a day of each release."},
+  {"date": "2026-12-25", "where": "Inflation page", "url": "/economy/prices/", "was": "Food inflation of −2.71%, a figure for December 2025, stood beside the November 2026 headline rate.", "now": "Food inflation was 9.04% in November 2026. The series now runs to the same month as the headline."},
+  {"date": "2026-12-25", "where": "Growth page", "url": "/economy/growth/", "was": "The quarterly growth chart started at 6.5%, which made small differences look large.", "now": "Bars start at zero."}
+ ]}
