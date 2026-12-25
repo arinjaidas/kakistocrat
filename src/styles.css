@@ -4,7 +4,7 @@
 :root{
   --ink:#17202C; --ink-2:#2B2F35; --slate:#555A61; --graphite:#3A3E44; --mute:#555A61;
   --paper:#FFFFFF; --stone:#F2F4EF; --stone-2:#EAE7E0; --rule:#D9DED3; --rule-2:#C9CFC3;
-  --accent:#B5367A; --accent-ink:#8A1A12; --up:#5F7F14; --down:#B5367A; --amber:#7B4B2A;
+  --accent:#B5367A; --accent-ink:#8A1A12; --up:#557212; --down:#B5367A; --amber:#7B4B2A;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -537,15 +537,15 @@ pre.code{background:var(--ink);color:#E9EAEC;padding:14px 16px;font:500 12.5px/1
 .t-t th:first-child{text-align:left;color:#E5E7EB;font-weight:500;max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .t-t thead th{color:#6B7280;font-weight:500;font-size:10.5px;text-transform:uppercase;position:sticky;top:-6px;background:#0B0D10}
 .t-t tbody tr[data-s]{cursor:pointer}.t-t tbody tr:hover{background:#151a21}.t-t tbody tr.on{background:#1E293B;box-shadow:inset 2px 0 #D4A03A}
-.t-up{color:#22C55E}.t-dn{color:#B5367A}.t-mu{color:#6B7280}.t-hi{color:#F9FAFB;font-weight:600}.t-am{color:#D4A03A}
-.t-note{color:#6B7280;font-size:10.5px;margin:6px 0 0}
+.t-up{color:#22C55E}.t-dn{color:#E36BA8}.t-mu{color:#6B7280}.t-hi{color:#F9FAFB;font-weight:600}.t-am{color:#D4A03A}
+.t-note{color:#8B93A1;font-size:10.5px;margin:6px 0 0}
 .t-val{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:#9CA3AF}.t-val b{color:#F9FAFB}
 .t-rg{display:flex;gap:2px}.t-rg button{background:transparent;border:1px solid #374151;color:#9CA3AF;font:inherit;font-size:10.5px;padding:1px 6px;cursor:pointer}.t-rg button[aria-pressed]{background:#D4A03A;color:#07090C;border-color:#D4A03A}
 .t-mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.t-mv ol{list-style:none;margin:0;padding:0}.t-mv li{display:grid;grid-template-columns:1fr auto auto;gap:6px;padding:2px 0;border-bottom:1px solid #151a21}.t-mv li span{color:#E5E7EB;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t-br{display:flex;height:8px;margin-top:10px}.t-br i{display:block}
 .t-cr{display:grid;gap:10px}.t-cr div{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:4px 8px}.t-cr span{color:#D4A03A;font-weight:700}.t-cr b{color:#F9FAFB;font-size:16px}.t-cr em{font-style:normal;font-size:10.5px;grid-column:2/4}.t-cr svg{grid-column:1/4;width:100%;height:28px}
 .t-cal,.t-w{list-style:none;margin:0;padding:0}.t-cal li,.t-w li{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:3px 0;border-bottom:1px solid #151a21}.t-cal b{color:#D4A03A}.t-w time{color:#6B7280}.t-w a{color:#E5E7EB}
-.t-foot{color:#6B7280;padding:4px 14px;margin:0}
+.t-foot{color:#8B93A1;padding:4px 14px;margin:0}
 @media (max-width:1100px){.t-p,.t-chart,#t-idx{grid-column:span 6}.t-chart{grid-column:span 12}}
 @media (max-width:720px){.t-p,.t-chart,#t-idx{grid-column:span 12;grid-row:auto}.t-bar{flex-wrap:wrap}.t-cmd{order:3;flex-basis:100%}}
 /* pump price */
@@ -591,7 +591,7 @@ pre.code{background:var(--ink);color:#E9EAEC;padding:14px 16px;font:500 12.5px/1
 .subnav .wrap{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .subnav a{color:#C9CCD1;font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;white-space:nowrap;border-bottom:2px solid transparent}
 .subnav a:hover{color:#fff}.subnav a[aria-current]{color:#fff;border-bottom-color:#D4A03A}
-.subnav .sub-hint{margin-left:auto;color:#555A61;font:500 11px "IBM Plex Mono",monospace;white-space:nowrap;padding-left:16px}
+.subnav .sub-hint{margin-left:auto;color:#A3AAB5;font:500 11px "IBM Plex Mono",monospace;white-space:nowrap;padding-left:16px}
 .qs-btn kbd,.qs kbd,.mk-head kbd{font:600 10px "IBM Plex Mono",monospace;border:1px solid currentColor;border-radius:3px;padding:0 4px;opacity:.7}
 .qs{position:fixed;inset:0;background:rgba(7,9,12,.55);z-index:100;display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
 .qs[hidden]{display:none}
@@ -1037,3 +1037,13 @@ a.yr-card:hover, a.yr-card:focus-visible { background: var(--paper, #f4eee7); bo
 .yr-gdp-track i { position: absolute; height: 10px; top: 1px; }
 .yr-gdp-track .positive { left: 50%; background: #197e8e; }
 .yr-gdp-track .negative { right: 50%; background: #a33c70; }
+
+/* audit 2026-12-25 */
+.topbar .wrap{padding-top:8px}
+.ip-t thead th:first-child,.ip-t thead th.src{text-align:left}
+.tape-pop .chart,.pop .spark-wrap,.spark-wrap{--ink:#17202C}
+.spark-wrap svg .line{fill:none;stroke:var(--ink);stroke-width:1.8}
+.spark-wrap svg .area{fill:rgba(21,23,26,.06)}
+.spark-wrap svg .grid{stroke:var(--rule);stroke-width:1}
+.spark-wrap svg text{font-size:10px;fill:var(--slate)}
+#t-idx .t-t th,#t-idx .t-t td{padding:2px 3px;font-size:11px}#t-idx .t-t th:first-child{max-width:118px}

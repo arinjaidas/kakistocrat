@@ -33,7 +33,7 @@
           upperLabel: { show: true, height: 18, color: '#fff', fontFamily: MONO, fontSize: 11, backgroundColor: INK },
           levels: [{ itemStyle: { borderColor: INK, borderWidth: 2, gapWidth: 2 } }, { itemStyle: { borderColor: '#fff', borderWidth: 1, gapWidth: 1 } }],
           label: { formatter: p => p.data.r ? `${p.name}\n${p.data.r[W] == null ? '' : (p.data.r[W] > 0 ? '+' : '') + p.data.r[W].toFixed(1) + '%'}` : p.name, fontFamily: FONT, fontSize: 11, color: '#fff', overflow: 'truncate' },
-          data: M.map(g => ({ ...g, children: g.children.map(c => ({ ...c, itemStyle: { color: col(c.r[W]) } })) })) }] }, true);
+          data: M.map(g => ({ ...g, children: g.children.map(c => ({ ...c, itemStyle: { color: col(c.r[W]) }, label: { color: Math.min(1, 0.25 + Math.abs(c.r[W] || 0) / (W === 'd1' ? 4 : W === 'm1' ? 12 : 40)) > 0.75 ? '#fff' : INK } })) })) }] }, true);
       draw(); ch.on('click', p => { if (p.data?.s) location.href = `/company/${p.data.s}/`; });
       document.getElementById('cm-win')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); W = b.dataset.w; draw(); }); }
   };
