@@ -283,3 +283,12 @@ main small{font-size:max(12px,.85em)}
 .cor article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;padding:24px 0;border-bottom:1px solid var(--rule)}.cor time{color:var(--slate);font:500 15px var(--sans)}.cor h2{font:500 22px/1.25 var(--serif);margin:0 0 6px}.cor h2 a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule-2)}.cor p{margin:4px 0;font-size:16px;max-width:68ch}@media (max-width:700px){.cor article{grid-template-columns:minmax(0,1fr);gap:6px}}
 .xr-table tr.lead{display:table-row}.pb-2 .xr-sec{margin-top:36px}.xr-table tr.lead th,.xr-table tr.lead td{font-weight:600}
 @media (max-width:700px){.xr-table.pb-fit{min-width:0;font-size:14px}.xr-table.pb-fit th,.xr-table.pb-fit td{padding:9px 5px}.xr-table.pb-fit th:first-child{padding-left:0}.pb-svg{font-size:30px}.pb-2 .pb-svg{font-size:22px}}
+
+/* the only subscribe prompt: end of an article, foot of the Desk */
+.sub-box{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;max-width:700px;margin:40px 0 0;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.sub-box h2{font:500 23px/1.2 var(--serif);margin:0}.sub-box p{margin:4px 0 0;font:400 16px/1.45 var(--sans);color:var(--slate)}
+.sub-box a{flex:none;background:var(--ink);color:#fff;font:600 15px/1 var(--sans);padding:14px 18px;border-radius:3px}.sub-box a:hover{background:var(--accent);color:#fff}
+.dk4 .sub-box{max-width:none}
+.foot-id .meta a{margin-right:0}
+.series-box li.here small{grid-column:2;margin-top:-6px;font:400 13px/1.4 var(--sans)}
+.sub-box+.origin-note{border-top:0;margin-top:8px}
