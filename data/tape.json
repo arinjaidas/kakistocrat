@@ -98,7 +98,54 @@
    ],
    "notes": [
     "Jan-May 2026 from MoSPI releases on the 2024 base as reported (Jan first printed 2.75, revised 2.74)."
-   ]
+   ],
+   "foodHistory": [
+    {
+     "t": "Jan 2026",
+     "v": 2.13
+    },
+    {
+     "t": "Feb 2026",
+     "v": 3.47
+    },
+    {
+     "t": "Mar 2026",
+     "v": 3.87
+    },
+    {
+     "t": "Apr 2026",
+     "v": 4.2
+    },
+    {
+     "t": "May 2026",
+     "v": 4.78
+    },
+    {
+     "t": "Jun 2026",
+     "v": 5.32
+    },
+    {
+     "t": "Jul 2026",
+     "v": 5.52
+    },
+    {
+     "t": "Aug 2026",
+     "v": 5.97
+    },
+    {
+     "t": "Sep 2026",
+     "v": 7.74
+    },
+    {
+     "t": "Oct 2026",
+     "v": 8.94
+    },
+    {
+     "t": "Nov 2026",
+     "v": 9.04
+    }
+   ],
+   "foodNote": "Consumer Food Price Index, combined, base 2024=100, from each month's MoSPI release. Final figures except January, April and November 2026 (provisional). Add one entry with every CPI release."
   },
   {
    "id": "repo",
