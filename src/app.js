@@ -147,13 +147,13 @@
     const lk = x => (x / 1e5).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const run = () => {
       F.forEach(k => { const o = $(`output[for=${k}]`); if (o) o.textContent = (k === 'h2tax' || k === 'h2exp') ? (v(k) >= 0 ? '+' : '') + v(k).toFixed(1) + '%' : '₹' + v(k).toFixed(k === 'gdp' ? 1 : 2); });
-      const tax = B.h1tax * (2 + v('h2tax') / 100), exp = B.h1exp * (2 + v('h2exp') / 100), other = B.h1other + v('h2nontax') * 1e5;
+      const tax = B.h1tax * (1 + B.restShare * (1 + v('h2tax') / 100)), exp = B.h1exp * (1 + B.restShare * (1 + v('h2exp') / 100)), other = B.h1other + v('h2nontax') * 1e5;
       const fd = exp - tax - other, gdp = v('gdp') * 1e5, slip = fd - B.beFD;
       $('#y-fd').textContent = '₹' + lk(fd) + ' lakh cr';
       $('#y-fd-sub').textContent = `Budget Estimate: ₹${lk(B.beFD)} lakh crore`;
       $('#y-gdp').textContent = (fd / gdp * 100).toFixed(2) + '%';
       $('#y-gdp-sub').textContent = `Budget target: 4.3% of GDP (on ₹${lk(B.beGDP)} lakh crore GDP)`;
-      const tiny = Math.abs(slip) < 1000; $('#y-slip').textContent = tiny ? 'On target' : (slip >= 0 ? '+₹' : '−₹') + lk(Math.abs(slip)) + ' lakh cr';
+      const tiny = Math.abs(slip) < 2500; $('#y-slip').textContent = tiny ? 'On target' : (slip >= 0 ? '+₹' : '−₹') + lk(Math.abs(slip)) + ' lakh cr';
       $('#y-slip-sub').textContent = tiny ? 'This scenario reproduces the Budget Estimate.' : `${slip >= 0 ? 'more' : 'less'} borrowing than budgeted, about ${(Math.abs(slip) / gdp * 100).toFixed(2)}% of GDP`;
       $('#y-slip').style.color = slip > 5000 ? 'var(--down)' : slip < -5000 ? 'var(--up)' : '';
     };
@@ -209,6 +209,7 @@
     sel.addEventListener('change', draw); $('#st-x').addEventListener('change', scatter); $('#st-y').addEventListener('change', scatter);
     // sortable table
     let sortK = 'name', dir = 1;
+    $$('#st-table thead th').forEach(th => { th.tabIndex = 0; th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.click(); } }); });
     $$('#st-table thead th').forEach(th => th.addEventListener('click', () => {
       const k = th.dataset.k; dir = sortK === k ? -dir : (k === 'name' ? 1 : -1); sortK = k;
       const tb = $('#st-table tbody'), rows = $$('tr[data-code]', tb), idx = [...th.parentNode.children].indexOf(th);

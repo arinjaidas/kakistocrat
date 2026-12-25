@@ -7,7 +7,8 @@
   if (t) { const tb = t.tBodies[0]; let dir = {};
     t.tHead.addEventListener('click', e => { const th = e.target.closest('th'); if (!th) return; const k = +th.dataset.k; dir[k] = -(dir[k] || (k > 1 ? 1 : -1));
       const rows = [...tb.rows].sort((a, b) => { const A = a.cells[k], B = b.cells[k]; const x = A.dataset.v != null ? +A.dataset.v : A.textContent, y = B.dataset.v != null ? +B.dataset.v : B.textContent; return (x > y ? 1 : x < y ? -1 : 0) * dir[k]; });
-      rows.forEach(r => tb.appendChild(r)); });
+      rows.forEach(r => tb.appendChild(r)); [...t.tHead.rows[0].cells].forEach(x => x.removeAttribute('aria-sort')); th.setAttribute('aria-sort', dir[k] > 0 ? 'ascending' : 'descending'); });
+    [...t.tHead.rows[0].cells].forEach(th => { th.tabIndex = 0; th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.click(); } }); });
     const q = document.getElementById('cm-q');
     // 25 rows at a time unless the reader is filtering
     let shown = 25; const more = document.createElement('button'); more.type = 'button'; more.className = 'more-btn'; t.closest('.tbl-wrap').after(more);

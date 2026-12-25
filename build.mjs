@@ -295,7 +295,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <header class="mast"><div class="wrap">
 <a class="brand" href="/">The Kakistocrat</a>
 <nav class="menu" id="menu" aria-label="Main">${AREAS.map(a => `<div class="menu-a"><a href="${a.url}"${a.name === area ? ' aria-current="true"' : ''}>${a.name}</a><ul>${SECTIONS.filter(x => x.area === a.name && x.name !== a.name).map(x => `<li><a href="${x.url}">${esc(x.name)}</a></li>`).join('')}</ul></div>`).join('')}<a class="menu-sub" href="https://${SITE}/#subscribe">Subscribe</a></nav>
-<a href="/explore/" data-qs class="find"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd>/</kbd></a>
+<a href="/explore/" data-qs class="find" aria-label="Search"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd>/</kbd></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
 ${bar.length ? `<nav class="secbar" aria-label="${esc(area)}"><div class="wrap">${overview ? `<a href="${overview[0]}"${path === overview[0] ? ' aria-current="page"' : ''}>${overview[1]}</a>` : ''}${bar.map(x => `<a class="k-${x.cls}" href="${x.url}"${x === S ? ' aria-current="true"' : ''}>${esc(x.name)}</a>`).join('')}</div></nav>` : ''}
@@ -664,7 +664,7 @@ async function main() {
     for (const [n, c] of Object.entries(MK.portwatch?.chokepoints || {})) { const sl = n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
       await addSeries('pw-' + sl, `Ships through the ${n.replace(/ Strait$/, ' Strait')}, a day`, 'Shipping chokepoints', 'ships a day', 'daily', 'IMF PortWatch', c.d, c.total);
       await addSeries('pw-' + sl + '-tankers', `Tankers through the ${n}, a day`, 'Shipping chokepoints', 'tankers a day', 'daily', 'IMF PortWatch', c.d, c.tanker); }
-    for (const [c, pts] of Object.entries(MK.crypto || {})) await addSeries('crypto-' + c, c[0].toUpperCase() + c.slice(1) + ', US$', 'Crypto', '$', 'daily', 'CoinGecko', pts.map(p => p[0]), pts.map(p => p[1]));
+    for (const [c, raw] of Object.entries(MK.crypto || {})) { const pts = [...new Map(raw).entries()]; await addSeries('crypto-' + c, c[0].toUpperCase() + c.slice(1) + ', US$', 'Crypto', '$', 'daily', 'CoinGecko', pts.map(p => p[0]), pts.map(p => p[1])); }
     if (MK.world) {
       const W = MK.world, projectionFrom = String(W.imfVintageYear ?? 2026);
       for (const [src, block, tag] of [['IMF World Economic Outlook', W.imf, 'imf'], ['World Bank WDI', W.wdi, 'wdi']]) for (const [code, ind] of Object.entries(block)) for (const [iso, cname] of Object.entries(W.countries)) {
@@ -932,7 +932,7 @@ async function main() {
         { anchor: 'fuel', title: 'Monthly activity: fuel demand', ids: ['oil-consumption-yoy'], line: 0, range: 'All', note: 'Year-on-year growth in total consumption of petroleum products (PPAC). Diesel and petrol demand is among the earliest monthly signals of activity.' },
         { anchor: 'iip', title: 'Monthly activity: industrial production', ids: ['iip-general', 'iip-manufacturing'], range: '10Y', note: 'Year-on-year growth of the Index of Industrial Production. Sector and use-based detail is on <a href="/economy/industry/">Industrial production</a>.' },
       ],
-      method: '<ul><li>IMF figures are on India’s fiscal year (April to March) and come from the latest World Economic Outlook database; each vintage revises history.</li><li>The IIP has a 2011-12 base; growth before 2012 is spliced by MoSPI from the 2004-05 base.</li></ul>',
+      method: '<ul><li>IMF figures are on India’s fiscal year (April to March) and come from the latest World Economic Outlook database; each vintage revises history.</li><li>Industrial production uses base 2022-23=100 in current MoSPI releases; earlier months are on the 2011-12 base, and growth before 2012 is spliced by MoSPI from the 2004-05 base.</li></ul>',
       related: [['/economy/industry/', 'Industrial production'], ['/world/', 'India against other economies'], ['/states/', 'Growth by state']] },
     { path: '/economy/rates/', title: 'Interest rates and yields', kicker: 'Economy · Rates', desc: 'India’s repo rate, money-market rates, Treasury bill and 10-year G-Sec yields, the term spread and the gap over US Treasuries.',
       dek: 'The policy rate, where overnight and short-term money trades against it, the 10-year sovereign yield, and the two spreads that matter for the curve and for capital flows.',
