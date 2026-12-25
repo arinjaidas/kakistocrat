@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19",
+  "version": "2026-12-23",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -370,6 +370,28 @@
         "https://www.incometaxindia.gov.in/w/section-45zl"
       ],
       "editorial_note": "Distinct from S58's 4 December policy-resolution retrospective. S58 reported the two split votes and deferred full member reasoning until the statutory minutes. S64 analyses the 18 December Section 45ZL publication and establishes that the repo-quantum dissenter (Nagesh Kumar) and stance dissenter (Ram Singh) were different members. Uses the minutes and the 2024=100 October CPI vintage. Five of six votes equals 83.3% in each ballot, but the minority coalitions differ. Saugata Bhattacharya explicitly describes his transmission framework as assembled from studies across different periods and contexts, not a single current-period causal model. No post-4-December transmission effect is claimed; the article identifies subsequent data needed to test the policy."
+    },
+    {
+      "key": "S65|2026-12-22-rbi-control-functions-harmonisation",
+      "event_id": "S65",
+      "scope": "RBI's 22 December 2026 final entity-specific control-function amendments across 11 regulated-entity classes: independent risk management, compliance and internal audit, board access and tenure, CRO role in credit decisions, risk-based audit, entity-specific thresholds and exemptions, and implementation incidence",
+      "status": "published-verified",
+      "post_id": 1860,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/23/rbi-december-2026-control-functions-risk-compliance-internal-audit/",
+      "historical_event_date": "2026-12-22",
+      "actual_publication_date": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "word_count": 1940,
+      "primary_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64236",
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62909",
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13795&Mode=0",
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13796&Mode=0",
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13801&Mode=0",
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13803&Mode=0",
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13805&Mode=0"
+      ],
+      "editorial_note": "Distinct from S61's voluntary RAAI and model-risk framework, S62's rural co-operative bank concentration limits, S63's Payments Bank business-correspondent structure and S64's MPC minutes. S65 concerns the institutional independence and accountability of risk, compliance and internal audit across 11 entity-specific final amendment directions. Commercial-bank and most covered directions commence 1 April 2027; ARC amendments commence 1 July 2027. Requirements vary by entity and asset-size/category thresholds, including a ₹5,000 crore CRO threshold and a Tier 1 UCB concurrent-audit exception. The four quarterly board-access opportunities are arithmetic from the minimum quarterly meeting rule, not observed meetings. No claim of realised lower losses, improved credit quality or customer outcomes; assess vacancies, board access, audit closure, conduct complaints and risk exceptions after implementation. No matching commission existed."
     }
   ]
 }

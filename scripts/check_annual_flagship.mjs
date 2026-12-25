@@ -8,7 +8,7 @@ if(!c||c.status!=='published-anchor'||c.related_wp_ids.length!==1||c.related_wp_
 if(c.publication_url!==target||c.published_on!=='2026-11-14')throw Error('C18 publication link or date drift');
 if(s.flagship?.id!==1814||s.flagship.url!==target||s.flagship.date!==c.published_on)throw Error('Five-outcome ledger and C18 disagree');
 if(s.status.includes('Not a causal ranking and not the completed'))throw Error('Source ledger still calls annual flagship unpublished');
-if(s.dimensions.length!==5||review.events.length!==59)throw Error('Unexpected annual evidence baseline');
+if(s.dimensions.length!==5||review.events.length!==60)throw Error('Unexpected annual evidence baseline');
 const s54url='https://thekakisto.wordpress.com/2026/11/21/india-new-zealand-fta-entry-into-force-rules-origin-quotas-2026/';
 const s54=review.events.filter(e=>e.id==='S54');
 if(s54.length!==1||s54[0].date!=='2026-10-20'||!s54[0].articles.some(a=>a.id===1835&&a.url===s54url))throw Error('S54 chronology and WordPress publication do not reconcile');
@@ -101,6 +101,14 @@ if(s64.length!==1||s64[0].date!=='2026-12-18'||!s64[0].articles.some(a=>a.id===1
 if(!review.series.find(x=>x.id==='rates')?.events.includes('S64'))throw Error('S64 missing from the rates series');
 const s64entry=register.entries.filter(e=>e.event_id==='S64'&&e.post_id===1856&&e.post_url===s64url&&e.actual_publication_date==='2026-12-19'&&e.word_count===1947);
 if(s64entry.length!==1)throw Error('S64 research register does not match the confirmed publication');
+
+
+const s65url='https://thekakisto.wordpress.com/2026/12/23/rbi-december-2026-control-functions-risk-compliance-internal-audit/';
+const s65=review.events.filter(e=>e.id==='S65');
+if(s65.length!==1||s65[0].date!=='2026-12-22'||!s65[0].articles.some(a=>a.id===1860&&a.url===s65url))throw Error('S65 chronology and WordPress publication do not reconcile');
+if(!review.series.find(x=>x.id==='rates')?.events.includes('S65'))throw Error('S65 missing from the rates series');
+const s65entry=register.entries.filter(e=>e.event_id==='S65'&&e.post_id===1860&&e.post_url===s65url&&e.actual_publication_date==='2026-12-23'&&e.word_count===1940);
+if(s65entry.length!==1)throw Error('S65 research register does not match the confirmed publication');
 
 const page=readFileSync('lib/year-review.mjs','utf8'),renderer=readFileSync('lib/outcome-scorecard.mjs','utf8'),build=readFileSync('build.mjs','utf8');
 for(const [name,txt] of [['review',page],['build',build]]){

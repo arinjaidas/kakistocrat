@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-23",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -74,7 +74,8 @@
         "S61",
         "S62",
         "S63",
-        "S64"
+        "S64",
+        "S65"
       ],
       "next": "Track December and January CPI breadth, inflation expectations, rural demand, bank lending and deposit rates, and credit by borrower class before the 3–5 February 2027 MPC meeting. Separate the 4 December instrument decision from the stance signal and do not infer causal transmission from simple before/after movements.",
       "tool": "/research/repo-transmission/"
@@ -1009,6 +1010,20 @@
         {
           "id": 1856,
           "url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/"
+        }
+      ]
+    },
+    {
+      "id": "S65",
+      "date": "2026-12-22",
+      "when": "2026-12-22 / eleven entity-specific final RBI control-function amendment directions; most bank/financial-entity amendments effective 2027-04-01, ARC amendment effective 2027-07-01",
+      "detail": "RBI finalised entity-specific amendments harmonising risk management, compliance and internal audit across 11 classes of regulated entities. Commercial-bank directions require independent CRO, CCO and HIA functions, board access and oversight, protected tenure, non-revenue-linked remuneration, non-outsourcing of core control functions, risk-based audit and accountability for credit decisions contrary to CRO advice. Proportionality and exemptions differ by entity; ARC commencement is 1 July 2027. Test implementation and outcomes, not issuance alone.",
+      "priority": 1,
+      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64236",
+      "articles": [
+        {
+          "id": 1860,
+          "url": "https://thekakisto.wordpress.com/2026/12/23/rbi-december-2026-control-functions-risk-compliance-internal-audit/"
         }
       ]
     }
