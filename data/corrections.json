@@ -1,8 +1,184 @@
-{"note": "Add the newest first. Say what was wrong, what is right, and where. Never delete an entry.",
+{
+ "note": "Add the newest first. Say what was wrong, what is right, and where. Never delete an entry.",
  "items": [
-    { "date": "2026-12-26", "where": "Union Budget page", "url": "/economy/budget/", "was": "Figures to the end of October were labelled April to September and compared with a “second half”. The year-end calculator therefore opened ₹1.73 lakh crore above the Budget’s deficit instead of on it.", "now": "Labels follow the month the accounts run to, and the calculator starts from the Budget’s own path." },
-    { "date": "2026-12-26", "where": "Company pages", "url": "/company/trent/", "was": "Trent, Samvardhana Motherson and Motherson Sumi Wiring showed a one-third price fall that was only a 1:2 bonus issue. Trent’s one-year change read −25%.", "now": "Earlier prices are adjusted for the bonus. Trent was up about 12% over the year to 24 December 2026. Shares listed for less than a year no longer show a one-year change." },
-  {"date": "2026-12-25", "where": "Homepage, inflation page and the Desk", "url": "/economy/prices/", "was": "The site still showed October’s inflation rate after the statistics ministry had published November’s.", "now": "Inflation was 6.17% in November 2026. The page now updates within a day of each release."},
-  {"date": "2026-12-25", "where": "Inflation page", "url": "/economy/prices/", "was": "Food inflation of −2.71%, a figure for December 2025, stood beside the November 2026 headline rate.", "now": "Food inflation was 9.04% in November 2026. The series now runs to the same month as the headline."},
-  {"date": "2026-12-25", "where": "Growth page", "url": "/economy/growth/", "was": "The quarterly growth chart started at 6.5%, which made small differences look large.", "now": "Bars start at zero."}
- ]}
+  {
+   "date": "2026-12-26",
+   "where": "Article: The RBI’s two MPC dissents were not the same disagreement",
+   "url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/",
+   "now": "The article said the committee was more united on the rate than on the stance. Both votes were 5–1."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India’s gold duty reduced formal imports. The supply mix tells a harder story.",
+   "url": "https://thekakisto.wordpress.com/2026/11/30/india-gold-duty-six-months-official-unofficial-imports-q3-2026/",
+   "now": "6 November 2026 was Dhanteras, not Diwali."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India grew through a year of shocks. Who paid the bill?",
+   "url": "https://thekakisto.wordpress.com/2026/11/14/india-economic-year-in-review-2025-2026-growth-jobs-inflation-capital-flows/",
+   "now": "The India–New Zealand agreement had entered into force on 20 October 2026, before this article was published."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: A fixed DAP price and late subsidy rates are steering farmers towards India’s scarcest fertiliser",
+   "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap/",
+   "now": "The shortfall in complex fertiliser output was 44 per cent, not 43, and potash is more dependent on imports than DAP."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India’s jobs data improved in October. Urban young women still face a 25.1% unemployment rate",
+   "url": "https://thekakisto.wordpress.com/2026/11/20/india-october-2026-plfs-urban-youth-women-employment-gap/",
+   "now": "There was no monthly PLFS series before 2025."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India’s dollar cushion came from deposits, not just exports",
+   "url": "https://thekakisto.wordpress.com/2026/11/16/india-nri-deposit-surge-2026-rbi-fcnr-external-financing-risk/",
+   "now": "Added the RBI’s updated totals for the swap facility, which the article had left out."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: GST 2.0 cut tax rates. Which consumer prices actually fell?",
+   "url": "https://thekakisto.wordpress.com/2026/11/14/gst-september-2025-rate-cuts-consumer-price-pass-through-evidence/",
+   "now": "The October and November 2025 GST figures use different bases, which the article did not say."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India has borrowed Indonesia’s export ban for a market that works nothing like nickel",
+   "url": "https://thekakisto.wordpress.com/2026/11/11/india-black-mass-export-ban-indonesia-nickel-eu-comparison/",
+   "now": "At 52.5 per cent the margin in the example falls to a third of its original level, not half."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India’s Russia trade target should be judged by repeat export orders",
+   "url": "https://thekakisto.wordpress.com/2026/09/11/india-russia-trade-target-2030-non-energy-exports/",
+   "now": "In the import-led scenario India’s export share falls from about 8 to about 5 per cent. The article implied it was unchanged."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: The ECB’s June increase exposes Indian exporters to two different risks",
+   "url": "https://thekakisto.wordpress.com/2026/06/16/ecb-june-rate-hike-india-euro-receivables-demand/",
+   "now": "The example used roughly the rupee’s rate against the dollar. It now uses a rate close to the euro’s, about ₹110 in June 2026."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: Import receipts masked the early fall in domestic GST revenue",
+   "url": "https://thekakisto.wordpress.com/2025/12/01/gst-rate-cuts-november-2025-receipts-pass-through/",
+   "now": "The example used a 12% rate, which the September 2025 reform abolished. It now uses a cut from 18% to 5%."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: The EU’s Ukraine loan turns a political commitment into a cash-flow plan",
+   "url": "https://thekakisto.wordpress.com/2026/04/24/eu-90-billion-ukraine-loan-disbursement-fiscal-risk/",
+   "now": "The article asked who pays the interest. The EU does."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: FIFA’s $60 ticket made the allocation rule more important",
+   "url": "https://thekakisto.wordpress.com/2025/12/17/fifa-world-cup-60-dollar-tickets-rationing-affordability/",
+   "now": "Added the size of the $60 tier, which FIFA had announced."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: America’s excess-capacity investigations need a test beyond low prices",
+   "url": "https://thekakisto.wordpress.com/2026/03/18/us-section-301-excess-capacity-investigation-economic-test/",
+   "now": "Added that India is one of the 16 economies under investigation."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India should measure ration reform by the grain households receive",
+   "url": "https://thekakisto.wordpress.com/2026/05/29/india-sarthak-pds-ration-delivery-authentication/",
+   "now": "The 591 people in the example missed their full allotment. Some may have received part of it."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India’s port cargo record raises a question about where ships still wait",
+   "url": "https://thekakisto.wordpress.com/2026/04/08/india-major-ports-cargo-throughput-turnaround-congestion/",
+   "now": "The example’s two days now average 900 units, as it intended."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: The RBI wants lenders to show what borrowers actually pay",
+   "url": "https://thekakisto.wordpress.com/2026/12/09/rbi-december-2026-loan-rate-disclosure-comparison-apr/",
+   "now": "The RBI published drafts for consultation, not a decision."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India grew 7.9% in Q2. The spending mix is less comfortable",
+   "url": "https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/",
+   "now": "Manufacturing grew more slowly than the secondary sector as a whole, so it did not lead it."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: Origins of the Taliban",
+   "url": "https://thekakisto.wordpress.com/2021/08/06/origin-of-the-taliban/",
+   "now": "The Taliban was founded in 1994, after the Najibullah government fell, and UN sanctions began in 1999."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: Understanding government cryptocurrencies",
+   "url": "https://thekakisto.wordpress.com/2021/06/29/understanding-government-cryptocurrencies/",
+   "now": "Facebook’s proposed currency was called Diem, not DM. The Bahamas had already launched a digital currency, and the BIS figure came from a survey of central banks’ intentions."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: Why governments want cryptocurrencies of their own",
+   "url": "https://thekakisto.wordpress.com/2021/07/15/governments-are-looking-to-start-their-own-crypto-heres-why/",
+   "now": "Facebook’s proposed currency was called Diem, not DM."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: How does cryptocurrency work?",
+   "url": "https://thekakisto.wordpress.com/2021/06/05/how-does-cryptocurrency-work/",
+   "now": "A disagreement between computers on the network does not halt the chain. The network settles on the valid chain with the most work behind it."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: Investment falls as Indian economy slows",
+   "url": "https://thekakisto.wordpress.com/2020/07/20/investment-indian-economy-pre-covid-19/",
+   "now": "Lower savings do not in theory raise investment, the changes are in percentage points, and the data cover six years, not eight."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Article: India’s government is spending like there’s no tomorrow",
+   "url": "https://thekakisto.wordpress.com/2020/07/20/government-expenditure-indian-economy-pre-covid-19/",
+   "now": "Non-government growth was about 3.3%, not 2.95%; government spending drove about a third of growth, not most of it; and several years were mislabelled."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Union Budget page",
+   "url": "/economy/budget/",
+   "was": "Figures to the end of October were labelled April to September and compared with a “second half”. The year-end calculator therefore opened ₹1.73 lakh crore above the Budget’s deficit instead of on it.",
+   "now": "Labels follow the month the accounts run to, and the calculator starts from the Budget’s own path."
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Company pages",
+   "url": "/company/trent/",
+   "was": "Trent, Samvardhana Motherson and Motherson Sumi Wiring showed a one-third price fall that was only a 1:2 bonus issue. Trent’s one-year change read −25%.",
+   "now": "Earlier prices are adjusted for the bonus. Trent was up about 12% over the year to 24 December 2026. Shares listed for less than a year no longer show a one-year change."
+  },
+  {
+   "date": "2026-12-25",
+   "where": "Homepage, inflation page and the Desk",
+   "url": "/economy/prices/",
+   "was": "The site still showed October’s inflation rate after the statistics ministry had published November’s.",
+   "now": "Inflation was 6.17% in November 2026. The page now updates within a day of each release."
+  },
+  {
+   "date": "2026-12-25",
+   "where": "Inflation page",
+   "url": "/economy/prices/",
+   "was": "Food inflation of −2.71%, a figure for December 2025, stood beside the November 2026 headline rate.",
+   "now": "Food inflation was 9.04% in November 2026. The series now runs to the same month as the headline."
+  },
+  {
+   "date": "2026-12-25",
+   "where": "Growth page",
+   "url": "/economy/growth/",
+   "was": "The quarterly growth chart started at 6.5%, which made small differences look large.",
+   "now": "Bars start at zero."
+  }
+ ]
+}
