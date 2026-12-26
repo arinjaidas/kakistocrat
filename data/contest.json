@@ -1,0 +1,8 @@
+{
+ "note": "Beat the RBI, the monthly inflation contest. One round per CPI release. The newest round is last. 'closes' is enforced by functions/api/guess.js. 'rbi' is the figure the RBI's latest quarterly projection implies for the month; 'rbi_how' explains it in one sentence. After the release, fill 'result', 'players', 'average', 'beat' (how many were closer than the RBI) and 'top' (up to five names and guesses, checked by hand for decency), then add the next round.",
+ "rounds": [
+  { "id": "2026-12", "month": "December 2026", "opens": "2026-12-27", "closes": "2027-01-12T12:00:00+05:30", "release": "2027-01-12T16:00:00+05:30", "rbi": 6.64,
+    "rbi_how": "The RBI expects inflation to average 6.3% over October to December. October was 6.09% and November 6.17%, so December would need to be about 6.6% to make that true.",
+    "result": null, "players": null, "average": null, "beat": null, "top": [] }
+ ]
+}

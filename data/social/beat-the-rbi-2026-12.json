@@ -1,0 +1,6 @@
+{"color": "gold", "art": "target", "slides": [
+{"kind": "cover", "title": "Can you beat the RBI?", "text": "Guess India’s December inflation before the official number is out on 12 January."},
+{"kind": "line", "title": "It has been climbing for a year", "text": "Consumer prices, change on a year earlier, per cent", "series": "india-cpi", "from": "2025-06", "to": "2026-11", "source": "MoSPI. The basket changed in January 2026."},
+{"kind": "number", "value": "6.6%", "title": "What the RBI’s forecast needs", "text": "It expects an average of 6.3% for October to December. October was 6.09% and November 6.17%, so December has to be about this high.", "source": "RBI, 4 December 2026, and MoSPI; own calculation"},
+{"kind": "text", "title": "So, higher or lower?", "text": "One guess for each phone or computer. The closest names go in the Sunday email. No prize, only the bragging rights."},
+{"kind": "end", "title": "Enter your guess by noon on 12 January", "text": "It takes ten seconds.", "url": "kakistocrat.pages.dev/beat-the-rbi"}]}

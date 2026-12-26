@@ -145,7 +145,12 @@ def tanks(A):  # reservoirs: water as a share of what each region can hold
         x = (i - (len(v) - 1) / 2) * 1.5; H = 4.2; cyl(x, 0, 0, .66, .12, INK, .02); cyl(x, 0, .12, .585, H * p / 100, RED if p == low else BLUE, .02, rough=.15); cyl(x, 0, .12, .62, H, '#EAF4FF', .01, rough=.02, glass=.96); 
         for z in (.12, H + .08): bpy.ops.mesh.primitive_torus_add(major_radius=.63, minor_radius=.03, major_segments=64, location=(x, 0, z)); done(bpy.context.object, INK)
     return cam((0, 0, 2.1), 24, -66, 20, ortho=9.0)
-SCENES = {'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def ten(A):  # ten charts: nine blocks and a pencil as the tenth
+    import random; R = random.Random(8); cols = [WHITE, BLUE, WHITE, GOLD, WHITE, GREEN, WHITE, SKY, WHITE]
+    for i in range(9): box((i - 4.5) * .78, 0, 0, .56, 1.1, .9 + i * .22 + .5 * R.random(), cols[i], .03)
+    x = 4.5 * .78; cyl(x, 0, 0, .36, .35, '#F08FA3', .04, n=48); cyl(x, 0, .35, .37, .22, '#C9D0DB', 0, metal=.6, rough=.3); cyl(x, 0, .57, .36, 3.1, RED, .02, n=6); cyl(x, 0, 3.67, .36, .72, '#E9C79B', 0, n=48, r2=.09); cyl(x, 0, 4.36, .1, .2, INK, 0, n=32, r2=.01)
+    return cam((0, 0, 1.9), 24, -62, 22, ortho=9.6)
+SCENES = {'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)
