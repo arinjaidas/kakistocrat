@@ -150,7 +150,18 @@ def ten(A):  # ten charts: nine blocks and a pencil as the tenth
     for i in range(9): box((i - 4.5) * .78, 0, 0, .56, 1.1, .9 + i * .22 + .5 * R.random(), cols[i], .03)
     x = 4.5 * .78; cyl(x, 0, 0, .36, .35, '#F08FA3', .04, n=48); cyl(x, 0, .35, .37, .22, '#C9D0DB', 0, metal=.6, rough=.3); cyl(x, 0, .57, .36, 3.1, RED, .02, n=6); cyl(x, 0, 3.67, .36, .72, '#E9C79B', 0, n=48, r2=.09); cyl(x, 0, 4.36, .1, .2, INK, 0, n=32, r2=.01)
     return cam((0, 0, 1.9), 24, -62, 22, ortho=9.6)
-SCENES = {'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def horn(A):  # an announcement: a megaphone, and the things the site covers coming out of it
+    from mathutils import Quaternion
+    d = Vector((1, 0, .3)).normalized(); q = d.to_track_quat('Z', 'Y'); b = Vector((-3.1, 0, 1.55))
+    for a, L, r, r2, c in ((0, .5, .42, .42, INK), (.5, 2.5, .42, 1.5, RED), (2.98, .16, 1.58, 1.58, WHITE)): o = cyl(0, 0, 0, r, L, c, .02, r2=r2); o.location = b + d * (a + L / 2); o.rotation_euler = q.to_euler()
+    o = cyl(0, 0, 0, 1.34, .02, INK, 0); o.location = b + d * 3.15; o.rotation_euler = q.to_euler()
+    box(-2.35, 0, 0, .34, .34, 1.75, INK, .06); box(-2.35, 0, 0, 1.3, 1.3, .14, INK, .05)
+    house(1.55, -.55, 0, 1.15, WHITE, BLUE, RED, math.radians(-12))
+    for i, h in enumerate((.7, 1.15, 1.7, 2.4)): box(2.0 + i * .52, 1.35, 0, .4, .7, h, GREEN if i < 3 else WHITE, .03)
+    coins(3.1, -.75, 9, .42); coins(3.95, -.15, 15, .42, seed=8)
+    box(2.45, -2.05, 0, .85, 1.1, .3, SKY, .03, rot=.25); box(2.47, -2.02, .3, .78, 1.0, .22, WHITE, .03, rot=-.1)
+    return cam((.45, 0, 1.5), 26, -66, 20, ortho=9.0)
+SCENES = {'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)

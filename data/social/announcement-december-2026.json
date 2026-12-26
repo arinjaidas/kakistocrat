@@ -1,0 +1,6 @@
+{"color": "gold", "art": "horn", "slides": [
+{"kind": "cover", "title": "India’s economy, with the evidence", "text": "The Kakistocrat now runs to a regular schedule. Here is what you get, and when."},
+{"kind": "text", "title": "Every week", "text": "New articles on Mondays and Saturdays, with their sources linked. Between them, short charts on whatever is in the news."},
+{"kind": "line", "title": "Any day: live figures", "text": "Prices, jobs, GST, banks, food, water and trade, from the official source. This one is inflation, per cent a year.", "series": "india-cpi", "from": "2025-06", "to": "2026-11", "source": "MoSPI. The basket changed in January 2026."},
+{"kind": "text", "title": "Every month", "text": "A magazine to download. Ten charts for students, with the exam terms explained. And a contest: can you guess inflation better than the RBI? All of it is free."},
+{"kind": "end", "title": "Start with a guess", "text": "What was inflation in December? Enter by noon on 12 January.", "url": "kakistocrat.pages.dev/beat-the-rbi"}]}
