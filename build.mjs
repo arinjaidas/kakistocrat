@@ -265,7 +265,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical || BASE_URL + path)}">
 <meta property="og:title" content="${esc(title || 'The Kakistocrat')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(BASE_URL + path)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
-<link rel="preload" href="/fonts/news-500-1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plex-400-1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plex-500-1.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
 <link rel="icon" href="${LOGO}">
 </head><body class="sec-${cls}"${topicStyle}>
@@ -531,7 +531,7 @@ async function main() {
   ]);
   if (existsSync(OUT)) await rm(OUT, { recursive: true });
   await mkdir(OUT, { recursive: true });
-  await writeFile(join(OUT, 'styles.css'), await readFile('src/styles.css', 'utf8') + '\n' + await readFile('src/site.css', 'utf8')); await writeFile(join(OUT, 'note.svg'), NOTE_SVG);
+  await writeFile(join(OUT, 'styles.css'), await readFile('src/styles.css', 'utf8') + '\n' + await readFile('src/site.css', 'utf8')); await writeFile(join(OUT, 'note.svg'), NOTE_SVG.replace(/(\d\.\d)\d+/g, '$1'));
   await cp('src/app.js', join(OUT, 'app.js'));
   await cp('src/chartkit.js', join(OUT, 'chartkit.js'));
   await cp('src/landed-cost.js', join(OUT, 'landed-cost.js'));
