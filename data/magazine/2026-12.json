@@ -1,0 +1,35 @@
+{
+ "id": "2026-12", "number": 1, "month": "December 2026", "closed": "2026-12-26",
+ "from": "2026-12-01", "to": "2026-12-26",
+ "cover": { "title": "Rates are rising again", "text": "The RBI raised its rate twice in two months, to 6.00%. What pushed it, who voted against, and what a borrower pays." },
+ "features": [
+  { "id": 1845, "deck": "Inflation passed 6%, and the RBI answered with half a point. The case for it, the case against, and what it does to a home loan.", "event": "Rate decision of 4 December 2026", "chart": "inflation" },
+  { "id": 1856, "deck": "One member wanted a smaller rise. Another wanted a softer signal. The minutes show why that difference matters.", "event": "Minutes released 18 December 2026" },
+  { "id": 1844, "deck": "Investment and exports grew fastest. The government’s own consumption shrank, and so did mining.", "event": "GDP estimates released 30 November 2026", "chart": "gdp" },
+  { "id": 1900, "deck": "Demand for solar panels seems to have outrun the Budget. The bill arrived in December.", "event": "Parliament approval, 23 December 2026" },
+  { "id": 1847, "deck": "Draft rules would make every lender publish its cheapest, dearest and average loan. That is not the same as making loans cheaper.", "event": "Draft directions of 8 December 2026", "swap": [["On that date the Reserve Bank", "On 8 December 2026 the Reserve Bank"]] }
+ ],
+ "briefs": [
+  { "id": 1846, "text": "Foreign investors can now buy more kinds of Indian corporate debt, with key limits removed at once. A separate draft would let banks sell general-purpose rupee bonds from April 2027." },
+  { "id": 1849, "text": "Two documents came out within seven days. The guidance on managing models applies to the lenders the RBI regulates. The wider framework for responsible AI is voluntary." },
+  { "id": 1850, "text": "New limits on how much State and Central Co-operative Banks can lend to one borrower or sector, tied to deposits. Most of it starts in April 2027." },
+  { "id": 1853, "text": "Payments banks must sort their agents into two kinds, a fixed outlet or a lighter touchpoint, each with its own services and hours. It starts in April 2027." },
+  { "id": 1860, "text": "Eleven sets of rules aim to make risk, compliance and audit staff independent of the people whose decisions they check." }
+ ],
+ "numbers": [
+  { "v": "6.00%", "t": "RBI policy rate", "d": "Raised from 5.50% on 4 December. It was 5.25% until October.", "u": "/economy/rates/", "check": ["india-repo", "2026-12", 6] },
+  { "v": "6.17%", "t": "Inflation, November", "d": "Up from 6.09% in October. Food prices rose 9.04%.", "u": "/economy/prices/", "check": ["india-cpi", "2026-11", 6.17] },
+  { "v": "7.9%", "t": "Growth, July to September", "d": "After removing price rises, compared with a year earlier.", "u": "/economy/growth/", "check": ["gdp-q", "2026-09", 7.9] },
+  { "v": "8.2%", "t": "GST on sales within India, November", "d": "After refunds, compared with a year earlier. The headline figure before refunds rose 27.2%.", "u": "/economy/gst/", "check": ["gst-home-yoy", "2026-11", 8.2] },
+  { "v": "4.7%", "t": "Unemployment, November", "d": "Down from 4.9% in October. Age 15 and over.", "u": "/economy/jobs/", "check": ["jobs-ur", "2026-11", 4.7] },
+  { "v": "₹92.37", "t": "One US dollar, 18 December", "d": "It cost ₹93.04 on 4 December, so the rupee gained slightly.", "u": "/external/", "check": ["rbi-inr", "2026-12-18", 92.37] }
+ ],
+ "also_check": [["india-cpi", "2026-10", 6.09], ["cpi-food", "2026-11", 9.04], ["gst-gross-yoy", "2026-11", 27.2], ["jobs-ur", "2026-10", 4.9], ["rbi-inr", "2026-12-04", 93.04], ["india-repo", "2026-11", 5.5], ["india-repo", "2026-09", 5.25]],
+ "next": [
+  ["1 January", "GST collections for December", "Watch the figure for sales within India, not the headline."],
+  ["12 January", "Inflation for December", "A third month above 6% would strengthen the case for another rise."],
+  ["14 January", "Wholesale prices for December", "They rose 11.92% in the year to November."],
+  ["About 1 February", "Union Budget", "Look for what the extra solar and fertiliser money does to next year’s plan."],
+  ["5 February", "RBI rate decision", "The first since December’s half-point rise."]
+ ]
+}

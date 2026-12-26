@@ -2,7 +2,7 @@
 # Usage: python3 scripts/check_mobile.py http://localhost:8811
 import sys, asyncio, os
 from playwright.async_api import async_playwright
-PAGES = ['/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/desk/', '/markets/', '/companies/', '/commodities/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
+PAGES = ['/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/magazine/', '/desk/', '/markets/', '/companies/', '/commodities/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
          '/states/', '/districts/', '/world/', '/ledger/', '/charts/', '/explore/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/trade-external-sector/', '/research/oil-rupee/']
 
 async def check_menu(pg, base):
