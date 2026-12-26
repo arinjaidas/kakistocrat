@@ -3,7 +3,7 @@
   const wait = fn => window.echarts ? fn() : setTimeout(() => wait(fn), 60);
   const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', SERIF = '"Newsreader", Georgia, serif', INK = '#17202C', MUTE = '#555A61';
   const Y = window.__IGYEAR, charts = {};
-  const FLAG = { IND: '#B5367A', CHN: '#B87708', USA: '#1C7C99', IDN: '#5F7F14', VNM: '#5E6B4E', BRA: '#6D5BA8', MEX: '#4B5563', ZAF: '#7B4B2A', TUR: '#555A61', BGD: '#5F7F14', PHL: '#16506A', DEU: '#17202C', JPN: '#B5367A', GBR: '#4B5563' };
+  const FLAG = new Proxy({}, { get: (_, k) => k === 'IND' ? '#A32C6B' : '#AEB7BE' });
   wait(async () => {
     const [IG, W] = await Promise.all([fetch('/api/infographics.json').then(r => r.json()), fetch('/api/markets/world.json').then(r => r.json())]);
     const mk = id => (charts[id] = echarts.init($('#' + id)));
@@ -33,10 +33,10 @@
     const years = Array.from({ length: Y + 5 - 1990 + 1 }, (_, i) => 1990 + i);
     const race = mk('ig-race');
     const drawYear = y => { const rows = Object.keys(C).map(k => ({ k, n: C[k], v: G[k]?.[String(y)] })).filter(r => r.v != null).sort((a, b) => b.v - a.v);
-      race.setOption({ textStyle: { fontFamily: FONT }, grid: { left: 130, right: 90, top: 20, bottom: 30 }, xAxis: { max: 'dataMax', axisLabel: { fontFamily: MONO, color: MUTE, formatter: v => v >= 1000 ? `$${(v / 1000).toFixed(0)}tn` : `$${v}bn` }, splitLine: { lineStyle: { color: '#E6EAE2' } } },
-        yAxis: { type: 'category', inverse: true, data: rows.map(r => r.n), animationDuration: 300, animationDurationUpdate: 300, axisLabel: { fontFamily: FONT, fontSize: 13, color: INK, fontWeight: 600 } },
+      race.setOption({ textStyle: { fontFamily: FONT }, grid: { left: 130, right: 90, top: 20, bottom: 30 }, xAxis: { max: 'dataMax', axisLabel: { show: false }, splitLine: { show: false } },
+        yAxis: { type: 'category', inverse: true, data: rows.map(r => r.n), axisLine: { show: false }, axisTick: { show: false }, animationDuration: 300, animationDurationUpdate: 300, axisLabel: { fontFamily: FONT, fontSize: 13, color: INK, fontWeight: 600 } },
         series: [{ type: 'bar', realtimeSort: true, data: rows.map(r => ({ value: +r.v.toFixed(0), itemStyle: { color: FLAG[r.k] || INK } })), label: { show: true, position: 'right', fontFamily: MONO, fontSize: 12, formatter: p => p.value >= 1000 ? `$${(p.value / 1000).toFixed(2)}tn` : `$${p.value}bn` }, barCategoryGap: '22%' }],
-        graphic: [{ type: 'text', right: 30, bottom: 50, style: { text: String(y) + (y >= Y ? ' (IMF projection)' : ''), font: `600 ${y >= Y ? 34 : 54}px ${MONO}`, fill: 'rgba(23,32,44,.18)' } }],
+        graphic: [{ type: 'text', right: 30, bottom: 50, style: { text: String(y) + (y >= Y ? ' (IMF projection)' : ''), font: `600 ${innerWidth < 760 ? (y >= Y ? 17 : 34) : y >= Y ? 34 : 54}px ${MONO}`, fill: 'rgba(23,32,44,.18)' } }],
         animationDuration: 0, animationDurationUpdate: 700, animationEasing: 'linear', animationEasingUpdate: 'linear' });
       $('#ig-yl').textContent = y; $('#ig-year').value = y; };
     drawYear(Y); let timer = null;

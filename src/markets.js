@@ -67,7 +67,7 @@
     const pe = I.pe, vals = pe.filter(v => v != null), m = vals.reduce((a, b) => a + b, 0) / vals.length, sd = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / vals.length);
     mk($('#mk-pe')).setOption({ ...base(), grid: { left: 48, right: 90, top: 16, bottom: 28 }, xAxis: { type: 'category', data: I.dates, boundaryGap: false, ...axis() }, yAxis: { type: 'value', scale: true, ...axis() },
       series: [{ type: 'line', name: 'P/E', data: pe, showSymbol: false, lineStyle: { color: INK, width: 1.8 }, itemStyle: { color: INK },
-        markLine: { symbol: 'none', label: { fontFamily: MONO, fontSize: 10, formatter: p => p.name }, data: [{ yAxis: +m.toFixed(2), name: `Avg ${m.toFixed(1)}`, lineStyle: { color: MUTE } }, { yAxis: +(m + sd).toFixed(2), name: `+1σ ${(m + sd).toFixed(1)}`, lineStyle: { color: DN, type: 'dashed' } }, { yAxis: +(m - sd).toFixed(2), name: `−1σ ${(m - sd).toFixed(1)}`, lineStyle: { color: UP, type: 'dashed' } }] } }] });
+        markLine: { symbol: 'none', label: { fontFamily: MONO, fontSize: 12, position: 'insideStartTop', formatter: p => p.name }, data: [{ yAxis: +m.toFixed(2), name: `Avg ${m.toFixed(1)}`, lineStyle: { color: MUTE } }, { yAxis: +(m + sd).toFixed(2), name: `+1σ ${(m + sd).toFixed(1)}`, lineStyle: { color: DN, type: 'dashed' } }, { yAxis: +(m - sd).toFixed(2), name: `−1σ ${(m - sd).toFixed(1)}`, lineStyle: { color: UP, type: 'dashed' } }] } }] });
 
   });
 

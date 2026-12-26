@@ -44,6 +44,7 @@
     sel = fromHash(); if (!sel.length) sel = [{ id: 'fx-usdinr', t: 'lvl' }, { id: 'fred-dcoilbrenteu', t: 'lvl' }];
     $$('#wb-range button').forEach(b => b.toggleAttribute('aria-pressed', b.dataset.r === range));
     $$('#wb-range button').forEach(b => b.addEventListener('click', () => { range = b.dataset.r; $$('#wb-range button').forEach(x => x.removeAttribute('aria-pressed')); b.setAttribute('aria-pressed', 'true'); draw(); }));
+    if (innerWidth < 760 && !/ev=/.test(location.hash)) $('#wb-ev').checked = false;
     ['#wb-dual', '#wb-ev'].forEach(s => $(s).addEventListener('change', draw));
     $$('#wb-list button').forEach(b => b.addEventListener('click', () => { const id = b.dataset.id, i = sel.findIndex(x => x.id === id); if (i >= 0) sel.splice(i, 1); else { if (sel.length >= 6) sel.shift(); sel.push({ id, t: 'lvl' }); } draw(); }));
     $('#wb-q').addEventListener('input', e => { const q = e.target.value.toLowerCase().split(/\s+/).filter(Boolean); $$('#wb-list li').forEach(li => { li.hidden = q.length && !q.every(w => li.textContent.toLowerCase().includes(w)); }); $$('#wb-list details').forEach(d => { const any = [...d.querySelectorAll('li')].some(li => !li.hidden); d.hidden = !any; if (q.length) d.open = any; }); });

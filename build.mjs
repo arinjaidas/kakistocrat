@@ -8,31 +8,23 @@ import { join, dirname } from 'node:path';
 import { budgetPage } from './lib/budget.mjs';
 import { mpcPage, mpcData } from './lib/mpc.mjs';
 import { statesPage } from './lib/states.mjs';
-import { twoChartPage } from './lib/twochart.mjs';
-import { exposurePage } from './lib/exposure.mjs';
 import { loadMarkets } from './lib/marketsdata.mjs';
 import { marketsPage, commoditiesPage } from './lib/markets.mjs';
 import { workbenchPage } from './lib/workbench.mjs';
-import { emiPage } from './lib/emi.mjs';
-import { chartlePage } from './lib/chartle.mjs';
 import { infographicsPage } from './lib/infographics.mjs';
 import { rupeePage, rupeeData } from './lib/rupee.mjs';
-import { terminalPage } from './lib/terminal.mjs';
-import { pumpPage } from './lib/pump.mjs';
 import { hormuzPage } from './lib/hormuz.mjs';
 import { worldPage } from './lib/world.mjs';
 import { mapsPage, mapPosters } from './lib/maps.mjs';
-import { scenarioPage } from './lib/scenario.mjs';
 import { externalPage } from './lib/external.mjs';
 import { tradePage, tradeBlock } from './lib/trade.mjs';
 import { economyPage, IIP_ORDER, iipId } from './lib/economy.mjs';
 import { loadCompanies, companyPage, companiesHub } from './lib/companies.mjs';
 import { districtsPage } from './lib/districts.mjs';
-import { hormuzStory } from './lib/story.mjs';
 import { indicatorPage as conceptPage, heatTable, dashboardPage, readings, actuals, period } from './lib/indicators.mjs';
-import { appendixFiles, appendixPage } from './lib/appendix.mjs';
+import { appendixFiles } from './lib/appendix.mjs';
 import { rosette, ribbon } from './lib/guilloche.mjs';
-import { myInflationPage, rupeeValuePage, policyRulePage, debtPathPage, calendarEvents, calendarPage } from './lib/tools.mjs';
+import { calendarEvents, calendarPage } from './lib/tools.mjs';
 import { scoreCalls, forecastsPage as fcPage } from './lib/forecasts.mjs';
 import { writeYearReview } from './lib/year-review.mjs';
 import { chronologyPage } from './lib/chronology.mjs';
@@ -63,8 +55,7 @@ const TOPIC_ORDER = Object.keys(TOPICS);
 const FEATURED_SERIES = ['the-2026-oil-shock', 'the-politics-of-public-money', 'americas-tariff-reset'];
 // Editorially selected companions only. These links do not retroactively change the canonical WordPress article.
 const ARTICLE_RESEARCH = {
-  1814: [['/research/fcnr-2026/', 'NRI deposits and the RBI swap facility']], 1799: [['/research/repo-transmission/', 'How far rate cuts reached borrowers']],
-  1803: [['/what-if/landed-cost/', 'What a tariff does to landed cost']], 1410: [['/what-if/landed-cost/', 'What a tariff does to landed cost']],
+  1814: [['/research/fcnr-2026/', 'NRI deposits and the RBI swap facility']], 1799: [['/economy/banks/', 'How far rate cuts reached borrowers']],
   1809: [['/research/fy26-capex/', 'The FY26 capital spending audit']], 1079: [['/research/fy26-capex/', 'The FY26 capital spending audit']],
   1097: [['/research/fcnr-2026/', 'NRI deposits and the RBI swap facility']], 1613: [['/research/china-inputs/', 'India’s imports from China, chapter by chapter']],
 };
@@ -75,7 +66,6 @@ const TOOLS = [
   { url: '/markets/', kicker: 'Markets', title: 'Indices, heatmap, rates and currencies', blurb: 'NSE closes for 28 indices, a Nifty 50 heatmap, valuations, yield curves, currencies and crypto.' },
   { url: '/companies/', kicker: 'Companies', title: 'The Nifty 500, company by company', blurb: 'A market map of India’s 500 largest listed companies and a page for each.' },
   { url: '/commodities/', kicker: 'Commodities', title: 'Energy, metals, fertilisers and food', blurb: '35 world prices with five-year ranges and comparisons.' },
-  { url: '/terminal/', kicker: 'Terminal', title: 'Everything on one screen', blurb: 'Every market and macro number on one dense screen, with a command bar that charts any series.' },
   { url: '/economy/', kicker: 'Economy', title: 'India macro dashboard', blurb: 'Every headline indicator in one table: growth, industry, inflation, rates, credit, the budget and the external accounts.' },
   { url: '/economy/prices/', kicker: 'Prices', title: 'What’s in the inflation basket', blurb: 'The CPI basket by group, what is driving inflation, and the month’s biggest movers.' },
   { url: '/economy/jobs/', kicker: 'Jobs', title: 'Jobs and pay', blurb: 'Unemployment every month, women at work, youth unemployment and what pay buys after inflation.' },
@@ -91,41 +81,27 @@ const TOOLS = [
   { url: '/states/', kicker: 'States', title: 'India’s states compared', blurb: 'Income, growth, inflation and debt for every state, any two measures plotted together, and each state’s economy as a country.' },
   { url: '/districts/', kicker: 'Districts', title: 'India, district by district', blurb: '640 districts on one map: literacy, women at work, toilets, tap water, gas, the internet, stunting and anaemia.' },
   { url: '/world/', kicker: 'World', title: 'Where India ranks', blurb: 'Every economy ranked on size, income, growth, inflation and debt, the GDP race since 1990, and India among its peers.' },
-  { url: '/what-if/', kicker: 'What if?', title: 'One shock, every consequence', blurb: 'Move oil, the rupee and the repo rate; see the pump price, your fuel bill, the import bill, the current account and your EMI change together.' },
   { url: '/research/fy26-capex/', kicker: 'Research', title: 'The FY26 capital spending audit', blurb: 'Original Budget, Revised Estimate and provisional accounts, source by source, in one reproducible comparison.' },
   { url: '/research/china-inputs/', kicker: 'Trade research', title: 'India’s China-origin import exposure', blurb: 'The 2025 China share of India’s goods imports, HS chapter by chapter, from UN Comtrade.' },
   { url: '/research/fcnr-2026/', kicker: 'External financing', title: 'The 2026 NRI dollar deposit bridge', blurb: 'Compare the RBI FCNR(B) swap facility with the half-year balance-of-payments financing table, without double counting bank deposits.' },
-  { url: '/what-if/pump-price/', kicker: 'Pump price', title: 'What’s in a litre of petrol', blurb: 'The Delhi pump price split into oil company price, excise, dealer commission and VAT.' },
   { url: '/charts/', kicker: 'Charts', title: 'Plot anything against anything', blurb: 'Overlay up to six series, transform, zoom, share and download.' },
   { url: '/explore/', kicker: 'Explore', title: 'Everything on the site, connected', blurb: 'Search, the directory of every series, state, country and company, and the data API.' },
-  { url: '/stories/hormuz/', kicker: 'Data story', title: 'Hormuz, in numbers', blurb: 'The closure of the Strait of Hormuz told with live data.' },
 ];
-// The site's structure. Four areas in the menu; each area owns sections; each section owns its tabs.
-// The menu, section bar, tabs, footer, Data and Tools front pages and the directory are all drawn from this list.
-const AREAS = [
-  { name: 'Articles', url: '/archive/' }, { name: 'Desk', url: '/desk/' }, { name: 'Data', url: '/data/' }, { name: 'Tools', url: '/tools/' },
-];
+// The site's structure: seven areas, each with one flat list of pages. Every page a reader can visit is in this list,
+// and the menu, page bar, footer, home directory, previous/next links and search are all drawn from it.
+// A page that isn't here can't be found, so add new pages here first. [address, name, what it answers]
 const SECTIONS = [
-  { area: 'Articles', cls: 'read', name: 'All articles', url: '/archive/', blurb: 'Every piece, searchable, by topic', tabs: [['/archive/', 'All'], ...TOPIC_ORDER.map(t => [`/topic/${t}/`, TOPICS[t].short])], match: ['/archive/', '/topic/', '/a/'] },
-  { area: 'Articles', cls: 'read', name: 'Series', url: '/series/', blurb: 'One question followed across several pieces', tabs: [], match: ['/series/'] },
-  { area: 'Articles', cls: 'read', name: 'Research', url: '/research/', blurb: 'Longer studies with their data and method', tabs: [['/research/', 'Overview'], ['/research/fy26-capex/', 'Public capex'], ['/research/china-inputs/', 'Imports from China'], ['/research/fcnr-2026/', 'NRI deposits'], ['/research/repo-transmission/', 'Rate transmission'], ['/stories/hormuz/', 'Hormuz']], match: ['/research/', '/stories/'] },
-  { area: 'Articles', cls: 'read', name: 'Timeline', url: '/desk/chronology/', blurb: 'Every big economic decision since April 2025, with its source', tabs: [], match: ['/desk/chronology/'] },
-  { area: 'Articles', cls: 'read', name: 'Track record', url: '/ledger/', blurb: 'Promises and forecasts, checked against results', tabs: [['/ledger/', 'Policy Ledger'], ['/forecasts/', 'Forecast Book'], ['/corrections/', 'Corrections']], match: ['/ledger/', '/forecasts/', '/corrections/'] },
-  { area: 'Desk', cls: 'desk', name: 'Desk', url: '/desk/', blurb: 'What moved today, and what comes next', tabs: [['/desk/', 'Today'], ['/desk/week/', 'This week'], ['/desk/calendar/', 'Calendar'], ['/desk/archive/', 'Every day']], match: ['/desk/'] },
-  { area: 'Data', cls: 'economy', name: 'Economy', url: '/economy/', blurb: 'Growth, jobs, prices, food and the budget', tabs: [['/economy/', 'Overview'], ['/economy/growth/', 'Growth'], ['/economy/jobs/', 'Jobs & pay'], ['/economy/prices/', 'Inflation'], ['/economy/food/', 'Food & water'], ['/economy/budget/', 'Budget'], ['/economy/gst/', 'GST'], ['/economy/activity/', 'Activity'], ['/economy/industry/', 'Industry']], match: ['/economy/'] },
-  { area: 'Data', cls: 'money', name: 'Money', url: '/economy/money/', blurb: 'The RBI, interest rates, banks and credit', tabs: [['/economy/money/', 'Money & credit'], ['/economy/banks/', 'Loan & deposit rates'], ['/economy/rates/', 'Policy & bond rates'], ['/economy/mpc/', 'MPC votes'], ['/economy/rbi-forecasts/', 'RBI forecasts']], match: ['/economy/money/', '/economy/banks/', '/economy/rates/', '/economy/mpc/', '/economy/rbi-forecasts/'] },
-  { area: 'Data', cls: 'markets', name: 'Markets', url: '/markets/', blurb: 'Prices, valuations, flows and 500 companies', tabs: [['/markets/', 'Equities'], ['/markets/flows/', 'Flows'], ['/companies/', 'Companies'], ['/commodities/', 'Commodities']], match: ['/markets/', '/companies/', '/company/', '/commodities/'] },
-  { area: 'Data', cls: 'external', name: 'External', url: '/external/', blurb: 'The rupee, reserves, trade and shipping', tabs: [['/external/', 'Rupee & reserves'], ['/external/balance-of-payments/', 'Balance of payments'], ['/trade/', 'Trade'], ['/hormuz/', 'Shipping & oil']], match: ['/external/', '/trade/', '/hormuz/'] },
-  { area: 'Data', cls: 'places', name: 'Places', url: '/states/', blurb: 'States, districts and countries compared', tabs: [['/states/', 'States'], ['/states/government/', 'Who governs'], ['/states/fiscal-room/', 'State budgets'], ['/districts/', 'Districts'], ['/world/', 'World']], match: ['/states/', '/state/', '/districts/', '/world/', '/country/'] },
-  { area: 'Data', cls: 'explore', name: 'All series', url: '/explore/', blurb: 'The full directory, downloads and the data API', tabs: [['/explore/', 'Directory'], ['/api/', 'Data API'], ['/external/data/', 'External data files']], match: ['/explore/', '/api/', '/s/', '/external/data/'] },
-  { area: 'Tools', cls: 'charts', name: 'Charts', url: '/charts/', blurb: 'Plot any series against any other', tabs: [], match: ['/charts/'] },
-  { area: 'Tools', cls: 'terminal', name: 'Terminal', url: '/terminal/', blurb: 'Every number on one screen', tabs: [], match: ['/terminal/'] },
-  { area: 'Tools', cls: 'whatif', name: 'Scenario', url: '/what-if/', blurb: 'Shock oil, the rupee or rates and follow the effects', tabs: [], match: ['/what-if/'] },
-  { area: 'Tools', cls: 'whatif', name: 'Calculators', url: '/what-if/my-inflation/', blurb: 'Six questions you can answer with your own numbers', tabs: [['/what-if/my-inflation/', 'Your inflation'], ['/what-if/rupee-value/', 'Rupee value'], ['/what-if/policy-rule/', 'Policy rule'], ['/what-if/debt-path/', 'Debt path'], ['/what-if/pump-price/', 'Petrol price'], ['/what-if/landed-cost/', 'Landed cost']], match: ['/what-if/my-inflation/', '/what-if/rupee-value/', '/what-if/policy-rule/', '/what-if/debt-path/', '/what-if/pump-price/', '/what-if/landed-cost/'] },
+  { cls: 'read', name: 'Articles', url: '/archive/', blurb: 'Arguments about India’s economy, with the evidence', tabs: [['/archive/', 'All articles', 'Search every piece, or browse by topic'], ['/series/', 'Series', 'One question followed across several pieces'], ['/research/', 'Research', 'Longer studies with their data and method'], ['/desk/chronology/', 'Timeline', 'Every big economic decision since April 2025'], ['/ledger/', 'Policy Ledger', 'Government promises, checked against results'], ['/forecasts/', 'Forecast Book', 'Dated calls, scored when the number arrives']], match: ['/archive/', '/topic/', '/a/', '/series/', '/research/', '/desk/chronology/', '/ledger/', '/forecasts/', '/corrections/'] },
+  { cls: 'desk', name: 'The Desk', url: '/desk/', blurb: 'What moved today, and what comes next', tabs: [['/desk/', 'Today', 'What moved, and how unusual it was'], ['/desk/week/', 'This week', 'The week’s moves and releases'], ['/desk/calendar/', 'Release calendar', 'When the next numbers come out'], ['/desk/archive/', 'Past days', 'Every trading day so far']], match: ['/desk/'] },
+  { cls: 'economy', name: 'Economy', url: '/economy/', blurb: 'Growth, jobs, prices, food and the budget', tabs: [['/economy/', 'At a glance', 'Every headline number in one table'], ['/economy/growth/', 'Growth', 'GDP, incomes and investment'], ['/economy/jobs/', 'Jobs and pay', 'Who has work, and whether pay beats prices'], ['/economy/prices/', 'Inflation', 'What costs more, and why'], ['/economy/food/', 'Food and water', 'Rain, reservoirs, sowing and food prices'], ['/economy/budget/', 'Union Budget', 'What the Centre earns, spends and borrows'], ['/economy/gst/', 'GST', 'What the tax brings in, by month and state'], ['/economy/industry/', 'Industry', 'What factories, mines and power stations make'], ['/economy/activity/', 'Payments and fuel', 'Early signs: UPI, fuel use and lending']], match: ['/economy/'] },
+  { cls: 'money', name: 'Money and markets', url: '/markets/', blurb: 'The RBI, interest rates, banks and share prices', split: 5, tabs: [['/economy/rates/', 'Interest rates', 'The RBI’s rate, bond yields and Treasury bills'], ['/economy/banks/', 'Loan and deposit rates', 'What banks charge and what they pay'], ['/economy/money/', 'Bank credit and cash', 'Lending, deposits and money supply'], ['/economy/mpc/', 'RBI votes', 'How each committee member voted'], ['/economy/rbi-forecasts/', 'RBI forecasts', 'How often its projections come true'], ['/markets/', 'Stock market', 'The Nifty, sectors and valuations'], ['/companies/', 'Companies', 'The 500 largest listed companies'], ['/markets/flows/', 'Investor flows', 'What foreign and local investors buy'], ['/commodities/', 'Commodities', 'Oil, metals, fertiliser and food']], match: ['/markets/', '/companies/', '/company/', '/commodities/', '/economy/money/', '/economy/banks/', '/economy/rates/', '/economy/mpc/', '/economy/rbi-forecasts/'] },
+  { cls: 'external', name: 'Rupee and trade', url: '/external/', blurb: 'The rupee, reserves, trade and shipping', tabs: [['/external/', 'Rupee and reserves', 'The exchange rate and what defends it'], ['/external/balance-of-payments/', 'Balance of payments', 'How India pays its way'], ['/trade/', 'Trade', 'Who India buys from and sells to'], ['/hormuz/', 'Shipping and oil', 'Ships through Hormuz and other straits']], match: ['/external/', '/trade/', '/hormuz/'] },
+  { cls: 'places', name: 'States and world', url: '/states/', blurb: 'States, districts and countries compared', tabs: [['/states/', 'States compared', 'Income, growth, prices and debt'], ['/states/government/', 'Who governs', 'Chief ministers, debt and cash transfers'], ['/districts/', 'Districts', '640 districts on one map'], ['/world/', 'India in the world', 'Where India ranks among 197 economies']], match: ['/states/', '/state/', '/districts/', '/world/', '/country/'] },
+  { cls: 'explore', name: 'All data', url: '/explore/', blurb: 'Every series, to chart or download', tabs: [['/explore/', 'Every series', 'The full directory'], ['/charts/', 'Compare series', 'Plot any number against any other'], ['/api/', 'Downloads', 'Free data files, no sign-up']], match: ['/explore/', '/charts/', '/api/', '/s/'] },
 ];
 // the most specific match wins, so /desk/chronology/ belongs to Timeline and /desk/ to the Desk
 const sectionOf = path => { let best = null, n = 0; for (const S of SECTIONS) for (const x of S.match) if (path.startsWith(x) && x.length > n) { best = S; n = x.length; } return best; };
-const areaOf = path => path === '/data/' ? 'Data' : path === '/tools/' ? 'Tools' : sectionOf(path)?.area || '';
+const areaOf = path => sectionOf(path)?.name || '';
 const tabOf = (S, path) => S && [...S.tabs].sort((a, b) => b[0].length - a[0].length).find(([u]) => path.startsWith(u) || (u === '/companies/' && path.startsWith('/company/')) || (u === '/states/' && path.startsWith('/state/')) || (u === '/world/' && path.startsWith('/country/')) || (u === '/explore/' && path.startsWith('/s/')));
 
 // ---------------------------------------------------------------- helpers
@@ -139,9 +115,12 @@ const isoOrMonth = s => { if (!s) return '—'; const p = s.split('-'); return p
 const words = h => strip(h).split(' ').filter(Boolean).length;
 const mins = h => Math.max(1, Math.round(words(h) / 230));
 // Pages removed on 26 December 2026. They are never written; links to them are repointed and their old addresses redirect.
-const GONE = [['/research/oil-rupee-weekly/', '/hormuz/'], ['/research/oil-rupee/', '/what-if/'], ['/research/thali/', '/economy/prices/'], ['/research/dollar-cushion/', '/external/balance-of-payments/'], ['/research/getting-to-work/', '/tools/'], ['/what-if/gst-pass-through/', '/tools/'],
-  ['/desk/commissions/', '/research/'], ['/desk/outcomes/', '/desk/chronology/'], ['/desk/india-year-in-review/', '/desk/chronology/'], ['/economy/divergence/', '/economy/growth/'], ['/stories/five-bills/', '/what-if/'],
-  ['/series/price-of-a-thali/', '/series/'], ['/series/indias-dollar-cushion/', '/series/'], ['/series/the-china-price-shock/', '/series/'], ['/series/getting-to-work/', '/series/'], ['/s/crypto-bitcoin/', '/markets/'], ['/s/crypto-ethereum/', '/markets/']];
+const GONE = [['/research/oil-rupee-weekly/', '/hormuz/'], ['/research/oil-rupee/', '/external/'], ['/research/thali/', '/economy/prices/'], ['/research/dollar-cushion/', '/external/balance-of-payments/'], ['/research/getting-to-work/', '/economy/jobs/'],
+  ['/desk/commissions/', '/research/'], ['/desk/outcomes/', '/desk/chronology/'], ['/desk/india-year-in-review/', '/desk/chronology/'], ['/economy/divergence/', '/economy/growth/'], ['/stories/five-bills/', '/hormuz/'],
+  ['/series/price-of-a-thali/', '/series/'], ['/series/indias-dollar-cushion/', '/series/'], ['/series/the-china-price-shock/', '/series/'], ['/series/getting-to-work/', '/series/'], ['/s/crypto-bitcoin/', '/markets/'], ['/s/crypto-ethereum/', '/markets/'],
+  // second round, later the same day: the scenario engine, calculators, Terminal and pages that repeated others
+  ['/what-if/gst-pass-through/', '/economy/gst/'], ['/what-if/my-inflation/', '/economy/prices/'], ['/what-if/rupee-value/', '/economy/prices/'], ['/what-if/policy-rule/', '/economy/rates/'], ['/what-if/debt-path/', '/economy/budget/'], ['/what-if/pump-price/', '/commodities/'], ['/what-if/landed-cost/', '/trade/'], ['/what-if/', '/economy/'],
+  ['/terminal/', '/markets/'], ['/tools/', '/explore/'], ['/data/', '/economy/'], ['/stories/hormuz/', '/hormuz/'], ['/states/fiscal-room/', '/states/government/'], ['/external/data/', '/api/'], ['/research/repo-transmission/', '/economy/banks/']];
 const goneTo = u => (GONE.find(([a]) => u.startsWith(a)) || [])[1];
 function tidyLinks(html) {
   html = html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, u) => { const t = goneTo(u); return t ? `href="${t}"` : m; });
@@ -232,33 +211,6 @@ function findRelated(articles, keys, n = 3) {
 // ---------------------------------------------------------------- layout
 const tapeVal = (ind, v) => `${ind.prefix || ''}${Number(v).toLocaleString('en-IN', { minimumFractionDigits: ind.decimals, maximumFractionDigits: ind.decimals })}${ind.unit === '%' ? '%' : ''}`;
 const tickPeriod = (iso, label = '') => `<span class="p">${esc(isoOrMonth(iso))}${label ? ' · ' + esc(label) : ''}</span>`;
-function tapeHTML(tape) {
-  const MACRO = ['cpi', 'repo', 'g10'];
-  const ticks = tape.indicators.filter(i => !MK || MACRO.includes(i.id)).map(i => {
-    const d = i.latest.value - i.previous.value;
-    const cls = i.id === 'nifty' && Math.abs(d) > 1e-9 ? d > 0 ? 'up' : 'dn' : 'flat'; // economic readings change in plain ink: up is not good or bad
-    const dTxt = i.unit === '%' ? `${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d * 100).toFixed(0)}bp` : `${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d / i.previous.value * 100).toFixed(1)}%`;
-    const period = [i.latest.period, i.latest.status].filter(Boolean).join(' · ');
-    return `<button class="tick" data-id="${i.id}" aria-expanded="false" aria-label="${esc(i.label)}: ${esc(tapeVal(i, i.latest.value))}, ${esc(period)}"><span class="k">${esc(i.short)}</span><span class="v">${esc(tapeVal(i, i.latest.value))}</span><span class="d ${cls}">${dTxt}</span><span class="p">${esc(period)}</span></button>`;
-  }).join('');
-  let mticks = '';
-  if (MK) {
-    const L = MK.dates.length - 1;
-    const nseS = n => '/s/nse-' + n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/';
-    const idx = (k, n, href = nseS(n)) => { const a = MK.series[n]; if (a?.[L] == null) return ''; const v = a[L], p = a[L - 1], c = p ? (v / p - 1) * 100 : 0; return `<a class="tick" href="${href}"><span class="k">${k}</span><span class="v">${v.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span><span class="d ${c > 0 ? 'up' : c < 0 ? 'dn' : 'flat'}">${c > 0 ? '+' : c < 0 ? '−' : ''}${Math.abs(c).toFixed(2)}%</span>${tickPeriod(MK.dates[L], 'Close')}</a>`; };
-    const fr = (k, id, unit, dec = 2, href = `/s/fred-${id.toLowerCase()}/`) => { const x = MK.fredLast?.[id]; if (!x) return ''; const c = x.prev ? unit === '%' ? (x.last[1] - x.prev[1]) * 100 : (x.last[1] / x.prev[1] - 1) * 100 : 0; return `<a class="tick" href="${href}"><span class="k">${k}</span><span class="v">${unit === '$' ? '$' : ''}${x.last[1].toFixed(dec)}${unit === '%' ? '%' : ''}</span><span class="d flat">${c > 0 ? '+' : c < 0 ? '−' : ''}${Math.abs(c).toFixed(unit === '%' ? 0 : 2)}${unit === '%' ? 'bp' : '%'}</span>${tickPeriod(x.last[0])}</a>`; };
-    const inr = MK.fxOut?.table.find(t => t.c === 'INR');
-    const g = MK.comm?.items.find(i => i.id === 'gold');
-    const btc = MK.crypto?.bitcoin?.at(-1);
-    mticks = idx('Nifty 50', 'Nifty 50') + idx('Bank Nifty', 'Nifty Bank') + idx('Midcap 100', 'NIFTY Midcap 100') + idx('India VIX', 'India VIX') +
-      (inr?.last != null ? `<a class="tick" href="/s/fx-usdinr/"><span class="k">₹/$</span><span class="v">${inr.last.toFixed(2)}</span><span class="d flat">${inr.d1 > 0 ? '+' : inr.d1 < 0 ? '−' : ''}${Math.abs(inr.d1 || 0).toFixed(2)}%</span>${tickPeriod(MK.fxOut.date, 'Reference')}</a>` : '') +
-      fr('Brent', 'DCOILBRENTEU', '$', 2) + fr('WTI', 'DCOILWTICO', '$', 2) +
-      (g?.cur != null ? `<a class="tick" href="/s/wb-gold/"><span class="k">Gold</span><span class="v">$${Math.round(g.cur).toLocaleString('en-IN')}</span><span class="d ${g.mm > 0 ? 'up' : 'dn'}">${g.mm > 0 ? '+' : '−'}${Math.abs(g.mm).toFixed(1)}% m/m</span>${tickPeriod(MK.comm.month, 'Monthly average')}</a>` : '') +
-      fr('US 10Y', 'DGS10', '%') + fr('US 2Y', 'DGS2', '%') + fr('Dollar idx', 'DTWEXBGS', '', 1);
-  }
-  return `<div class="tape" role="region" aria-label="India markets and macro tape"><div class="wrap tape-wrap"><div class="tape-viewport"><div class="tape-track">${ticks}${mticks}</div></div></div></div>`;
-}
-
 const NOTE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">${ribbon({ w: 900, h: 210, lines: 15, waves: 6, stroke: '#fff', opacity: .55 }).replace(/<svg[^>]*>/, '<g transform="translate(0 215)">').replace('</svg>', '</g>')}${rosette({ size: 640, stroke: '#fff', opacity: .6, width: .9 }).replace(/<svg[^>]*>/, '<g transform="translate(460 0)">').replace('</svg>', '</g>')}</svg>`.replace(/ vector-effect="non-scaling-stroke"| pathLength="1"| style="--k:\d"/g, '');
 const LOGO = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='#A32C6B'/><text x='16' y='23' font-family='Georgia' font-size='21' fill='#fff' text-anchor='middle'>K</text></svg>`);
 // Search engines cut titles at about 60 characters and descriptions at about 160.
@@ -273,40 +225,42 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
   if (body.includes('<div class="mk-top"><div class="wrap">')) body = body.replace('<div class="mk-top"><div class="wrap">', `<div class="mk-top ip-top ph-top">${ribbon({ cls: 'ip-rib' })}<div class="wrap">`);
   body = body.replace(/(<div class="mk-top ip-top[^>]*>)<svg class="gl-ribbon ip-rib[\s\S]*?<\/svg>/, '$1');
   if (body.includes('class="mk-top ip-top')) body = body.replace(/(<div class="mk-top ip-top[\s\S]*?)<span class="kicker">(?!NSE)[\s\S]*?<\/span>(?=\s*<h1)/, '$1');
+  // the heading says the same thing as the menu entry that led here
+  const OWN = /^\/(archive|series|research|ledger|forecasts|charts|explore|api|trade|hormuz)\/$|^\/desk\/|^\/economy\/(rbi-forecasts|mpc)\//;
+  if (tab && tab[0] === path && !OWN.test(path)) body = body.replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${esc({ '/economy/': 'India’s economy at a glance' }[path] || tab[1])}</h1>`);
   const full = seoTitle(title), desc = seoDesc(description), img = ogImage ? BASE_URL + ogImage : `${BASE_URL}/og/${ogSlug(path, active)}.png`;
-  if (!jsonld && title) { const trail = [['Home', '/'], ...(area ? [[area, AREAS.find(a => a.name === area).url]] : []), ...(S && S.name !== area ? [[S.name, S.url]] : []), [title, path]].filter(([, u], i, a) => a.findIndex(x => x[1] === u) === i);
+  if (!jsonld && title) { const trail = [['Home', '/'], ...(S ? [[S.name, S.url]] : []), [title, path]].filter(([, u], i, a) => a.findIndex(x => x[1] === u) === i);
     jsonld = { '@context': 'https://schema.org', '@graph': [{ '@type': path.startsWith('/s/') ? 'Dataset' : 'WebPage', name: title, description: desc, url: BASE_URL + path, ...(path.startsWith('/s/') ? { license: 'https://data.gov.in/government-open-data-license-india', creator: { '@type': 'Organization', name: 'The Kakistocrat' } } : { isPartOf: { '@type': 'WebSite', name: 'The Kakistocrat', url: BASE_URL + '/' } }), inLanguage: 'en-GB' }, { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: BASE_URL + u })) }] };
     if (path.startsWith('/s/')) delete jsonld['@graph'][0].license; }
-  const showTape = ['/desk/', '/data/', '/markets/', '/economy/', '/external/'].includes(path);
-  const bar = area && area !== 'Desk' ? SECTIONS.filter(x => x.area === area) : [];
-  const overview = area === 'Data' ? ['/data/', 'Overview'] : area === 'Tools' ? ['/tools/', 'Overview'] : null;
-  const tabs = S && S.tabs.length > 1 && !path.startsWith('/a/') ? `<nav class="tabs" aria-label="${esc(S.name)} pages"><div class="wrap">${S.tabs.map(([u, t]) => `<a href="${u}"${tab && tab[0] === u ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></nav>` : '';
+  const at = S ? S.tabs.findIndex(t => tab && t[0] === tab[0]) : -1, long = path.startsWith('/a/');
+  const chev = '<svg class="cv" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const bar = !S || long ? '' : `<nav class="abar k-${S.cls}" aria-label="${esc(S.name)} pages"><div class="wrap"><button type="button" class="bar-m" data-open="${S.cls}" aria-controls="menu"><span>${esc(S.name)}</span><b>${esc(tab ? tab[1] : title)}</b>${chev}</button><div class="bar-l">${S.tabs.map(([u, t]) => `<a href="${u}"${tab && tab[0] === u ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>`;
+  const prev = at > 0 ? S.tabs[at - 1] : null, next = at >= 0 && at < S.tabs.length - 1 ? S.tabs[at + 1] : null;
+  const onward = S && !long && at >= 0 && S.tabs.length > 1 ? `<nav class="onward k-${S.cls}" aria-label="More in ${esc(S.name)}"><div class="wrap">${[[prev, 'Previous'], [next, 'Next']].map(([t, l]) => t ? `<a href="${t[0]}" class="${l === 'Next' ? 'nx' : 'pv'}"><span>${l}</span><b>${esc(t[1])}</b><em>${esc(t[2])}</em></a>` : '<i></i>').join('')}</div></nav>` : '';
   const topicStyle = TOPICS[active] ? ` style="--sec:${TOPICS[active].note || TOPICS[active].color}"` : '';
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical || BASE_URL + path)}">
 <meta property="og:title" content="${esc(title || 'The Kakistocrat')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(BASE_URL + path)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700${path === '/terminal/' ? '&family=IBM+Plex+Mono:wght@500;600' : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
 <link rel="icon" href="${LOGO}">
 </head><body class="sec-${cls}"${topicStyle}>
 <a class="sr skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
 <a class="brand" href="/">The Kakistocrat</a>
-<nav class="menu" id="menu" aria-label="Main">${AREAS.map(a => `<div class="menu-a"><a href="${a.url}"${a.name === area ? ' aria-current="true"' : ''}>${a.name}</a><ul>${SECTIONS.filter(x => x.area === a.name && x.name !== a.name).map(x => `<li><a href="${x.url}">${esc(x.name)}</a></li>`).join('')}</ul></div>`).join('')}<a class="menu-sub" href="https://${SITE}/#subscribe">Subscribe</a></nav>
-<a href="/explore/" data-qs class="find" aria-label="Search"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd>/</kbd></a>
-<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Main">${SECTIONS.map(x => `<div class="ma k-${x.cls}"${x === S ? ' data-here' : ''}><a class="ma-t" href="${x.url}">${esc(x.name)}${chev}</a><div class="mp${x.tabs.length > 6 ? ' two' : ''}"><ul>${x.tabs.map(([u, t, d]) => `<li><a href="${u}"${tab && x === S && tab[0] === u ? ' aria-current="page"' : ''}><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>${x.name === 'Articles' ? `<p class="mp-t">${TOPIC_ORDER.map(t => `<a href="/topic/${t}/">${esc(TOPICS[t].name)}</a>`).join('')}</p>` : ''}</div></div>`).join('')}<a class="menu-sub" href="https://${SITE}/#subscribe">Subscribe<span> by email, one letter on Sundays</span></a></nav>
+<a href="/explore/" data-qs class="find" aria-label="Search"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span></a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6.5h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17.5h18"/></svg></button>
 </div></header>
-${bar.length ? `<nav class="secbar" aria-label="${esc(area)}"><div class="wrap">${overview ? `<a href="${overview[0]}"${path === overview[0] ? ' aria-current="page"' : ''}>${overview[1]}</a>` : ''}${bar.map(x => `<a class="k-${x.cls}" href="${x.url}"${x === S ? ' aria-current="true"' : ''}>${esc(x.name)}</a>`).join('')}</div></nav>` : ''}
-${showTape ? tapeHTML(tape) : ''}
-${tabs}
+${bar}
 <main id="main">${body}</main>
+${onward}
 <footer class="foot"><div class="wrap foot-grid">
-<div class="foot-id"><a class="brand" href="/">The Kakistocrat</a><p>India’s economy and the politics around it, with the evidence. Written by Arinjai Das.</p><p><a href="https://${SITE}/about/">About</a> <a href="https://${SITE}/contact/">Contact</a> <a href="https://${SITE}/corrections-and-methodology/">Corrections and methods</a> <a href="https://${SITE}/feed/">RSS</a></p><p class="meta">Data last updated ${esc(longDate(new Date(BUILT.getTime() + 330 * 60000).toISOString()))}. Articles are also published at <a href="https://${SITE}/">thekakisto.wordpress.com</a>. This site counts visits without cookies.</p></div>
-${AREAS.map(a => `<div><h2><a href="${a.url}">${a.name}</a></h2><ul>${(a.name === 'Desk' ? SECTIONS.find(x => x.name === 'Desk').tabs : SECTIONS.filter(x => x.area === a.name).map(x => [x.url, x.name])).map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`).join('')}
+<div class="foot-id"><a class="brand" href="/">The Kakistocrat</a><p>India’s economy and the politics around it, with the evidence. Written by Arinjai Das.</p><p><a href="https://${SITE}/about/">About</a> <a href="https://${SITE}/contact/">Contact</a> <a href="/corrections/">Corrections</a> <a href="https://${SITE}/corrections-and-methodology/">Methods</a> <a href="https://${SITE}/feed/">RSS</a></p><p class="meta">Data last updated ${esc(longDate(new Date(BUILT.getTime() + 330 * 60000).toISOString()))}. Articles are also published at <a href="https://${SITE}/">thekakisto.wordpress.com</a>. This site counts visits without cookies.</p></div>
+${SECTIONS.map(a => `<div><h2><a href="${a.url}">${esc(a.name)}</a></h2><ul>${a.tabs.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`).join('')}
 </div></footer>
-${showTape ? `<script>window.__TAPE=${JSON.stringify(tape).replace(/</g, '\\u003c')};</script>` : ''}
 <script src="/app.js?v=${BUILT.getTime()}" defer></script><script src="/search.js?v=${BUILT.getTime()}" defer></script>
 </body></html>`;
 }
@@ -358,31 +312,20 @@ function home(m, tape, ledger, X = {}) {
   <div class="next">${next.map(a => `<a href="${a.url}">${kicker(a)}<h3>${esc(a.title)}</h3><span class="meta">${esc(shortDate(a.date))}</span></a>`).join('')}</div></div>
  <aside class="stand note" aria-label="Where India’s economy stands"><h2>Where India’s economy stands</h2><div class="st-t">${standing({ SD, byId })}</div><p>Updated ${esc(upd)} IST. <a href="/economy/">Every indicator</a></p></aside></section>
 <section class="trio"><div><h2>Coming up</h2>${ev.map(e => `<a class="ln" href="${e.url}"><time datetime="${e.date}">${esc(evDate(e.date))}</time><span>${esc(e.name)}${e.ref ? `<em>${esc(e.ref)}</em>` : ''}</span></a>`).join('')}<a class="go" href="/desk/calendar/">Full calendar</a></div>
- <div><h2>Latest releases</h2>${REL.map(({ id, m: mm, r }) => `<a class="ln v" href="${CO[id] || `/s/${id}/`}"><span>${esc(mm.short || mm.name)}<em>${esc(period(r.at, mm.freq))}</em></span><b>${fv(r.last, mm)}<em>was ${fv(r.prev, mm)}</em></b></a>`).join('')}<a class="go" href="/data/">All data</a></div>
+ <div><h2>Latest releases</h2>${REL.map(({ id, m: mm, r }) => `<a class="ln v" href="${CO[id] || `/s/${id}/`}"><span>${esc(mm.short || mm.name)}<em>${esc(period(r.at, mm.freq))}</em></span><b>${fv(r.last, mm)}<em>was ${fv(r.prev, mm)}</em></b></a>`).join('')}<a class="go" href="/economy/">Every headline number</a></div>
  <div><h2>Moving more than usual</h2>${mv.map(u => `<a class="ln v" href="${CO[u.id] || `/s/${u.id}/`}"><span>${esc(u.name)}</span><b>${u.ch > 0 ? '+' : '−'}${u.flow ? '₹' + Math.round(Math.abs(u.ch)).toLocaleString('en-IN') + ' cr' : Math.abs(u.ch).toFixed(u.rate ? 2 : 1) + (u.rate ? ' pts' : '%')}</b></a>`).join('') || '<p class="meta">Nothing unusual in the latest readings.</p>'}<a class="go" href="/desk/">${DESK ? `What moved on ${esc(evDate(DESK.date))}` : 'The Daily Desk'}</a></div></section>
-<section class="block"><h2>Work the numbers yourself</h2>${noteTiles([['charts', '/charts/', 'Plot anything against anything', `${X.n || 'Hundreds of'} series on one chart, to share or download`], ['whatif', '/what-if/', 'What if oil hits $140?', 'Follow one shock to the pump, the import bill and your EMI'], ['places', '/states/', 'Compare the states', 'Income, growth, prices and debt on one map'], ['terminal', '/terminal/', 'Open the Terminal', 'Every market and macro number on one screen']])}</section>
+<section class="block"><h2>Find your way around</h2>${directory(SECTIONS.filter(x => !/^(Articles|The Desk)$/.test(x.name)))}</section>
 <section class="block"><h2>More analysis</h2><div class="more6">${more.map(a => `<a href="${a.url}">${kicker(a)}<h3>${esc(a.title)}</h3><span class="meta">${esc(shortDate(a.date))}</span></a>`).join('')}</div><a class="go" href="/archive/">All ${A.length} pieces</a></section>
 <section class="block"><h2>By topic</h2><div class="topics">${topics}</div></section>
 <section class="block"><h2>Series</h2><div class="more6 ser">${featured.map(s => `<a href="/series/${s.slug}/"><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="meta">${s.items.length} parts, latest ${esc(shortDate(s.items.at(-1).date))}</span></a>`).join('')}</div><a class="go" href="/series/">All series</a></section>
 </div>`;
 }
 
-// Front pages for Data, Tools and Research
-function dataFront({ SD, byId, nSeries }) {
-  const secs = SECTIONS.filter(x => x.area === 'Data');
-  return pageHead('Data', 'India’s economy in numbers', `${nSeries} series from the RBI, MoSPI, NSE, NSDL and others, updated as they are released. Start with a section, or search for a number.`) +
-  `<div class="wrap"><div class="df"><section class="stand note k-economy"><h2>Headline numbers</h2><div class="st-t">${standing({ SD, byId })}</div></section>
-  <section class="df-s">${secs.map(S => `<div class="df-c k-${S.cls}"><h2><a href="${S.url}">${esc(S.name)}</a></h2><p>${esc(S.blurb)}</p><ul>${S.tabs.filter(([u]) => u !== S.url || S.tabs.length === 1).map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`).join('')}</section></div></div>`;
-}
-const CALC = { '/what-if/my-inflation/': 'What inflation is for the things you buy', '/what-if/rupee-value/': 'What old rupees are worth today', '/what-if/policy-rule/': 'Whether the RBI is tight or loose', '/what-if/debt-path/': 'Where public debt is heading', '/what-if/pump-price/': 'What makes up a litre of petrol', '/what-if/landed-cost/': 'What a tariff does to an import' };
-function toolsFront() {
-  const calc = SECTIONS.find(x => x.name === 'Calculators').tabs;
-  return pageHead('Tools', 'Work the numbers yourself', 'Charts, a terminal and calculators that run on the site’s own data. Nothing you type leaves your browser.') +
-  `<div class="wrap"><section class="block" style="margin-top:28px">${noteTiles([['charts', '/charts/', 'Charts', 'Plot up to six series, transform them, then share the link or download the data'], ['terminal', '/terminal/', 'Terminal', 'Every market and macro number on one screen, with a command bar'], ['whatif', '/what-if/', 'Scenario', 'Move oil, the rupee and the repo rate and watch everything respond']])}</section>
-  <section class="block"><h2>Calculators</h2><div class="calc">${calc.map(([u, t]) => `<a href="${u}"><b>${esc(t)}</b><span>${esc(CALC[u] || '')}</span></a>`).join('')}</div></section></div>`;
-}
+// every page of an area, with what it answers
+const directory = xs => `<div class="dr">${xs.map(S => `<div class="dr-a k-${S.cls}"><h3><a href="${S.url}">${esc(S.name)}</a></h3><ul>${S.tabs.map(([u, t, d]) => `<li><a href="${u}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
+const RESEARCH = [['/research/fy26-capex/', 'Public capex'], ['/research/china-inputs/', 'Imports from China'], ['/research/fcnr-2026/', 'NRI deposits']];
 function researchFront() {
-  const R = SECTIONS.find(x => x.name === 'Research').tabs.slice(1), B = Object.fromEntries(TOOLS.map(t => [t.url, t.blurb]));
+  const R = RESEARCH, B = Object.fromEntries(TOOLS.map(t => [t.url, t.blurb]));
   Object.assign(B, { '/research/fy26-capex/': 'What the Centre planned to spend on roads, rail and defence, and what it spent.', '/research/china-inputs/': 'China’s share of what India imports, product group by product group.', '/research/fcnr-2026/': 'How much the RBI’s 2026 dollar-deposit window raised, set beside the balance of payments.', '/research/repo-transmission/': 'How much of the RBI’s rate moves reached loans and deposits.', '/stories/hormuz/': 'The closure of the strait, told with ship counts, oil, the rupee and India’s oil bill.' });
   return pageHead('Research', 'Research you can check', 'Longer studies published with their data and method.') +
   `<div class="wrap"><section class="block"><div class="calc r">${[...R, ['https://thekakisto.wordpress.com/2026/11/14/india-economic-year-in-review-2025-2026-growth-jobs-inflation-capital-flows/', 'The year in review, long read']].map(([u, t]) => `<a href="${u}"><b>${esc(t)}</b><span>${esc(B[u] || '')}</span></a>`).join('')}</div></section></div>`;
@@ -578,12 +521,9 @@ async function main() {
   await cp('src/fcnr-2026.css', join(OUT, 'fcnr-2026.css'));
   await cp('src/markets.js', join(OUT, 'markets.js'));
   await cp('src/workbench.js', join(OUT, 'workbench.js'));
-  await cp('src/chartle.js', join(OUT, 'chartle.js'));
   await cp('src/infographics.js', join(OUT, 'infographics.js'));
   await cp('src/rupee.js', join(OUT, 'rupee.js'));
-  await cp('src/terminal.js', join(OUT, 'terminal.js'));
   await cp('src/indicator.js', join(OUT, 'indicator.js'));
-  await cp('src/tools.js', join(OUT, 'tools.js'));
   await cp('src/live.js', join(OUT, 'live.js'));
   await writeFile(join(OUT, 'ribbon.svg'), ribbon({ stroke: '#000', opacity: 1 }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
   await writeFile(join(OUT, 'rosette.svg'), rosette({ stroke: '#000', opacity: 1, width: 0.8 }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
@@ -592,13 +532,11 @@ async function main() {
   await cp('src/maps.js', join(OUT, 'maps.js'));
   await cp('src/entity.js', join(OUT, 'entity.js'));
   await cp('src/search.js', join(OUT, 'search.js'));
-  await cp('src/scenario.js', join(OUT, 'scenario.js'));
   await cp('src/external.js', join(OUT, 'external.js'));
   await cp('src/trade.js', join(OUT, 'trade.js'));
   await cp('src/economy.js', join(OUT, 'economy.js'));
   await cp('src/companies.js', join(OUT, 'companies.js'));
   await cp('src/districts.js', join(OUT, 'districts.js'));
-  await cp('src/story.js', join(OUT, 'story.js'));
   if (existsSync('static')) await cp('static', OUT, { recursive: true });
   MK = await loadMarkets();
   const P = (o) => layout({ tape, ...o });
@@ -871,8 +809,8 @@ async function main() {
     'energy-climate': ['fred-dcoilbrenteu', 'fred-dhhngsp', 'wb-coal', 'pw-strait-of-hormuz', 'wb-ngeu', 'nse-nifty-energy'],
     'world-geopolitics': ['pw-strait-of-hormuz', 'fred-dtwexbgs', 'fx-usdcny', 'wb-gold', 'fred-dgs10', 'pw-bab-el-mandeb-strait'],
   };
-  const TOPIC_TOOLS = { 'money-finance': [['/external/', 'Rupee & reserves'], ['/economy/money/', 'Credit & money'], ['/what-if/', 'What if?']], 'trade-external-sector': [['/external/', 'Rupee & reserves'], ['/trade/', 'Trade'], ['/hormuz/', 'Shipping & oil']], 'public-finance': [['/economy/budget/', 'Budget'], ['/states/', 'State finances']],
-    'growth-jobs-industry': [['/economy/industry/', 'Industry'], ['/world/', 'World rankings'], ['/companies/', 'Companies']], 'rural-economy-welfare': [['/economy/prices/', 'Prices'], ['/commodities/', 'Fertiliser & food'], ['/districts/', 'Districts']], 'energy-climate': [['/what-if/pump-price/', 'Pump price'], ['/what-if/', 'What if?'], ['/hormuz/', 'Shipping & oil']], 'world-geopolitics': [['/world/', 'World rankings'], ['/hormuz/', 'Shipping & oil'], ['/trade/', 'Trade']] };
+  const TOPIC_TOOLS = { 'money-finance': [['/external/', 'Rupee & reserves'], ['/economy/money/', 'Credit & money'], ['/economy/banks/', 'Loan & deposit rates']], 'trade-external-sector': [['/external/', 'Rupee & reserves'], ['/trade/', 'Trade'], ['/hormuz/', 'Shipping & oil']], 'public-finance': [['/economy/budget/', 'Budget'], ['/states/', 'State finances']],
+    'growth-jobs-industry': [['/economy/industry/', 'Industry'], ['/world/', 'World rankings'], ['/companies/', 'Companies']], 'rural-economy-welfare': [['/economy/prices/', 'Prices'], ['/commodities/', 'Fertiliser & food'], ['/districts/', 'Districts']], 'energy-climate': [['/hormuz/', 'Shipping & oil'], ['/commodities/', 'Commodities'], ['/economy/activity/', 'Fuel use']], 'world-geopolitics': [['/world/', 'World rankings'], ['/hormuz/', 'Shipping & oil'], ['/trade/', 'Trade']] };
   // every article reaches the data: articles that name no series get their topic's main series and dashboards
   for (const a of m.articles) {
     a.topicTools = TOPIC_TOOLS[a.topic] || [];
@@ -919,7 +857,7 @@ async function main() {
         <li><b>Core.</b> Not an official series. Derived from the 2012-base indices by removing food and beverages (weight 45.86) and fuel and light (6.84) from the general index, then taking the year-on-year change. Analysts’ definitions differ (some also exclude petrol, diesel and gold), so levels will not match every published estimate.</li>
         <li><b>Food.</b> The Consumer Food Price Index (CFPI), which differs from the CPI “food and beverages” group: it excludes prepared meals and non-alcoholic beverages.</li>
         <li><b>Revisions.</b> Each month’s print is provisional and is revised with the next release; the latest month is marked provisional in the table.</li></ul>`,
-      related: [['/states/', 'Inflation by state'], ['/commodities/', 'Food, fuel and fertiliser prices'], ['/economy/rates/', 'Policy rate and yields'], ['/what-if/', 'Oil and rupee shocks']] },
+      related: [['/states/', 'Inflation by state'], ['/commodities/', 'Food, fuel and fertiliser prices'], ['/economy/rates/', 'Policy rate and yields']] },
     { path: '/economy/growth/', title: 'Growth and output', kicker: 'Economy · Growth', desc: 'India’s GDP growth by quarter and by year since 1990, the size of the economy, income per person and investment, with IMF projections.',
       dek: 'The latest quarterly GDP estimate, annual national accounts with the IMF’s projections, and the monthly signals that arrive before GDP does.',
       key: ['gdp-q', 'imf-ngdp-rpch-ind', 'imf-ngdpd-ind', 'iip-general'],
@@ -1007,7 +945,7 @@ async function main() {
         { anchor: 'refunds', title: 'Refunds', ids: ['gst-refunds'], range: 'All', note: '₹ lakh crore. Refunds move between months, which is why one month’s net growth can mislead.' },
       ],
       method: '<ul><li>The month is when the tax was paid, mostly on sales made the month before.</li><li>The compensation cess is left out throughout, so totals before 2025-26 are lower than the headline figures announced at the time.</li><li>Rates were cut in September 2025, which holds down growth for the year that follows.</li></ul>',
-      related: [['/economy/budget/', 'The Union Budget'], ['/states/fiscal-room/', 'State budgets'], ['/trade/', 'Trade']] },
+      related: [['/economy/budget/', 'The Union Budget'], ['/states/government/', 'State debt and cash transfers'], ['/trade/', 'Trade']] },
     { path: '/economy/banks/', title: 'Loan and deposit rates', kicker: 'Money', desc: 'What Indian banks charge on new and existing loans and pay on fixed deposits, every month since 2022, with the gap between them and the RBI’s policy rate.',
       dek: 'What banks charge, what they pay savers, and how much of the RBI’s rate changes reach either. Monthly averages across all commercial banks.',
       key: ['bank-loan-new', 'bank-dep-new', 'bank-gap', 'bank-mclr'], labels: { 'bank-gap': 'Gap, in points' },
@@ -1018,7 +956,7 @@ async function main() {
         { anchor: 'mclr', title: 'One-year MCLR', ids: ['bank-mclr'], range: 'All', note: 'The benchmark many older company and home loans are tied to; the middle bank’s rate.' },
       ],
       method: '<ul><li>Averages are weighted by the size of each loan or deposit, so big companies pull the loan rate down.</li><li>Later releases revise earlier months; the latest figure is used.</li></ul>',
-      related: [['/economy/rates/', 'Policy and bond rates'], ['/research/repo-transmission/', 'How far rate cuts reached borrowers'], ['/economy/money/', 'Money and credit']] },
+      related: [['/economy/rates/', 'Policy and bond rates'], ['/economy/money/', 'Money and credit']] },
     { path: '/economy/money/', title: 'Money and credit', kicker: 'Economy · Money and credit', desc: 'India’s bank credit, deposits, money supply and currency in circulation, every fortnight from the RBI, with the credit-deposit ratio.',
       dek: 'How fast banks are lending and raising deposits, how much money is in the system, and how stretched balance sheets are. Fortnightly, from the RBI Weekly Statistical Supplement.',
       key: ['rbi-credit-yoy', 'rbi-deposits-yoy', 'rbi-m3-yoy', 'rbi-cd-ratio'],
@@ -1038,7 +976,7 @@ async function main() {
         { anchor: 'cover', title: 'Reserve cover', ids: ['wdi-fi-res-totl-mo-ind'], note: 'Months of imports covered by reserves (World Bank, annual).' },
       ],
       method: '<ul><li>The weekly reserves figure includes foreign currency assets, gold, SDRs and the reserve tranche position at the IMF; it is gross and does not net off the RBI’s forward book.</li></ul>',
-      related: [['/external/balance-of-payments/', 'Balance of payments'], ['/economy/rates/', 'Interest rates and yields'], ['/what-if/', 'Rupee shock scenarios'], ['/external/data/', 'Data appendix']] },
+      related: [['/external/balance-of-payments/', 'Balance of payments'], ['/economy/rates/', 'Interest rates and yields']] },
     { path: '/external/balance-of-payments/', title: 'Balance of payments', kicker: 'External · Balance of payments', desc: 'India’s current account from the IMF and the World Bank, monthly merchandise trade, services, remittances, FDI and portfolio flows, and external debt.',
       dek: 'How India pays its way: the current account, the trade in goods and services that drives it, the capital that finances it, and the debt it leaves behind.',
       key: ['imf-bca-ngdpd-ind', 'in-exports', 'wdi-bx-trf-pwkr-cd-dt-ind', 'wdi-dt-dod-dect-gn-zs-ind'],
@@ -1113,23 +1051,6 @@ async function main() {
         <p class="meta" style="margin:4px 0 0">${esc(c.unit)}, ${esc(c.freq)}. Source: ${esc(c.source)}. <a href="${BASE_URL}${(globalThis.__CONCEPT_OF || {})[c.id] || '/s/' + c.id + '/'}" target="_blank" rel="noopener">The Kakistocrat →</a></p></div>
         <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script><script src="/indicator.js" defer></script></body></html>`); }
   }
-  // calculators
-  { const basket = JSON.parse(await readFile('data/cpi_basket.json', 'utf8'));
-    await write('what-if/my-inflation/index.html', P({ title: 'Your own inflation rate', path: '/what-if/my-inflation/', description: 'Reweight India’s official CPI group inflation rates to your household’s spending and compare your inflation rate with the headline.', body: myInflationPage(basket) }));
-    const CH = existsSync('data/markets/cpi_hist.json') ? JSON.parse(await readFile('data/markets/cpi_hist.json', 'utf8')).series : {};
-    const gen = (CH['Combined|General|General-Overall'] || []).filter(r => r[1] != null).map(r => [r[0], r[1]]), idx = new Map(gen);
-    const tp = tape.indicators.find(x => x.id === 'cpi'); const MO = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
-    for (const h of [...(tp?.history || []), { t: tp?.latest.period, v: tp?.latest.value }]) { if (!h.t) continue; const [mo, y] = h.t.split(' '), d = `${y}-${MO[mo]}`, p = `${+y - 1}-${MO[mo]}`; if (!idx.has(d) && idx.has(p)) { idx.set(d, +(idx.get(p) * (1 + h.v / 100)).toFixed(2)); gen.push([d, idx.get(d)]); } }
-    gen.sort((a, b) => a[0].localeCompare(b[0]));
-    const mAvg = id => { const o = {}; if (!SD[id]) return o; SD[id].d.forEach((d, k) => { const m = d.slice(0, 7); (o[m] ||= []).push(SD[id].v[k]); }); return Object.fromEntries(Object.entries(o).map(([m, v]) => [m, v.reduce((a, b) => a + b, 0) / v.length])); };
-    const LONG = existsSync('data/markets/inr_long.json') ? JSON.parse(await readFile('data/markets/inr_long.json', 'utf8')).pts : [], lo = {}; for (const [d, v] of LONG) (lo[d.slice(0, 7)] ||= []).push(v);
-    const fx = { ...Object.fromEntries(Object.entries(lo).map(([m, v]) => [m, v.reduce((a, b) => a + b, 0) / v.length])), ...mAvg('fx-usdinr') }, gold = (SD['wb-gold'] ? SD['wb-gold'].d.map((d, k) => [d.slice(0, 7), fx[d.slice(0, 7)] ? +(SD['wb-gold'].v[k] * fx[d.slice(0, 7)]).toFixed(0) : null]) : []).filter(x => x[1]);
-    if (gen.length) await write('what-if/rupee-value/index.html', P({ title: 'What a rupee from then is worth now', path: '/what-if/rupee-value/', description: 'Carry any sum of rupees between two months since 2011 with the consumer price index, and compare with holding gold.', body: rupeeValuePage(gen, gold, SD['nse-nifty-50'] ? Object.entries(mAvg('nse-nifty-50')).map(([m, v]) => [m, +v.toFixed(1)]) : []) }));
-    if (SD['india-cpi'] && SD['india-repo']) await write('what-if/policy-rule/index.html', P({ title: 'Is the RBI tight or loose? A Taylor rule for India', path: '/what-if/policy-rule/', description: 'A Taylor rule for India: the repo rate implied by inflation and the output gap, against the actual repo rate, with your own assumptions.', body: policyRulePage(SD['india-cpi'].d.map((d, k) => [d, SD['india-cpi'].v[k]]), SD['india-repo'].d.map((d, k) => [d, SD['india-repo'].v[k]]), { repo: SD['india-repo'].v.at(-1) }) }));
-    const D = SD['imf-ggxwdg-ngdp-ind'], pf = byId['imf-ggxwdg-ngdp-ind']?.projectionFrom;
-    if (D) { const act = D.d.map((d, k) => [d.slice(0, 4), D.v[k]]).filter(([y]) => !pf || y < pf); const last = act.at(-1);
-      await write('what-if/debt-path/index.html', P({ title: 'Where is India’s public debt heading?', path: '/what-if/debt-path/', description: 'Project India’s general government debt with your own interest rate, growth and primary balance, against the IMF’s projection.', body: debtPathPage({ year: last[0], value: last[1] }, D.d.map((d, k) => [d.slice(0, 4), D.v[k]])) })); }
-  }
   globalThis.__CONCEPTS = CONCEPTS;
   for (const C of CONCEPTS) { if (C.defer) continue;
     const mandiHTML = await (async () => { if (C.path !== '/economy/prices/' || !existsSync('data/markets/mandi.json')) return '';
@@ -1161,13 +1082,13 @@ async function main() {
     await write('explore/index.html', P({ title: 'Explore', path: '/explore/', description: 'Every series, state, country and article on the site, connected.', body: explorePage({ keepC: globalThis.__KEEP_C, nSeries: readdirSync(join(OUT, 'api/series')).length, sections: SECTIONS, catalog, S: states, W, ment, articles: m.articles, net, unusual: UNUSUAL }) })); }
   // site-wide search index: [type, name, url, extra]
   const searchIdx = [
-    ...TOOLS.map(t => ['t', t.kicker, t.url, t.title]),
+    ...SECTIONS.flatMap(S => S.tabs.map(([u, t, d]) => ['p', t, u, d])), ...RESEARCH.map(([u, t]) => ['p', t, u, 'Research']), ['p', 'Corrections', '/corrections/', 'What was wrong, and when it was fixed'],
     ...posters.map(p => ['m', `Map: ${p.kicker}`, `/states/#${p.id}`, p.title]),
     ...catalog.map(c => ['s', c.name, `/s/${c.id}/`, c.group]),
     ...states.states.map(st => ['st', st.name, `/state/${slugify(st.name)}/`, 'State']),
     ...(W ? Object.values(W.countries).filter(n => globalThis.__KEEP_C.has(slugify(cleanCountry(n)))).map(n => ['c', cleanCountry(n), `/country/${slugify(cleanCountry(n))}/`, 'Country']) : []),
     ...m.articles.map(a => ['a', a.title, a.url, `${TOPICS[a.topic].short} · ${a.date.slice(0, 10)}`]),
-    ...TOPIC_ORDER.map(t => ['p', TOPICS[t].name, `/topic/${t}/`, 'Topic']), ['p', 'Explore everything', '/explore/', 'Directory and network'], ['p', 'Data API', '/api/', 'Download'],
+    ...TOPIC_ORDER.map(t => ['p', TOPICS[t].name, `/topic/${t}/`, 'Topic']), 
   ];
   await write('api/search.json', JSON.stringify(searchIdx));
   const HUBSTATS = { series: catalog.length, states: states.states.length, countries: W ? Object.keys(W.countries).length : 0, articles: m.articles.length, links: Object.values(corr).reduce((a, b) => a + b.length, 0) / 2 + Object.values(ment).reduce((a, b) => a + (b ? b.length : 0), 0) + net.links.length };
@@ -1214,11 +1135,8 @@ async function main() {
   if (false) for (const i of tape.indicators) await write(`data/${i.id}/index.html`, P({ title: i.label, path: `/data/${i.id}/`, description: i.definition, body: indicatorPage(i, m) }));
   await write('ledger/index.html', P({ title: 'Policy Ledger', path: '/ledger/', description: 'Policies tracked from announcement to measured outcome.', body: ledgerPage(ledger, m) }));
   const FCS = scoreCalls(fc, SD, BUILT.toISOString().slice(0, 10)); await write('api/forecasts.json', JSON.stringify({ method: fc.method, calls: FCS.map(({ spark, ...c }) => c) }));
-  await write('data/index.html', P({ title: 'India’s economy in numbers', path: '/data/', description: 'India’s headline economic numbers and every section of the data: the economy, markets, the external accounts, states, districts and countries.', body: dataFront({ SD, byId, nSeries: readdirSync(join(OUT, 'api/series')).length }) }));
-  await write('tools/index.html', P({ title: 'Charts, a terminal and calculators', path: '/tools/', description: 'Plot any series against any other, open the terminal, run an oil and rupee scenario, or use six calculators built on Indian data.', body: toolsFront() }));
   await write('research/index.html', P({ title: 'Research you can check', path: '/research/', description: 'Longer studies of India’s economy published with their data, method and limits.', body: researchFront() }));
   if (HAS_CALLS) await write('forecasts/index.html', P({ title: 'Forecast Book', path: '/forecasts/', description: 'Testable calls with probabilities, revisions and results.', body: fcPage(fc, FCS, { pageHead }) }));
-  await write('what-if/index.html', P({ title: 'What if? The scenario engine', path: '/what-if/', description: 'Move oil, the rupee and the repo rate; see the pump price, your fuel bill, India’s import bill, the current account and your EMI change together.', body: scenarioPage({ MK, tape, pump: JSON.parse(await readFile('data/pump.json', 'utf8')), sc: JSON.parse(await readFile('data/scenario.json', 'utf8')), pageHead }) }));
   if (existsSync('data/markets/mpc.json')) { const MR = JSON.parse(await readFile('data/markets/mpc.json', 'utf8')), MD = mpcData(MR);
     await write('economy/mpc/index.html', P({ title: 'How the RBI’s Monetary Policy Committee voted, meeting by meeting', path: '/economy/mpc/', description: `Every vote by every MPC member since October 2016, from the RBI’s minutes: ${MD.meetings.length} meetings, split decisions and each member’s dissents.`, body: mpcPage(MR, { pageHead }) }));
     await write('api/mpc.json', JSON.stringify({ source: MR.source, meetings: MD.meetings.map(m => ({ meeting: m.date, minutes_released: m.released, minutes: m.url, resolution: m.rate, decision: m.move, votes: m.votes.map(x => [x.name, x.v]), other_resolutions: m.other })) })); }
@@ -1231,14 +1149,10 @@ async function main() {
       <div class="ip-tw"><table class="ip-t"><thead><tr><th>State</th><th>Total</th><th>Share of India</th><th>Micro</th><th>Small</th><th>Medium</th><th>Districts</th></tr></thead><tbody>${rows.map(([k, a]) => `<tr><th>${esc(k)}</th><td><b>${a.total.toLocaleString('en-IN')}</b></td><td>${(a.total / all * 100).toFixed(1)}%</td><td>${a.micro.toLocaleString('en-IN')}</td><td>${a.small.toLocaleString('en-IN')}</td><td>${a.medium.toLocaleString('en-IN')}</td><td>${a.districts}</td></tr>`).join('')}</tbody></table></div>
       <h3 class="sub-h" style="margin-top:16px">The ten districts with the most registrations</h3><p class="chips">${top.map(r => `<span class="chip">${esc(r.district_name)}, ${esc(r.state_name.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()))}: ${(+r.total).toLocaleString('en-IN')}</span>`).join('')}</p></section></div>`; })();
   await write('states/index.html', P({ title: 'India’s states compared', path: '/states/', description: 'Indian states compared on income per person, growth, inflation, debt and interest burden, and each state’s economy set beside a country of the same size.', body: statesPage(states, { pageHead }) + infographicsPage({ pageHead, year: BUILT.getUTCFullYear(), sc: JSON.parse(await readFile('data/states_countries.json', 'utf8')), statePos: states.states, only: ['sc'], head: false }) + msmeHTML }));
-  if (false) await write('tools/two-chart-test/index.html', P({ title: 'The Two-Chart Test', path: '/tools/two-chart-test/', description: 'Common claims about India’s economy tested against two charts side by side.', body: twoChartPage(twocharts, { pageHead }) }));
-  if (false) await write('tools/exposure/index.html', P({ title: 'Geoeconomics Exposure Map', path: '/tools/exposure/', description: 'India’s dependence on foreign suppliers for oil, fertiliser and China-sourced electronics, with a disruption calculator.', body: exposurePage(exposure, { pageHead, inrRate: tape.indicators.find(i => i.id === 'inr').latest.value }) }));
   if (MK) {
     await write('markets/index.html', P({ title: 'Markets', path: '/markets/', description: 'NSE indices, Nifty 50 heatmap, valuations, yield curves, currencies and live crypto.', body: marketsPage(MK, { pageHead }) + `<div class="wrap"><div class="live"><span><span class="dot"></span>Live</span><span>Bitcoin <b data-live="BTC-USD">…</b></span><span>Ether <b data-live="ETH-USD">…</b></span><small>Coinbase, in US$; change over 24 hours. Indian market data are end of day.</small></div><script src="/live.js" defer></script></div>` }));
     await write('commodities/index.html', P({ title: 'Commodities', path: '/commodities/', description: 'Energy, metals, fertiliser and food prices with five-year ranges and comparison charts.', body: commoditiesPage(MK, { pageHead }) }));
   }
-  { const pump = JSON.parse(await readFile('data/pump.json', 'utf8')); const b = MK?.fredLast?.DCOILBRENTEU, ir = MK?.fxOut?.table.find(t => t.c === 'INR');
-    await write('what-if/pump-price/index.html', P({ title: 'What’s in a litre of petrol', path: '/what-if/pump-price/', description: 'The Delhi petrol price broken into oil company price, central excise, dealer commission and VAT, with a calculator.', body: pumpPage(pump, { pageHead, brent: b ? { v: b.last[1], d: b.last[0] } : null, inr: ir?.last }) })); }
   if (existsSync('data/districts.json')) { const DD = JSON.parse(await readFile('data/districts.json', 'utf8')); await write('api/districts.json', JSON.stringify(DD)); api['districts'] = 'District indicators keyed by Census 2011 district code (Census 2011 and NFHS-5 phase 1), with names; boundaries at /geo/india-districts.json';
     await write('districts/index.html', P({ title: 'India, district by district', path: '/districts/', description: 'An interactive map of India’s 640 districts: literacy, women at work, toilets, tap water, cooking gas, phones, the internet, child stunting and anaemia.', body: districtsPage(DD, { pageHead }) })); }
   // ---- Nifty 500 companies
@@ -1259,7 +1173,7 @@ async function main() {
       ['External', [['imf-bca-ngdpd-ind'], ['in-exports'], ['in-imports'], ['oil-crude-bill'], ['rbi-fx-total', null, 'Foreign exchange reserves'], ['fx-usdinr', null, 'Rupee per US dollar'], ['wdi-dt-dod-dect-gn-zs-ind']]],
       ['Markets', [['fpi-equity'], ['mf-equity'], ['nse-nifty-50', null, 'Nifty 50'], ['nifty50-pe', null, 'Nifty 50 P/E'], ['nse-india-vix', null, 'India VIX'], ['fred-dcoilbrenteu', null, 'Brent crude']]]].map(([g, xs]) => [g, xs.map(([id, u, l]) => [id, u || L(id), l])]);
     await write('economy/index.html', P({ title: 'India macro dashboard', path: '/economy/', description: 'Every headline number on India’s economy in one table, from growth and inflation to the budget and the rupee, each against its own history.',
-      body: `<div class="mk-top"><div class="wrap"><div class="mk-head"><div><span class="kicker">Economy</span><h1>India macro dashboard</h1><p class="dek sm">Every headline indicator in one table, each against its own history: the previous reading, a year earlier, the five-year average and where it sits in the last ten years. Click an indicator for its full page. Statistics use published figures only; IMF projections are listed separately.</p></div></div></div></div>
+      body: `<div class="mk-top"><div class="wrap"><div class="mk-head"><div><span class="kicker">Economy</span><h1>India macro dashboard</h1><p class="dek sm">Every headline number, set against last year and the past ten. Tap one for its full page.</p></div></div></div></div>
       <div class="wrap"><section class="xr-sec">${dashboardPage(G, { SD, byId })}</section></div>` })); }
   if (MK?.trade) { const cs = {}, cn = {}; for (const iso of Object.keys(W.countries)) { cn[iso] = cleanCountry(W.countries[iso]); cs[iso] = slugify(cn[iso]); } await write('trade/index.html', P({ title: 'India’s trade: who buys, who sells, and what', path: '/trade/', description: 'India’s goods exports and imports by partner and product since 2015, from UN Comtrade, with surpluses, deficits and every partner linked to its country page.', body: tradePage(MK.trade, { pageHead, countrySlug: cs, countryName: cn }) })); }
   if (MK?.rbiFx) { const C = globalThis.__CONCEPTS.find(c => c.path === '/external/');
@@ -1271,18 +1185,15 @@ async function main() {
     const lab = keep.join('').replace(/<!--x-->/g, '').replace(/<\/div>\s*(<script>window.__XT)/, '$1');
     await write('external/index.html', P({ title: C.title, path: '/external/', description: C.desc, body: conceptPage({ ...C, extraTop: `<div class="xt-lab">${lab}</div>` }, { SD, byId }) })); }
   if (MK?.imfWorld) await write('world/index.html', P({ title: 'India against the world', path: '/world/', description: 'Where India ranks among every economy in the IMF World Economic Outlook: GDP, income per person, growth, inflation, debt and the current account.', body: worldPage(MK.imfWorld, { pageHead, year: BUILT.getUTCFullYear() }) + infographicsPage({ pageHead, year: BUILT.getUTCFullYear(), only: ['race', 'bub', 'debt'], head: false }) }));
-  if (MK) { const AF = appendixFiles(MK, SD, byId); for (const [n, f] of Object.entries(AF)) await write(`api/csv/${n}`, f.csv);
-    await write('external/data/index.html', P({ title: 'External sector data appendix', path: '/external/data/', description: 'India’s reserves, the rupee, interest rates, money and credit, the external accounts and trade by partner, as CSV files with sources.', body: appendixPage(AF, JSON.parse(await readFile('data/episodes.json', 'utf8')), { pageHead }) })); }
-  if (MK?.portwatch) { const st = hormuzStory(MK, SD, { pageHead, trade: MK.trade }); if (st) await write('stories/hormuz/index.html', P({ title: 'Hormuz, in numbers: the closure and India', path: '/stories/hormuz/', description: 'What the closure of the Strait of Hormuz in March 2026 did to shipping, oil, the rupee and India’s import bill, told with live data.', body: st })); }
+  if (MK) { const AF = appendixFiles(MK, SD, byId); for (const [n, f] of Object.entries(AF)) await write(`api/csv/${n}`, f.csv); }
   if (MK?.portwatch) await write('hormuz/index.html', P({ title: 'Chokepoint watch: Hormuz and the shipping lanes', path: '/hormuz/', description: 'Daily ship transits through the Strait of Hormuz, Bab el-Mandeb, Suez, the Cape of Good Hope and Malacca, from IMF PortWatch.', body: hormuzPage(MK, { pageHead }) }));
-  if (MK) await write('terminal/index.html', P({ title: 'The Kakistocrat Terminal', path: '/terminal/', description: 'Every Indian and global market and macro number on one dense screen, with a command bar to chart any of 300 series.', body: terminalPage({ MK, tape, articles: m.articles, BUILT }) }));
   await write('api/index.html', P({ title: 'Data API', path: '/api/', description: 'Free JSON endpoints for every dataset on the site.', body: apiPage(api) }));
   await write('404.html', P({ title: 'Page not found', path: '/404', body: notFound() }));
 
   const idx = m.articles.map(a => ({ title: a.title, excerpt: a.excerpt, url: a.url, date: a.date.slice(0, 10), topic: a.topic, topicName: TOPICS[a.topic].short, color: TOPICS[a.topic].color, format: a.format, series: a.series[0]?.name || '' }));
   await write('search.json', JSON.stringify(idx));
-  const urls = ['/', '/data/', '/tools/', '/research/', ...reviewPaths, '/series/', '/archive/', '/explore/', '/ledger/', ...(HAS_CALLS ? ['/forecasts/'] : []), '/desk/', '/desk/calendar/', '/desk/archive/', '/markets/', '/companies/', '/commodities/', '/terminal/', '/economy/', '/economy/activity/', '/markets/flows/', '/economy/growth/', '/economy/industry/', '/economy/money/', '/economy/prices/', '/economy/rates/', '/economy/budget/', '/external/balance-of-payments/', '/external/', '/external/data/', '/trade/', '/hormuz/', '/states/', '/districts/', '/world/', '/what-if/', '/what-if/my-inflation/', '/what-if/rupee-value/', '/what-if/policy-rule/', '/what-if/debt-path/', '/what-if/pump-price/', '/what-if/gst-pass-through/', '/charts/', '/stories/hormuz/', '/api/', ...TOPIC_ORDER.map(t => `/topic/${t}/`), ...m.series.map(s => `/series/${s.slug}/`), ...catalog.map(c => `/s/${c.id}/`), ...(existsSync('data/markets/nse500_meta.json') ? Object.keys(JSON.parse(readFileSync('data/markets/nse500_meta.json', 'utf8')).companies).map(s => `/company/${s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')}/`).filter(u => existsSync(join(OUT, u, 'index.html'))) : []), ...states.states.map(st => `/state/${slugify(st.name)}/`), ...(existsSync(join(OUT, 'country')) ? readdirSync(join(OUT, 'country')).map(c => `/country/${c}/`) : [])];
-  { const CO = globalThis.__CONCEPT_OF || {}; const seen = new Set(); for (let k = urls.length - 1; k >= 0; k--) urls[k] = urls[k].replace(/^\/s\/([a-z0-9-]+)\/$/, (m, id) => CO[id] || m).split('#')[0]; const u2 = urls.filter(u => !seen.has(u) && seen.add(u)); urls.length = 0; urls.push(...u2); }
+  const urls = ['/', ...SECTIONS.flatMap(S => S.tabs.map(t => t[0])), ...RESEARCH.map(t => t[0]), '/corrections/', '/research/', ...reviewPaths, '/series/', '/archive/', '/explore/', '/ledger/', ...(HAS_CALLS ? ['/forecasts/'] : []), '/desk/', '/desk/calendar/', '/desk/archive/', '/markets/', '/companies/', '/commodities/', '/terminal/', '/economy/', '/economy/activity/', '/markets/flows/', '/economy/growth/', '/economy/industry/', '/economy/money/', '/economy/prices/', '/economy/rates/', '/economy/budget/', '/external/balance-of-payments/', '/external/', '/external/data/', '/trade/', '/hormuz/', '/states/', '/districts/', '/world/', '/what-if/', '/what-if/my-inflation/', '/what-if/rupee-value/', '/what-if/policy-rule/', '/what-if/debt-path/', '/what-if/pump-price/', '/what-if/gst-pass-through/', '/charts/', '/stories/hormuz/', '/api/', ...TOPIC_ORDER.map(t => `/topic/${t}/`), ...m.series.map(s => `/series/${s.slug}/`), ...catalog.map(c => `/s/${c.id}/`), ...(existsSync('data/markets/nse500_meta.json') ? Object.keys(JSON.parse(readFileSync('data/markets/nse500_meta.json', 'utf8')).companies).map(s => `/company/${s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')}/`).filter(u => existsSync(join(OUT, u, 'index.html'))) : []), ...states.states.map(st => `/state/${slugify(st.name)}/`), ...(existsSync(join(OUT, 'country')) ? readdirSync(join(OUT, 'country')).map(c => `/country/${c}/`) : [])];
+  { const CO = globalThis.__CONCEPT_OF || {}; const seen = new Set(); for (let k = urls.length - 1; k >= 0; k--) urls[k] = urls[k].replace(/^\/s\/([a-z0-9-]+)\/$/, (m, id) => CO[id] || m).split('#')[0]; const u2 = urls.filter(u => !goneTo(u) && !seen.has(u) && seen.add(u)); urls.length = 0; urls.push(...u2); }
   await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${BASE_URL}${u}</loc></url>`).join('')}</urlset>`);
   await write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /wp-kit/\nSitemap: ${BASE_URL}/sitemap.xml\n`);
   const MOVED = [['/today/', '/desk/'], ['/rupee/', '/external/'], ['/maps/', '/states/'], ['/maps/districts/', '/districts/'], ['/infographics/', '/states/'], ['/tools/shock-lab/', '/what-if/'], ['/tools/pump-price/', '/what-if/pump-price/'], ['/tools/emi/', '/what-if/'], ['/tools/budget-x-ray/', '/economy/budget/'], ['/tools/india-by-state/', '/states/'], ['/tools/two-chart-test/', '/charts/'], ['/tools/exposure/', '/what-if/'], ['/chartle/', '/charts/'], ['/explainers/', '/archive/'], ...(HAS_CALLS ? [] : [['/forecasts/', '/ledger/']]), ...HIDDEN.map(c => { const iso = c.id.split('-').pop().toUpperCase(), n = W?.countries?.[iso]; return n ? [`/s/${c.id}/`, `/country/${slugify(cleanCountry(n))}/`] : null; }).filter(Boolean), ...Object.entries(TAPE_S).map(([k, v]) => [`/data/${k}/`, `/s/${v}/`])];

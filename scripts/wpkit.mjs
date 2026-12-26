@@ -118,7 +118,7 @@ const darkBox = (kick, head, body, cta, href) => group({ style: { color: { backg
   buttons(button({ style: { color: { background: C.paper, text: C.ink }, border: { radius: '0px' }, typography: { fontSize: '13px', fontWeight: '600' }, spacing: { padding: { top: '9px', bottom: '9px', left: '14px', right: '14px' } } }, fontFamily: 'ibm-plex-sans' }, cta, href)));
 const toolList = () => group({ style: { border: { color: C.rule2, width: '1px', style: 'solid' }, spacing: { padding: { top: '16px', bottom: '14px', left: '18px', right: '18px' }, blockGap: '0' } }, layout: { type: 'flex', orientation: 'vertical' } },
   monoLabel('The data', C.accent, '11px') +
-  [['The Daily Desk', 'Today in numbers', '/desk/'], ['Markets', 'Equities, companies, commodities', '/markets/'], ['Economy', 'Industry, credit, prices, Budget', '/economy/'], ['External', 'Rupee, reserves, trade, shipping', '/external/'], ['Places', 'States, districts, world', '/states/'], ['What if?', 'Shock oil, the rupee or rates', '/what-if/']]
+  [['The Daily Desk', 'Today in numbers', '/desk/'], ['Markets', 'Equities, companies, commodities', '/markets/'], ['Economy', 'Industry, credit, prices, Budget', '/economy/'], ['External', 'Rupee, reserves, trade, shipping', '/external/'], ['Places', 'States, districts, world', '/states/']]
     .map(([t, s, u]) => group({ style: { border: { top: { color: C.rule, width: '1px', style: 'solid' } }, spacing: { padding: { top: '9px', bottom: '9px' }, blockGap: '2px' } }, layout: { type: 'flex', orientation: 'vertical' } },
       p({ style: { typography: { fontSize: '14.5px', fontWeight: '600', lineHeight: '1.3' }, elements: linkInk, spacing: { margin: { top: '0', bottom: '0' } } }, fontFamily: 'ibm-plex-sans' }, `<a href="${PD}${u}">${t} →</a>`) +
       p({ style: { typography: { fontSize: '11.5px' }, color: { text: C.mute }, spacing: { margin: { top: '0', bottom: '0' } } }, fontFamily: 'ibm-plex-mono' }, s))).join(''));
@@ -145,7 +145,7 @@ const home = () => {
       query({ id: qid++, perPage: 8, offset: 3 }, postTemplate({ style: { spacing: { blockGap: '0' } } }, card({ tSize: '16.5px', gap: '4px', pad: { top: '11px', bottom: '11px' } }))) +
       p({ style: { typography: { fontSize: '12px', fontWeight: '600' }, elements: linkAccent, spacing: { margin: { top: '12px' } } }, fontFamily: 'ibm-plex-mono' }, `<a href="${PD}/archive/">Full archive and search →</a>`)) +
     column({ width: '23%', style: { spacing: { blockGap: '16px' } } },
-      darkBox('Shock Lab', 'What does a $10 oil spike cost?', 'Move oil and the rupee, see the bill for an importer, the pump and a household.', 'Open the calculator', `${PD}/what-if/`) +
+      darkBox('Jobs and pay', 'Who has work, and does pay keep up?', 'Unemployment, women at work and wages after inflation, every month.', 'See the charts', `${PD}/economy/jobs/`) +
       toolList() +
       darkBox('Budget X-Ray', 'Halfway through 2026-27', 'How much of the year’s Budget the Centre has already used, line by line.', 'See the X-Ray', `${PD}/economy/budget/`)));
   const desk = ([slug, name, id], i) => secHead(name, `${WP}/category/${slug}/`) +
@@ -159,7 +159,7 @@ const home = () => {
   const toolsBand = group({ align: 'full', style: { color: { background: C.ink, text: C.paper }, spacing: { padding: { top: '36px', bottom: '40px', left: '24px', right: '24px' }, margin: { top: '56px', bottom: '0' } } }, layout: { type: 'constrained', contentSize: '1232px', wideSize: '1232px' } },
     monoLabel('The data', C.pink, '11px') + h(2, { style: { typography: { fontSize: '30px', fontWeight: '500', lineHeight: '1.1' }, color: { text: C.paper }, spacing: { margin: { top: '6px', bottom: '18px' } } }, fontFamily: 'newsreader' }, 'Eight ways into the numbers') +
     group({ style: { spacing: { blockGap: '18px' } }, layout: { type: 'grid', columnCount: 4, minimumColumnWidth: '14rem' } },
-      [['Desk', 'Today in numbers', 'The day’s moves, releases and unusual moves, written from the data.', '/desk/'], ['Economy', 'Industry, credit and prices', 'Industrial production, bank credit, money, the inflation basket and the Budget.', '/economy/'], ['External', 'The rupee and reserves', 'The rupee, weekly reserves, trade partners and the shipping lanes.', '/external/'], ['What if?', 'One shock, every consequence', 'Move oil, the rupee or the repo rate and see the pump, the import bill and your EMI.', '/what-if/']]
+      [['Desk', 'Today in numbers', 'The day’s moves, releases and unusual moves, written from the data.', '/desk/'], ['Economy', 'Industry, credit and prices', 'Industrial production, bank credit, money, the inflation basket and the Budget.', '/economy/'], ['External', 'The rupee and reserves', 'The rupee, weekly reserves, trade partners and the shipping lanes.', '/external/']]
         .map(([k, t, b, u]) => group({ style: { border: { color: C.darkRule, width: '1px', style: 'solid' }, spacing: { padding: { top: '16px', bottom: '16px', left: '16px', right: '16px' }, blockGap: '6px' } }, layout: { type: 'flex', orientation: 'vertical' } },
           monoLabel(k, C.pink, '11px') + h(3, { style: { typography: { fontSize: '21px', fontWeight: '500', lineHeight: '1.15' }, elements: { link: { color: { text: C.paper }, typography: { textDecoration: 'none' }, ':hover': { typography: { textDecoration: 'underline' } } } }, spacing: { margin: { top: '0', bottom: '0' } } }, fontFamily: 'newsreader' }, `<a href="${PD}${u}">${t}</a>`) +
           p({ style: { typography: { fontSize: '13px', lineHeight: '1.45' }, color: { text: C.darkP }, spacing: { margin: { top: '0', bottom: '0' } } }, fontFamily: 'ibm-plex-sans' }, b))).join('')) +
@@ -173,7 +173,7 @@ const home = () => {
 const rail = () => group({ style: { spacing: { blockGap: '18px' }, position: { type: 'sticky', top: '16px' } }, layout: { type: 'flex', orientation: 'vertical', justifyContent: 'stretch' } },
   group({ style: { border: { color: C.rule2, width: '1px', style: 'solid' }, spacing: { padding: { top: '14px', bottom: '8px', left: '16px', right: '16px' } } }, layout: { type: 'default' } },
     monoLabel('Latest', C.accent, '11px') + query({ id: qid++, perPage: 5 }, postTemplate({ style: { spacing: { blockGap: '0' } } }, card({ kick: false, tSize: '15.5px', gap: '3px', pad: { top: '10px', bottom: '10px' } })))) +
-  darkBox('Shock Lab', 'Run your own scenario', 'Oil, the rupee and who pays.', 'Open', `${PD}/what-if/`) + toolList());
+  darkBox('Jobs and pay', 'Who has work, and does pay keep up?', 'Unemployment, women at work and wages after inflation.', 'Open', `${PD}/economy/jobs/`) + toolList());
 const single = () => dyn('template-part', { slug: 'header', theme: 'pub/twentytwentyfive', tagName: 'header' }) + '\n' +
   wrap(columns({ style: { spacing: { blockGap: { left: '56px' }, padding: { top: '28px' } } } },
     column({ width: '72%' },

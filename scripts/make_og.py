@@ -11,7 +11,7 @@ page = lambda u: os.path.join(DIST, u.strip('/'), 'index.html')
 css = read(f'{DIST}/styles.css')
 SEC = dict(re.findall(r'body\.sec-([a-z]+)\{--sec:(#[0-9A-Fa-f]{6})', css))
 NOTE = read(f'{DIST}/note.svg')
-nav = re.compile(r'<nav class="(?:menu|tabs|secbar)"[\s\S]*?</nav>')
+nav = re.compile(r'<nav class="(?:menu|abar|foot-nav)"[\s\S]*?</nav>')
 urls, todo = ['/'], ['/']
 while todo:
     h = read(page(todo.pop()))

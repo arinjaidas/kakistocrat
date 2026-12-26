@@ -12,10 +12,8 @@
       xAxis: axis({ type: 'category', data: T.years }), yAxis: axis({ type: 'value', axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11, formatter: '${value}bn' } }),
       series: [{ name: 'Exports', type: 'bar', data: T.years.map(y => b(T.world.X[y])), itemStyle: { color: G } }, { name: 'Imports', type: 'bar', data: T.years.map(y => b(T.world.M[y])), itemStyle: { color: R } },
         { name: 'Deficit', type: 'line', data: T.years.map(y => b((T.world.M[y] || 0) - (T.world.X[y] || 0))), lineStyle: { color: INK, width: 2 }, itemStyle: { color: INK } }] });
-    const tm = (id, rows, col) => mk(id).setOption({ tooltip: { formatter: p => `${p.name}: $${(p.value / 1e9).toFixed(1)}bn` }, series: [{ type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false }, width: '100%', height: '100%', top: 0, left: 0,
-      itemStyle: { borderColor: '#fff', borderWidth: 2, gapWidth: 2 }, label: { formatter: p => `${p.name}\n$${(p.value / 1e9).toFixed(1)}bn`, fontFamily: FONT, fontSize: 12, color: '#fff' },
-      data: rows.slice(0, 30).map((r, i) => ({ name: r.n, value: r.v, itemStyle: { color: col, opacity: 1 - Math.min(0.6, i * 0.025) } })) }] });
-    tm('tr-cx', T.chapters.X || [], G); tm('tr-cm', T.chapters.M || [], R);
+    const group = (id, rows) => KK.bars(document.getElementById(id), rows.slice(0, 12).map((r, i) => ({ n: r.n, v: r.v / 1e9, t: '$' + (r.v / 1e9).toFixed(1) + 'bn', c: i ? null : 'var(--sec)' })));
+    group('tr-cx', T.chapters.X || []); group('tr-cm', T.chapters.M || []);
     const lines = (id, fl) => { const c = mk(id); c.setOption({ textStyle: { fontFamily: FONT }, grid: { left: 52, right: 110, top: 10, bottom: 30 }, tooltip: { ...tip, order: 'valueDesc' },
       xAxis: axis({ type: 'category', data: T.years, boundaryGap: false }), yAxis: axis({ type: 'value', axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11, formatter: '${value}bn' } }),
       series: T.top.slice(0, 8).map((p, i) => ({ name: p.name, type: 'line', showSymbol: false, data: T.years.map(y => b(p[fl][y])), lineStyle: { color: PAL[i], width: 2 }, itemStyle: { color: PAL[i] }, endLabel: { show: true, formatter: '{a}', color: PAL[i], fontSize: 11 } })) });

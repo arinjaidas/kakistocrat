@@ -6,11 +6,27 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const dateFmt = iso => { if (!iso) return '—'; const p = iso.split('-'); const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return p.length === 3 ? `${+p[2]} ${m[+p[1]-1]} ${p[0]}` : p.length === 2 ? `${m[+p[1]-1]} ${p[0]}` : iso; };
 
-  /* ---------- mobile menu ---------- */
-  const mb = $('.menu-btn');
-  if (mb) mb.addEventListener('click', () => { const open = $('.menu').classList.toggle('open'); mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; });
-  // the current tab and section are scrolled into view on narrow screens
-  $$('.tabs [aria-current], .secbar [aria-current]').forEach(a => { const w = a.parentElement; if (w.scrollWidth > w.clientWidth) w.scrollLeft = a.offsetLeft - w.offsetLeft - 24; });
+  /* ---------- menu ----------
+     Wide screens: panels open on hover, focus or a tap. Phones: one full-screen list, areas fold open in place. */
+  const menu = $('#menu'), mb = $('.menu-btn'), phone = matchMedia('(max-width:1180px)');
+  if (menu && mb) {
+    const areas = $$('.ma', menu), head = a => $('.ma-t', a);
+    const fold = (a, on) => { a.classList.toggle('on', on); head(a).setAttribute('aria-expanded', on); };
+    const only = (a, on) => areas.forEach(x => fold(x, x === a && on));
+    const sheet = (on, cls) => { menu.classList.toggle('open', on); document.documentElement.classList.toggle('menu-on', on); mb.setAttribute('aria-expanded', on); mb.setAttribute('aria-label', on ? 'Close menu' : 'Menu');
+      if (on) { const a = (cls && $('.ma.k-' + cls, menu)) || $('.ma[data-here]', menu); only(a, !!a); menu.scrollTop = 0; if (a) requestAnimationFrame(() => { const y = a.offsetTop - 12; if (y > menu.clientHeight / 2) menu.scrollTop = y; }); } else only(null, false); };
+    mb.addEventListener('click', () => sheet(!menu.classList.contains('open')));
+    $$('[data-open]').forEach(b => b.addEventListener('click', () => sheet(true, b.dataset.open)));
+    areas.forEach(a => { const t = head(a); t.setAttribute('aria-expanded', 'false');
+      t.addEventListener('click', e => { if (phone.matches || (e.pointerType === 'touch' && !a.classList.contains('on'))) { e.preventDefault(); only(a, !a.classList.contains('on')); } });
+      a.addEventListener('pointerenter', e => { if (!phone.matches && e.pointerType === 'mouse') only(a, true); });
+      a.addEventListener('pointerleave', e => { if (!phone.matches && e.pointerType === 'mouse') fold(a, false); });
+      a.addEventListener('focusin', () => { if (!phone.matches) only(a, true); });
+      a.addEventListener('focusout', e => { if (!phone.matches && !a.contains(e.relatedTarget)) fold(a, false); }); });
+    document.addEventListener('click', e => { if (!phone.matches && !e.target.closest('.ma')) only(null, false); });
+    addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (menu.classList.contains('open')) { sheet(false); mb.focus(); } else { const a = areas.find(x => x.classList.contains('on')); if (a) { head(a).focus(); fold(a, false); } } });
+    addEventListener('pageshow', () => sheet(false)); phone.addEventListener('change', () => sheet(false));
+  }
 
   /* ---------- long lists: show a first batch, then more on request ---------- */
   $$('[data-more]').forEach(box => {
@@ -42,41 +58,6 @@
   }
   $$('[data-chart]').forEach(el => { try { const d = JSON.parse(el.dataset.chart); drawChart(el, d.pts, d); } catch (e) {} });
   window.addEventListener('resize', () => $$('[data-chart]').forEach(el => { try { const d = JSON.parse(el.dataset.chart); drawChart(el, d.pts, d); } catch (e) {} }));
-
-  /* ---------- macro tape pop-ups ---------- */
-  const TAPE = window.__TAPE;
-  let pop = null;
-  function closePop() { if (pop) { pop.remove(); pop = null; $$('.tick[aria-expanded=true]').forEach(t => t.setAttribute('aria-expanded', 'false')); } }
-  $$('.tick').forEach(btn => btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const open = btn.getAttribute('aria-expanded') === 'true'; closePop(); if (open || !TAPE) return;
-    const ind = TAPE.indicators.find(i => i.id === btn.dataset.id); if (!ind) return;
-    const pre = ind.prefix || '', unit = ind.unit === '%' ? '%' : '';
-    const val = v => `${pre}${fmt(v, ind.decimals)}${unit}`;
-    const rev = (ind.revisions || []).map(r => `<tr><td>${esc(r.period)}</td><td>${val(r.first)} → ${val(r.revised)}</td></tr>`).join('');
-    pop = document.createElement('div'); pop.className = 'tape-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', ind.label);
-    pop.innerHTML = `<button class="x" aria-label="Close">×</button>
-      <div class="meta">${esc(ind.latest.status)} · checked ${dateFmt(ind.checked)}</div>
-      <h3>${esc(ind.label)}</h3>
-      <div class="big">${val(ind.latest.value)}</div>
-      <div class="meta">${esc(ind.latest.period)}</div>
-      <div class="spark-wrap" style="height:130px;margin-top:8px"></div>
-      <table><tr><th>Previous</th><th>Latest</th></tr>
-        <tr><td>${val(ind.previous.value)} <span class="meta">${esc(ind.previous.period)}</span></td><td>${val(ind.latest.value)}</td></tr>
-        ${rev ? `<tr><th colspan="2">Revised</th></tr>${rev}` : ''}
-        ${ind.next ? `<tr><td>Next release</td><td>${dateFmt(ind.next.date)}</td></tr>` : ''}</table>
-      <div class="meta" style="text-transform:none;letter-spacing:0">${ind.next ? esc(ind.next.what) : ''}</div>
-      <div class="links"><a href="/s/${({ cpi: 'india-cpi', repo: 'india-repo', inr: 'fx-usdinr', g10: 'nse-nifty-10-yr-benchmark-g-sec', brent: 'fred-dcoilbrenteu', nifty: 'nse-nifty-50' })[ind.id]}/">Full data page →</a><a href="${esc(ind.sources[0].url)}" rel="noopener">Source</a></div>`;
-    document.body.appendChild(pop);
-    const r = btn.getBoundingClientRect();
-    pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
-    pop.style.left = Math.max(12, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12)) + 'px';
-    drawChart($('.spark-wrap', pop), ind.history, { spark: false, decimals: ind.decimals, label: ind.label + ' history' });
-    $('.x', pop).addEventListener('click', closePop);
-    btn.setAttribute('aria-expanded', 'true');
-  }));
-  document.addEventListener('click', e => { if (pop && !pop.contains(e.target)) closePop(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
   /* ---------- archive filters + search ---------- */
   const arch = $('#archive');
@@ -187,7 +168,7 @@
     const scatter = () => {
       const X = IND[$('#st-x').value], Y = IND[$('#st-y').value];
       const pts = S.states.filter(s => s[X.id] != null && s[Y.id] != null).map(s => ({ x: s[X.id], y: s[Y.id], c: s.code, n: s.name }));
-      const W = 760, H = 420, P = { l: 64, r: 20, t: 16, b: 46 };
+      const sm = innerWidth < 760, W = sm ? 360 : 900, H = sm ? 400 : 470, P = { l: sm ? 48 : 64, r: 24, t: 16, b: 46 }, K = sm ? 3 : 4;
       let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x)), y0 = Math.min(...pts.map(p => p.y)), y1 = Math.max(...pts.map(p => p.y));
       const dx = (x1 - x0) || 1, dy = (y1 - y0) || 1; x0 -= dx * .06; x1 += dx * .06; y0 -= dy * .08; y1 += dy * .08;
       const sx = v => P.l + (W - P.l - P.r) * (v - x0) / (x1 - x0), sy = v => P.t + (H - P.t - P.b) * (1 - (v - y0) / (y1 - y0));
@@ -196,11 +177,12 @@
       const bb = sxy / sxx, aa = my - bb * mx, r = sxy / Math.sqrt(sxx * syy);
       const tick = (I, v) => I.fmt === 'inr' ? '₹' + Math.round(v / 1000) + 'k' : v.toFixed(1) + '%';
       let g = '';
-      for (let k = 0; k <= 4; k++) { const yv = y0 + (y1 - y0) * k / 4, xv = x0 + (x1 - x0) * k / 4; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${sy(yv)}" y2="${sy(yv)}" stroke="#D9DED3"/><text class="ax" x="${P.l - 8}" y="${sy(yv) + 4}" text-anchor="end">${tick(Y, yv)}</text><text class="ax" x="${sx(xv)}" y="${H - 26}" text-anchor="middle">${tick(X, xv)}</text>`; }
+      for (let k = 0; k <= K; k++) { const yv = y0 + (y1 - y0) * k / K, xv = x0 + (x1 - x0) * k / K; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${sy(yv)}" y2="${sy(yv)}" stroke="#D9DED3"/><text class="ax" x="${P.l - 8}" y="${sy(yv) + 4}" text-anchor="end">${tick(Y, yv)}</text><text class="ax" x="${sx(xv)}" y="${H - 26}" text-anchor="middle">${tick(X, xv)}</text>`; }
       g += `<text class="axt" x="${(P.l + W - P.r) / 2}" y="${H - 6}" text-anchor="middle">${X.label} (${X.year})</text><text class="axt" transform="rotate(-90 14 ${(P.t + H - P.b) / 2})" x="14" y="${(P.t + H - P.b) / 2}" text-anchor="middle">${Y.label.length > 28 ? Y.label.slice(0, 26) + '…' : Y.label}</text>`;
       g += `<line x1="${sx(x0)}" y1="${sy(aa + bb * x0)}" x2="${sx(x1)}" y2="${sy(aa + bb * x1)}" stroke="#B5367A" stroke-dasharray="4 4" stroke-width="1.5"/>`;
-      const placed = []; pts.forEach(p => { let ly = sy(p.y) + 4; const lx = sx(p.x) + 7; while (placed.some(([x, y]) => Math.abs(x - lx) < 22 && Math.abs(y - ly) < 11)) ly += 11; placed.push([lx, ly]); p.ly = ly; g += `<a href="/state/${p.n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/"><circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4.5" fill="#17202C" fill-opacity=".8"><title>${p.n}: ${f(X, p.x)}, ${f(Y, p.y)}</title></circle><text class="pt" x="${sx(p.x) + 7}" y="${p.ly}">${p.c}</text></a>`; });
+      const placed = []; pts.forEach(p => { let ly = sy(p.y) + 4; const lx = sx(p.x) + 10; while (placed.some(([x, y]) => Math.abs(x - lx) < 22 && Math.abs(y - ly) < 11)) ly += 11; placed.push([lx, ly]); p.ly = ly; g += `<a href="/state/${p.n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/"><circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="6.5" fill="var(--sec)" fill-opacity=".85"><title>${p.n}: ${f(X, p.x)}, ${f(Y, p.y)}</title></circle><text class="pt" x="${sx(p.x) + 10}" y="${p.ly}">${p.c}</text></a>`; });
       $('#st-scatter').innerHTML = `<svg class="svgchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${Y.label} against ${X.label} across states">${g}</svg>`;
+      { const t = $('#st-two')?.previousElementSibling; if (t) t.textContent = X.id === 'pcIncome' && Y.id === 'debt' ? (r < -.5 ? 'Richer states carry less debt' : r < -.15 ? 'Richer states carry slightly less debt' : 'Richer states do not carry less debt') : X.id === Y.id ? 'Pick two different measures' : Math.abs(r) < .15 ? 'Almost no link between these two' : `States with higher ${X.label.toLowerCase()} tend to have ${r > 0 ? 'higher' : 'lower'} ${Y.label.toLowerCase()}`; }
       $('#st-r').textContent = X.id === Y.id ? '' : `Correlation across ${n} states: ${r.toFixed(2)}`;
       draw();
     };
@@ -217,7 +199,7 @@
       const last = tb.querySelector('tr.lead'); rows.forEach(r => tb.insertBefore(r, last));
       $$('#st-table thead th').forEach(x => x.removeAttribute('aria-sort')); th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
     }));
-    scatter();
+    scatter(); let was = innerWidth < 760; addEventListener('resize', () => { if ((innerWidth < 760) !== was) { was = !was; scatter(); } });
   }
   /* ---------- exposure: supplier disruption ---------- */
   const ex = $('#disrupt');
@@ -266,4 +248,11 @@
     $('#share').addEventListener('click', () => { const q = new URLSearchParams(); F.forEach(k => q.set(k, $('#' + k).value)); q.set('m', mode); history.replaceState(null, '', '#' + q); const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { $('#share').textContent = 'Link copied'; setTimeout(() => $('#share').textContent = 'Copy link to this scenario', 1600); }).catch(() => prompt('Copy this link', u)); });
     run();
   }
+})();
+
+/* Tables wider than the screen: keyboard scrolling, a fixed first column and a note that there is more to the right */
+(function () {
+  const set = () => document.querySelectorAll('.tbl-wrap,.ip-tw,.ca-scroll,.ci-scroll').forEach(b => { const wide = b.scrollWidth > b.clientWidth + 6; b.classList.toggle('is-wide', wide); if (wide) { b.tabIndex = 0; b.setAttribute('role', 'region'); if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Table, scrolls sideways'); } else if (b.tabIndex === 0) b.removeAttribute('tabindex');
+    let n = b.previousElementSibling; if (wide && !(n && n.classList.contains('more-r'))) { n = document.createElement('p'); n.className = 'more-r'; n.textContent = b.classList.contains('mpc-sw') ? 'Newest meetings are on the right. Swipe back for older ones' : 'Swipe the table for more columns'; if (b.classList.contains('mpc-sw')) b.scrollLeft = 1e5; b.before(n); b.addEventListener('scroll', () => n.classList.add('seen'), { once: true, passive: true }); } else if (!wide && n && n.classList.contains('more-r')) n.remove(); });
+  addEventListener('load', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(set, 60))); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(set, 150); });
 })();
