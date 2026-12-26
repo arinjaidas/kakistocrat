@@ -1,29 +1,39 @@
 """Swipeable posts for LinkedIn and Instagram, 1080x1350, drawn from a short script of slides.
-  data/social/<name>.json  the slides
+  data/social/<name>.json  the slides, with "color" (gold, blue, green, orange, sky, pink) and "art", a picture in data/social/art/<art>.jpg made by scripts/art.py at 1080 1350
 Usage: python3 scripts/social.py <name> <output folder>
 Writes <name>.pdf (upload to LinkedIn as a document) and <name>-1.png, -2.png ... (Instagram, X, WhatsApp).
-Slide kinds: cover {title, text}, number {value, title, text}, bars {title, text, rows: [[label, value, shown]], lead}, text {title, text}, end {title, text, url}.
+Slide kinds: cover {title, text}, number {value, title, text}, bars {title, text, rows: [[label, value, shown]], lead}, line {title, text, series, from, to, limit, limit_label}, text {title, text}, end {title, text, url}.
 Every slide with a figure needs "source". Nothing is posted from here."""
 import asyncio, html, json, os, sys
 from playwright.async_api import async_playwright
 from pypdf import PdfReader
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); name, out = sys.argv[1], os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.chdir(ROOT)
 D = json.load(open(f'data/social/{name}.json', encoding='utf8')); e = lambda s: html.escape(s, quote=False)
-INK, GOLD, PALE = '#14181F', '#F6B800', '#F1F3F6'
+INK = '#14181F'; COL = {'gold': ('#F6B800', INK, '#8A5F00'), 'blue': ('#2456D6', '#FFFFFF', '#2456D6'), 'green': ('#0E7A54', '#FFFFFF', '#0E7A54'), 'orange': ('#FF6A2B', INK, '#B93A00'), 'sky': ('#79C6F0', INK, '#0B6599'), 'pink': ('#FF9DB4', INK, '#B3224F')}
+PAPER, ON, DARK = COL[D['color']]; ART = 'file://' + os.path.abspath(f'data/social/art/{D["art"]}.jpg'); assert os.path.exists(ART[7:]), ART
 font = lambda f: 'file://' + os.path.abspath(f'static/fonts/{f}')
 UR = [('', 'U+0000-00FF,U+2000-206F,U+2212'), ('-ext', 'U+0100-02AF'), ('-inr', 'U+20B9')]
 faces = ''.join(f"@font-face{{font-family:{fam};font-weight:{w};src:url('{font(f + s + '-1.woff2')}');unicode-range:{u}}}" for fam, w, f in [('News', 500, 'news-500'), ('Plex', 400, 'plex-400'), ('Plex', 500, 'plex-500'), ('Plex', 600, 'plex-600')] for s, u in UR)
 def bars(S):
-    hi = max(r[1] for r in S['rows']); assert min(r[1] for r in S['rows']) >= 0
-    return '<div class="bars">' + ''.join(f'<div><span>{e(l)}</span><b style="width:{max(v / hi * 700, 4):.0f}px;background:{GOLD if i == S.get("lead") else INK}"></b><i>{e(t)}</i></div>' for i, (l, v, t) in enumerate(S['rows'])) + '</div>'
+    hi = max(r[1] for r in S['rows']); assert min(r[1] for r in S['rows']) >= 0; n = len(S['rows']); H = min(170, 600 // n - 62); full = 862 - 34 * max(len(r[2]) for r in S['rows'])
+    return '<div class="bars">' + ''.join(f'<div><span>{e(l)}</span><b style="width:{max(v / hi * full, 4):.0f}px;height:{H}px;background:{DARK if i == S.get("lead") else "#C3C9D3"}"></b><i>{e(t)}</i></div>' for i, (l, v, t) in enumerate(S['rows'])) + '</div>'
+def line(S):
+    J = json.load(open(f'dist/api/series/{S["series"]}.json')); p = [(d, v) for d, v in zip(J['d'], J['v']) if S['from'] <= d <= S['to']]; vs = [v for _, v in p]; W, H = 912, 600; hi, lo = max(vs + [S.get('limit', 0)]) * 1.34, min(0, *vs); X = lambda i: 10 + (W - 150) * i / (len(p) - 1); Y = lambda v: H - 50 - (H - 60) * (v - lo) / (hi - lo)
+    mon = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(); nm = lambda d: f'{mon[int(d[5:7]) - 1]} {d[:4]}'; pts = ' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(vs)); L = S.get('limit')
+    lim = f'<line x1="0" x2="{W}" y1="{Y(L)}" y2="{Y(L)}" stroke="#DE2A22" stroke-width="5" stroke-dasharray="16 12"/><text x="0" y="{Y(L) - 18}" class="k" fill="#B81F18">{e(S["limit_label"])}</text>' if L is not None else ''
+    return f'<svg class="ln" viewBox="0 0 {W} {H}"><line x1="0" x2="{W}" y1="{Y(0)}" y2="{Y(0)}" stroke="{INK}" stroke-width="3"/><polygon points="{X(0)},{Y(0)} {pts} {X(len(p) - 1)},{Y(0)}" fill="{DARK}" opacity=".16"/>{lim}<polyline points="{pts}" fill="none" stroke="{DARK}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{X(len(p) - 1)}" cy="{Y(vs[-1])}" r="16" fill="{DARK}"/><text x="{W}" y="{Y(vs[-1]) - 40}" text-anchor="end" class="n">{vs[-1]:g}</text><text x="0" y="{H - 8}" class="k">{nm(p[0][0])}</text><text x="{X(len(p) - 1)}" y="{H - 8}" text-anchor="end" class="k">{nm(p[-1][0])}</text></svg>'
 def slide(S, i, n):
     k = S['kind']; assert k in ('cover', 'text', 'end') or S.get('source'), f'slide {i + 1} has a figure and no source'
-    mid = {'number': lambda: f'<div class="v" style="font-size:{min(300, int(1750 / len(S["value"])))}px">{e(S["value"])}</div><h2>{e(S["title"])}</h2><p>{e(S["text"])}</p>', 'bars': lambda: f'<h2>{e(S["title"])}</h2><p>{e(S["text"])}</p>{bars(S)}', 'end': lambda: f'<h1>{e(S["title"])}</h1><p>{e(S["text"])}</p><p class="u">{e(S["url"])}</p>'}.get(k, lambda: f'<{"h1" if k == "cover" else "h2"}>{e(S["title"])}</{"h1" if k == "cover" else "h2"}><p>{e(S["text"])}</p>')()
-    return f'<section class="s-{k}"><header>The Kakistocrat</header><main>{mid}</main><footer><span>{"Source: " + e(S["source"]) if S.get("source") else "Arinjai Das" if k == "cover" else ""}</span><span>{i + 1} of {n}</span></footer></section>'
+    h = f'<h2>{e(S["title"])}</h2><p>{e(S["text"])}</p>'
+    mid = {'cover': lambda: f'<h1>{e(S["title"])}</h1><p>{e(S["text"])}</p>', 'number': lambda: f'<div class="v" style="font-size:{min(470, int(1640 / len(S["value"])))}px">{e(S["value"])}</div>{h}', 'bars': lambda: h + bars(S), 'line': lambda: h + line(S), 'text': lambda: h, 'end': lambda: f'<h1>{e(S["title"])}</h1><p>{e(S["text"])}</p><p class="u">{e(S["url"])}</p>'}[k]()
+    left = 'Source: ' + e(S['source']) if S.get('source') else 'Arinjai Das' if k == 'cover' else ''
+    return f'<section class="s-{k}"><header>The Kakistocrat</header><main>{mid}</main><footer><span>{left}</span><span>{f'{i + 1} of {n}' if k != 'end' else ''}</span></footer></section>'
 page = f'''<!doctype html><meta charset="utf-8"><title>{e(D["slides"][0]["title"])}</title><style>{faces}@page{{size:1080px 1350px;margin:0}}*{{box-sizing:border-box;margin:0}}body{{width:1080px;color:{INK};-webkit-print-color-adjust:exact}}
-section{{width:1080px;height:1350px;padding:76px 84px 70px;display:flex;flex-direction:column;background:#fff;break-after:page;overflow:hidden}}section:last-child{{break-after:auto}}.s-cover,.s-end{{background:{GOLD}}}header{{font:500 44px/1 News;letter-spacing:-.015em}}main{{flex:1;display:flex;flex-direction:column;justify-content:center}}
-h1{{font:500 124px/1.0 News;letter-spacing:-.03em;text-wrap:balance}}h2{{font:500 76px/1.08 News;letter-spacing:-.02em;text-wrap:balance}}p{{font:400 41px/1.42 Plex;margin-top:36px;text-wrap:pretty}}.s-cover p,.s-end p{{font-weight:500}}.v{{font:500 260px/1 News;letter-spacing:-.04em;margin:0 0 34px -8px;white-space:nowrap}}.s-end .u{{font:600 38px/1.3 Plex;margin-top:60px;padding-top:34px;border-top:4px solid {INK}}}
-footer{{display:flex;justify-content:space-between;gap:50px;font:500 26px/1.35 Plex}}footer span:last-child{{flex:none}}.bars{{margin-top:60px;display:grid;gap:40px}}.bars span{{display:block;font:600 34px/1.3 Plex;margin-bottom:10px}}.bars b{{display:inline-block;height:64px;vertical-align:middle}}.bars i{{font:600 38px/1 Plex;margin-left:20px;vertical-align:middle}}</style>{"".join(slide(S, i, len(D["slides"])) for i, S in enumerate(D["slides"]))}'''
+section{{width:1080px;height:1350px;padding:64px 84px 58px;display:flex;flex-direction:column;background:#fff;break-after:page;overflow:hidden}}section:last-child{{break-after:auto}}header{{font:500 44px/1 News;letter-spacing:-.015em}}main{{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}}
+.s-cover{{background:{PAPER} url('{ART}') center/cover;color:{ON}}}.s-cover main{{justify-content:flex-start;padding-top:46px}}.s-number,.s-end{{background:{PAPER};color:{ON}}}.s-text{{background:{INK};color:#fff}}.s-end main{{justify-content:flex-start;padding-top:70px;flex:none;height:600px;margin-bottom:auto}}.s-bars main,.s-line main{{justify-content:flex-start;padding-top:64px}}
+h1{{font:500 118px/.97 News;letter-spacing:-.032em;text-wrap:balance}}h2{{font:500 78px/1.05 News;letter-spacing:-.022em;text-wrap:balance}}p{{font:400 39px/1.4 Plex;margin-top:30px;text-wrap:pretty}}.s-cover p{{font:500 36px/1.36 Plex;max-width:760px}}.s-end p{{font-weight:500}}.s-text h2{{font-size:104px;line-height:1}}.s-text p{{font-size:44px;margin-top:46px}}.v{{font-family:News;font-weight:500;line-height:.9;letter-spacing:-.05em;margin:0 0 56px -12px;white-space:nowrap}}.s-end .u{{font:600 38px/1.3 Plex;margin-top:40px}}
+.s-end{{background:{PAPER} url('{ART}') right bottom/78% no-repeat}}.s-end footer{{margin-top:36px}}footer{{display:flex;justify-content:space-between;gap:50px;font:500 25px/1.35 Plex}}footer span:last-child{{flex:none}}.bars{{margin-top:56px;display:grid;gap:30px}}.bars span{{display:block;font:600 33px/1.3 Plex;margin-bottom:8px}}.bars b{{display:inline-block;vertical-align:middle}}.bars div{{white-space:nowrap}}.bars i{{font:500 62px/1 News;margin-left:22px;vertical-align:middle}}
+.ln{{margin-top:50px;width:100%}}.k{{font:600 30px Plex}}.n{{font:500 84px News;letter-spacing:-.03em}}</style>{"".join(slide(S, i, len(D["slides"])) for i, S in enumerate(D["slides"]))}'''
 async def main():
     src = f'{out}/.{name}.html'; open(src, 'w', encoding='utf8').write(page)
     async with async_playwright() as p:

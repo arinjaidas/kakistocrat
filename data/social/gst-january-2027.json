@@ -1,0 +1,6 @@
+{"color": "green", "art": "receipts", "slides": [
+{"kind": "cover", "title": "What the GST headline leaves out", "text": "December’s number is due on 1 January. Here is how to read it, using November’s."},
+{"kind": "bars", "title": "One month, three answers", "text": "Growth in GST, November 2026 on a year earlier, per cent", "rows": [["Collected", 27.2, "27.2"], ["After refunds", 16.8, "16.8"], ["Sold within India, after refunds", 8.2, "8.2"]], "lead": 2, "source": "GSTN, without the compensation cess"},
+{"kind": "number", "value": "40.7%", "title": "Growth in GST on imports", "text": "This rises when India buys more abroad, or when prices or the dollar go up. It says little about spending at home.", "source": "GSTN, November 2026"},
+{"kind": "text", "title": "Look at three months, not one", "text": "Refunds jump around. In November they more than doubled from a year earlier, which pulls that month’s growth down."},
+{"kind": "end", "title": "Check the new number yourself", "text": "Every month and every state, before and after refunds.", "url": "kakistocrat.pages.dev/economy/gst"}]}
