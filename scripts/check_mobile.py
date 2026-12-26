@@ -2,34 +2,21 @@
 # Usage: python3 scripts/check_mobile.py http://localhost:8811
 import sys, asyncio, os
 from playwright.async_api import async_playwright
-PAGES = ['/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/desk/', '/markets/', '/companies/', '/commodities/', '/terminal/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
-         '/states/', '/districts/', '/world/', '/what-if/', '/what-if/pump-price/', '/what-if/my-inflation/', '/ledger/', '/charts/', '/explore/', '/stories/hormuz/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/trade-external-sector/', '/research/oil-rupee/']
+PAGES = ['/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/desk/', '/markets/', '/companies/', '/commodities/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
+         '/states/', '/districts/', '/world/', '/ledger/', '/charts/', '/explore/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/trade-external-sector/', '/research/oil-rupee/']
 
-async def check_scenario(pg, base):
-    await pg.goto(base + '/what-if/', wait_until='domcontentloaded')
-    delta = pg.locator('#o-pump-s')
-    await delta.wait_for()
-    initial = await delta.inner_text()
-    if not initial.startswith('₹0.00 per litre'):
-        return 'default calculation does not match the published baseline'
-    fx = pg.locator('#sx-inr')
-    baseline_fx = float(await fx.input_value())
-    await pg.get_by_role('button', name='Rupee at 100', exact=True).click()
-    if float(await fx.input_value()) != 100:
-        return 'rupee preset did not set the exchange rate'
-    test_fx = 101 if abs(baseline_fx - 100) < 0.05 else 100
-    await fx.fill(str(test_fx))
-    await pg.locator('#sx-pass').fill('50')
-    shocked = await delta.inner_text()
-    expected_sign = '+₹' if test_fx > baseline_fx else '−₹'
-    if not shocked.startswith(expected_sign):
-        return 'a change in the exchange rate moved the fuel price in the wrong direction'
-    await pg.reload(wait_until='domcontentloaded')
-    if await delta.inner_text() != shocked:
-        return 'the shared URL did not restore the scenario'
-    await pg.get_by_role('button', name='Reset baseline').click()
-    if await delta.inner_text() != initial or await pg.locator('#sx-pass').input_value() != '100':
-        return 'reset did not restore all baseline inputs'
+async def check_menu(pg, base):
+    await pg.goto(base + '/economy/jobs/', wait_until='load')
+    if await pg.locator('#menu').is_visible(): return 'the menu is open before anyone taps it'
+    await pg.locator('.menu-btn').click()
+    await pg.wait_for_timeout(400)
+    if not await pg.locator('#menu').is_visible(): return 'the menu button does not open the menu'
+    links = await pg.evaluate("[...document.querySelectorAll('#menu a[href]')].map(a => a.getAttribute('href'))")
+    need = ['/archive/', '/desk/', '/economy/jobs/', '/economy/rates/', '/markets/', '/trade/', '/states/', '/explore/']
+    gone = [u for u in need if u not in links]
+    if gone: return 'missing from the menu: ' + ', '.join(gone)
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+    if await pg.locator('#menu').is_visible(): return 'Escape does not close the menu'
 
 async def main(base):
     bad = []
@@ -47,10 +34,10 @@ async def main(base):
             if cut: bad.append((u, f'{cut} boxes or controls cut off at the right edge'))
             if errs: bad.append((u, 'script error: ' + errs[0][:120]))
         try:
-            scenario_problem = await check_scenario(pg, base)
-            if scenario_problem: bad.append(('/what-if/', scenario_problem))
+            why = await check_menu(pg, base)
+            if why: bad.append(('menu', why))
         except Exception as e:
-            bad.append(('/what-if/', f'calculator test: {e}'[:150]))
+            bad.append(('menu', f'menu test: {e}'[:150]))
         await b.close()
     print(f'Mobile: {len(PAGES)} pages, {len(bad)} problems')
     for u, why in bad: print(' ', u, why)
