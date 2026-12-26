@@ -5,6 +5,7 @@ import { mkdir, writeFile, readFile, cp, rm } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { budgetPage } from './lib/budget.mjs';
 import { mpcPage, mpcData } from './lib/mpc.mjs';
 import { statesPage } from './lib/states.mjs';
@@ -19,7 +20,7 @@ import { mapsPage, mapPosters } from './lib/maps.mjs';
 import { externalPage } from './lib/external.mjs';
 import { tradePage, tradeBlock } from './lib/trade.mjs';
 import { economyPage, IIP_ORDER, iipId } from './lib/economy.mjs';
-import { loadCompanies, companyPage, companiesHub } from './lib/companies.mjs';
+import { loadCompanies, companyPage, companiesHub, companyRows } from './lib/companies.mjs';
 import { districtsPage } from './lib/districts.mjs';
 import { indicatorPage as conceptPage, heatTable, dashboardPage, readings, actuals, period } from './lib/indicators.mjs';
 import { appendixFiles } from './lib/appendix.mjs';
@@ -127,7 +128,11 @@ function tidyLinks(html) {
   const K = globalThis.__KEEP_C; if (K) html = html.replace(/<a\b[^>]*href="\/country\/([a-z0-9-]+)\/"[^>]*>([\s\S]*?)<\/a>/g, (m, s, t) => K.has(s) ? m : `<span>${t}</span>`);
   return html;
 }
-async function write(path, html) { if (goneTo('/' + path)) return; if (typeof html === 'string' && path.endsWith('.html')) html = tidyLinks(html); const CO = globalThis.__CONCEPT_OF; if (CO && typeof html === 'string' && !path.startsWith('api/series/') && path !== '_redirects') html = html.replace(/\/s\/([a-z0-9-]+)\//g, (m, id) => CO[id] || m); const f = join(OUT, path); await mkdir(dirname(f), { recursive: true }); await writeFile(f, html); }
+// Scripts and styles get a new address only when their contents change, so returning readers keep their copy.
+const VERS = new Map();
+function version(f) { if (!VERS.has(f)) { const p = join(OUT, f); VERS.set(f, existsSync(p) ? createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 10) : ''); } return VERS.get(f); }
+const versioned = html => html.replaceAll('https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js', '/echarts.js').replace(/(src|href)="\/([\w.-]+\.(?:js|css))(?:\?v=\d+)?"/g, (m, k, f) => version(f) ? `${k}="/${f}?v=${version(f)}"` : m);
+async function write(path, html) { if (goneTo('/' + path)) return; if (typeof html === 'string' && path.endsWith('.html')) html = versioned(tidyLinks(html)); const CO = globalThis.__CONCEPT_OF; if (CO && typeof html === 'string' && !path.startsWith('api/series/') && path !== '_redirects') html = html.replace(/\/s\/([a-z0-9-]+)\//g, (m, id) => CO[id] || m); const f = join(OUT, path); await mkdir(dirname(f), { recursive: true }); await writeFile(f, html); }
 
 async function getAll(path) {
   const out = [];
@@ -219,6 +224,22 @@ function seoTitle(t) { if (!t) return 'The Kakistocrat: India’s economy, with 
   const head = t.split(/: | \| /)[0]; if (head.length >= 24 && head.length <= 65) return (head + SUFFIX).length <= 62 ? head + SUFFIX : head; return t; }
 function seoDesc(d) { d = String(d || '').replace(/\s+/g, ' ').trim(); if (d.length <= 158) return d; const cutAt = d.slice(0, 158), dot = Math.max(cutAt.lastIndexOf('. '), cutAt.lastIndexOf('? ')); if (dot > 80) return cutAt.slice(0, dot + 1); return cutAt.slice(0, 155).replace(/[\s,;:]+\S*$/, '') + '…'; }
 
+// Page titles for search results: what people type, in under 60 characters. The page itself keeps its short name.
+const SEARCH_TITLES = {
+  '/archive/': 'Articles on India’s economy and politics', '/series/': 'Article series on India’s economy', '/research/': 'India economy research with data and method',
+  '/ledger/': 'India policy tracker: promises and results', '/forecasts/': 'India economy forecasts, scored in public', '/desk/': 'India’s economy today: markets and latest data',
+  '/desk/calendar/': 'India economic calendar: CPI, GDP, RBI dates', '/economy/': 'India’s economy in numbers: latest indicators', '/economy/growth/': 'India GDP growth rate by quarter and year',
+  '/economy/jobs/': 'India unemployment rate and wages, monthly', '/economy/prices/': 'India inflation rate: CPI, food and core', '/economy/food/': 'India monsoon, reservoirs, sowing, food prices',
+  '/economy/budget/': 'Union Budget 2026-27: fiscal deficit tracker', '/economy/gst/': 'GST collections by month and state', '/economy/industry/': 'India industrial production (IIP) growth',
+  '/economy/activity/': 'UPI, fuel demand and India activity index', '/markets/': 'Nifty 50 today: chart, P/E and sectors', '/economy/rates/': 'RBI repo rate, bond yields and Treasury bills',
+  '/economy/banks/': 'India bank loan and FD interest rates', '/economy/money/': 'India bank credit, deposits and money supply', '/economy/mpc/': 'RBI MPC votes: every member, every meeting',
+  '/economy/rbi-forecasts/': 'RBI inflation forecasts against what happened', '/companies/': 'Nifty 500 companies by market value', '/markets/flows/': 'FPI and mutual fund flows into Indian shares',
+  '/commodities/': 'Commodity prices: oil, gold, metals, fertiliser', '/external/': 'Rupee to dollar and India’s forex reserves', '/external/balance-of-payments/': 'India current account and balance of payments',
+  '/trade/': 'India’s exports and imports by country', '/hormuz/': 'Ships through the Strait of Hormuz, daily', '/states/': 'Indian states compared: income, growth, debt',
+  '/states/government/': 'Chief ministers, state debt and cash transfers', '/districts/': 'India district map: literacy, water, toilets', '/world/': 'India’s GDP rank in the world, 1990 to 2031',
+  '/explore/': 'India economic data: every series', '/charts/': 'Compare any two Indian data series', '/api/': 'Free India economic data: JSON and CSV',
+};
+const DATA_PAGES = new Set(['/economy/growth/', '/economy/jobs/', '/economy/prices/', '/economy/food/', '/economy/budget/', '/economy/gst/', '/economy/industry/', '/economy/activity/', '/economy/rates/', '/economy/banks/', '/economy/money/', '/economy/mpc/', '/economy/rbi-forecasts/', '/markets/flows/', '/commodities/', '/external/', '/external/balance-of-payments/', '/trade/', '/hormuz/', '/states/', '/states/government/', '/districts/']);
 function layout({ title, description = '', path = '/', body = '', canonical, tape, active = '', type = 'website', ogImage, jsonld }) {
   const S = sectionOf(path), area = areaOf(path), tab = tabOf(S, path), cls = S?.cls || (path === '/' ? 'home' : 'read');
   // every page head becomes the section's note: solid colour, white engraving; the tabs above it say where you are, so the old label goes
@@ -228,10 +249,12 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
   // the heading says the same thing as the menu entry that led here
   const OWN = /^\/(archive|series|research|ledger|forecasts|charts|explore|api|trade|hormuz)\/$|^\/desk\/|^\/economy\/(rbi-forecasts|mpc)\//;
   if (tab && tab[0] === path && !OWN.test(path)) body = body.replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${esc({ '/economy/': 'India’s economy at a glance' }[path] || tab[1])}</h1>`);
-  const full = seoTitle(title), desc = seoDesc(description), img = ogImage ? BASE_URL + ogImage : `${BASE_URL}/og/${ogSlug(path, active)}.png`;
+  const full = seoTitle(SEARCH_TITLES[path] || title), desc = seoDesc(description), img = ogImage ? BASE_URL + ogImage : `${BASE_URL}/og/${ogSlug(path, active)}.png`;
+  if (path === '/') jsonld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: 'The Kakistocrat', url: BASE_URL + '/', inLanguage: 'en-GB', description: desc, publisher: { '@id': BASE_URL + '/#author' } }, { '@type': 'Person', '@id': BASE_URL + '/#author', name: 'Arinjai Das', url: BASE_URL + '/', sameAs: [`https://${SITE}/`] }] };
   if (!jsonld && title) { const trail = [['Home', '/'], ...(S ? [[S.name, S.url]] : []), [title, path]].filter(([, u], i, a) => a.findIndex(x => x[1] === u) === i);
     jsonld = { '@context': 'https://schema.org', '@graph': [{ '@type': path.startsWith('/s/') ? 'Dataset' : 'WebPage', name: title, description: desc, url: BASE_URL + path, ...(path.startsWith('/s/') ? { license: 'https://data.gov.in/government-open-data-license-india', creator: { '@type': 'Organization', name: 'The Kakistocrat' } } : { isPartOf: { '@type': 'WebSite', name: 'The Kakistocrat', url: BASE_URL + '/' } }), inLanguage: 'en-GB' }, { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: BASE_URL + u })) }] };
-    if (path.startsWith('/s/')) delete jsonld['@graph'][0].license; }
+    if (path.startsWith('/s/')) delete jsonld['@graph'][0].license;
+    if (DATA_PAGES.has(path)) jsonld['@graph'].push({ '@type': 'Dataset', name: SEARCH_TITLES[path] || title, description: desc.length < 50 ? desc + ' Free to download from The Kakistocrat.' : desc, url: BASE_URL + path, isAccessibleForFree: true, creator: { '@type': 'Person', name: 'Arinjai Das' }, spatialCoverage: 'India', includedInDataCatalog: { '@type': 'DataCatalog', name: 'The Kakistocrat data', url: BASE_URL + '/api/' } }); }
   const at = S ? S.tabs.findIndex(t => tab && t[0] === tab[0]) : -1, long = path.startsWith('/a/');
   const chev = '<svg class="cv" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   const bar = !S || long ? '' : `<nav class="abar k-${S.cls}" aria-label="${esc(S.name)} pages"><div class="wrap"><button type="button" class="bar-m" data-open="${S.cls}" aria-controls="menu"><span>${esc(S.name)}</span><b>${esc(tab ? tab[1] : title)}</b>${chev}</button><div class="bar-l">${S.tabs.map(([u, t]) => `<a href="${u}"${tab && tab[0] === u ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>`;
@@ -242,8 +265,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical || BASE_URL + path)}">
 <meta property="og:title" content="${esc(title || 'The Kakistocrat')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(BASE_URL + path)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/news-500-1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plex-400-1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plex-500-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
 <link rel="icon" href="${LOGO}">
 </head><body class="sec-${cls}"${topicStyle}>
@@ -836,7 +858,7 @@ async function main() {
   const SHORT = { 'fx-usdinr': 'Rupee per US dollar', 'fred-dexinus': 'Rupee per US dollar, long history (FRED)', 'rbi-fx-total': 'Foreign exchange reserves', 'rbi-fx-fca': 'Foreign currency assets', 'rbi-fx-gold': 'Gold', 'rbi-fx-sdr': 'SDRs', 'rbi-fwd1m': 'Forward premium, 1 month', 'rbi-fwd3m': 'Forward premium, 3 months', 'rbi-fwd6m': 'Forward premium, 6 months', 'imf-ngdp-rpch-ind': 'Real GDP growth', 'imf-pcpipch-ind': 'CPI inflation, annual average (IMF)', 'imf-bca-ngdpd-ind': 'Current account balance (IMF)', 'wdi-bn-cab-xoka-gd-zs-ind': 'Current account balance (World Bank)',
     'imf-ggxwdg-ngdp-ind': 'General government debt', 'imf-ggxcnl-ngdp-ind': 'General government net lending', 'imf-ngdpd-ind': 'Nominal GDP, US$', 'imf-pppgdp-ind': 'GDP at PPP', 'imf-ngdpdpc-ind': 'GDP per person, US$',
     'wdi-ne-gdi-totl-zs-ind': 'Gross capital formation', 'iip-general': 'Industrial production (IIP)', 'india-repo': 'Repo rate', 'rbi-call': 'Call money rate', 'rbi-tb91': '91-day T-bill', 'rbi-tb364': '364-day T-bill',
-    'rbi-gsec10': '10-year G-Sec yield', 'rbi-crr': 'Cash reserve ratio', 'fred-dgs10': 'US 10-year Treasury', 'in-exports': 'Merchandise exports', 'in-imports': 'Merchandise imports', 'wdi-bx-gsr-nfsv-cd-ind': 'Service exports',
+    'rbi-gsec10': '10-year G-Sec yield', 'rbi-crr': 'Cash reserve ratio', 'fred-dgs10': 'US 10-year Treasury', 'in-exports': 'Goods exports, seasonally adjusted', 'in-imports': 'Goods imports, seasonally adjusted', 'wdi-bx-gsr-nfsv-cd-ind': 'Service exports',
     'wdi-bx-trf-pwkr-cd-dt-ind': 'Remittances received', 'wdi-bx-klt-dinv-cd-wd-ind': 'FDI, net inflows', 'wdi-bx-pef-totl-cd-wd-ind': 'Portfolio equity, net inflows', 'wdi-dt-dod-dect-gn-zs-ind': 'External debt',
     'wdi-dt-dod-dstc-ir-zs-ind': 'Short-term debt', 'wdi-dt-tds-dect-ex-zs-ind': 'External debt service', 'wdi-ne-exp-gnfs-zs-ind': 'Exports of goods and services', 'wdi-ne-imp-gnfs-zs-ind': 'Imports of goods and services',
     'wdi-fi-res-totl-mo-ind': 'Reserves, months of imports', 'wdi-fi-res-totl-cd-ind': 'Total reserves (annual)' };
@@ -1074,12 +1096,12 @@ async function main() {
     await write(C.path.slice(1) + 'index.html', P({ title: C.title, path: C.path, description: C.desc, body: conceptPage({ ...C, extraBottom: extra }, { SD, byId }) }));
   }
   for (const c of catalog) if (!CONCEPT_OF[c.id]) await write(`s/${c.id}/index.html`, P({ jsonld: { '@context': 'https://schema.org', '@type': 'Dataset', name: c.name, description: `${c.name}${c.unit ? ', ' + c.unit : ''}, ${c.freq}. Source: ${c.source}. Updated automatically.`, url: `${BASE_URL}/s/${c.id}/`, creator: { '@type': 'Person', name: 'Arinjai Das' }, isAccessibleForFree: true, temporalCoverage: c.first && c.last ? `${c.first}/${c.last}` : undefined, distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${BASE_URL}/api/series/${c.id}.json` }] }, title: c.name, path: `/s/${c.id}/`, ogImage: TAPE_INV[c.id] ? `/img/release/${TAPE_INV[c.id]}.png` : undefined, description: `${c.name}: ${c.unit}, ${c.freq}, ${c.first} to ${c.last}. Chart, history, what moves with it, and the articles that mention it.`, body: entitySeriesPage(c, SD[c.id], { catalog, corr, ment, byId, crumbsFor, tapeBy }) }));
-  for (const st of states.states) await write(`state/${slugify(st.name)}/index.html`, P({ title: st.name, path: `/state/${slugify(st.name)}/`, description: `${st.name}: income, growth, inflation, debt and finances, ranked against every state, with similar states and related articles.`, body: statePage(st, { S: states, SC, ment, posters }) }));
+  for (const st of states.states) await write(`state/${slugify(st.name)}/index.html`, P({ title: `${st.name} economy: income, growth and debt`, path: `/state/${slugify(st.name)}/`, description: `${st.name}: income, growth, inflation, debt and finances, ranked against every state, with similar states and related articles.`, body: statePage(st, { S: states, SC, ment, posters }) }));
   if (W) { const fxCodes = new Set(Object.keys(MK.fx?.rates || {}));
     { const G20 = 'ARG AUS BRA CAN CHN FRA DEU IND IDN ITA JPN KOR MEX RUS SAU ZAF TUR GBR USA BGD LKA NPL PAK BTN MMR THA VNM MYS SGP PHL ARE QAT KWT OMN IRQ IRN ISR EGY NGA'.split(' ');
       const all = Object.keys(W.countries), keep = all.filter(iso => G20.includes(iso) || ment['country:' + iso]?.length); globalThis.__KEEP_C = new Set(keep.map(iso => slugify(cleanCountry(W.countries[iso])))); globalThis.__DROP_C = all.filter(iso => !keep.includes(iso)).map(iso => slugify(cleanCountry(W.countries[iso]))); console.log(`Countries: ${keep.length} pages kept, ${globalThis.__DROP_C.length} thin pages dropped`); }
-    for (const iso of Object.keys(W.countries)) { const n = cleanCountry(W.countries[iso]); if (!globalThis.__KEEP_C.has(slugify(n))) continue; await write(`country/${slugify(n)}/index.html`, P({ title: n, path: `/country/${slugify(n)}/`, description: `${n}: GDP, income per person, growth, inflation and debt, ranked among every economy, with India alongside.`, body: countryPage(iso, { W, SC, ment, year: BUILT.getUTCFullYear(), catalog, fxCodes, tradeHTML: MK?.trade ? tradeBlock(MK.trade, iso, n) : '' }) })); }
-    await write('explore/index.html', P({ title: 'Explore', path: '/explore/', description: 'Every series, state, country and article on the site, connected.', body: explorePage({ keepC: globalThis.__KEEP_C, nSeries: readdirSync(join(OUT, 'api/series')).length, sections: SECTIONS, catalog, S: states, W, ment, articles: m.articles, net, unusual: UNUSUAL }) })); }
+    for (const iso of Object.keys(W.countries)) { const n = cleanCountry(W.countries[iso]); if (!globalThis.__KEEP_C.has(slugify(n))) continue; await write(`country/${slugify(n)}/index.html`, P({ title: `${n}’s economy against India’s`, path: `/country/${slugify(n)}/`, description: `${n}: GDP, income per person, growth, inflation and debt, ranked among every economy, with India alongside.`, body: countryPage(iso, { W, SC, ment, year: BUILT.getUTCFullYear(), catalog, fxCodes, tradeHTML: MK?.trade ? tradeBlock(MK.trade, iso, n) : '' }) })); }
+    await write('explore/index.html', P({ title: 'Explore', path: '/explore/', description: 'Every data series on India’s economy on this site, with a chart, its source and a free download for each.', body: explorePage({ keepC: globalThis.__KEEP_C, nSeries: readdirSync(join(OUT, 'api/series')).length, sections: SECTIONS, catalog, S: states, W, ment, articles: m.articles, net, unusual: UNUSUAL }) })); }
   // site-wide search index: [type, name, url, extra]
   const searchIdx = [
     ...SECTIONS.flatMap(S => S.tabs.map(([u, t, d]) => ['p', t, u, d])), ...RESEARCH.map(([u, t]) => ['p', t, u, 'Research']), ['p', 'Corrections', '/corrections/', 'What was wrong, and when it was fixed'],
@@ -1099,7 +1121,7 @@ async function main() {
   // chart images at fixed URLs for embedding in WordPress posts (redrawn on every build)
   try { execSync(`python3 scripts/render_cards.py ${OUT}`, { stdio: 'inherit', timeout: 300000 }); } catch (e) { console.warn('Social cards skipped:', e.message); }
   if (!process.env.SKIP_IMG) { try { execSync(`python3 scripts/render_charts.py ${OUT}`, { stdio: 'inherit', timeout: 900000 }); } catch (e) { console.warn('Chart images skipped:', e.message); } }
-  await write('charts/index.html', P({ title: 'Chart workbench', path: '/charts/', description: `Plot any of ${catalog.length} series on Indian markets, currencies, commodities, rates and the world economy.`, body: workbenchPage([...catalog, ...HIDDEN.map(c => ({ ...c, group: 'World: other countries (annual)' }))], { pageHead }) }));
+  await write('charts/index.html', P({ title: 'Chart workbench', path: '/charts/', description: `Put any two or more series on Indian markets, prices, rates, trade and the world economy on one chart, then share or download it.`, body: workbenchPage([...catalog, ...HIDDEN.map(c => ({ ...c, group: 'World: other countries (annual)' }))], { pageHead }) }));
   api['health'] = 'Site health from the last build: broken internal links, data series that have gone stale, pages missing a title or description';
   api['catalog'] = `Catalogue of ${catalog.length + HIDDEN.length} series (${HIDDEN.length} world series marked hidden have no page but can be charted); each is at /api/series/{id}.json`;
   if (MK) { await write('api/rupee.json', JSON.stringify(rupeeData(MK, tape))); api['rupee'] = 'Rupee page bundle: 15 currencies per US dollar (daily), US rates and dollar index, India repo and 10-year yield, external-sector indicators for India and 13 peers'; }
@@ -1126,17 +1148,17 @@ async function main() {
   await write('research/fcnr-2026/index.html', P({ title: '2026 NRI deposit financing: RBI facility and balance-of-payments bridge', path: '/research/fcnr-2026/', description: 'How much the RBI’s 2026 NRI deposit window raised, set against what the balance of payments records, with a stress test.', body: fcnrFinancingPage({data:fcnrFinancing,pageHead}) }));
   await write('desk/chronology/index.html', P({ title: 'Timeline of India’s economy, 2025–26', path: '/desk/chronology/', description: 'Every big economic decision and release since April 2025, in order, with the official source and our analysis.', body: chronologyPage({ review, articles: m.articles, pageHead }) }));
   reviewPaths.push('/desk/chronology/', '/research/fy26-capex/', '/research/china-inputs/', '/research/fcnr-2026/');
-  await write('index.html', P({ title: '', path: '/', description: 'Source-linked Indian economic data, market snapshots, policy research and interactive scenario tools from The Kakistocrat.', body: home(m, tape, ledger, { SD, byId, n: readdirSync(join(OUT, 'api/series')).length }) }));
+  await write('index.html', P({ title: '', path: '/', description: 'India’s growth, inflation, jobs, budget, rupee and markets in plain charts, updated daily, with articles that show their evidence. By Arinjai Das.', body: home(m, tape, ledger, { SD, byId, n: readdirSync(join(OUT, 'api/series')).length }) }));
   for (const a of m.articles) await write(`a/${a.slug}/index.html`, P({ title: a.title, description: a.excerpt, path: a.url, canonical: a.wpLink, active: a.topic, type: 'article', body: articlePage(a, m) }));
   for (const t of TOPIC_ORDER) await write(`topic/${t}/index.html`, P({ title: TOPICS[t].name, description: TOPICS[t].blurb, path: `/topic/${t}/`, active: t, body: topicPage(t, m) }));
-  await write('series/index.html', P({ title: 'Series', path: '/series/', description: 'Questions followed across several articles.', body: seriesIndex(m) }));
+  await write('series/index.html', P({ title: 'Series', path: '/series/', description: 'Longer questions about India’s economy, such as the FCNR(B) scheme or trade deals, followed across several articles.', body: seriesIndex(m) }));
   for (const s of m.series) await write(`series/${s.slug}/index.html`, P({ title: s.name, path: `/series/${s.slug}/`, description: s.description, body: seriesPage(s, review) }));
-  await write('archive/index.html', P({ title: 'Archive and search', path: '/archive/', description: 'Search every article.', body: archivePage(m) }));
+  await write('archive/index.html', P({ title: 'Archive and search', path: '/archive/', description: 'Every article on India’s economy and politics, searchable by word, topic, format and year.', body: archivePage(m) }));
   if (false) for (const i of tape.indicators) await write(`data/${i.id}/index.html`, P({ title: i.label, path: `/data/${i.id}/`, description: i.definition, body: indicatorPage(i, m) }));
-  await write('ledger/index.html', P({ title: 'Policy Ledger', path: '/ledger/', description: 'Policies tracked from announcement to measured outcome.', body: ledgerPage(ledger, m) }));
+  await write('ledger/index.html', P({ title: 'Policy Ledger', path: '/ledger/', description: 'Indian government policies tracked from the day they were announced to what the data later showed.', body: ledgerPage(ledger, m) }));
   const FCS = scoreCalls(fc, SD, BUILT.toISOString().slice(0, 10)); await write('api/forecasts.json', JSON.stringify({ method: fc.method, calls: FCS.map(({ spark, ...c }) => c) }));
-  await write('research/index.html', P({ title: 'Research you can check', path: '/research/', description: 'Longer studies of India’s economy published with their data, method and limits.', body: researchFront() }));
-  if (HAS_CALLS) await write('forecasts/index.html', P({ title: 'Forecast Book', path: '/forecasts/', description: 'Testable calls with probabilities, revisions and results.', body: fcPage(fc, FCS, { pageHead }) }));
+  await write('research/index.html', P({ title: 'Research you can check', path: '/research/', description: 'Longer studies of India’s economy, each published with its data, its method and the limits of what it can show.', body: researchFront() }));
+  if (HAS_CALLS) await write('forecasts/index.html', P({ title: 'Forecast Book', path: '/forecasts/', description: 'Forecasts about India’s economy with a stated probability and a date, scored in public when the date arrives.', body: fcPage(fc, FCS, { pageHead }) }));
   if (existsSync('data/markets/mpc.json')) { const MR = JSON.parse(await readFile('data/markets/mpc.json', 'utf8')), MD = mpcData(MR);
     await write('economy/mpc/index.html', P({ title: 'How the RBI’s Monetary Policy Committee voted, meeting by meeting', path: '/economy/mpc/', description: `Every vote by every MPC member since October 2016, from the RBI’s minutes: ${MD.meetings.length} meetings, split decisions and each member’s dissents.`, body: mpcPage(MR, { pageHead }) }));
     await write('api/mpc.json', JSON.stringify({ source: MR.source, meetings: MD.meetings.map(m => ({ meeting: m.date, minutes_released: m.released, minutes: m.url, resolution: m.rate, decision: m.move, votes: m.votes.map(x => [x.name, x.v]), other_resolutions: m.other })) })); }
@@ -1150,8 +1172,8 @@ async function main() {
       <h3 class="sub-h" style="margin-top:16px">The ten districts with the most registrations</h3><p class="chips">${top.map(r => `<span class="chip">${esc(r.district_name)}, ${esc(r.state_name.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()))}: ${(+r.total).toLocaleString('en-IN')}</span>`).join('')}</p></section></div>`; })();
   await write('states/index.html', P({ title: 'India’s states compared', path: '/states/', description: 'Indian states compared on income per person, growth, inflation, debt and interest burden, and each state’s economy set beside a country of the same size.', body: statesPage(states, { pageHead }) + infographicsPage({ pageHead, year: BUILT.getUTCFullYear(), sc: JSON.parse(await readFile('data/states_countries.json', 'utf8')), statePos: states.states, only: ['sc'], head: false }) + msmeHTML }));
   if (MK) {
-    await write('markets/index.html', P({ title: 'Markets', path: '/markets/', description: 'NSE indices, Nifty 50 heatmap, valuations, yield curves, currencies and live crypto.', body: marketsPage(MK, { pageHead }) + `<div class="wrap"><div class="live"><span><span class="dot"></span>Live</span><span>Bitcoin <b data-live="BTC-USD">…</b></span><span>Ether <b data-live="ETH-USD">…</b></span><small>Coinbase, in US$; change over 24 hours. Indian market data are end of day.</small></div><script src="/live.js" defer></script></div>` }));
-    await write('commodities/index.html', P({ title: 'Commodities', path: '/commodities/', description: 'Energy, metals, fertiliser and food prices with five-year ranges and comparison charts.', body: commoditiesPage(MK, { pageHead }) }));
+    await write('markets/index.html', P({ title: 'Markets', path: '/markets/', description: 'The Nifty 50 and every main NSE index: closing levels, price-to-earnings ratio, sectors, top movers and how many shares rose.', body: marketsPage(MK, { pageHead }) + `<div class="wrap"><div class="live"><span><span class="dot"></span>Live</span><span>Bitcoin <b data-live="BTC-USD">…</b></span><span>Ether <b data-live="ETH-USD">…</b></span><small>Coinbase, in US$; change over 24 hours. Indian market data are end of day.</small></div><script src="/live.js" defer></script></div>` }));
+    await write('commodities/index.html', P({ title: 'Commodities', path: '/commodities/', description: 'World prices of oil, gas, gold, metals, fertiliser and food, each with its change over a year and its five-year range.', body: commoditiesPage(MK, { pageHead }) }));
   }
   if (existsSync('data/districts.json')) { const DD = JSON.parse(await readFile('data/districts.json', 'utf8')); await write('api/districts.json', JSON.stringify(DD)); api['districts'] = 'District indicators keyed by Census 2011 district code (Census 2011 and NFHS-5 phase 1), with names; boundaries at /geo/india-districts.json';
     await write('districts/index.html', P({ title: 'India, district by district', path: '/districts/', description: 'An interactive map of India’s 640 districts: literacy, women at work, toilets, tap water, cooking gas, phones, the internet, child stunting and anaemia.', body: districtsPage(DD, { pageHead }) })); }
@@ -1161,9 +1183,10 @@ async function main() {
     const coRx = x => x.n.length >= 6 ? new RegExp('\\b' + x.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i') : null;
     const plain = m.articles.map(a => ({ a, t: (a.title + ' ' + a.html).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&') }));
     for (const x of Object.values(CO.C)) { const re = coRx(x); const arts = re ? plain.filter(p => re.test(p.t)).map(p => p.a) : [];
-      await write(`company/${x.slug}/index.html`, P({ title: `${x.n} (${x.s}): share price, peers and performance`, path: `/company/${x.slug}/`, description: `${x.n} on the NSE: closing price, market value, returns against the Nifty, 52-week range, trading and delivery, and the biggest ${x.ind} peers.`, body: companyPage(x, { CO, SD, byId, articles: arts }) })); }
+      await write(`company/${x.slug}/index.html`, P({ title: `${x.n}: share price and market value`, path: `/company/${x.slug}/`, description: `${x.n} on the NSE: closing price, market value, returns against the Nifty, 52-week range, trading and delivery, and the biggest ${x.ind} peers.`, body: companyPage(x, { CO, SD, byId, articles: arts }) })); }
     searchIdx.push(...Object.values(CO.C).map(x => ['co', `${x.n} (${x.s})`, `/company/${x.slug}/`, x.ind]), ['p', 'Companies: the Nifty 500', '/companies/', 'Market map']); await write('api/search.json', JSON.stringify(searchIdx));
     await write('companies/index.html', P({ title: 'The Nifty 500, company by company', path: '/companies/', description: 'India’s 500 largest listed companies on one map: market value, returns over a day, a month and a year, by industry, each with its own page.', body: companiesHub(CO, { pageHead }) }));
+    await write('api/companies-rows.txt', companyRows(CO).slice(25).join(''));
     await write('api/companies.json', JSON.stringify({ date: CO.date, companies: Object.values(CO.C).map(({ c, t, dp, ...x }) => x) })); api['companies'] = 'Nifty 500 companies: name, industry, ISIN, market value (₹ crore), last close, returns over a day, week, month, quarter, six months, a year and the year to date, 52-week range, turnover and delivery share (NSE)';
   }
   { const L = id => (globalThis.__CONCEPT_OF || {})[id] || `/s/${id}/`;
@@ -1187,7 +1210,7 @@ async function main() {
   if (MK?.imfWorld) await write('world/index.html', P({ title: 'India against the world', path: '/world/', description: 'Where India ranks among every economy in the IMF World Economic Outlook: GDP, income per person, growth, inflation, debt and the current account.', body: worldPage(MK.imfWorld, { pageHead, year: BUILT.getUTCFullYear() }) + infographicsPage({ pageHead, year: BUILT.getUTCFullYear(), only: ['race', 'bub', 'debt'], head: false }) }));
   if (MK) { const AF = appendixFiles(MK, SD, byId); for (const [n, f] of Object.entries(AF)) await write(`api/csv/${n}`, f.csv); }
   if (MK?.portwatch) await write('hormuz/index.html', P({ title: 'Chokepoint watch: Hormuz and the shipping lanes', path: '/hormuz/', description: 'Daily ship transits through the Strait of Hormuz, Bab el-Mandeb, Suez, the Cape of Good Hope and Malacca, from IMF PortWatch.', body: hormuzPage(MK, { pageHead }) }));
-  await write('api/index.html', P({ title: 'Data API', path: '/api/', description: 'Free JSON endpoints for every dataset on the site.', body: apiPage(api) }));
+  await write('api/index.html', P({ title: 'Data API', path: '/api/', description: 'Every dataset behind The Kakistocrat as free JSON and CSV files, with sources. No sign-up and no key.', body: apiPage(api) }));
   await write('404.html', P({ title: 'Page not found', path: '/404', body: notFound() }));
 
   const idx = m.articles.map(a => ({ title: a.title, excerpt: a.excerpt, url: a.url, date: a.date.slice(0, 10), topic: a.topic, topicName: TOPICS[a.topic].short, color: TOPICS[a.topic].color, format: a.format, series: a.series[0]?.name || '' }));
@@ -1200,7 +1223,7 @@ async function main() {
   for (const [id, u] of Object.entries(globalThis.__CONCEPT_OF || {})) MOVED.push([`/s/${id}/`, u]);
   for (const [a, t] of GONE) for (const M of MOVED) if (M[1].startsWith(a)) M[1] = t;
   await write('_redirects', GONE.map(([a, t]) => `${a}* ${t} 301\n`).join('') + (globalThis.__DROP_C || []).map(s => `/country/${s}/ /world/ 301\n`).join('') + MOVED.flatMap(([a, b]) => [`${a} ${b} 301`, `${a.replace(/\/$/, '')} ${b} 301`]).join('\n') + '\n');
-  await write('_headers', `/api/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=900\n/wp-kit/*\n  Access-Control-Allow-Origin: https://thekakisto.wordpress.com\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n/mock-exam/*\n  X-Robots-Tag: noindex\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/styles.css\n  Cache-Control: public, max-age=3600\n/app.js\n  Cache-Control: public, max-age=3600\n`);
+  await write('_headers', `/api/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=900\n/wp-kit/*\n  Access-Control-Allow-Origin: https://thekakisto.wordpress.com\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n/mock-exam/*\n  X-Robots-Tag: noindex\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n${[...VERS].filter(x => x[1]).map(([f]) => `/${f}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}`);
   { const CO = globalThis.__CONCEPT_OF || {}, { readdir } = await import('node:fs/promises');
     for (const f of (await readdir(OUT, { recursive: true })).filter(f => f.endsWith('.html') || f === 'search.json' || f.endsWith('.json') && f.startsWith('api/') && !f.startsWith('api/series/'))) {
       const fp = join(OUT, f), h = await readFile(fp, 'utf8'), h2 = h.replace(/\/s\/([a-z0-9-]+)\//g, (m, id) => CO[id] || m); if (h2 !== h) await writeFile(fp, h2); } }
