@@ -1,0 +1,7 @@
+{"color": "gold", "art": "target", "slides": [
+{"kind": "cover", "title": "How good are the RBI’s forecasts?", "text": "I checked 120 of its inflation projections, made since April 2021, against what happened."},
+{"kind": "number", "value": "0.7", "title": "Points off, one quarter ahead", "text": "That is the average miss, whichever way it fell. If the RBI said 5%, a typical outcome was 4.3% or 5.7%.", "source": "RBI resolutions and MoSPI prices; own calculation"},
+{"kind": "bars", "title": "The further ahead, the bigger the miss", "text": "Average miss, percentage points", "rows": [["The quarter under way", 0.35, "0.35"], ["Next quarter", 0.73, "0.73"], ["Two quarters ahead", 0.97, "0.97"], ["Three quarters ahead", 1.08, "1.08"]], "lead": 3, "source": "RBI resolutions and MoSPI prices; own calculation"},
+{"kind": "bars", "title": "The biggest miss was last winter", "text": "Inflation, October to December 2025, per cent", "rows": [["What the RBI said in June 2025", 3.9, "3.9"], ["What happened", 0.8, "0.8"]], "lead": 1, "source": "RBI, June 2025; MoSPI"},
+{"kind": "number", "value": "6.3%", "title": "What it expects this quarter", "text": "Its misses fall on both sides, so there is little sign of a lean. The real figure for October to December comes on 12 January.", "source": "RBI, 4 December 2026"},
+{"kind": "end", "title": "See every projection", "text": "All of them, beside what happened, with sources.", "url": "kakistocrat.pages.dev/economy/rbi-forecasts"}]}

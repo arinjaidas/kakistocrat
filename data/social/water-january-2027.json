@@ -1,0 +1,7 @@
+{"color": "pink", "art": "tanks", "slides": [
+{"kind": "cover", "title": "The south is short of water", "text": "Its big reservoirs were about a third full in mid-December."},
+{"kind": "bars", "title": "Full in the east, low in the south", "text": "Water in large reservoirs on 17 December 2026, per cent of what they can hold", "rows": [["East", 72.55, "73"], ["Central", 71.94, "72"], ["West", 61.11, "61"], ["North", 44.5, "45"], ["South", 34.62, "35"]], "lead": 4, "source": "Central Water Commission, as reported by ChiniMandi"},
+{"kind": "number", "value": "87%", "title": "Of normal rain this monsoon", "text": "June to September 2026. That is the lowest of the past eight years.", "source": "India Meteorological Department"},
+{"kind": "bars", "title": "Less has been sown this winter", "text": "All winter crops by 18 December, lakh hectares", "rows": [["Last year", 586.66, "587"], ["This year", 554.06, "554"]], "lead": 1, "source": "UPAg, as reported by ChiniMandi"},
+{"kind": "text", "title": "Will food get dearer?", "text": "Not always. Stocks and imports can make up for a poor harvest. But food prices were already rising 9% a year in November, so this is worth watching.", "source": "MoSPI, November 2026"},
+{"kind": "end", "title": "Rain, water, crops and prices", "text": "All on one page, updated every week.", "url": "kakistocrat.pages.dev/economy/food"}]}

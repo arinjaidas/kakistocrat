@@ -1,35 +1,486 @@
 {
- "id": "2026-12", "number": 1, "month": "December 2026", "closed": "2026-12-26",
- "from": "2026-12-01", "to": "2026-12-26",
- "cover": { "title": "Rates are rising again", "text": "The RBI raised its rate twice in two months, to 6.00%. What pushed it, who voted against, and what a borrower pays." },
+ "id": "2026-12",
+ "number": 1,
+ "month": "December 2026",
+ "closed": "2026-12-26",
+ "from": "2026-12-01",
+ "to": "2026-12-26",
+ "cover": {
+  "title": "Rates are rising again",
+  "text": "The RBI raised its rate twice in two months, to 6.00%. What pushed it, who voted against, and what a borrower pays.",
+  "line": "The RBI’s policy rate since 2019, one step for each change",
+  "also": [
+   "Rooftop solar’s big bill",
+   "What growth leaves out",
+   "Who voted against"
+  ]
+ },
  "features": [
-  { "id": 1845, "deck": "Inflation passed 6%, and the RBI answered with half a point. The case for it, the case against, and what it does to a home loan.", "event": "Rate decision of 4 December 2026", "chart": "inflation" },
-  { "id": 1856, "deck": "One member wanted a smaller rise. Another wanted a softer signal. The minutes show why that difference matters.", "event": "Minutes released 18 December 2026" },
-  { "id": 1844, "deck": "Investment and exports grew fastest. The government’s own consumption shrank, and so did mining.", "event": "GDP estimates released 30 November 2026", "chart": "gdp" },
-  { "id": 1900, "deck": "Demand for solar panels seems to have outrun the Budget. The bill arrived in December.", "event": "Parliament approval, 23 December 2026" },
-  { "id": 1847, "deck": "Draft rules would make every lender publish its cheapest, dearest and average loan. That is not the same as making loans cheaper.", "event": "Draft directions of 8 December 2026", "swap": [["On that date the Reserve Bank", "On 8 December 2026 the Reserve Bank"]] }
+  {
+   "id": 1845,
+   "deck": "Inflation passed 6%, and the RBI answered with half a point. The case for it, the case against, and what it does to a home loan.",
+   "event": "Rate decision of 4 December 2026",
+   "color": "blue",
+   "art_note": "Inflation each month since June 2025. The glass is the RBI’s 6% limit.",
+   "points": [
+    "The RBI raised its rate by half a point to 6.00%, after a quarter point in October.",
+    "Inflation had crossed 6% for the first time in two years, and not only because of food.",
+    "If a bank passes on the full half point, a ₹50 lakh loan with 20 years left could cost about ₹1,595 more a month."
+   ],
+   "lead": {
+    "kind": "inflation"
+   },
+   "quote": "Interest rates cannot produce a better harvest or reverse a supply disruption.",
+   "quote_before": "Why a 50-basis-point",
+   "inserts": [
+    {
+     "before": "Who bears the adjustment",
+     "kind": "bars",
+     "title": "The RBI expects a slow fall",
+     "desc": "Its December projections of inflation, per cent",
+     "rows": [
+      [
+       "Oct to Dec 2026",
+       6.3
+      ],
+      [
+       "Jan to Mar 2027",
+       6.1
+      ],
+      [
+       "Apr to Jun 2027",
+       5.8
+      ],
+      [
+       "Jul to Sep 2027",
+       5.3
+      ]
+     ],
+     "source": "RBI, 4 December 2026. Projections, not outcomes."
+    }
+   ],
+   "end": {
+    "v": "₹1,595",
+    "t": "more a month",
+    "d": "On a ₹50 lakh loan with 20 years left, if the rate goes from 8.5% to 9.0%. An example, not a forecast.",
+    "u": "/economy/rates/"
+   }
+  },
+  {
+   "id": 1856,
+   "deck": "One member wanted a smaller rise. Another wanted a softer signal. The minutes show why that difference matters.",
+   "event": "Minutes released 18 December 2026",
+   "color": "green",
+   "art_note": "Six members. One wanted a smaller rise, the low chair. One wanted a softer signal, the chair turned away.",
+   "points": [
+    "Five of six members backed the half-point rise. Five of six backed the signal that more could follow.",
+    "The one who disagreed was a different person each time.",
+    "Nagesh Kumar wanted a rise of 25 basis points. Ram Singh wanted a neutral stance."
+   ],
+   "lead": {
+    "kind": "votes",
+    "title": "Two votes, two different dissenters",
+    "desc": "The Monetary Policy Committee, 2 to 4 December 2026",
+    "cols": [
+     "Half-point rise",
+     "Signal of more to come"
+    ],
+    "rows": [
+     [
+      "Nagesh Kumar",
+      0,
+      1
+     ],
+     [
+      "Saugata Bhattacharya",
+      1,
+      1
+     ],
+     [
+      "Ram Singh",
+      1,
+      0
+     ],
+     [
+      "Indranil Bhattacharyya",
+      1,
+      1
+     ],
+     [
+      "Poonam Gupta",
+      1,
+      1
+     ],
+     [
+      "Sanjay Malhotra, Governor",
+      1,
+      1
+     ]
+    ],
+    "no": [
+     "Wanted 0.25 points",
+     "Wanted neutral"
+    ],
+    "source": "RBI, minutes published 18 December 2026."
+   },
+   "quote": "Because the dissenters were different, the two votes should not be compressed into a single story of one dove against five hawks.",
+   "quote_before": "The dissent against the size",
+   "inserts": [
+    {
+     "before": "The strongest counterargument",
+     "kind": "bars",
+     "title": "Prices rose faster in villages",
+     "desc": "Inflation in October 2026, per cent",
+     "rows": [
+      [
+       "Rural",
+       6.63
+      ],
+      [
+       "Urban",
+       5.41
+      ]
+     ],
+     "source": "MoSPI, consumer price index."
+    }
+   ],
+   "end": {
+    "v": "3 to 5 February",
+    "t": "the committee meets again",
+    "d": "By then it will have seen two more months of inflation.",
+    "u": "/economy/rates/"
+   },
+   "drop_table": 0
+  },
+  {
+   "id": 1844,
+   "deck": "Investment and exports grew fastest. The government’s own consumption shrank, and so did mining.",
+   "event": "GDP estimates released 30 November 2026",
+   "color": "orange",
+   "art_note": "Containers for exports, a building for investment, parcels for household spending, a crate for imports. Heights are to scale.",
+   "points": [
+    "The economy grew 7.9% in July to September, compared with a year earlier.",
+    "Exports grew 15.3% and investment 10.4%. The government’s own consumption fell 0.9%.",
+    "Farming grew 2.1% and mining shrank 5.2%, so the gains were uneven."
+   ],
+   "lead": {
+    "kind": "gdp"
+   },
+   "quote": "That is a strong result, but the composition matters more than the headline.",
+   "quote_before": "The production side",
+   "inserts": [
+    {
+     "before": "The counterargument",
+     "kind": "bars",
+     "title": "Farms were left behind",
+     "desc": "Growth by sector, July to September 2026, per cent",
+     "rows": [
+      [
+       "Finance and professional",
+       11.8
+      ],
+      [
+       "Construction",
+       9.8
+      ],
+      [
+       "Manufacturing",
+       9.3
+      ],
+      [
+       "Trade, hotels, transport",
+       6.9
+      ],
+      [
+       "Farming",
+       2.1
+      ],
+      [
+       "Mining",
+       -5.2
+      ]
+     ],
+     "source": "MoSPI, 30 November 2026."
+    }
+   ],
+   "end": {
+    "v": "26 February",
+    "t": "the next growth figures",
+    "d": "They cover October to December, and will revise some of these.",
+    "u": "/economy/growth/"
+   }
+  },
+  {
+   "id": 1900,
+   "deck": "Demand for solar panels seems to have outrun the Budget. The bill arrived in December.",
+   "event": "Parliament approval, 23 December 2026",
+   "color": "sky",
+   "art_note": "The two stacks are to scale: 22 coins for February’s Budget, 27 for December’s top-up.",
+   "points": [
+    "In February the rooftop solar scheme got ₹22,000 crore. In December it got ₹27,455 crore more.",
+    "The government gave no reason for the wider increase. Strong demand is the likeliest one.",
+    "The money set aside is now 99% of the scheme’s approved limit."
+   ],
+   "lead": {
+    "kind": "stack",
+    "title": "Nearly all of the limit is now set aside",
+    "desc": "PM Surya Ghar, ₹ crore, against the ₹75,021 crore the Cabinet approved",
+    "rows": [
+     [
+      "2024-25, spent",
+      7818
+     ],
+     [
+      "2025-26, revised",
+      17000
+     ],
+     [
+      "2026-27, Budget",
+      22000
+     ],
+     [
+      "2026-27, top-up",
+      27455
+     ]
+    ],
+    "limit": 75021,
+    "source": "Union Budget papers and Cabinet approval. Adds money spent to money only authorised."
+   },
+   "quote": "A subsidy that runs over because people use it is a better problem than one that is left unspent.",
+   "quote_before": "The queue closed",
+   "inserts": [
+    {
+     "before": "Who receives it",
+     "kind": "bars",
+     "title": "Homes joined much faster this year",
+     "desc": "Households added to the scheme, lakh",
+     "rows": [
+      [
+       "All of 2025-26",
+       22.38
+      ],
+      [
+       "1 April to 16 December 2026",
+       40.18
+      ]
+     ],
+     "source": "Rajya Sabha answer, 22 December 2026."
+    }
+   ],
+   "end": {
+    "v": "31 March",
+    "t": "the deadline for the subsidy",
+    "d": "Only systems finished and reported by then will be paid for.",
+    "u": "/economy/budget/"
+   },
+   "drop_table": 1
+  },
+  {
+   "id": 1847,
+   "deck": "Draft rules would make every lender publish its cheapest, dearest and average loan. That is not the same as making loans cheaper.",
+   "event": "Draft directions of 8 December 2026",
+   "swap": [
+    [
+     "On that date the Reserve Bank",
+     "On 8 December 2026 the Reserve Bank"
+    ]
+   ],
+   "color": "pink",
+   "art_note": "What a lender would have to show: its lowest, average and highest rate.",
+   "points": [
+    "Draft rules would make lenders publish the lowest, highest and average rate they really charged.",
+    "It is not a cap on interest rates.",
+    "The drafts propose a start on 1 April 2027. They are not yet binding."
+   ],
+   "lead": {
+    "kind": "dots",
+    "title": "One lender, three very different prices",
+    "desc": "An invented example of 100 loans. The average is 14.4%, but nobody pays it.",
+    "rows": [
+     [
+      "20 loans at 10%",
+      20
+     ],
+     [
+      "60 loans at 14%",
+      60
+     ],
+     [
+      "20 loans at 20%",
+      20
+     ]
+    ],
+    "source": "illustration from the article, not data about any Indian lender."
+   },
+   "quote": "The change is easy to mistake for a rate cap. It is not.",
+   "quote_before": "Floating rates need more",
+   "inserts": [],
+   "end": {
+    "v": "1 April 2027",
+    "t": "the proposed start",
+    "d": "Until the RBI issues final directions, nothing changes for borrowers.",
+    "u": "/economy/banks/"
+   }
+  }
  ],
  "briefs": [
-  { "id": 1846, "text": "Foreign investors can now buy more kinds of Indian corporate debt, with key limits removed at once. A separate draft would let banks sell general-purpose rupee bonds from April 2027." },
-  { "id": 1849, "text": "Two documents came out within seven days. The guidance on managing models applies to the lenders the RBI regulates. The wider framework for responsible AI is voluntary." },
-  { "id": 1850, "text": "New limits on how much State and Central Co-operative Banks can lend to one borrower or sector, tied to deposits. Most of it starts in April 2027." },
-  { "id": 1853, "text": "Payments banks must sort their agents into two kinds, a fixed outlet or a lighter touchpoint, each with its own services and hours. It starts in April 2027." },
-  { "id": 1860, "text": "Eleven sets of rules aim to make risk, compliance and audit staff independent of the people whose decisions they check." }
+  {
+   "id": 1846,
+   "text": "Foreign investors can now buy more kinds of Indian corporate debt, with key limits removed at once. A separate draft would let banks sell general-purpose rupee bonds from April 2027."
+  },
+  {
+   "id": 1849,
+   "text": "Two documents came out within seven days. The guidance on managing models applies to the lenders the RBI regulates. The wider framework for responsible AI is voluntary."
+  },
+  {
+   "id": 1850,
+   "text": "New limits on how much State and Central Co-operative Banks can lend to one borrower or sector, tied to deposits. Most of it starts in April 2027."
+  },
+  {
+   "id": 1853,
+   "text": "Payments banks must sort their agents into two kinds, a fixed outlet or a lighter touchpoint, each with its own services and hours. It starts in April 2027."
+  },
+  {
+   "id": 1860,
+   "text": "Eleven sets of rules aim to make risk, compliance and audit staff independent of the people whose decisions they check."
+  }
  ],
  "numbers": [
-  { "v": "6.00%", "t": "RBI policy rate", "d": "Raised from 5.50% on 4 December. It was 5.25% until October.", "u": "/economy/rates/", "check": ["india-repo", "2026-12", 6] },
-  { "v": "6.17%", "t": "Inflation, November", "d": "Up from 6.09% in October. Food prices rose 9.04%.", "u": "/economy/prices/", "check": ["india-cpi", "2026-11", 6.17] },
-  { "v": "7.9%", "t": "Growth, July to September", "d": "After removing price rises, compared with a year earlier.", "u": "/economy/growth/", "check": ["gdp-q", "2026-09", 7.9] },
-  { "v": "8.2%", "t": "GST on sales within India, November", "d": "After refunds, compared with a year earlier. The headline figure before refunds rose 27.2%.", "u": "/economy/gst/", "check": ["gst-home-yoy", "2026-11", 8.2] },
-  { "v": "4.7%", "t": "Unemployment, November", "d": "Down from 4.9% in October. Age 15 and over.", "u": "/economy/jobs/", "check": ["jobs-ur", "2026-11", 4.7] },
-  { "v": "₹92.37", "t": "One US dollar, 18 December", "d": "It cost ₹93.04 on 4 December, so the rupee gained slightly.", "u": "/external/", "check": ["rbi-inr", "2026-12-18", 92.37] }
+  {
+   "v": "6.00%",
+   "t": "RBI policy rate",
+   "d": "Raised from 5.50% on 4 December. It was 5.25% until October.",
+   "u": "/economy/rates/",
+   "check": [
+    "india-repo",
+    "2026-12",
+    6
+   ],
+   "color": "gold"
+  },
+  {
+   "v": "6.17%",
+   "t": "Inflation, November",
+   "d": "Up from 6.09% in October. Food prices rose 9.04%.",
+   "u": "/economy/prices/",
+   "check": [
+    "india-cpi",
+    "2026-11",
+    6.17
+   ],
+   "color": "blue"
+  },
+  {
+   "v": "7.9%",
+   "t": "Growth, July to September",
+   "d": "After removing price rises, compared with a year earlier.",
+   "u": "/economy/growth/",
+   "check": [
+    "gdp-q",
+    "2026-09",
+    7.9
+   ],
+   "color": "orange"
+  },
+  {
+   "v": "8.2%",
+   "t": "GST on sales within India, November",
+   "d": "After refunds, compared with a year earlier. The headline figure before refunds rose 27.2%.",
+   "u": "/economy/gst/",
+   "check": [
+    "gst-home-yoy",
+    "2026-11",
+    8.2
+   ],
+   "color": "green"
+  },
+  {
+   "v": "4.7%",
+   "t": "Unemployment, November",
+   "d": "Down from 4.9% in October. Age 15 and over.",
+   "u": "/economy/jobs/",
+   "check": [
+    "jobs-ur",
+    "2026-11",
+    4.7
+   ],
+   "color": "sky"
+  },
+  {
+   "v": "₹92.37",
+   "t": "One US dollar, 18 December",
+   "d": "It cost ₹93.04 on 4 December, so the rupee gained slightly.",
+   "u": "/external/",
+   "check": [
+    "rbi-inr",
+    "2026-12-18",
+    92.37
+   ],
+   "color": "pink"
+  }
  ],
- "also_check": [["india-cpi", "2026-10", 6.09], ["cpi-food", "2026-11", 9.04], ["gst-gross-yoy", "2026-11", 27.2], ["jobs-ur", "2026-10", 4.9], ["rbi-inr", "2026-12-04", 93.04], ["india-repo", "2026-11", 5.5], ["india-repo", "2026-09", 5.25]],
+ "also_check": [
+  [
+   "india-cpi",
+   "2026-10",
+   6.09
+  ],
+  [
+   "cpi-food",
+   "2026-11",
+   9.04
+  ],
+  [
+   "gst-gross-yoy",
+   "2026-11",
+   27.2
+  ],
+  [
+   "jobs-ur",
+   "2026-10",
+   4.9
+  ],
+  [
+   "rbi-inr",
+   "2026-12-04",
+   93.04
+  ],
+  [
+   "india-repo",
+   "2026-11",
+   5.5
+  ],
+  [
+   "india-repo",
+   "2026-09",
+   5.25
+  ]
+ ],
  "next": [
-  ["1 January", "GST collections for December", "Watch the figure for sales within India, not the headline."],
-  ["12 January", "Inflation for December", "A third month above 6% would strengthen the case for another rise."],
-  ["14 January", "Wholesale prices for December", "They rose 11.92% in the year to November."],
-  ["About 1 February", "Union Budget", "Look for what the extra solar and fertiliser money does to next year’s plan."],
-  ["5 February", "RBI rate decision", "The first since December’s half-point rise."]
+  [
+   "1 January",
+   "GST collections for December",
+   "Watch the figure for sales within India, not the headline."
+  ],
+  [
+   "12 January",
+   "Inflation for December",
+   "A third month above 6% would strengthen the case for another rise."
+  ],
+  [
+   "14 January",
+   "Wholesale prices for December",
+   "They rose 11.92% in the year to November."
+  ],
+  [
+   "About 1 February",
+   "Union Budget",
+   "Look for what the extra solar and fertiliser money does to next year’s plan."
+  ],
+  [
+   "5 February",
+   "RBI rate decision",
+   "The first since December’s half-point rise."
+  ]
  ]
 }
