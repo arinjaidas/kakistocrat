@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-27",
   "windowStart": "2025-11-14",
   "series": [
     {
@@ -51,7 +51,8 @@
         "S08",
         "S14",
         "S15",
-        "S43"
+        "S43",
+        "S66"
       ],
       "next": "Compare state and Union actuals against the same elapsed period and their original budgets.",
       "tool": "/states/fiscal-room/"
@@ -1086,6 +1087,21 @@
         }
       ],
       "title": "The RBI strengthens banks’ risk, compliance and audit functions"
+    },
+    {
+      "id": "S66",
+      "date": "2026-12-23",
+      "when": "2026-12-23 / parliamentary approval complete; demands tabled 2026-12-21, Lok Sabha passage 2026-12-22",
+      "detail": "Parliament approved the first batch of Supplementary Demands for Grants 2026-27: ₹1,57,702 crore gross, ₹1,10,427 crore net cash. New and Renewable Energy has the largest net cash share, ₹30,614 crore, including ₹27,455 crore before savings for PM Surya Ghar. Authorisation is not spending; compare with the scheme's revised estimate in the next Budget.",
+      "priority": 1,
+      "source": "https://dea.gov.in/files/budget_division_documents/SDG_0.pdf",
+      "articles": [
+        {
+          "id": 1900,
+          "url": "https://thekakisto.wordpress.com/2026/12/26/pm-surya-ghar-supplementary-grant-rooftop-solar-december-2026/"
+        }
+      ],
+      "title": "Parliament approves ₹1.10 lakh crore of extra net cash spending"
     }
   ],
   "coverageLinkedThrough": "2026-12-19"
