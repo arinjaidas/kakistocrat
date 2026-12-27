@@ -152,6 +152,9 @@
     const bins = id => { const v = S.states.map(s => s[id]).filter(x => x != null).sort((a, b) => a - b); return [0.2, 0.4, 0.6, 0.8].map(q => v[Math.floor(q * (v.length - 1))]); };
     const colorOf = (id, v, b) => v == null ? '#D9DED3' : PAL[b.filter(x => v > x).length];
     const sel = $('#st-ind');
+    // links such as /states/#debt open the map on that measure
+    const byHash = () => { const id = { income: 'pcIncome', growth: 'growth', inflation: 'cpi', debt: 'debt', interest: 'interest', 'self-reliance': 'ownRev' }[location.hash.slice(1)]; if (!id || !IND[id]) return false; sel.value = id; return true; };
+    byHash(); addEventListener('hashchange', () => { if (byHash()) { sel.dispatchEvent(new Event('change')); stRoot.scrollIntoView(); } });
     const draw = () => {
       const id = sel.value, I = IND[id], b = bins(id);
       $('#st-def').textContent = I.def;
