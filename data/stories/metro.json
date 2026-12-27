@@ -1,0 +1,50 @@
+{
+ "scene": "metro",
+ "article": "/a/india-metro-ridership-feeder-time-fare-integration/",
+ "backgrounds": [
+  "#2456D6",
+  "#2456D6",
+  "#2456D6",
+  "#2456D6",
+  "#F6B800"
+ ],
+ "ink": [
+  "#fff",
+  "#fff",
+  "#fff",
+  "#fff",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "The train is the short part",
+   "text": "India has over 1,155 km of metro in 26 cities. Here is what one trip to work can look like.",
+   "next": "It’s 8 am. You’re the one in red.",
+   "foot": "Source: PIB, August 2026, for the network"
+  },
+  {
+   "title": "First, you have to get there",
+   "text": "Twenty minutes on foot, before you have seen a train.",
+   "next": "8:20. You’re at the station.",
+   "foot": "A worked example. Slides 2 to 4 are drawn to scale, minute for minute."
+  },
+  {
+   "title": "Then you wait",
+   "text": "Twelve minutes of queues, platforms and changing trains.",
+   "next": "8:32. Here’s the train.",
+   "foot": "A worked example. Slides 2 to 4 are drawn to scale, minute for minute."
+  },
+  {
+   "title": "And you walk again",
+   "text": "The train took 25 minutes. The whole trip took 70.",
+   "next": "9:10. Is a faster train the answer?",
+   "foot": "A worked example. Slides 2 to 4 are drawn to scale, minute for minute."
+  },
+  {
+   "title": "Maybe a better bus",
+   "text": "A well-timed bus and a safer path could cut 15 minutes, with the train no faster.",
+   "next": "How far is your nearest station?",
+   "foot": "Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scene": "bank",
+ "article": "/a/rbi-december-2026-loan-rate-disclosure-comparison-apr/",
+ "backgrounds": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#F6B800"
+ ],
+ "ink": [
+  "#fff",
+  "#fff",
+  "#fff",
+  "#fff",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "The loan that starts at 10%",
+   "text": "Somebody got 10%. It may not be you.",
+   "next": "Step back and count the windows.",
+   "foot": "An illustration, not a real bank"
+  },
+  {
+   "title": "Twenty pay 10%",
+   "text": "Say this bank has 100 loans. Each window is one of them.",
+   "next": "What did everyone else pay?",
+   "foot": "An illustration: 100 loans of equal size at one made-up bank"
+  },
+  {
+   "title": "Sixty pay 14%",
+   "text": "That is most of the building. It isn’t on the sign.",
+   "next": "And the top two floors?",
+   "foot": "An illustration: 100 loans of equal size at one made-up bank"
+  },
+  {
+   "title": "Twenty pay 20%",
+   "text": "Twice the rate on the sign. Some loans are riskier, but from the street you can’t see the gap.",
+   "next": "What if the sign had to show it all?",
+   "foot": "An illustration: 100 loans of equal size at one made-up bank"
+  },
+  {
+   "title": "That’s the RBI’s plan",
+   "text": "Lenders would publish their lowest, average and highest rates. It’s a draft, meant to start in April 2027.",
+   "next": "Did you get the rate on the sign?",
+   "foot": "Source: RBI drafts, 8 December 2026. Full story: kakistocrat.pages.dev"
+  }
+ ]
+}

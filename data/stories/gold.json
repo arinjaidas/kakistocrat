@@ -1,0 +1,92 @@
+{
+ "scene": "world",
+ "article": "/a/india-gold-duty-six-months-official-unofficial-imports-q3-2026/",
+ "backgrounds": [
+  "#0E7A54",
+  "#F4F5F7",
+  "#14181F",
+  "#FF9DB4",
+  "#0E7A54"
+ ],
+ "ink": [
+  "#fff",
+  "#14181F",
+  "#fff",
+  "#14181F",
+  "#fff"
+ ],
+ "slides": [
+  {
+   "title": "The gold that went round the gate",
+   "text": "To save dollars, India raised the tax on imported gold in May, from 6% to 15%.",
+   "next": "Follow the gold",
+   "foot": "Arinjai Das"
+  },
+  {
+   "title": "At first, it looked like it worked",
+   "text": "Official imports fell 70% from July to September, against a year earlier.",
+   "next": "But look at the ground.",
+   "foot": "Source: World Gold Council, November 2026"
+  },
+  {
+   "title": "But 50 tonnes went round the gate",
+   "text": "That is the estimate for gold that came in unofficially. Each bar is one tonne.",
+   "next": "What did it mean for buyers?",
+   "foot": "Source: World Gold Council estimates, July to September",
+   "labels": [
+    [
+     15.5,
+     55,
+     "3",
+     "2025"
+    ],
+    [
+     62,
+     43,
+     "50",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "title": "₹1 lakh now buys less gold",
+   "text": "The price rose about 45% in a year. World prices and the rupee played a part, as well as the tax.",
+   "next": "So, did the tax work?",
+   "foot": "Source: World Gold Council average prices, July to September; own calculation",
+   "labels": [
+    [
+     20.5,
+     41.5,
+     "9.7 g",
+     "2025"
+    ],
+    [
+     49.5,
+     46.2,
+     "6.7 g",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "title": "It partly worked",
+   "text": "Less gold came in overall, down 46%. But 44% of what did come went round the gate.",
+   "next": "Would you keep the tax?",
+   "foot": "Full story and sources: kakistocrat.pages.dev",
+   "labels": [
+    [
+     27,
+     47,
+     "64",
+     "Official, tonnes"
+    ],
+    [
+     75,
+     47,
+     "50",
+     "Unofficial, tonnes"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scene": "jobs",
+ "article": "/a/india-october-2026-plfs-urban-youth-women-employment-gap/",
+ "backgrounds": [
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#14181F"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#fff"
+ ],
+ "slides": [
+  {
+   "title": "One in twenty is still waiting",
+   "text": "Twenty people want to work. An empty chair means someone has a job.",
+   "next": "That’s India: 4.9% unemployed.",
+   "foot": "Source: MoSPI, labour force survey, October 2026. Rounded to whole chairs."
+  },
+  {
+   "title": "Now make them all under 30",
+   "text": "Same room, ages 15 to 29. Three chairs are still taken.",
+   "next": "14.7%. Now, only young women in cities.",
+   "foot": "Source: MoSPI, labour force survey, October 2026. Rounded to whole chairs."
+  },
+  {
+   "title": "Five are still waiting",
+   "text": "One in four young women in the city workforce has no job.",
+   "next": "25.1%. And in the villages?",
+   "foot": "Source: MoSPI, labour force survey, October 2026. Rounded to whole chairs."
+  },
+  {
+   "title": "Back to three",
+   "text": "Same age, but in a village: 13.9%. The survey can’t tell us why.",
+   "next": "But who isn’t in the room at all?",
+   "foot": "Source: MoSPI, labour force survey, October 2026. Rounded to whole chairs."
+  },
+  {
+   "title": "Most of them",
+   "text": "Of 100 young women in cities, 16 have work and 6 are looking. The other 78 are studying, caring for family, or not looking for work.",
+   "next": "Do you know one of the 78?",
+   "foot": "Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}

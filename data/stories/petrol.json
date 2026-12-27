@@ -1,0 +1,50 @@
+{
+ "scene": "petrol",
+ "article": "/a/sunday-special-2026-11-15-who-pays-when-rupee-falls/",
+ "backgrounds": [
+  "#FF6A2B",
+  "#FF6A2B",
+  "#FF6A2B",
+  "#FF6A2B",
+  "#14181F"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#fff"
+ ],
+ "slides": [
+  {
+   "title": "The barrel that never changed",
+   "text": "Oil can cost exactly the same and still cost you more. Keep an eye on the barrel.",
+   "next": "It takes 94 coins to buy.",
+   "foot": "One coin is ₹100. Worked example: oil at $100, petrol in Delhi"
+  },
+  {
+   "title": "Then the rupee slips",
+   "text": "Same barrel, same $100. It just takes more rupees to buy one.",
+   "next": "Three more coins. And it slips again.",
+   "foot": "One coin is ₹100. Worked example: oil at $100, petrol in Delhi"
+  },
+  {
+   "title": "Now it takes 100 coins",
+   "text": "Pass all of that on, and a litre goes up by ₹4.51.",
+   "next": "But does it have to be you?",
+   "foot": "Worked example: oil at $100, petrol in Delhi"
+  },
+  {
+   "title": "Somebody pays the extra six",
+   "text": "You, at the pump. The oil company, by taking the loss. Or the government, by cutting its tax.",
+   "next": "And if it’s all yours?",
+   "foot": "Worked example: oil at $100, petrol in Delhi"
+  },
+  {
+   "title": "About ₹180 a month",
+   "text": "For someone who buys 40 litres. The oil price never moved.",
+   "next": "Who should pay it?",
+   "foot": "A worked example. Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}
