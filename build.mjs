@@ -417,8 +417,10 @@ function seriesIndex(m) {
   return pageHead('Series', 'Series', 'Some questions need more than one article. Each series follows a single question across several pieces, in the order they were published.') +
   `<div class="wrap"><div class="series-strip" style="margin-top:24px">${m.series.map(s => `<a class="series-card" href="/series/${s.slug}/"><span class="n">${s.items.length} parts · ${esc(shortDate(s.items[0].date))} – ${esc(shortDate(s.items.at(-1).date))}</span><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p></a>`).join('')}</div></div>`;
 }
-function seriesPage(s, review) {
-  return pageHead('Series', s.name, esc(s.description)) + `<div class="wrap" style="max-width:900px;margin-top:20px">${s.items.map((a, i) => `<a class="row-story story" href="${a.url}"><div class="when">Part ${i + 1}<br>${esc(shortDate(a.date))}</div><div>${kicker(a)}${fmtBadge(a)}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join('')}</div>`;
+function seriesPage(s, review, all = []) {
+  const i0 = all.indexOf(s), others = all.length > 1 ? [1, 2, 3, 4].map(k => all[(i0 + k) % all.length]).filter((o, k, L) => o !== s && L.indexOf(o) === k) : [];
+  return pageHead('Series', s.name, esc(s.description)) + `<div class="wrap" style="max-width:900px;margin-top:20px">${s.items.map((a, i) => `<a class="row-story story" href="${a.url}"><div class="when">Part ${i + 1}<br>${esc(shortDate(a.date))}</div><div>${kicker(a)}${fmtBadge(a)}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join('')}
+  ${others.length ? `<section class="dk-s"><h2>Other series</h2><ul class="dk-l">${others.map(o => `<li><a href="/series/${o.slug}/">${esc(o.name)}<em>${o.items.length} parts</em></a></li>`).join('')}</ul><a class="go" href="/series/">All series</a></section>` : ''}</div>`;
 }
 
 function archivePage(m) {
@@ -870,7 +872,7 @@ async function main() {
     links: Object.entries(pair).filter(([, v]) => v >= 1).map(([k, v]) => { const [a, b] = k.split('|'); return { source: a, target: b, value: v }; }) };
   const posters = mapPosters(states, SC);
   const tapeBy = Object.fromEntries(tape.indicators.map(i => [TAPE_S[i.id], i]));
-  const crumbsFor = c => `<a href="/explore/">Explore</a> › <a href="/explore/#series">${esc(c.group)}</a>`;
+  const crumbsFor = c => `<a href="/explore/">Explore</a> › <a href="/explore/#${slugify(c.group)}">${esc(c.group)}</a>`;
   const TAPE_INV = Object.fromEntries(Object.entries(TAPE_S).map(([k, v]) => [v, k]));
   // ---- concept pages: one page per economic question; series pages for India macro data redirect into them
   const SHORT = { 'fx-usdinr': 'Rupee per US dollar', 'fred-dexinus': 'Rupee per US dollar, long history (FRED)', 'rbi-fx-total': 'Foreign exchange reserves', 'rbi-fx-fca': 'Foreign currency assets', 'rbi-fx-gold': 'Gold', 'rbi-fx-sdr': 'SDRs', 'rbi-fwd1m': 'Forward premium, 1 month', 'rbi-fwd3m': 'Forward premium, 3 months', 'rbi-fwd6m': 'Forward premium, 6 months', 'imf-ngdp-rpch-ind': 'Real GDP growth', 'imf-pcpipch-ind': 'CPI inflation, annual average (IMF)', 'imf-bca-ngdpd-ind': 'Current account balance (IMF)', 'wdi-bn-cab-xoka-gd-zs-ind': 'Current account balance (World Bank)',
@@ -1133,7 +1135,7 @@ async function main() {
   // site-wide search index: [type, name, url, extra]
   const searchIdx = [
     ...SECTIONS.flatMap(S => S.tabs.map(([u, t, d]) => ['p', t, u, d])), ...RESEARCH.map(([u, t]) => ['p', t, u, 'Research']), ['p', 'Corrections', '/corrections/', 'What was wrong, and when it was fixed'],
-    ...posters.map(p => ['m', `Map: ${p.kicker}`, `/states/#${p.id}`, p.title]),
+    ...posters.filter(p => p.id !== 'countries').map(p => ['m', `Map: ${p.kicker}`, `/states/#${p.id}`, p.title]),
     ...catalog.map(c => ['s', c.name, `/s/${c.id}/`, c.group]),
     ...states.states.map(st => ['st', st.name, `/state/${slugify(st.name)}/`, 'State']),
     ...(W ? Object.values(W.countries).filter(n => globalThis.__KEEP_C.has(slugify(cleanCountry(n)))).map(n => ['c', cleanCountry(n), `/country/${slugify(cleanCountry(n))}/`, 'Country']) : []),
@@ -1180,7 +1182,7 @@ async function main() {
   for (const a of m.articles) await write(`a/${a.slug}/index.html`, P({ title: a.title, description: a.excerpt, path: a.url, canonical: a.wpLink, active: a.topic, type: 'article', body: articlePage(a, m) }));
   for (const t of TOPIC_ORDER) await write(`topic/${t}/index.html`, P({ title: TOPICS[t].name, description: TOPICS[t].blurb, path: `/topic/${t}/`, active: t, body: topicPage(t, m) }));
   await write('series/index.html', P({ title: 'Series', path: '/series/', description: 'Longer questions about India’s economy, such as the FCNR(B) scheme or trade deals, followed across several articles.', body: seriesIndex(m) }));
-  for (const s of m.series) await write(`series/${s.slug}/index.html`, P({ title: s.name, path: `/series/${s.slug}/`, description: s.description, body: seriesPage(s, review) }));
+  for (const s of m.series) await write(`series/${s.slug}/index.html`, P({ title: s.name, path: `/series/${s.slug}/`, description: s.description, body: seriesPage(s, review, m.series) }));
   await write('archive/index.html', P({ title: 'Archive and search', path: '/archive/', description: 'Every article on India’s economy and politics, searchable by word, section, format and year.', body: archivePage(m) }));
   if (false) for (const i of tape.indicators) await write(`data/${i.id}/index.html`, P({ title: i.label, path: `/data/${i.id}/`, description: i.definition, body: indicatorPage(i, m) }));
   await write('ledger/index.html', P({ title: 'Policy Ledger', path: '/ledger/', description: 'Indian government policies tracked from the day they were announced to what the data later showed.', body: ledgerPage(ledger, m) }));
@@ -1251,11 +1253,13 @@ async function main() {
   const MOVED = [['/today/', '/desk/'], ['/rupee/', '/external/'], ['/maps/', '/states/'], ['/maps/districts/', '/districts/'], ['/infographics/', '/states/'], ['/tools/shock-lab/', '/what-if/'], ['/tools/pump-price/', '/what-if/pump-price/'], ['/tools/emi/', '/what-if/'], ['/tools/budget-x-ray/', '/economy/budget/'], ['/tools/india-by-state/', '/states/'], ['/tools/two-chart-test/', '/charts/'], ['/tools/exposure/', '/what-if/'], ['/chartle/', '/charts/'], ['/explainers/', '/archive/'], ...(HAS_CALLS ? [] : [['/forecasts/', '/ledger/']]), ...HIDDEN.map(c => { const iso = c.id.split('-').pop().toUpperCase(), n = W?.countries?.[iso]; return n ? [`/s/${c.id}/`, `/country/${slugify(cleanCountry(n))}/`] : null; }).filter(Boolean), ...Object.entries(TAPE_S).map(([k, v]) => [`/data/${k}/`, `/s/${v}/`])];
   for (const [id, u] of Object.entries(globalThis.__CONCEPT_OF || {})) MOVED.push([`/s/${id}/`, u]);
   for (const [a, t] of GONE) for (const M of MOVED) if (M[1].startsWith(a)) M[1] = t;
-  await write('_redirects', GONE.map(([a, t]) => `${a}* ${t} 301\n`).join('') + (globalThis.__DROP_C || []).map(s => `/country/${s}/ /world/ 301\n`).join('') + MOVED.flatMap(([a, b]) => [`${a} ${b} 301`, `${a.replace(/\/$/, '')} ${b} 301`]).join('\n') + '\n');
+  // exact addresses first, wildcards last: Cloudflare counts every rule after the first wildcard towards a limit of 100 and drops the rest
+  { const seen = new Set(), exact = [...(globalThis.__DROP_C || []).map(s => [`/country/${s}/`, '/world/']), ...MOVED].flatMap(([a, b]) => [[a, b], [a.replace(/\/$/, ''), b]]).filter(([a, b]) => a && a !== b && !seen.has(a) && seen.add(a));
+    await write('_redirects', exact.map(([a, b]) => `${a} ${b} 301\n`).join('') + GONE.map(([a, t]) => `${a}* ${t} 301\n`).join('')); }
   await write('_headers', `/api/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=900\n/wp-kit/*\n  Access-Control-Allow-Origin: https://thekakisto.wordpress.com\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n/mock-exam/*\n  X-Robots-Tag: noindex\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n${[...VERS].filter(x => x[1]).map(([f]) => `/${f}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}`);
   { const CO = globalThis.__CONCEPT_OF || {}, { readdir } = await import('node:fs/promises');
     for (const f of (await readdir(OUT, { recursive: true })).filter(f => f.endsWith('.html') || f === 'search.json' || f.endsWith('.json') && f.startsWith('api/') && !f.startsWith('api/series/'))) {
-      const fp = join(OUT, f), h = await readFile(fp, 'utf8'), h2 = h.replace(/\/s\/([a-z0-9-]+)\//g, (m, id) => CO[id] || m); if (h2 !== h) await writeFile(fp, h2); } }
+      const fp = join(OUT, f), h = await readFile(fp, 'utf8'), h2 = (f.endsWith('.html') ? tidyLinks(h) : h).replace(/\/s\/([a-z0-9-]+)\//g, (m, id) => CO[id] || m); if (h2 !== h) await writeFile(fp, h2); } }
   console.log(`Built ${m.articles.length} articles, ${m.series.length} series → ${OUT}/`);
   try { execSync(`node scripts/check_site.mjs ${OUT}`, { stdio: 'inherit' }); } catch (e) { console.warn('Site checks failed to run:', e.message); }
 }
