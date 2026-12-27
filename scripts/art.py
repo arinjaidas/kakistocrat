@@ -161,7 +161,11 @@ def horn(A):  # an announcement: a megaphone, and the things the site covers com
     coins(3.1, -.75, 9, .42); coins(3.95, -.15, 15, .42, seed=8)
     box(2.45, -2.05, 0, .85, 1.1, .3, SKY, .03, rot=.25); box(2.47, -2.02, .3, .78, 1.0, .22, WHITE, .03, rot=-.1)
     return cam((.45, 0, 1.5), 26, -66, 20, ortho=9.0)
-SCENES = {'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def quiz(A):  # a question mark among five blocks, one for each question
+    t = text('?', 0, 0, 2.12, 5.4, RED, (math.pi / 2, 0, math.radians(18)), .42, 'IBMPlexSans-SemiBold.ttf'); box(0, 0, 0, 2.6, 1.7, .3, INK, .05, rot=math.radians(18))
+    for i, (x, y, c) in enumerate(((-2.9, .5, WHITE), (-2.2, -1.5, BLUE), (2.2, -1.7, GOLD), (3.1, .2, WHITE), (2.5, 1.7, GREEN))): box(x, y, 0, .9, .9, .9, c, .06, rot=.3 * i)
+    return cam((0, 0, 2.0), 26, -70, 18, ortho=8.8)
+SCENES = {'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)

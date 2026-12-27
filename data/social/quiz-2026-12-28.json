@@ -1,0 +1,94 @@
+{
+ "color": "pink",
+ "art": "quiz",
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "How well do you know India’s economy?",
+   "text": "Five questions. The answers are at the end. No peeking."
+  },
+  {
+   "kind": "quiz",
+   "title": "What was inflation in November 2026?",
+   "options": [
+    "3.21%",
+    "4.83%",
+    "6.17%",
+    "9.04%"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "title": "What is the RBI’s policy rate now?",
+   "options": [
+    "5.25%",
+    "5.50%",
+    "6.00%",
+    "6.50%"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "title": "Which region’s reservoirs were emptiest in mid-December?",
+   "options": [
+    "The south",
+    "The north",
+    "The east",
+    "The west"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "title": "GST rose 27% in November. And on things sold inside India, after refunds?",
+   "options": [
+    "8%",
+    "17%",
+    "27%",
+    "41%"
+   ]
+  },
+  {
+   "kind": "quiz",
+   "title": "How far off is the RBI’s inflation forecast for the next quarter, on average?",
+   "options": [
+    "0.1 points",
+    "0.7 points",
+    "2 points",
+    "3.5 points"
+   ]
+  },
+  {
+   "kind": "answers",
+   "title": "The answers",
+   "rows": [
+    [
+     "Inflation, November 2026",
+     "6.17%"
+    ],
+    [
+     "RBI policy rate",
+     "6.00%"
+    ],
+    [
+     "Emptiest reservoirs, 17 December",
+     "The south, 35% full"
+    ],
+    [
+     "GST on sales inside India, November",
+     "Up 8%"
+    ],
+    [
+     "The RBI’s average miss, one quarter ahead",
+     "0.7 points"
+    ]
+   ],
+   "source": "MoSPI, RBI, CWC and GSTN"
+  },
+  {
+   "kind": "end",
+   "title": "How many did you get?",
+   "text": "Five new questions every Sunday.",
+   "url": "kakistocrat.pages.dev/quiz"
+  }
+ ]
+}
