@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23",
+  "version": "2026-12-27",
   "purpose": "Persistent historical research commissioning and publication register. Check event_id, research scope and existing WordPress posts across all statuses before commissioning; do not treat a published anchor as completion of every empirical follow-up.",
   "rules": [
     "Unique key per event and differentiated research question.",
@@ -392,6 +392,28 @@
         "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13805&Mode=0"
       ],
       "editorial_note": "Distinct from S61's voluntary RAAI and model-risk framework, S62's rural co-operative bank concentration limits, S63's Payments Bank business-correspondent structure and S64's MPC minutes. S65 concerns the institutional independence and accountability of risk, compliance and internal audit across 11 entity-specific final amendment directions. Commercial-bank and most covered directions commence 1 April 2027; ARC amendments commence 1 July 2027. Requirements vary by entity and asset-size/category thresholds, including a ₹5,000 crore CRO threshold and a Tier 1 UCB concurrent-audit exception. The four quarterly board-access opportunities are arithmetic from the minimum quarterly meeting rule, not observed meetings. No claim of realised lower losses, improved credit quality or customer outcomes; assess vacancies, board access, audit closure, conduct complaints and risk exceptions after implementation. No matching commission existed."
+    },
+    {
+      "key": "S66|2026-12-23-first-supplementary-grants-pm-surya-ghar",
+      "event_id": "S66",
+      "scope": "First batch of Supplementary Demands for Grants 2026-27, approved by Parliament on 23 December 2026: gross versus net cash, the PM Surya Ghar top-up against its approved outlay, the pause in ordinary applications, and who receives and pays for the subsidy",
+      "status": "published-verified",
+      "post_id": 1900,
+      "post_url": "https://thekakisto.wordpress.com/2026/12/26/pm-surya-ghar-supplementary-grant-rooftop-solar-december-2026/",
+      "historical_event_date": "2026-12-23",
+      "actual_publication_date": "2026-12-26",
+      "verified_at": "2026-12-27",
+      "word_count": 1882,
+      "primary_sources": [
+        "https://dea.gov.in/files/budget_division_documents/SDG_0.pdf",
+        "https://www.indiabudget.gov.in/doc/eb/sbe71.pdf",
+        "https://sansad.in/getFile/annex/272/AU307_ZqnEIk.pdf?source=pqars",
+        "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AS41_hXPSsX.pdf?source=lsapps",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353984",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010133"
+      ],
+      "editorial_note": "Distinct from S15's Union Budget and S25/S48's fertiliser subsidy decisions. Ranks departments by net cash, not gross demand. That households took up the scheme faster than budgeted is the article's inference; the demands document names the schemes but gives no reason for the increase. The ₹74,273 crore set aside mixes one year of actuals, a revised estimate, a Budget estimate and the new grant, so it is not an audited bill. No official figure for unpaid claims was found."
     }
   ]
 }
