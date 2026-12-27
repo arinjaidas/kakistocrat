@@ -1,9 +1,9 @@
 """Post new data releases, new articles and the weekly quiz to a Telegram channel. Runs after each build in the markets workflow.
-Needs two GitHub secrets the owner creates: TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID (e.g. @yourchannel).
-Without them it does nothing. On the first run it records what is already out and posts nothing."""
+Needs one GitHub secret the owner creates: TELEGRAM_BOT_TOKEN (from @BotFather). TELEGRAM_CHAT_ID is optional and replaces the channel below.
+Without the token it does nothing. On the first run it records what is already out and posts nothing."""
 import datetime, html, json, os, re, sys, urllib.parse, urllib.request
-TOKEN, CHAT = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID')
-if not (TOKEN and CHAT): print('notify: no Telegram secrets, skipped'); sys.exit(0)
+TOKEN, CHAT = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID') or '@kakistocrat_india'
+if not TOKEN: print('notify: no Telegram token, skipped'); sys.exit(0)
 feed = open('dist/feeds/data.xml', encoding='utf8').read()
 items = re.findall(r'<item><title>(.*?)</title><link>(.*?)</link><guid[^>]*>(.*?)</guid>', feed)
 SITE = 'https://kakistocrat.pages.dev'
