@@ -36,6 +36,7 @@ import { chinaInputsData, chinaInputsCsv, chinaInputsPage } from './lib/china-in
 import { fcnrFinancingPage, fcnrCsv, financingCsv } from './lib/fcnr-financing.mjs';
 import { deskSnapshot, deskPage, deskArchive, weekPage, weekOf, scoreboardHTML } from './lib/desk.mjs';
 import { publicSeries, payTable, jobStates, gstLead, gstStates, badLoans, rbiPage, foodPage, governPage, sortJs, gstMonths } from './lib/public.mjs';
+import { readingFor, missingPicks } from './lib/reading.mjs';
 import { slugify, cleanCountry, mentions, correlations, seriesPage as entitySeriesPage, statePage, countryPage, explorePage, STATE_ALIAS, COUNTRY_ALIAS, SKIP_COUNTRY, SERIES_KW, rx, unusualMoves, movesHTML, autolink, storyCards } from './lib/entities.mjs';
 let MK = null;
 
@@ -267,6 +268,12 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
   const bar = !S || long ? '' : `<nav class="abar k-${S.cls}" aria-label="${esc(S.name)} pages"><div class="wrap"><button type="button" class="bar-m" data-open="${S.cls}" aria-controls="menu"><span>${esc(S.name)}</span><b>${esc(tab ? tab[1] : title)}</b>${chev}</button><div class="bar-l">${S.tabs.map(([u, t]) => `<a href="${u}"${tab && tab[0] === u ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>`;
   const prev = at > 0 ? S.tabs[at - 1] : null, next = at >= 0 && at < S.tabs.length - 1 ? S.tabs[at + 1] : null;
   const onward = S && !long && at >= 0 && S.tabs.length > 1 ? `<nav class="onward k-${S.cls}" aria-label="More in ${esc(S.name)}"><div class="wrap">${[[prev, 'Previous'], [next, 'Next']].map(([t, l]) => t ? `<a href="${t[0]}" class="${l === 'Next' ? 'nx' : 'pv'}"><span>${l}</span><b>${esc(t[1])}</b><em>${esc(t[2])}</em></a>` : '<i></i>').join('')}</div></nav>` : '';
+  // every data page ends with the articles on its subject, and says so at the top
+  const reading = globalThis.__ARTS && readingFor(path, { articles: globalThis.__ARTS, industry: globalThis.__CO_IND?.[path], body });
+  let read = '';
+  if (reading?.list.length) { const tk = TOPIC_ORDER.find(k => TOPICS[k].name === S?.name) || reading.list[0].topic, t = TOPICS[tk], nT = globalThis.__ARTS.filter(a => a.topic === tk).length;
+    read = `<section class="read-on" id="articles" aria-labelledby="read-h"><div class="wrap"><h2 id="read-h">Articles on this subject</h2><div class="ro-g">${reading.list.map(a => `<a href="${a.url}"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><span>${esc(shortDate(a.date))}, ${a.minutes} min read</span></a>`).join('')}</div><p class="ro-all"><a href="/topic/${tk}/">All ${nT} articles on ${esc(t.name[0].toLowerCase() + t.name.slice(1))}</a><a href="/archive/">Search every article</a></p></div></section>`;
+    body = body.replace(/(<div class="mk-top ip-top[\s\S]*?<\/h1>(?:\s*<p class="dek[^>]*>[\s\S]*?<\/p>)?)/, `$1<p class="ro-jump"><a href="#articles">Read ${reading.list.length} articles on this subject</a></p>`); }
   const topicStyle = TOPICS[active] ? ` style="--sec:${TOPICS[active].note || TOPICS[active].color}"` : '';
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
@@ -284,7 +291,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6.5h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17.5h18"/></svg></button>
 </div></header>
 ${bar}
-<main id="main">${body}</main>
+<main id="main">${body}${read}</main>
 ${onward}
 <footer class="foot"><div class="wrap foot-grid">
 <div class="foot-id"><a class="brand" href="/">The Kakistocrat</a><p>India’s economy and the politics around it, with the evidence. Written by Arinjai Das.</p><p><a href="https://${SITE}/about/">About</a> <a href="https://${SITE}/contact/">Contact</a> <a href="/corrections/">Corrections</a> <a href="https://${SITE}/corrections-and-methodology/">Methods</a> <a href="https://${SITE}/feed/">RSS</a></p><p><a class="foot-join" href="https://${SITE}/join/">Get the Sunday email</a></p><p>Follow: <a href="https://t.me/kakistocrat_india">Telegram</a> <a href="https://www.instagram.com/thekakistocrat/">Instagram</a> <a href="https://www.linkedin.com/company/the-kakistocrat/">LinkedIn</a> <a href="https://x.com/theKakistocrat">X</a></p><p class="meta">Data last updated ${esc(longDate(new Date(BUILT.getTime() + 330 * 60000).toISOString()))}. Articles are also published at <a href="https://${SITE}/">thekakisto.wordpress.com</a>. This site counts visits without cookies.</p></div>
@@ -573,6 +580,7 @@ async function main() {
   if (existsSync('static')) await cp('static', OUT, { recursive: true });
   MK = await loadMarkets();
   const P = (o) => layout({ tape, ...o });
+  globalThis.__ARTS = m.articles; { const x = missingPicks(m.articles); if (x.length) console.warn('  picked articles not found:', x.join(' ')); }
   // ---- public data API (static JSON, CORS open)
   const api = { 'india-year-in-review': 'Dated India policy milestones, primary documents and related coverage', 'research/china-inputs': '2025 HS2 merchandise import exposure from India-reported UN Comtrade', 'research/fcnr-2026': 'RBI FCNR(B) facility snapshot dates versus balance-of-payments financing and a nonforecast net-deposit counterfactual', };
   if (MK) {
@@ -1198,6 +1206,7 @@ async function main() {
   // ---- Nifty 500 companies
   const CO = loadCompanies();
   if (CO) {
+    globalThis.__CO_IND = Object.fromEntries(Object.values(CO.C).map(x => [`/company/${x.slug}/`, x.ind]));
     const coRx = x => x.n.length >= 6 ? new RegExp('\\b' + x.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i') : null;
     const plain = m.articles.map(a => ({ a, t: (a.title + ' ' + a.html).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&') }));
     for (const x of Object.values(CO.C)) { const re = coRx(x); const arts = re ? plain.filter(p => re.test(p.t)).map(p => p.a) : [];
