@@ -1,0 +1,50 @@
+{
+ "scene": "street",
+ "article": "/a/pm-surya-ghar-supplementary-grant-rooftop-solar-december-2026/",
+ "backgrounds": [
+  "#C7B5F5",
+  "#79C6F0",
+  "#F6B800",
+  "#FF6A2B",
+  "#14181F"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#fff"
+ ],
+ "slides": [
+  {
+   "title": "The sun is free. Panels aren’t",
+   "text": "So the government pays part of the bill for a home’s solar panels, up to ₹78,000 in most states.",
+   "next": "Now watch one street.",
+   "foot": "The scheme is called PM Surya Ghar"
+  },
+  {
+   "title": "Three roofs in ten",
+   "text": "The target is one crore homes. By the end of March, about a third of them had panels.",
+   "next": "Then the queue took off.",
+   "foot": "Source: Rajya Sabha answer, December 2026. Each house is 10 lakh homes."
+  },
+  {
+   "title": "Now seven and a half",
+   "text": "40 lakh homes joined between 1 April and 16 December. The whole year before, it was 22 lakh.",
+   "next": "So what happened to the money?",
+   "foot": "Source: Rajya Sabha answer, December 2026. Each house is 10 lakh homes."
+  },
+  {
+   "title": "The budget more than doubled",
+   "text": "₹22,000 crore in February. Then ₹27,455 crore more in December.",
+   "next": "And whose roofs are they?",
+   "foot": "Source: Union Budget and December’s extra grant. Each coin is ₹1,000 crore."
+  },
+  {
+   "title": "Ten up here. One down there",
+   "text": "Two groups of 200 homes: richer on top, poorer below. A lit home has panels.",
+   "next": "Who should be next in the queue?",
+   "foot": "Source: CEEW survey of homeowners, 2026. Full story: kakistocrat.pages.dev"
+  }
+ ]
+}

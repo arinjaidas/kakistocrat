@@ -1,0 +1,78 @@
+{
+ "scene": "onions",
+ "article": "/a/india-horticulture-third-estimates-potato-onion-market-arrivals-2026/",
+ "backgrounds": [
+  "#79C6F0",
+  "#F6B800",
+  "#F4F5F7",
+  "#FF9DB4",
+  "#79C6F0"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "The onion that got away",
+   "text": "India expected a bigger vegetable harvest this year. So why did onions more than double in price?",
+   "next": "Follow the onion",
+   "foot": "Arinjai Das"
+  },
+  {
+   "title": "It looked like a year of plenty",
+   "text": "The harvest estimate for 2025-26, against the year before.",
+   "next": "But one crop went the other way.",
+   "foot": "Source: Agriculture ministry, 17 November 2026; own calculation",
+   "labels": [
+    [
+     27.5,
+     45,
+     "+4%",
+     "all vegetables"
+    ],
+    [
+     75,
+     39.5,
+     "+12%",
+     "potatoes"
+    ]
+   ]
+  },
+  {
+   "title": "There were 6% fewer onions",
+   "text": "From about 31 million tonnes to 29, by the official estimates. Each onion here is a million tonnes.",
+   "next": "That doesn’t sound like much.",
+   "foot": "Source: Agriculture ministry, 17 November 2026"
+  },
+  {
+   "title": "Yet the price more than doubled",
+   "text": "₹100 worth in October 2025, at this October’s prices.",
+   "next": "So was it just the harvest?",
+   "foot": "Source: MoSPI, consumer prices, October 2026",
+   "labels": [
+    [
+     28,
+     47,
+     "₹86",
+     "potatoes"
+    ],
+    [
+     68.5,
+     35.6,
+     "₹216",
+     "onions"
+    ]
+   ]
+  },
+  {
+   "title": "Probably not on its own",
+   "text": "Onions can rot in storage, and shops can only sell what reaches the market that week.",
+   "next": "What’s a kilo where you live?",
+   "foot": "Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scene": "gst",
+ "article": "/a/gst-september-2025-rate-cuts-consumer-price-pass-through-evidence/",
+ "backgrounds": [
+  "#F6B800",
+  "#F6B800",
+  "#F6B800",
+  "#F6B800",
+  "#F4F5F7"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "The tax fell. Did the price?",
+   "text": "GST was cut on many everyday things in September 2025. Watch the shelf.",
+   "next": "Here’s what should happen.",
+   "foot": "Arinjai Das"
+  },
+  {
+   "title": "₹118 should become ₹105",
+   "text": "If the tax drops from 18% to 5% and the shop passes it all on.",
+   "next": "So did it?",
+   "foot": "A worked example: a price of ₹100 before tax"
+  },
+  {
+   "title": "On big things, often yes",
+   "text": "Cars, bicycles, tyres, air conditioners and some appliances got cheaper.",
+   "next": "Now the things you buy every week.",
+   "foot": "Source: NIPFP working paper 444, four months before and after"
+  },
+  {
+   "title": "On small things, often no",
+   "text": "Many food, household and personal care items kept getting dearer.",
+   "next": "Did the shops keep the money?",
+   "foot": "Source: NIPFP working paper 444, four months before and after"
+  },
+  {
+   "title": "Nobody can say for sure",
+   "text": "Other costs were rising too. Without the cut, prices might have gone up even more.",
+   "next": "What got cheaper in your kitchen?",
+   "foot": "Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}
