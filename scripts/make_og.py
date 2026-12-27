@@ -29,7 +29,7 @@ h1{margin:0;max-width:980px;font:500 SIZEpx/1.04 Newsreader,Georgia,serif;letter
 p{margin:28px 0 0;max-width:820px;font:500 32px/1.36 'IBM Plex Sans',sans-serif}
 .b{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font:600 26px 'IBM Plex Sans',sans-serif}
 .b b{font:500 38px Newsreader,Georgia,serif}
-</style></head><body><div class="n">NOTE</div><div class="in"><h1>TITLE</h1><p>DESC</p><div class="b"><b>The Kakistocrat</b><span>kakistocrat.pages.dev</span></div></div></body></html>'''
+</style></head><body><div class="n">NOTE</div><div class="in"><h1>TITLE</h1><p>DESC</p><div class="b"><b><svg viewBox="200 170 620 660" style="height:.84em;margin-right:.3em;vertical-align:-.1em"><rect x="226" y="222" width="140" height="556" rx="18" fill="#fff"/><path d="M432 412 690 262 576 500 690 738 432 588Z" fill="#fff" stroke="#fff" stroke-width="40" stroke-linejoin="round"/><circle cx="752" cy="236" r="56" fill="#fff"/><circle cx="752" cy="764" r="56" fill="#fff"/></svg>The Kakistocrat</b><span>kakistocrat.pages.dev</span></div></div></body></html>'''
 def first(d):  # whole sentences only, so the card never ends mid-thought
     out = ''
     for s in re.split(r'(?<=[.?!])\s+(?=[A-Z])', d.strip()):
