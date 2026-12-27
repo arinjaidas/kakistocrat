@@ -1,0 +1,39 @@
+{
+ "color": "blue",
+ "art": "rate-call",
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "What will the RBI do next?",
+   "text": "Its next decision on interest rates is due on 5 February. Cast your vote."
+  },
+  {
+   "kind": "line",
+   "title": "Two rises in two months",
+   "text": "The RBI’s policy rate, per cent, month by month",
+   "series": "india-repo",
+   "from": "2024-01",
+   "to": "2026-12",
+   "shown": "6.00",
+   "source": "RBI"
+  },
+  {
+   "kind": "number",
+   "value": "6.17%",
+   "title": "Why it may rise again",
+   "text": "That was inflation in November. The RBI’s ceiling is 6%, and this was the second month above it.",
+   "source": "MoSPI, provisional"
+  },
+  {
+   "kind": "text",
+   "title": "Why it may wait",
+   "text": "The last rise was in December. Higher rates take months to reach loans and spending, and dearer loans slow growth."
+  },
+  {
+   "kind": "end",
+   "title": "Cut, hold or raise?",
+   "text": "One tap, no name needed.",
+   "url": "kakistocrat.pages.dev/beat-the-rbi"
+  }
+ ]
+}

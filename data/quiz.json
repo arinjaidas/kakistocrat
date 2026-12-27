@@ -1,0 +1,11 @@
+{
+ "note": "The weekly quiz at /quiz/. One set a week, newest last, five questions each. 'answer' is the place of the right option, counting from 0. 'why' states the figure with its period; 'url' is the page on this site that shows it. Every option must be plausible, exactly one right, and every figure checked on the day it is written.",
+ "sets": [
+  { "id": "2026-12-28", "title": "Prices, rates and rain", "questions": [
+   { "q": "What was India’s inflation rate in November 2026?", "options": ["3.21%", "4.83%", "6.17%", "9.04%"], "answer": 2, "why": "It was 6.17%, above the RBI’s 6% ceiling for a second month. Food prices alone rose 9.04%.", "url": "/economy/prices/", "page": "Inflation" },
+   { "q": "What is the RBI’s policy rate now?", "options": ["5.25%", "5.50%", "6.00%", "6.50%"], "answer": 2, "why": "The RBI raised it from 5.25% to 5.50% in October and to 6.00% in December.", "url": "/economy/rates/", "page": "Interest rates" },
+   { "q": "Which region’s big reservoirs were emptiest in mid-December?", "options": ["The south", "The north", "The east", "The west"], "answer": 0, "why": "The south’s were 35% full on 17 December. The east’s were 73% full.", "url": "/economy/food/", "page": "Food and water" },
+   { "q": "GST collections rose 27% in November. How much did they rise on things sold inside India, after refunds?", "options": ["8%", "17%", "27%", "41%"], "answer": 0, "why": "Only 8%. Imports did most of the rest: the tax on them rose 41%.", "url": "/economy/gst/", "page": "GST" },
+   { "q": "How far off is the RBI’s inflation forecast for the next quarter, on average?", "options": ["0.1 points", "0.7 points", "2 points", "3.5 points"], "answer": 1, "why": "About 0.7 points since April 2021. Three quarters ahead, the miss grows to 1.1.", "url": "/economy/rbi-forecasts/", "page": "RBI forecasts" } ] }
+ ]
+}
