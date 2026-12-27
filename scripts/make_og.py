@@ -18,6 +18,7 @@ while todo:
     for block in nav.findall(h):
         for u in re.findall(r'href="(/[^"#?]*)"', block):
             if u not in urls and os.path.exists(page(u)): urls.append(u); todo.append(u)
+urls += [f'/topic/{t}/' for t in ('economy', 'money-and-markets', 'rupee-and-trade', 'states-and-world')]
 slug = lambda u: u.strip('/').replace('/', '-') or 'default'
 TPL = '''<html><head><style>
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=IBM+Plex+Sans:wght@500;600&display=block');
