@@ -23,7 +23,7 @@ import { externalPage } from './lib/external.mjs';
 import { tradePage, tradeBlock } from './lib/trade.mjs';
 import { economyPage, IIP_ORDER, iipId } from './lib/economy.mjs';
 import { loadCompanies, companyPage, companiesHub, companyRows } from './lib/companies.mjs';
-import { governmentPage, lifePage, industryFront, industryPage, housesPage, industries, houses } from './lib/doors.mjs';
+import { decisions, governmentPage, lifePage, industryFront, industryPage, housesPage, industries, houses } from './lib/doors.mjs';
 import { districtsPage } from './lib/districts.mjs';
 import { indicatorPage as conceptPage, heatTable, dashboardPage, readings, actuals, period } from './lib/indicators.mjs';
 import { appendixFiles } from './lib/appendix.mjs';
@@ -1089,7 +1089,7 @@ async function main() {
     ].map(g => ({ ...g, rows: g.rows.filter(Boolean) }));
     const D = { pageHead, snaps, SD, link };
     for (const x of snaps) await write(`desk/${x.date}/index.html`, P({ title: `The Desk, ${longDate(x.date)}`, path: `/desk/${x.date}/`, ogImage: `/img/desk/${x.date}.png`, description: `What moved in India’s markets on ${longDate(x.date)}, and how unusual it was: the Nifty, the rupee, bond yields and oil.`, body: deskPage(x, D) }));
-    await write('desk/index.html', P({ title: 'The Desk: India’s economy today', path: '/desk/', ogImage: `/img/desk/${S.date}.png`, description: 'This week’s articles, what moved in India’s markets today, how unusual it was, where the economy stands on every number that matters, and what is released next.', body: deskPage(S, { ...D, today: true, events: nextUp, scoreboard: scoreboardHTML(groups) + subscribeBox(), week: weekArticles(m.articles, new Date(BUILT.getTime() + 198e5).toISOString().slice(0, 10), cover) }) }));
+    await write('desk/index.html', P({ title: 'The Desk: India’s economy today', path: '/desk/', ogImage: `/img/desk/${S.date}.png`, description: 'This week’s articles, what moved in India’s markets today, how unusual it was, where the economy stands on every number that matters, and what is released next.', body: deskPage(S, { ...D, today: true, events: nextUp, scoreboard: scoreboardHTML(groups) + subscribeBox(), week: weekArticles(m.articles, new Date(BUILT.getTime() + 198e5).toISOString().slice(0, 10), cover) + decisions(JSON.parse(await readFile('data/year-review.json', 'utf8'))) }) }));
     const weeks = [...new Set(snaps.map(x => weekOf(x.date)))]; let cur = null;
     for (const w of weeks) { const X = weekPage(w, { ...D, weeks, articles: m.articles, events: nextUp, current: w === weeks[0], evs, foot: subscribeBox() }), o = { title: `Week of ${longDate(w)}: ${X.title}`, description: `${X.title}. The week in India’s markets and economy: moves, releases, decisions and articles.`, body: X.html };
       await write(`desk/week/${w}/index.html`, P({ ...o, path: `/desk/week/${w}/` })); if (w === weeks[0]) await write('desk/week/index.html', P({ ...o, title: 'This week in India’s economy', path: '/desk/week/', canonical: `${BASE_URL}/desk/week/${w}/` })); }
