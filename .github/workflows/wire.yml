@@ -14,7 +14,8 @@ jobs:
       - name: Gather
         run: |
           # read the last file from the branch itself; stop, and keep what is there, if it cannot be read
-          git fetch -q --depth 1 origin wire && git show FETCH_HEAD:wire.json > /tmp/old.json
+          git fetch -q --depth 1 origin wire
+          git show FETCH_HEAD:wire.json > /tmp/old.json
           python3 scripts/wire.py /tmp/wire.json /tmp/old.json 1
       - name: Save
         run: |
