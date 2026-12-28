@@ -290,7 +290,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
   const topicStyle = TOPICS[active] ? ` style="--sec:${TOPICS[active].note || TOPICS[active].color}"` : '';
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(canonical || BASE_URL + path)}">
+<link rel="canonical" href="${esc(canonical || BASE_URL + path)}">${path === '/' ? '<meta name="google-site-verification" content="eoMZKMwaDAD4iBjqoaAYCe31kYsCTYcRYAbV2nCENKI">' : ''}
 <meta property="og:title" content="${esc(title || 'The Kakistocrat')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(BASE_URL + path)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 
 <link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#F6B801">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
