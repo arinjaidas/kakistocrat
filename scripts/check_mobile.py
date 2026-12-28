@@ -2,7 +2,7 @@
 # Usage: python3 scripts/check_mobile.py http://localhost:8811
 import sys, asyncio, os
 from playwright.async_api import async_playwright
-PAGES = ['/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/magazine/', '/beat-the-rbi/', '/quiz/', '/desk/', '/markets/', '/companies/', '/commodities/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
+PAGES = ['/', '/government/', '/industry/', '/industry/power/', '/industry/houses/', '/daily-life/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/magazine/', '/beat-the-rbi/', '/quiz/', '/desk/', '/markets/', '/companies/', '/commodities/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
          '/states/', '/districts/', '/world/', '/ledger/', '/charts/', '/explore/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/rupee-and-trade/', '/research/oil-rupee/']
 
 async def check_menu(pg, base):
@@ -12,7 +12,7 @@ async def check_menu(pg, base):
     await pg.wait_for_timeout(400)
     if not await pg.locator('#menu').is_visible(): return 'the menu button does not open the menu'
     links = await pg.evaluate("[...document.querySelectorAll('#menu a[href]')].map(a => a.getAttribute('href'))")
-    need = ['/archive/', '/desk/', '/economy/jobs/', '/economy/rates/', '/markets/', '/trade/', '/states/', '/explore/']
+    need = ['/archive/', '/government/', '/industry/', '/daily-life/', '/desk/', '/economy/jobs/', '/economy/rates/', '/markets/', '/trade/', '/states/', '/explore/']
     gone = [u for u in need if u not in links]
     if gone: return 'missing from the menu: ' + ', '.join(gone)
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
