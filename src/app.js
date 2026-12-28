@@ -31,12 +31,19 @@
   /* the section bar on a small phone starts at the page you are on */
   { const b = $('.bar-l'), c = b && $('[aria-current]', b); if (c && b.scrollWidth > b.clientWidth) b.scrollLeft = c.offsetLeft - 24; }
 
+  /* ---------- difficult words: tap for the meaning, tap again, press Escape or tap elsewhere to close ---------- */
+  { let box, from; const shut = () => { if (!box) return; box.remove(); box = null; from.setAttribute('aria-expanded', 'false'); };
+    document.addEventListener('click', e => { const b = e.target.closest('.gl'), same = b && b === from && box; if (box && box.contains(e.target)) return; shut(); if (!b || same) return; from = b;
+      box = document.createElement('span'); box.className = 'gl-box'; box.setAttribute('role', 'status'); box.textContent = b.dataset.d; b.after(box); b.setAttribute('aria-expanded', 'true');
+      const r = b.getBoundingClientRect(), w = Math.min(320, innerWidth - 24), host = box.offsetParent.getBoundingClientRect(); box.style.width = w + 'px'; box.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) - host.left + 'px'; box.style.top = r.bottom - host.top + 6 + 'px'; });
+    addEventListener('keydown', e => { if (e.key === 'Escape') shut(); }); addEventListener('resize', shut); }
+
   /* ---------- long lists: show a first batch, then more on request ---------- */
   $$('[data-more]').forEach(box => {
     const step = +box.dataset.more || 25, rows = [...box.children].filter(x => !x.matches('.meta,script')); if (rows.length <= step + 5) return;
     let n = step; const host = box.closest('.tbl-wrap') || box, b = document.createElement('button'); b.type = 'button'; b.className = 'more-btn';
     const paint = () => { rows.forEach((r, i) => r.toggleAttribute('data-more-off', i >= n)); const left = rows.length - n; b.hidden = left <= 0; b.textContent = `Show ${Math.min(step, left)} more of ${rows.length}`; };
-    b.addEventListener('click', () => { n += step; paint(); }); host.after(b); paint();
+    b.addEventListener('click', () => { n += step; paint(); }); if (box.closest('.listing') && host === box) box.append(b); else host.after(b); paint();
   });
 
   /* ---------- charts ---------- */
@@ -73,8 +80,9 @@
     const render = () => {
       const q = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const rows = IDX.filter(a => (!state.topic || a.topic === state.topic) && (!state.format || a.format === state.format) && (!state.year || a.date.startsWith(state.year)) && q.every(w => (a.title + ' ' + a.excerpt + ' ' + a.topicName + ' ' + (a.series || '')).toLowerCase().includes(w)));
-      count.textContent = `${rows.length} ${rows.length === 1 ? 'piece' : 'pieces'}`;
-      out.innerHTML = rows.slice(0, shown).map(a => `<a class="row-story story" href="${a.url}"><div class="when">${dateFmt(a.date)}<br><span style="color:${a.color}">${esc(a.topicName)}</span></div><div><span class="fmt ${a.format.toLowerCase()}">${esc(a.format)}</span>${a.series ? ` <span class="meta">${esc(a.series)}</span>` : ''}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join('') || '<p>No pieces match. Try fewer words or clear a filter.</p>';
+      count.textContent = `${rows.length} ${rows.length === 1 ? 'article' : 'articles'}`;
+      const pic = ([p, bg, n, full]) => `<span class="pic${p ? '' : ' num'}" style="--bg:${bg};--fg:${/^#(2556D6|0F7953)$/i.test(bg) ? '#fff' : '#15171A'}" aria-hidden="true">${p ? `<img src="/pic/${p.replace(/\.webp$/, '-s.webp')}" alt="" loading="lazy" decoding="async"${full ? ' class="full"' : ''}>` : n ? `<b>${esc(n)}</b>` : ($('.brand .mark') || {}).outerHTML || ''}</span>`;
+      out.innerHTML = rows.slice(0, shown).map(a => `<a class="row-story" href="${a.url}">${pic(a.pic)}<div><p class="when"><b style="color:${a.color}">${esc(a.topicName)}</b> ${dateFmt(a.date)}${a.format === 'Analysis' ? '' : ', ' + a.format.toLowerCase()}</p><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`).join('') || '<p>No articles match. Try fewer words or clear a filter.</p>';
       if (rows.length > shown) { const b = document.createElement('button'); b.type = 'button'; b.className = 'more-btn'; b.textContent = `Show ${Math.min(25, rows.length - shown)} more of ${rows.length}`; b.addEventListener('click', () => { shown += 25; render(); }); out.append(b); }
     };
     fetch('/search.json').then(r => r.json()).then(d => { IDX = d; render(); });

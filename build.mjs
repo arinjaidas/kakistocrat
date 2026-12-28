@@ -37,8 +37,9 @@ import { fcnrFinancingPage, fcnrCsv, financingCsv } from './lib/fcnr-financing.m
 import { deskSnapshot, deskPage, deskArchive, weekPage, weekOf, weekArticles, scoreboardHTML } from './lib/desk.mjs';
 import { publicSeries, payTable, jobStates, gstLead, gstStates, badLoans, rbiPage, foodPage, governPage, sortJs, gstMonths } from './lib/public.mjs';
 import { readingFor, missingPicks } from './lib/reading.mjs';
-import { cover, paperOf } from './lib/pictures.mjs';
+import { cover, coverData, paperOf, PAPERS } from './lib/pictures.mjs';
 import { plain } from './lib/plain.mjs';
+import { gloss } from './lib/glossary.mjs';
 import { slugify, cleanCountry, mentions, correlations, seriesPage as entitySeriesPage, statePage, countryPage, explorePage, STATE_ALIAS, COUNTRY_ALIAS, SKIP_COUNTRY, SERIES_KW, rx, unusualMoves, movesHTML, autolink, storyCards } from './lib/entities.mjs';
 let MK = null;
 
@@ -99,7 +100,7 @@ const TOOLS = [
 // and the menu, page bar, footer, home directory, previous/next links and search are all drawn from it.
 // A page that isn't here can't be found, so add new pages here first. [address, name, what it answers]
 const SECTIONS = [
-  { cls: 'read', name: 'Articles', url: '/archive/', blurb: 'Arguments about India’s economy, with the evidence', tabs: [['/archive/', 'All articles', 'Search every piece, or browse by section'], ['/magazine/', 'Magazine', 'The month in one file, to read or print'], ['/series/', 'Series', 'One question followed across several pieces'], ['/research/', 'Research', 'Longer studies with their data and method'], ['/desk/chronology/', 'Timeline', 'Every big economic decision since April 2025'], ['/ledger/', 'Policy Ledger', 'Government promises, checked against results'], ['/forecasts/', 'Forecast Book', 'Dated calls, scored when the number arrives']], match: ['/archive/', '/magazine/', '/topic/', '/a/', '/series/', '/research/', '/desk/chronology/', '/ledger/', '/forecasts/', '/corrections/'] },
+  { cls: 'read', name: 'Articles', url: '/archive/', blurb: 'Arguments about India’s economy, with the evidence', tabs: [['/archive/', 'All articles', 'Search every article, or browse by section'], ['/magazine/', 'Magazine', 'The month in one file, to read or print'], ['/series/', 'Series', 'One question followed across several articles'], ['/research/', 'Research', 'Longer studies with their data and method'], ['/desk/chronology/', 'Timeline', 'Every big economic decision since April 2025'], ['/ledger/', 'Policy Ledger', 'Government promises, checked against results'], ['/forecasts/', 'Forecast Book', 'Dated calls, scored when the number arrives']], match: ['/archive/', '/magazine/', '/topic/', '/a/', '/series/', '/research/', '/desk/chronology/', '/ledger/', '/forecasts/', '/corrections/'] },
   { cls: 'desk', name: 'The Desk', url: '/desk/', blurb: 'This week’s articles, what moved, and what comes next', tabs: [['/desk/', 'Today', 'The week’s articles, and what moved'], ['/desk/week/', 'This week', 'The week’s moves and releases'], ['/desk/calendar/', 'Release calendar', 'When the next numbers come out'], ['/desk/archive/', 'Past days', 'Every trading day so far']], match: ['/desk/'] },
   { cls: 'economy', name: 'Economy', url: '/economy/', blurb: 'Growth, jobs, prices, food and the budget', tabs: [['/economy/', 'At a glance', 'Every headline number in one table'], ['/economy/growth/', 'Growth', 'GDP, incomes and investment'], ['/economy/jobs/', 'Jobs and pay', 'Who has work, and whether pay beats prices'], ['/economy/prices/', 'Inflation', 'What costs more, and why'], ['/economy/food/', 'Food and water', 'Rain, reservoirs, sowing and food prices'], ['/economy/budget/', 'Union Budget', 'What the Centre earns, spends and borrows'], ['/economy/gst/', 'GST', 'What the tax brings in, by month and state'], ['/economy/industry/', 'Industry', 'What factories, mines and power stations make'], ['/economy/activity/', 'Payments and fuel', 'Early signs: UPI, fuel use and lending'], ['/beat-the-rbi/', 'Beat the RBI', 'Guess next month’s inflation before it is out'], ['/quiz/', 'Weekly quiz', 'Five questions on the numbers in the news']], match: ['/economy/', '/beat-the-rbi/', '/quiz/'] },
   { cls: 'money', name: 'Money and markets', url: '/markets/', blurb: 'The RBI, interest rates, banks and share prices', split: 5, tabs: [['/economy/rates/', 'Interest rates', 'The RBI’s rate, bond yields and Treasury bills'], ['/economy/banks/', 'Loan and deposit rates', 'What banks charge and what they pay'], ['/economy/money/', 'Bank credit and cash', 'Lending, deposits and money supply'], ['/economy/mpc/', 'RBI votes', 'How each committee member voted'], ['/economy/rbi-forecasts/', 'RBI forecasts', 'How often its projections come true'], ['/markets/', 'Stock market', 'The Nifty, sectors and valuations'], ['/companies/', 'Companies', 'The 500 largest listed companies'], ['/markets/flows/', 'Investor flows', 'What foreign and local investors buy'], ['/commodities/', 'Commodities', 'Oil, metals, fertiliser and food']], match: ['/markets/', '/companies/', '/company/', '/commodities/', '/economy/money/', '/economy/banks/', '/economy/rates/', '/economy/mpc/', '/economy/rbi-forecasts/'] },
@@ -307,7 +308,7 @@ ${path === '/' ? `<p class="tag-m">${TAGLINE}</p>` : ''}
 <nav class="qn" aria-label="Quick links"><div class="qn-s">${SECTIONS.map(x => `<a href="${x.url}" class="k-${x.cls}${x === S ? ' on' : ''}">${esc(x.name)}</a>`).join('')}</div><div class="qn-p">${PICKS.map(([u, t]) => `<a href="${u}"${u === path ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></nav>
 </div></div>
 ${bar}
-<main id="main">${body}${read}</main>
+<main id="main">${path === '/' ? body : gloss(body)}${read}</main>
 ${onward}
 <footer class="foot"><div class="wrap foot-grid">
 <div class="foot-id"><a class="brand" href="/">${MARK}The Kakistocrat</a><p>${TAGLINE}. Written by Arinjai Das.</p><p><a href="https://${SITE}/about/">About</a> <a href="https://${SITE}/contact/">Contact</a> <a href="/corrections/">Corrections</a> <a href="https://${SITE}/corrections-and-methodology/">Methods</a> <a href="https://${SITE}/feed/">RSS</a></p><p><a class="foot-join" href="https://${SITE}/join/">Get the Sunday email</a></p><p>Follow: <a href="https://t.me/kakistocrat_india">Telegram</a> <a href="https://www.instagram.com/thekakistocrat/">Instagram</a> <a href="https://www.linkedin.com/company/the-kakistocrat/">LinkedIn</a> <a href="https://x.com/theKakistocrat">X</a></p><p class="meta">Data last updated ${esc(longDate(new Date(BUILT.getTime() + 330 * 60000).toISOString()))}. Articles are also published at <a href="https://${SITE}/">thekakisto.wordpress.com</a>. This site counts visits without cookies.</p></div>
@@ -361,7 +362,7 @@ function home(m, X = {}) {
   const seen = new Set(), ev = (globalThis.__EVENTS || []).filter(e => e.rule !== 'weekday' && !/Weekly Statistical/.test(e.name)).slice(0, 6);
   const by = (a, f) => `${esc(TOPICS[a.topic].name)}, ${esc(f(a.date))}`;
   return `<div class="home"><h1 class="sr">The Kakistocrat: ${TAGLINE}</h1>
-<section class="hero" style="--bg:${P0.bg};--fg:${P0.fg}" aria-label="Main story"><a href="${lead.url}"><div class="hero-t"><h2>${esc(lead.title)}</h2><p>${esc(lead.excerpt)}</p><span class="by">${by(lead, longDate)}</span></div>${cover(lead, { eager: true, describe: true, sizes: '(max-width:900px) 100vw, 600px' })}</a></section>
+<section class="hero" style="--bg:${P0.bg};--fg:${P0.fg}" aria-label="Main story"><a class="hero-in" href="${lead.url}"><div class="hero-t"><h2>${esc(lead.title)}</h2><p>${esc(lead.excerpt)}</p><span class="by">${by(lead, longDate)}</span></div>${cover(lead, { eager: true, describe: true, sizes: '(max-width:900px) 100vw, 600px' })}</a></section>
 <section class="band three" aria-label="More stories">${three.map(a => `<a class="st" href="${a.url}">${cover(a)}<h3>${esc(a.title)}</h3><p>${esc(seoDesc(a.excerpt))}</p><span class="meta">${by(a, d => longDate(d).replace(/ \d{4}$/, ''))}</span></a>`).join('')}</section>
 <section class="now" aria-labelledby="now"><div class="band"><div class="now-h"><h2 id="now">How India’s economy is doing</h2><a href="/economy/">See every number</a></div><div class="nums">${nums.map(n => `<a href="${n.url}"><b>${n.label}</b><strong>${n.big}</strong><span>${esc(n.say)}</span><em>${esc(n.what)}</em></a>`).join('')}</div></div></section>
 ${startHere()}
@@ -380,17 +381,20 @@ function researchFront() {
   `<div class="wrap"><section class="block"><div class="calc r">${[...R, ['https://thekakisto.wordpress.com/2026/11/14/india-economic-year-in-review-2025-2026-growth-jobs-inflation-capital-flows/', 'The year in review, long read']].map(([u, t]) => `<a href="${u}"><b>${esc(t)}</b><span>${esc(B[u] || '')}</span></a>`).join('')}</div></section></div>`;
 }
 
+// Two parts a new article can carry, written in WordPress as an ordinary heading and list: "In short" and "What this means for you".
+const boxes = h => h.replace(/<h[23][^>]*>\s*(In short|What this means for you)\s*<\/h[23]>\s*(<ul[\s\S]*?<\/ul>)/gi, (x, t, ul) => `<section class="${/short/i.test(t) ? 'short' : 'foryou'}"><h2>${t}</h2>${ul}</section>`);
 function articlePage(a, m) {
   const t = TOPICS[a.topic];
   const sameTopic = m.articles.filter(x => x.topic === a.topic && x.id !== a.id).slice(0, 5);
   const researchCompanions = ARTICLE_RESEARCH[a.id] || [];
   const seriesBoxes = a.series.map(s => { const S = m.series.find(x => x.slug === s.slug); if (!S) return ''; return `<aside class="series-box"><span class="kicker">Part of a series</span><h2 style="margin:6px 0 4px;font:500 24px/1.2 var(--serif)"><a href="/series/${S.slug}/">${esc(S.name)}</a></h2><p class="dek sm">${esc(S.description)}</p><ol>${S.items.map(x => `${x.id === a.id ? `<li class="here"><span>${esc(x.title)}</span> <small>(you are reading this)</small></li>` : `<li><a href="${x.url}">${esc(x.title)}</a></li>`}`).join('')}</ol></aside>`; }).join('');
-  return `<div class="wrap"><article class="art">
+  const P0 = paperOf(a);
+  return `<article><header class="hero art-hero" style="--bg:${P0.bg};--fg:${P0.fg}"><div class="hero-in"><div class="hero-t"><p class="hero-k"><a href="/topic/${a.topic}/">${esc(t.name)}</a>${a.format === 'Analysis' ? '' : `, ${a.format.toLowerCase()}`}${a.special ? ', Saturday special' : ''}</p>
+ <h1>${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>
+ <p class="by">By <b>Arinjai Das</b>, ${esc(longDate(a.date))}. ${a.minutes} min read</p></div>${cover(a, { eager: true, describe: true, sizes: '(max-width:900px) 100vw, 600px' })}</div></header>
+<div class="wrap art">
 <div>
- <header class="art-head"><a href="/topic/${a.topic}/" class="kicker desk" style="--desk:${t.color}">${esc(t.name)}</a>${fmtBadge(a)}
- <h1>${esc(a.title)}</h1><p class="dek">${esc(a.excerpt)}</p>
- <div class="byline"><span>By <b>Arinjai Das</b></span><span>${esc(longDate(a.date))}</span><span>${a.minutes} min read</span><a href="${esc(a.wpLink)}">Comment on WordPress</a></div></header>
- <div class="prose">${a.linkedHtml || a.html}</div>
+ <div class="prose">${boxes(a.linkedHtml || a.html)}</div>
  ${researchCompanions.length ? `<p class="companion">Work through the numbers: ${researchCompanions.map(([u, l]) => `<a href="${esc(u)}">${esc(l)}</a>`).join(', ')}</p>` : ''}
  ${a.dataCards || (a.places || []).length ? `<section class="story-space"><div class="ss-head"><span class="kicker">${a.dataFallback ? `Data on ${esc(TOPICS[a.topic].short.toLowerCase())}` : 'The data behind this story'}</span></div>
   ${a.dataCards ? `<div class="sd-cards">${a.dataCards}</div>` : ''}
@@ -399,43 +403,44 @@ function articlePage(a, m) {
  ${seriesBoxes}
  ${shareRow(a)}
  ${subscribeBox()}
- <p class="origin-note">First published on <a href="${esc(a.wpLink)}" style="text-decoration:underline">thekakisto.wordpress.com</a>. Figures are as cited at the time of publication; check the linked sources for later revisions.</p>
+ <p class="origin-note">First published on <a href="${esc(a.wpLink)}" style="text-decoration:underline">thekakisto.wordpress.com</a>. Figures are as cited at the time of publication; check the linked sources for later revisions. <a href="${esc(a.wpLink)}#respond" style="text-decoration:underline">Leave a comment there</a>.</p>
 </div>
 <aside class="rail"><div class="sticky">
- ${(a.connected || []).length ? `<div class="module"><span class="kicker">Connected stories</span><p class="meta" style="margin:4px 0 6px">Other pieces about the same things.</p><div class="rule-list">${a.connected.map(c => `<a class="story" href="${c.b.url}"><h3 class="h-4">${esc(c.b.title)}</h3><div class="meta">${esc(c.shared.join(' · '))}</div></a>`).join('')}</div></div>` : ''}
+ ${(a.connected || []).length ? `<div class="module"><span class="kicker">Connected stories</span><p class="meta" style="margin:4px 0 6px">On the same subjects</p><div class="rule-list">${a.connected.map(c => `<a class="story" href="${c.b.url}"><h3 class="h-4">${esc(c.b.title)}</h3><div class="meta">${esc(c.shared.join(' · '))}</div></a>`).join('')}</div></div>` : ''}
  <div class="module"><span class="kicker desk" style="--desk:${t.color}">More in ${esc(t.short)}</span><div class="rule-list" style="margin-top:8px">${sameTopic.map(x => `<a class="story" href="${x.url}"><h3 class="h-4">${esc(x.title)}</h3><div class="meta">${esc(shortDate(x.date))}</div></a>`).join('')}</div></div>
 </div></aside>
-</article></div>`;
+</div></article>`;
 }
 
-function listPage(items) { return items.map(a => `<a class="row-story story" href="${a.url}"><div class="when">${esc(shortDate(a.date))}<br><span style="color:${TOPICS[a.topic].color}">${esc(TOPICS[a.topic].short)}</span></div><div>${fmtBadge(a).trim()}${a.series[0] ? ` <span class="meta">${esc(a.series[0].name)}</span>` : ''}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join(''); }
+const rowStory = (a, when = shortDate(a.date)) => `<a class="row-story" href="${a.url}">${cover(a, { sizes: '180px' })}<div><p class="when"><b style="color:${TOPICS[a.topic].color}">${esc(TOPICS[a.topic].name)}</b> ${esc(when)}${a.format === 'Analysis' ? '' : `, ${a.format.toLowerCase()}`}</p><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`;
+function listPage(items) { return items.map(a => rowStory(a)).join(''); }
 
 function topicPage(slug, m) {
   const t = TOPICS[slug], items = m.articles.filter(a => a.topic === slug);
   const series = m.series.filter(s => s.items.some(a => a.topic === slug));
   const TD = m.topicData?.[slug];
   return pageHead(`<span style="color:${t.color}">Articles</span>`, t.name, esc(m.topicDesc[slug] || t.blurb)) +
-  (TD ? `<div class="wrap"><section class="topic-space" style="--desk:${t.color}"><div class="ss-head"><span class="kicker" style="color:${t.color}">The numbers behind ${esc(t.short.toLowerCase())}</span><span>${TD.tools.map(([u, n]) => `<a href="${u}">${esc(n)} →</a>`).join(' ')}</span></div><div class="sd-cards tp">${TD.cards}</div>
+  (TD ? `<div class="wrap"><section class="topic-space" style="--desk:${t.color}"><div class="ss-head"><span class="kicker" style="color:${t.color}">The numbers behind ${esc(t.short.toLowerCase())}</span><span>${TD.tools.map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join(' ')}</span></div><div class="sd-cards tp">${TD.cards}</div>
    ${TD.subjects.length ? `<div class="ss-places"><span>Most discussed here</span><div class="en-chips">${TD.subjects.map(x => `<a href="${x.u}" class="sd-${x.type}">${esc(x.t)} <small>${x.n}</small></a>`).join('')}</div></div>` : ''}</section></div>` : '') +
-  `<div class="wrap listing"><div data-more="25"><p class="meta">${items.length} pieces</p>${listPage(items)}</div>
+  `<div class="wrap listing"><div data-more="25"><p class="meta">${items.length} articles</p>${listPage(items)}</div>
   <aside class="rail">${series.length ? `<div class="module"><span class="kicker">Series in this section</span><div class="rule-list" style="margin-top:8px">${series.map(s => `<a class="story" href="/series/${s.slug}/"><h3 class="h-4">${esc(s.name)}</h3><div class="meta">${s.items.length} parts</div></a>`).join('')}</div></div>` : ''}
   <div class="module"><span class="kicker">Other sections</span><div class="rule-list" style="margin-top:8px">${TOPIC_ORDER.filter(x => x !== slug).map(x => `<a class="story" href="/topic/${x}/"><span class="h-4" style="font:500 15px var(--serif)">${esc(TOPICS[x].name)}</span></a>`).join('')}</div></div></aside></div>`;
 }
 
 function seriesIndex(m) {
-  return pageHead('Series', 'Series', 'Some questions need more than one article. Each series follows a single question across several pieces, in the order they were published.') +
-  `<div class="wrap"><div class="series-strip" style="margin-top:24px">${m.series.map(s => `<a class="series-card" href="/series/${s.slug}/"><span class="n">${s.items.length} parts · ${esc(shortDate(s.items[0].date))} – ${esc(shortDate(s.items.at(-1).date))}</span><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p></a>`).join('')}</div></div>`;
+  return pageHead('Series', 'Series', 'Some questions need more than one article. Each series follows a single question across several articles, in the order they were published.') +
+  `<div class="wrap"><div class="series-strip" style="margin-top:24px">${m.series.map((s, i) => { const [bg, fg] = PAPERS[i % 6]; return `<a class="series-card" style="background:${bg};color:${fg}" href="/series/${s.slug}/"><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="n">${s.items.length} parts, latest ${esc(shortDate(s.items.at(-1).date))}</span></a>`; }).join('')}</div></div>`;
 }
 function seriesPage(s, review, all = []) {
   const i0 = all.indexOf(s), others = all.length > 1 ? [1, 2, 3, 4].map(k => all[(i0 + k) % all.length]).filter((o, k, L) => o !== s && L.indexOf(o) === k) : [];
-  return pageHead('Series', s.name, esc(s.description)) + `<div class="wrap" style="max-width:900px;margin-top:20px">${s.items.map((a, i) => `<a class="row-story story" href="${a.url}"><div class="when">Part ${i + 1}<br>${esc(shortDate(a.date))}</div><div>${kicker(a)}${fmtBadge(a)}<h3 class="h-3">${esc(a.title)}</h3><p class="dek sm">${esc(a.excerpt)}</p></div></a>`).join('')}
+  return pageHead('Series', s.name, esc(s.description)) + `<div class="wrap" style="max-width:900px;margin-top:20px">${s.items.map((a, i) => rowStory(a, `Part ${i + 1}, ${shortDate(a.date)}`)).join('')}
   ${others.length ? `<section class="dk-s"><h2>Other series</h2><ul class="dk-l">${others.map(o => `<li><a href="/series/${o.slug}/">${esc(o.name)}<em>${o.items.length} parts</em></a></li>`).join('')}</ul><a class="go" href="/series/">All series</a></section>` : ''}</div>`;
 }
 
 function archivePage(m) {
   const years = [...new Set(m.articles.map(a => a.date.slice(0, 4)))];
   const chips = (k, vals) => vals.map(([v, l]) => `<button class="chip" data-filter="${k}" data-value="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('');
-  return pageHead('Archive', 'Archive and search', `All ${m.articles.length} pieces. Search by word, or filter by section, format and year.`) +
+  return pageHead('Archive', 'Archive and search', `All ${m.articles.length} articles. Search by word, or filter by section, format and year.`) +
   `<div class="wrap" id="archive"><div class="search-box"><label class="sr" for="q">Search the archive</label><input id="q" type="search" placeholder="Search: inflation, tariff, rupee, Greece…" autocomplete="off"></div>
     <div class="filters"><span class="lbl">Section</span>${chips('topic', TOPIC_ORDER.map(t => [t, TOPICS[t].name]))}</div>
     <div class="filters"><span class="lbl">Format</span>${chips('format', [['Analysis','Analysis'],['Explainer','Explainer'],['Brief','Brief']])}<span class="lbl" style="margin-left:14px">Year</span>${chips('year', years.map(y => [y, y]))}</div>
@@ -1072,7 +1077,7 @@ async function main() {
     ].map(g => ({ ...g, rows: g.rows.filter(Boolean) }));
     const D = { pageHead, snaps, SD, link };
     for (const x of snaps) await write(`desk/${x.date}/index.html`, P({ title: `The Desk, ${longDate(x.date)}`, path: `/desk/${x.date}/`, ogImage: `/img/desk/${x.date}.png`, description: `What moved in India’s markets on ${longDate(x.date)}, and how unusual it was: the Nifty, the rupee, bond yields and oil.`, body: deskPage(x, D) }));
-    await write('desk/index.html', P({ title: 'The Desk: India’s economy today', path: '/desk/', ogImage: `/img/desk/${S.date}.png`, description: 'This week’s articles, what moved in India’s markets today, how unusual it was, where the economy stands on every number that matters, and what is released next.', body: deskPage(S, { ...D, today: true, events: nextUp, scoreboard: scoreboardHTML(groups) + subscribeBox(), week: weekArticles(m.articles, new Date(BUILT.getTime() + 198e5).toISOString().slice(0, 10)) }) }));
+    await write('desk/index.html', P({ title: 'The Desk: India’s economy today', path: '/desk/', ogImage: `/img/desk/${S.date}.png`, description: 'This week’s articles, what moved in India’s markets today, how unusual it was, where the economy stands on every number that matters, and what is released next.', body: deskPage(S, { ...D, today: true, events: nextUp, scoreboard: scoreboardHTML(groups) + subscribeBox(), week: weekArticles(m.articles, new Date(BUILT.getTime() + 198e5).toISOString().slice(0, 10), cover) }) }));
     const weeks = [...new Set(snaps.map(x => weekOf(x.date)))]; let cur = null;
     for (const w of weeks) { const X = weekPage(w, { ...D, weeks, articles: m.articles, events: nextUp, current: w === weeks[0], evs, foot: subscribeBox() }), o = { title: `Week of ${longDate(w)}: ${X.title}`, description: `${X.title}. The week in India’s markets and economy: moves, releases, decisions and articles.`, body: X.html };
       await write(`desk/week/${w}/index.html`, P({ ...o, path: `/desk/week/${w}/` })); if (w === weeks[0]) await write('desk/week/index.html', P({ ...o, title: 'This week in India’s economy', path: '/desk/week/', canonical: `${BASE_URL}/desk/week/${w}/` })); }
@@ -1253,7 +1258,7 @@ async function main() {
   await write('api/index.html', P({ title: 'Data API', path: '/api/', description: 'Every dataset behind The Kakistocrat as free JSON and CSV files, with sources. No sign-up and no key.', body: apiPage(api) }));
   await write('404.html', P({ title: 'Page not found', path: '/404', body: notFound() }));
 
-  const idx = m.articles.map(a => ({ title: a.title, excerpt: a.excerpt, url: a.url, date: a.date.slice(0, 10), topic: a.topic, topicName: TOPICS[a.topic].short, color: TOPICS[a.topic].color, format: a.format, series: a.series[0]?.name || '' }));
+  const idx = m.articles.map(a => ({ title: a.title, excerpt: a.excerpt, url: a.url, date: a.date.slice(0, 10), topic: a.topic, topicName: TOPICS[a.topic].short, color: TOPICS[a.topic].color, format: a.format, series: a.series[0]?.name || '', pic: coverData(a) }));
   await write('search.json', JSON.stringify(idx));
   const urls = ['/', ...SECTIONS.flatMap(S => S.tabs.map(t => t[0])), ...RESEARCH.map(t => t[0]), '/corrections/', '/research/', ...reviewPaths, '/series/', '/archive/', '/explore/', '/ledger/', ...(HAS_CALLS ? ['/forecasts/'] : []), '/desk/', '/desk/calendar/', '/desk/archive/', '/markets/', '/companies/', '/commodities/', '/terminal/', '/economy/', '/economy/activity/', '/markets/flows/', '/economy/growth/', '/economy/industry/', '/economy/money/', '/economy/prices/', '/economy/rates/', '/economy/budget/', '/external/balance-of-payments/', '/external/', '/external/data/', '/trade/', '/hormuz/', '/states/', '/districts/', '/world/', '/what-if/', '/what-if/my-inflation/', '/what-if/rupee-value/', '/what-if/policy-rule/', '/what-if/debt-path/', '/what-if/pump-price/', '/what-if/gst-pass-through/', '/charts/', '/stories/hormuz/', '/api/', ...TOPIC_ORDER.map(t => `/topic/${t}/`), ...m.series.map(s => `/series/${s.slug}/`), ...catalog.map(c => `/s/${c.id}/`), ...(existsSync('data/markets/nse500_meta.json') ? Object.keys(JSON.parse(readFileSync('data/markets/nse500_meta.json', 'utf8')).companies).map(s => `/company/${s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')}/`).filter(u => existsSync(join(OUT, u, 'index.html'))) : []), ...states.states.map(st => `/state/${slugify(st.name)}/`), ...(existsSync(join(OUT, 'country')) ? readdirSync(join(OUT, 'country')).map(c => `/country/${c}/`) : [])];
   { const CO = globalThis.__CONCEPT_OF || {}; const seen = new Set(); for (let k = urls.length - 1; k >= 0; k--) urls[k] = urls[k].replace(/^\/s\/([a-z0-9-]+)\/$/, (m, id) => CO[id] || m).split('#')[0]; const u2 = urls.filter(u => !goneTo(u) && !seen.has(u) && seen.add(u)); urls.length = 0; urls.push(...u2); }
