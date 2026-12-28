@@ -141,7 +141,7 @@ def rupee(A):  # the rupee and the dollar, side by side
 def oil(A):
     def b(x, y, z, c, d):
         cyl(x, y, z, .82, 1.95, c, .06)
-        for q in (.03, .64, 1.28, 1.86): cyl(x, y, z + q, .86, .09, d, .02)
+        for q in (.03, .64, 1.28, 1.825): cyl(x, y, z + q, .86, .09, d, .02)
         cyl(x + .36, y, z + 1.95, .13, .06, INK, .01)
     b(-2.0, .5, 0, BLUE, '#1B45B3'); b(-.2, .75, 0, RED, '#B31F18'); b(-1.05, .7, 2.0, BLUE, '#1B45B3'); group(lambda: pump(0, 0, '₹', 1), (2.1, .5, 0), .05, 1.15)
     o = ball(-.6, -1.75, 0, .62, '#111418', rough=.12); o.scale = (1.5, .9, .1); o.location.z = .05; coins(.55, -1.85, 8, .42); return view((.1, 0, 1.75), 8.8)
@@ -241,7 +241,7 @@ def balance(A):  # a trade-off, weighed
     for i in range(7): cyl(-2.4 + .02 * math.sin(i * 2), 0, 1.42 + i * .12, .5, .11, GOLD, .015, metal=.35, rough=.35)
     house(2.4, 0, 1.92, .92, WHITE, RED, INK); return view((0, 0, 2.0), 8.8, az=-72, el=16)
 def debt(A):  # a small economy under a heavy load
-    ball(.9, .7, 0, 1.75, INK, rough=.35); text('%', .62, -1.05, 1.95, 1.7, WHITE, (math.pi / 2 - .08, 0, .12), .02)
+    ball(.9, .7, 0, 1.75, INK, rough=.35); text('%', 1.79, -.97, 2.04, 1.6, WHITE, (math.radians(66), 0, math.radians(28)), .02)
     for i in range(6): tor(-.95 - i * .36, -.35 - i * .22, .16, .2, .06, GREY, ((math.pi / 2 if i % 2 else 0), 0, .55))
     group(lambda: bank(2.0, WHITE, RED, 4), (-3.0, -.7, 0), .2, .72); coins(1.2, -1.9, 3, .42); coins(2.35, -1.55, 6, .42, seed=4); return view((-.35, 0, 1.4), 8.6)
 def school(A):  # care, learning and pay
