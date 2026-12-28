@@ -1,9 +1,560 @@
 {
- "note": "One picture per article, by WordPress post number. pic: file in static/pic. bg: the flat colour behind it. alt: what it shows, for readers who can't see it. num and cap: the figure shown when there is no picture.",
+ "note": "One picture per article. posts: a picture of its own, by WordPress post number. subjects: shared pictures, for articles without one; chosen by 'pick' first, then by the words in 'rules'. pic is a file in static/pic made by scripts/pictures.py. bg is the flat colour behind it. alt says what it shows, for readers who can't see it. After adding or changing a record run: python3 scripts/crops.py",
  "posts": {
-  "1900": { "pic": "solar.jpg", "full": true, "bg": "#79C6F0", "alt": "A small house with solar panels on its roof beside two stacks of gold coins" },
-  "1847": { "pic": "tags.jpg", "full": true, "bg": "#FF9DB4", "alt": "Three price tags on a rail, marked lowest, average and highest" },
-  "1845": { "pic": "stairs.jpg", "full": true, "bg": "#2556D6", "alt": "A staircase of white blocks ending in red blocks, with a small house on top" },
-  "1856": { "pic": "table.jpg", "full": true, "bg": "#0F7953", "alt": "A round table with six chairs, one red and one yellow" }
- }
+  "1907": {
+   "pic": "letter.webp",
+   "bg": "#FF8A3D",
+   "alt": "An open yellow envelope with a letter inside"
+  },
+  "1906": {
+   "pic": "horn.webp",
+   "bg": "#F6B801",
+   "alt": "A red megaphone beside a small house, coins and a rising row of blocks"
+  },
+  "1900": {
+   "pic": "solar.webp",
+   "bg": "#79C6F0",
+   "alt": "A small house with solar panels on its roof beside two stacks of gold coins"
+  },
+  "1860": {
+   "pic": "sayno.webp",
+   "bg": "#2556D6",
+   "alt": "Three red figures holding no-entry signs on a platform, above a row of white figures"
+  },
+  "1856": {
+   "pic": "table.webp",
+   "bg": "#0F7953",
+   "alt": "A round table with six chairs, one red and one yellow"
+  },
+  "1853": {
+   "pic": "outlet.webp",
+   "bg": "#FF9DB4",
+   "alt": "A small service booth with a striped awning beside a large phone"
+  },
+  "1850": {
+   "pic": "coop.webp",
+   "bg": "#FF8A3D",
+   "alt": "A small bank with a green roof between sacks of grain and a planted field"
+  },
+  "1849": {
+   "pic": "layers.webp",
+   "bg": "#79C6F0",
+   "alt": "A computer chip on a solid base with a sheet of clear glass above it"
+  },
+  "1847": {
+   "pic": "tags.webp",
+   "bg": "#FF9DB4",
+   "alt": "Three price tags on a rail, marked lowest, average and highest"
+  },
+  "1846": {
+   "pic": "gates.webp",
+   "bg": "#2556D6",
+   "alt": "Two gates side by side, one open and one closed"
+  },
+  "1845": {
+   "pic": "stairs.webp",
+   "bg": "#F6B801",
+   "alt": "A staircase of white blocks, one for each level of the RBI’s rate since 2019, ending in red, with a small house on top"
+  },
+  "1844": {
+   "pic": "growth.webp",
+   "bg": "#FF8A3D",
+   "alt": "Stacked shipping containers, a building going up under a crane, and boxes"
+  },
+  "1843": {
+   "pic": "goldgate.webp",
+   "bg": "#0F7953",
+   "alt": "A pile of gold bars behind a customs barrier, with loose bars leaving at the side"
+  },
+  "1841": {
+   "pic": "vault.webp",
+   "bg": "#FF9DB4",
+   "alt": "A heavy safe with stacks of gold coins in front of it"
+  }
+ },
+ "subjects": {
+  "horn": {
+   "pic": "horn.webp",
+   "bg": [
+    "#F6B801",
+    "#0F7953",
+    "#79C6F0"
+   ],
+   "alt": "A red megaphone beside a small house, coins and blocks"
+  },
+  "letter": {
+   "pic": "letter.webp",
+   "bg": [
+    "#FF8A3D",
+    "#2556D6"
+   ],
+   "alt": "An open yellow envelope with a letter inside"
+  },
+  "prices": {
+   "pic": "prices.webp",
+   "bg": [
+    "#79C6F0",
+    "#0F7953",
+    "#FF9DB4"
+   ],
+   "alt": "A crate of vegetables, groceries and three rising stacks of coins"
+  },
+  "percent": {
+   "pic": "percent.webp",
+   "bg": [
+    "#79C6F0",
+    "#0F7953",
+    "#F6B801"
+   ],
+   "alt": "A large red percent sign with a small house and coins"
+  },
+  "bank": {
+   "pic": "bank.webp",
+   "bg": [
+    "#FF9DB4",
+    "#F6B801",
+    "#79C6F0",
+    "#FF8A3D"
+   ],
+   "alt": "A bank with a blue roof, two figures and stacks of coins"
+  },
+  "rupee": {
+   "pic": "rupee.webp",
+   "bg": [
+    "#0F7953",
+    "#79C6F0",
+    "#2556D6"
+   ],
+   "alt": "A large gold coin with a rupee sign beside a silver coin with a dollar sign"
+  },
+  "oil": {
+   "pic": "oil.webp",
+   "bg": [
+    "#F6B801",
+    "#79C6F0",
+    "#FF9DB4"
+   ],
+   "alt": "Oil barrels beside a petrol pump"
+  },
+  "gold": {
+   "pic": "gold.webp",
+   "bg": [
+    "#2556D6",
+    "#0F7953",
+    "#FF9DB4"
+   ],
+   "alt": "A pile of gold bars, coins and a ring"
+  },
+  "trade": {
+   "pic": "trade.webp",
+   "bg": [
+    "#79C6F0",
+    "#F6B801",
+    "#FF9DB4"
+   ],
+   "alt": "Shipping containers stacked under a crane"
+  },
+  "tariff": {
+   "pic": "tariff.webp",
+   "bg": [
+    "#F6B801",
+    "#79C6F0",
+    "#0F7953"
+   ],
+   "alt": "Boxes and containers waiting behind a customs barrier"
+  },
+  "jobs": {
+   "pic": "jobs.webp",
+   "bg": [
+    "#79C6F0",
+    "#F6B801",
+    "#FF9DB4"
+   ],
+   "alt": "A row of chairs, three taken and one empty, with a queue of figures in front"
+  },
+  "budget": {
+   "pic": "budget.webp",
+   "bg": [
+    "#79C6F0",
+    "#0F7953",
+    "#F6B801"
+   ],
+   "alt": "A red briefcase beside stacks of coins"
+  },
+  "tax": {
+   "pic": "tax.webp",
+   "bg": [
+    "#79C6F0",
+    "#0F7953",
+    "#F6B801"
+   ],
+   "alt": "A tall bill marked tax, with coins and a figure"
+  },
+  "farm": {
+   "pic": "farm.webp",
+   "bg": [
+    "#79C6F0",
+    "#FF8A3D",
+    "#FF9DB4"
+   ],
+   "alt": "A planted field with sacks of grain and a tree"
+  },
+  "power": {
+   "pic": "power.webp",
+   "bg": [
+    "#FF8A3D",
+    "#FF9DB4",
+    "#79C6F0",
+    "#F6B801"
+   ],
+   "alt": "Two wind turbines, trees and a house with solar panels"
+  },
+  "factory": {
+   "pic": "factory.webp",
+   "bg": [
+    "#FF9DB4",
+    "#79C6F0",
+    "#F6B801"
+   ],
+   "alt": "A factory with boxes on a conveyor belt"
+  },
+  "digital": {
+   "pic": "digital.webp",
+   "bg": [
+    "#FF9DB4",
+    "#FF8A3D",
+    "#79C6F0"
+   ],
+   "alt": "A phone showing a payment code beside a large coin"
+  },
+  "care": {
+   "pic": "care.webp",
+   "bg": [
+    "#FF9DB4",
+    "#F6B801",
+    "#FF8A3D"
+   ],
+   "alt": "A house with a small family and a first-aid box outside"
+  },
+  "markets": {
+   "pic": "markets.webp",
+   "bg": [
+    "#79C6F0",
+    "#F6B801",
+    "#0F7953"
+   ],
+   "alt": "A row of rising and falling price bars above stacks of coins"
+  },
+  "city": {
+   "pic": "city.webp",
+   "bg": [
+    "#FF8A3D",
+    "#F6B801",
+    "#FF9DB4"
+   ],
+   "alt": "City buildings with a train, a car and people"
+  },
+  "states": {
+   "pic": "states.webp",
+   "bg": [
+    "#0F7953",
+    "#79C6F0",
+    "#F6B801"
+   ],
+   "alt": "Six small government buildings on one base"
+  },
+  "world": {
+   "pic": "world.webp",
+   "bg": [
+    "#F6B801",
+    "#FF8A3D",
+    "#FF9DB4"
+   ],
+   "alt": "A globe beside shipping containers and two figures"
+  },
+  "rivals": {
+   "pic": "rivals.webp",
+   "bg": [
+    "#79C6F0",
+    "#FF8A3D",
+    "#FF9DB4"
+   ],
+   "alt": "Coloured pieces facing each other on a chessboard"
+  },
+  "institution": {
+   "pic": "institution.webp",
+   "bg": [
+    "#FF9DB4",
+    "#79C6F0",
+    "#FF8A3D"
+   ],
+   "alt": "A columned public building with a red dome"
+  },
+  "moon": {
+   "pic": "moon.webp",
+   "bg": [
+    "#2556D6",
+    "#79C6F0",
+    "#FF9DB4"
+   ],
+   "alt": "A red and white rocket beside the moon"
+  },
+  "minerals": {
+   "pic": "minerals.webp",
+   "bg": [
+    "#F6B801",
+    "#79C6F0",
+    "#FF9DB4"
+   ],
+   "alt": "Rough coloured stones beside a battery"
+  },
+  "balance": {
+   "pic": "balance.webp",
+   "bg": [
+    "#FF8A3D",
+    "#79C6F0",
+    "#FF9DB4"
+   ],
+   "alt": "A pair of scales with coins on one side and a house on the other"
+  },
+  "debt": {
+   "pic": "debt.webp",
+   "bg": [
+    "#79C6F0",
+    "#FF9DB4",
+    "#F6B801"
+   ],
+   "alt": "A small bank chained to a heavy black ball"
+  },
+  "school": {
+   "pic": "school.webp",
+   "bg": [
+    "#0F7953",
+    "#79C6F0",
+    "#FF9DB4"
+   ],
+   "alt": "A figure standing on a stack of books"
+  },
+  "growth": {
+   "pic": "growth.webp",
+   "bg": [
+    "#FF8A3D",
+    "#79C6F0",
+    "#0F7953"
+   ],
+   "alt": "Stacked containers, a building going up and boxes"
+  },
+  "layers": {
+   "pic": "layers.webp",
+   "bg": [
+    "#79C6F0",
+    "#F6B801",
+    "#0F7953"
+   ],
+   "alt": "A computer chip under a sheet of clear glass"
+  }
+ },
+ "pick": {
+  "1602": "world",
+  "1610": "world",
+  "1609": "world",
+  "1606": "world",
+  "1607": "world",
+  "1605": "world",
+  "1601": "world",
+  "415": "world",
+  "508": "world",
+  "1608": "world",
+  "1513": "percent",
+  "1512": "percent",
+  "1517": "percent",
+  "488": "percent",
+  "1515": "percent",
+  "1641": "city",
+  "1643": "city",
+  "1644": "city",
+  "1642": "city",
+  "1645": "city",
+  "1438": "city",
+  "1436": "city",
+  "1428": "city",
+  "1617": "balance",
+  "1618": "balance",
+  "1619": "balance",
+  "1620": "balance",
+  "1616": "balance",
+  "1814": "balance",
+  "1816": "rupee",
+  "1109": "rupee",
+  "1097": "rupee",
+  "1797": "tax",
+  "1792": "tax",
+  "1491": "tax",
+  "1786": "prices",
+  "1106": "prices",
+  "1081": "prices",
+  "1068": "prices",
+  "1101": "markets",
+  "1635": "markets",
+  "1827": "markets",
+  "1613": "tariff",
+  "1821": "tariff",
+  "1790": "tariff",
+  "1614": "tariff",
+  "1803": "tariff",
+  "1117": "states",
+  "1493": "states",
+  "1489": "states",
+  "1500": "states",
+  "1492": "states",
+  "1490": "states",
+  "1636": "debt",
+  "1637": "debt",
+  "1638": "debt",
+  "1639": "debt",
+  "1450": "debt",
+  "1444": "debt",
+  "1499": "debt",
+  "1640": "debt",
+  "398": "debt",
+  "378": "debt",
+  "1445": "bank",
+  "1480": "bank",
+  "1093": "budget",
+  "1809": "budget",
+  "1578": "power",
+  "1078": "power",
+  "1551": "power",
+  "1627": "layers",
+  "1082": "growth",
+  "1804": "growth",
+  "1535": "trade",
+  "1539": "trade",
+  "1528": "farm",
+  "1110": "jobs",
+  "1105": "factory",
+  "1408": "minerals"
+ },
+ "rules": [
+  [
+   "letter",
+   "^this week in india"
+  ],
+  [
+   "horn",
+   "daily desk|what to expect"
+  ],
+  [
+   "moon",
+   "artemis|nasa|lunar|moon\\b|space"
+  ],
+  [
+   "minerals",
+   "critical mineral|lithium|battery|rare earth|mineral"
+  ],
+  [
+   "layers",
+   "\\bai\\b|artificial intelligence|data cent|compute|gpu"
+  ],
+  [
+   "factory",
+   "\\bchips?\\b|semicon|\\bpli\\b|factory|factories|manufactur|industrial|iip|core sector|steel|capital goods"
+  ],
+  [
+   "gold",
+   "\\bgold\\b|silver"
+  ],
+  [
+   "digital",
+   "\\bupi\\b|digital|crypto|bitcoin|e-?rupee|stablecoin|privacy|data protection|payments? bank|online"
+  ],
+  [
+   "oil",
+   "\\boil\\b|hormuz|\\blpg\\b|\\blng\\b|crude|petrol|diesel|fuel|opec|energy shock|gas price"
+  ],
+  [
+   "power",
+   "electric|\\bpower (?:sector|reform|demand|peak|line|util|plant|record)|solar|\\bwind (?:power|energy)|hydro|hydrogen|nuclear|\\bcoal\\b|\\bgrid\\b|carbon|climate|emission|bel[eé]m|adaptation|discom|warming"
+  ],
+  [
+   "tariff",
+   "tariff|customs|dut(y|ies)\\b|ieepa|section 122|trade war|cbam|forced.labour"
+  ],
+  [
+   "trade",
+   "trade deal|trade agreement|\\bfta\\b|\\bceta\\b|\\bexport|\\bimport|\\btrade\\b|shipping|\\bsuez\\b|container|freight|\\bports?\\b|goods deficit|supply chain"
+  ],
+  [
+   "jobs",
+   "jobs?\\b|labour|employ|wage|epfo|pension|worker|gig|payroll|plfs|retire|migrat"
+  ],
+  [
+   "school",
+   "school|student|education|universit|childcare|care\\b|skill|h-?1b"
+  ],
+  [
+   "care",
+   "health|hospital|nutrition|housing|welfare|cash transfer|poverty|household|women|ageing|population|fertility|vaccine|covid|medicine"
+  ],
+  [
+   "farm",
+   "\\bcrops?\\b|\\bfarm|monsoon|kharif|\\brabi\\b|fertili|\\bwheat\\b|\\brice\\b|\\bonions?\\b|horticult|agricultur|\\bmsp\\b|irrigat|\\burea\\b|potash|harvest|\\brural\\b|fisher|\\bsugar\\b|\\bcotton\\b|el ni[nñ]o|reservoir"
+  ],
+  [
+   "tax",
+   "\\bgst\\b|tax\\b|cess\\b|devolution|income-tax"
+  ],
+  [
+   "markets",
+   "sebi|ipo\\b|equity|stock|share|nifty|bond market|mutual fund|investor|\\bfpi\\b|bond"
+  ],
+  [
+   "rupee",
+   "rupee|forex|reserves|dollar|fcnr|current account|balance of payments|capital flow|remittance|currency|yen\\b|exchange rate"
+  ],
+  [
+   "prices",
+   "inflation|\\bcpi\\b|\\bwpi\\b|prices?\\b|cost of living"
+  ],
+  [
+   "percent",
+   "repo|rate cut|rate hike|\\bmpc\\b|monetary|central bank|\\bfed\\b|\\becb\\b|interest rate|borrow|liquidity|\\bcrr\\b|bank of england|bank of japan"
+  ],
+  [
+   "bank",
+   "\\bbanks?\\b|\\brbi\\b|credit|lend|loan|nbfc|deposit|insurance"
+  ],
+  [
+   "debt",
+   "\\bdebt|default|restructur|\\bimf\\b|sovereign|greece|greek|sri lanka|bailout"
+  ],
+  [
+   "budget",
+   "budget|fiscal|capex|capital expenditure|deficit|borrowing|spending|subsid|grant|finance commission|public money"
+  ],
+  [
+   "city",
+   "cit(y|ies)|urban|metro|municipal|transport|bus\\b|commut|rail|property|delhi|mumbai|water|tourism|airport|world cup"
+  ],
+  [
+   "states",
+   "states?\\b|bihar|kerala|tamil|punjab|maharashtra|gujarat|bengal|federal"
+  ],
+  [
+   "rivals",
+   "israel|palestin|ukraine|russia|war\\b|conflict|geopolit|taiwan|sanction|nato|pakistan|afghan|iran|myanmar|coup|border"
+  ],
+  [
+   "institution",
+   "election|parliament|court|constitution|law\\b|bill\\b|democra|rights|protest|judicia|govern"
+  ],
+  [
+   "growth",
+   "\\bgdp\\b|growth|economy|recession|slowdown"
+  ],
+  [
+   "world",
+   "china|america|\\bus\\b|\\buk\\b|europe|\\beu\\b|world|global|brazil|japan|africa|asia"
+  ]
+ ]
 }

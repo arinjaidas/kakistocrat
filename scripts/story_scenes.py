@@ -540,4 +540,4 @@ def main():
     S.render.engine = 'CYCLES'; S.cycles.samples = n; S.cycles.use_denoising = True; S.cycles.max_bounces = 8; S.render.film_transparent = True; S.view_settings.view_transform = 'Standard'
     S.render.resolution_x, S.render.resolution_y = w, h; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; S.render.filepath = out + '.png'; bpy.ops.render.render(write_still=True)
     im = Image.open(out + '.png'); base = Image.new('RGBA', im.size, paper); base.alpha_composite(im); im.save(out); print(name, im.size, os.path.getsize(out) // 1024, 'KB')
-main()
+if __name__ == '__main__': main()

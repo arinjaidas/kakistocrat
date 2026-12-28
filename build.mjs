@@ -26,7 +26,6 @@ import { loadCompanies, companyPage, companiesHub, companyRows } from './lib/com
 import { districtsPage } from './lib/districts.mjs';
 import { indicatorPage as conceptPage, heatTable, dashboardPage, readings, actuals, period } from './lib/indicators.mjs';
 import { appendixFiles } from './lib/appendix.mjs';
-import { rosette, ribbon } from './lib/guilloche.mjs';
 import { calendarEvents, calendarPage } from './lib/tools.mjs';
 import { scoreCalls, forecastsPage as fcPage } from './lib/forecasts.mjs';
 import { writeYearReview } from './lib/year-review.mjs';
@@ -37,7 +36,7 @@ import { fcnrFinancingPage, fcnrCsv, financingCsv } from './lib/fcnr-financing.m
 import { deskSnapshot, deskPage, deskArchive, weekPage, weekOf, weekArticles, scoreboardHTML } from './lib/desk.mjs';
 import { publicSeries, payTable, jobStates, gstLead, gstStates, badLoans, rbiPage, foodPage, governPage, sortJs, gstMonths } from './lib/public.mjs';
 import { readingFor, missingPicks } from './lib/reading.mjs';
-import { cover, coverData, paperOf, PAPERS } from './lib/pictures.mjs';
+import { cover, coverData, paperOf, PAPERS, assignPictures, shareImage } from './lib/pictures.mjs';
 import { plain } from './lib/plain.mjs';
 import { gloss } from './lib/glossary.mjs';
 import { slugify, cleanCountry, mentions, correlations, seriesPage as entitySeriesPage, statePage, countryPage, explorePage, STATE_ALIAS, COUNTRY_ALIAS, SKIP_COUNTRY, SERIES_KW, rx, unusualMoves, movesHTML, autolink, storyCards } from './lib/entities.mjs';
@@ -235,7 +234,6 @@ function findRelated(articles, keys, n = 3) {
 // ---------------------------------------------------------------- layout
 const tapeVal = (ind, v) => `${ind.prefix || ''}${Number(v).toLocaleString('en-IN', { minimumFractionDigits: ind.decimals, maximumFractionDigits: ind.decimals })}${ind.unit === '%' ? '%' : ''}`;
 const tickPeriod = (iso, label = '') => `<span class="p">${esc(isoOrMonth(iso))}${label ? ' · ' + esc(label) : ''}</span>`;
-const NOTE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">${ribbon({ w: 900, h: 210, lines: 15, waves: 6, stroke: '#fff', opacity: .55 }).replace(/<svg[^>]*>/, '<g transform="translate(0 215)">').replace('</svg>', '</g>')}${rosette({ size: 640, stroke: '#fff', opacity: .6, width: .9 }).replace(/<svg[^>]*>/, '<g transform="translate(460 0)">').replace('</svg>', '</g>')}</svg>`.replace(/ vector-effect="non-scaling-stroke"| pathLength="1"| style="--k:\d"/g, '');
 // The logo: a crown knocked on its side, which reads as a K. Files for other uses are in static/brand.
 const LOGO = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='180' fill='#F6B801'/><rect x='226' y='222' width='140' height='556' rx='18' fill='#15171A'/><path d='M432 412 690 262 576 500 690 738 432 588Z' fill='#15171A' stroke='#15171A' stroke-width='40' stroke-linejoin='round'/><circle cx='752' cy='236' r='56' fill='#DE2A22'/><circle cx='752' cy='764' r='56' fill='#DE2A22'/></svg>`);
 const MARK = `<svg class="mark" viewBox="200 170 620 660" aria-hidden="true"><rect x="226" y="222" width="140" height="556" rx="18" fill="currentColor"/><path d="M432 412 690 262 576 500 690 738 432 588Z" fill="currentColor" stroke="currentColor" stroke-width="40" stroke-linejoin="round"/><circle cx="752" cy="236" r="56" fill="#DE2A22"/><circle cx="752" cy="764" r="56" fill="#DE2A22"/></svg>`;
@@ -267,8 +265,7 @@ const DATA_PAGES = new Set(['/economy/growth/', '/economy/jobs/', '/economy/pric
 function layout({ title, description = '', path = '/', body = '', canonical, tape, active = '', type = 'website', ogImage, jsonld }) {
   const S = sectionOf(path), area = areaOf(path), tab = tabOf(S, path), cls = S?.cls || (path === '/' ? 'home' : 'read');
   // every page head becomes the section's note: solid colour, white engraving; the tabs above it say where you are, so the old label goes
-  if (body.includes('<div class="mk-top"><div class="wrap">')) body = body.replace('<div class="mk-top"><div class="wrap">', `<div class="mk-top ip-top ph-top">${ribbon({ cls: 'ip-rib' })}<div class="wrap">`);
-  body = body.replace(/(<div class="mk-top ip-top[^>]*>)<svg class="gl-ribbon ip-rib[\s\S]*?<\/svg>/, '$1');
+  if (body.includes('<div class="mk-top"><div class="wrap">')) body = body.replace('<div class="mk-top"><div class="wrap">', `<div class="mk-top ip-top ph-top"><div class="wrap">`);
   if (body.includes('class="mk-top ip-top')) body = body.replace(/(<div class="mk-top ip-top[\s\S]*?)<span class="kicker">(?!NSE)[\s\S]*?<\/span>(?=\s*<h1)/, '$1');
   // the heading says the same thing as the menu entry that led here
   const OWN = /^\/(archive|series|research|ledger|forecasts|charts|explore|api|trade|hormuz)\/$|^\/desk\/|^\/economy\/(rbi-forecasts|mpc)\//;
@@ -338,7 +335,7 @@ const ogSlug = (path, topic) => [ogKey(path), topic && `topic-${topic}`, { compa
 const shareRow = a => { const u = encodeURIComponent(a.wpLink), t = encodeURIComponent(a.title); return `<div class="share"><span>Share this</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a><a href="https://x.com/intent/post?text=${t}&amp;url=${u}" target="_blank" rel="noopener">X</a><button type="button" data-copy="${esc(a.wpLink)}">Copy link</button></div><script>document.querySelector('[data-copy]').addEventListener('click',e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(()=>{b.textContent='Copied'}).catch(()=>{prompt('Copy this link',b.dataset.copy)});setTimeout(()=>{b.textContent='Copy link'},2500)})</script>`; };
 // one line at the end of an article and on the Desk; no pop-ups anywhere
 const subscribeBox = (h = 'One email on Sunday', p = 'What moved in India’s economy, and what it means.') => `<section class="sub-box"><div><h2>${h}</h2><p>${p}</p></div><a href="https://${SITE}/join/">Subscribe by email</a></section>`;
-const pageHead = (kick, title, p, cards = '') => `<div class="mk-top ip-top ph-top">${ribbon({ cls: 'ip-rib' })}<div class="wrap"><header class="mk-head"><div><span class="kicker">${kick}</span><h1>${esc(title)}</h1>${p ? `<p class="dek sm">${p}</p>` : ''}</div></header>${cards ? `<div class="mk-cards">${cards}</div>` : ''}</div></div>`;
+const pageHead = (kick, title, p, cards = '') => `<div class="mk-top ip-top ph-top"><div class="wrap"><header class="mk-head"><div><span class="kicker">${kick}</span><h1>${esc(title)}</h1>${p ? `<p class="dek sm">${p}</p>` : ''}</div></header>${cards ? `<div class="mk-cards">${cards}</div>` : ''}</div></div>`;
 
 // ---------------------------------------------------------------- pages
 const evDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -569,7 +566,7 @@ async function main() {
   }
   const [wp, tape, ledger, fc, budget, states, twocharts, exposure] = await Promise.all([loadWordPress(), ...['tape', 'ledger', 'forecasts', 'budget', 'states', 'twocharts', 'exposure'].map(f => readFile(`data/${f}.json`, 'utf8').then(JSON.parse))]);
   __tapeRef = tape; HAS_CALLS = (fc.calls || []).length > 0;
-  const m = model(wp);
+  const m = model(wp); { const P9 = assignPictures(m.articles); await writeFile('/tmp/kak-pictures.json', JSON.stringify(m.articles.map(a => ({ id: a.id, slug: a.slug, title: a.title, date: a.date, ...P9.get(a.id) })))).catch(() => {}); }
   const [review, fiscal, gdp, repoCsv, repoScript] = await Promise.all([
     ...['year-review', 'fiscal-room', 'gdp-contributions'].map(name => readFile(`data/${name}.json`, 'utf8').then(JSON.parse)),
     readFile('data/repo-transmission.csv', 'utf8'),
@@ -577,7 +574,7 @@ async function main() {
   ]);
   if (existsSync(OUT)) await rm(OUT, { recursive: true });
   await mkdir(OUT, { recursive: true });
-  await writeFile(join(OUT, 'styles.css'), await readFile('src/styles.css', 'utf8') + '\n' + await readFile('src/site.css', 'utf8')); await writeFile(join(OUT, 'note.svg'), NOTE_SVG.replace(/(\d\.\d)\d+/g, '$1'));
+  await writeFile(join(OUT, 'styles.css'), await readFile('src/styles.css', 'utf8') + '\n' + await readFile('src/site.css', 'utf8'));
   await cp('src/app.js', join(OUT, 'app.js'));
   await cp('src/chartkit.js', join(OUT, 'chartkit.js'));
   await cp('src/landed-cost.js', join(OUT, 'landed-cost.js'));
@@ -593,8 +590,6 @@ async function main() {
   await cp('src/rupee.js', join(OUT, 'rupee.js'));
   await cp('src/indicator.js', join(OUT, 'indicator.js'));
   await cp('src/live.js', join(OUT, 'live.js'));
-  await writeFile(join(OUT, 'ribbon.svg'), ribbon({ stroke: '#000', opacity: 1 }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
-  await writeFile(join(OUT, 'rosette.svg'), rosette({ stroke: '#000', opacity: 1, width: 0.8 }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
   await cp('src/hormuz.js', join(OUT, 'hormuz.js'));
   await cp('src/world.js', join(OUT, 'world.js'));
   await cp('src/maps.js', join(OUT, 'maps.js'));
@@ -606,6 +601,8 @@ async function main() {
   await cp('src/companies.js', join(OUT, 'companies.js'));
   await cp('src/districts.js', join(OUT, 'districts.js'));
   if (existsSync('static')) await cp('static', OUT, { recursive: true });
+  // fixed addresses for the newest covers, used by the front page of the blog
+  for (const d of ['magazine', 'ten-charts']) { const i = newest(d); if (i && existsSync(`static/${d}/${i}-small.webp`)) await cp(`static/${d}/${i}-small.webp`, join(OUT, d, 'latest-small.webp')); }
   MK = await loadMarkets();
   const P = (o) => layout({ tape, ...o });
   globalThis.__ARTS = m.articles; { const x = missingPicks(m.articles); if (x.length) console.warn('  picked articles not found:', x.join(' ')); }
@@ -1203,7 +1200,7 @@ async function main() {
   await write('desk/chronology/index.html', P({ title: 'Timeline of India’s economy, 2025–26', path: '/desk/chronology/', description: 'Every big economic decision and release since April 2025, in order, with the official source and our analysis.', body: chronologyPage({ review, articles: m.articles, pageHead }) }));
   reviewPaths.push('/desk/chronology/', '/research/fy26-capex/', '/research/china-inputs/', '/research/fcnr-2026/');
   await write('index.html', P({ title: '', path: '/', description: 'India’s growth, inflation, jobs, budget, rupee and markets in plain charts, updated daily, with articles that show their evidence. By Arinjai Das.', body: home(m, { SD, byId, repo: globalThis.__REPO, states }) }));
-  for (const a of m.articles) await write(`a/${a.slug}/index.html`, P({ title: a.title, description: a.excerpt, path: a.url, canonical: a.wpLink, active: a.topic, type: 'article', body: articlePage(a, m) }));
+  for (const a of m.articles) await write(`a/${a.slug}/index.html`, P({ title: a.title, description: a.excerpt, path: a.url, canonical: a.wpLink, active: a.topic, type: 'article', ogImage: shareImage(a), body: articlePage(a, m) }));
   for (const t of TOPIC_ORDER) await write(`topic/${t}/index.html`, P({ title: TOPICS[t].name, description: TOPICS[t].blurb, path: `/topic/${t}/`, active: t, body: topicPage(t, m) }));
   await write('series/index.html', P({ title: 'Series', path: '/series/', description: 'Longer questions about India’s economy, such as the FCNR(B) scheme or trade deals, followed across several articles.', body: seriesIndex(m) }));
   for (const s of m.series) await write(`series/${s.slug}/index.html`, P({ title: s.name, path: `/series/${s.slug}/`, description: s.description, body: seriesPage(s, review, m.series) }));

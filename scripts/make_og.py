@@ -10,8 +10,9 @@ read = lambda p: open(p, encoding='utf8').read()
 page = lambda u: os.path.join(DIST, u.strip('/'), 'index.html')
 css = read(f'{DIST}/styles.css')
 SEC = dict(re.findall(r'body\.sec-([a-z]+)\{--sec:(#[0-9A-Fa-f]{6})', css))
-NOTE = read(f'{DIST}/note.svg')
-nav = re.compile(r'<nav class="(?:menu|abar|foot-nav)"[\s\S]*?</nav>')
+fonts = os.path.abspath(f'{DIST}/fonts')
+FACES = ''.join(f"@font-face{{font-family:{a};font-weight:{w};src:url('file://{fonts}/{n}{x}-1.woff2');unicode-range:{u}}}" for a, w, n in [('News', 500, 'news-500'), ('Plex', 500, 'plex-500'), ('Plex', 600, 'plex-600')] for x, u in [('', 'U+0000-00FF,U+2000-206F,U+2212'), ('-ext', 'U+0100-02AF'), ('-inr', 'U+20B9')])
+nav = re.compile(r'<nav class="(?:menu|qn|abar|foot-nav)"[\s\S]*?</nav>')
 urls, todo = ['/'], ['/']
 while todo:
     h = read(page(todo.pop()))
@@ -20,16 +21,13 @@ while todo:
             if u not in urls and os.path.exists(page(u)): urls.append(u); todo.append(u)
 urls += [f'/topic/{t}/' for t in ('economy', 'money-and-markets', 'rupee-and-trade', 'states-and-world')]
 slug = lambda u: u.strip('/').replace('/', '-') or 'default'
-TPL = '''<html><head><style>
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=IBM+Plex+Sans:wght@500;600&display=block');
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:ACC;color:#fff;position:relative;overflow:hidden}
-.n{position:absolute;right:-40px;top:-5px;height:640px;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 80%)}
-.in{position:absolute;inset:64px 72px 56px;display:flex;flex-direction:column}
-h1{margin:0;max-width:980px;font:500 SIZEpx/1.04 Newsreader,Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
-p{margin:28px 0 0;max-width:820px;font:500 32px/1.36 'IBM Plex Sans',sans-serif}
-.b{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font:600 26px 'IBM Plex Sans',sans-serif}
-.b b{font:500 38px Newsreader,Georgia,serif}
-</style></head><body><div class="n">NOTE</div><div class="in"><h1>TITLE</h1><p>DESC</p><div class="b"><b><svg viewBox="200 170 620 660" style="height:.84em;margin-right:.3em;vertical-align:-.1em"><rect x="226" y="222" width="140" height="556" rx="18" fill="#fff"/><path d="M432 412 690 262 576 500 690 738 432 588Z" fill="#fff" stroke="#fff" stroke-width="40" stroke-linejoin="round"/><circle cx="752" cy="236" r="56" fill="#fff"/><circle cx="752" cy="764" r="56" fill="#fff"/></svg>The Kakistocrat</b><span>kakistocrat.pages.dev</span></div></div></body></html>'''
+TPL = '''<meta charset="utf-8"><style>FACES
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:ACC;color:FG;position:relative;overflow:hidden}
+.in{padding:58px 68px 0}h1{margin:0;max-width:1060px;font:500 SIZEpx/1.02 News;letter-spacing:-.026em;text-wrap:balance}
+p{margin:26px 0 0;max-width:900px;font:500 34px/1.34 Plex;text-wrap:pretty}
+.b{position:absolute;left:0;right:0;bottom:0;height:112px;padding:0 68px;background:BAR;color:#15171A;display:flex;justify-content:space-between;align-items:center;font:600 27px Plex}
+.b b{font:500 45px News;letter-spacing:-.02em;display:flex;align-items:center;gap:16px}.b svg{height:46px}
+</style><div class="in"><h1>TITLE</h1><p>DESC</p></div><div class="b"><b><svg viewBox="200 170 620 660"><g fill="#15171A"><rect x="226" y="222" width="140" height="556" rx="18"/><path d="M432 412 690 262 576 500 690 738 432 588Z" stroke="#15171A" stroke-width="40" stroke-linejoin="round"/></g><g fill="#DE2A22"><circle cx="752" cy="236" r="56"/><circle cx="752" cy="764" r="56"/></g></svg>The Kakistocrat</b><span>kakistocrat.pages.dev</span></div>'''
 def first(d):  # whole sentences only, so the card never ends mid-thought
     out = ''
     for s in re.split(r'(?<=[.?!])\s+(?=[A-Z])', d.strip()):
@@ -40,23 +38,23 @@ def card(u):
     h = read(page(u)); m = lambda r: html.unescape((re.search(r, h) or [0, ''])[1])
     t, d = m(r'property="og:title" content="([^"]*)"'), m(r'name="description" content="([^"]*)"')
     own = re.search(r'<body class="sec-([a-z]+)"(?: style="--sec:(#[0-9A-Fa-f]{6}))?', h)
-    if u == '/': t, d = 'India’s economy, with the evidence', 'Articles, a daily desk and live data on growth, prices, jobs, money, markets and the states.'
+    if u == '/': t, d = 'India’s economy, explained with the official numbers', 'Articles, a daily desk and live data on growth, prices, jobs, money, markets and the states.'
     if u == '/desk/': t = 'The Desk: what moved in India today'
     if u == '/desk/week/': t, d = 'This week in India’s economy', 'What moved, what came out and what is next, filled in through the week.'
-    if u == '/archive/': t, d = 'All articles', 'India’s economy and the politics around it, argued from the evidence.'
-    return t, first(d), (own and (own[2] or SEC.get(own[1]))) or ('#A32C6B' if u == '/' else '#17202C')
+    if u == '/archive/': t, d = 'All articles', 'India’s economy and the politics around it, explained with the official numbers.'
+    return t, first(d), (own and (own[2] or SEC.get(own[1]))) or ('#F6B801' if u == '/' else '#15171A')
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None); pg = await b.new_page(viewport={'width': 1200, 'height': 630})
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or '/usr/bin/google-chrome'); pg = await b.new_page(viewport={'width': 1200, 'height': 630})
         for u in urls:
             if ONLY and u not in ONLY: continue
-            t, d, acc = card(u); size = 96 if len(t) < 26 else 80 if len(t) < 46 else 66
-            await pg.set_content(TPL.replace('NOTE', NOTE, 1).replace('ACC', acc).replace('SIZE', str(size)).replace('TITLE', html.escape(t)).replace('DESC', html.escape(d)), wait_until='networkidle')
+            t, d, acc = card(u); size = 112 if len(t) < 22 else 92 if len(t) < 46 else 76; home = acc.upper() == '#F6B801'
+            f = os.path.abspath(f'{OUT}/.card.html'); open(f, 'w', encoding='utf8').write(TPL.replace('FACES', FACES, 1).replace('ACC', acc).replace('FG', '#15171A' if home else '#fff').replace('BAR', '#fff' if home else '#F6B801').replace('SIZE', str(size)).replace('TITLE', html.escape(t)).replace('DESC', html.escape(d))); await pg.goto('file://' + f)
             await pg.evaluate('document.fonts.ready')
             over = await pg.evaluate("document.querySelector('p').getBoundingClientRect().bottom > document.querySelector('.b').getBoundingClientRect().top - 12")
             if over: print('TOO LONG', u, t)
             im = Image.open(io.BytesIO(await pg.screenshot())).convert('RGB').quantize(96, dither=Image.Dither.NONE)
             im.save(f'{OUT}/{slug(u)}.png')
             print(slug(u), acc, '|', t, '|', d)
-        await b.close()
+        await b.close(); os.path.exists(f) and os.remove(f)
 asyncio.run(main())
