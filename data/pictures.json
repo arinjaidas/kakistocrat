@@ -1,6 +1,11 @@
 {
  "note": "One picture per article. posts: a picture of its own, by WordPress post number. subjects: shared pictures, for articles without one; chosen by 'pick' first, then by the words in 'rules'. pic is a file in static/pic made by scripts/pictures.py. bg is the flat colour behind it. alt says what it shows, for readers who can't see it. After adding or changing a record run: python3 scripts/crops.py",
  "posts": {
+  "2103": {
+   "pic": "duty.webp",
+   "bg": "#FF9DB4",
+   "alt": "Three identical blue shirts on three blocks of rising height, to scale: a red block marked 10% and two white ones marked 17% and 25%"
+  },
   "1907": {
    "pic": "letter.webp",
    "bg": "#FF8A3D",

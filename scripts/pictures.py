@@ -121,6 +121,17 @@ def letter(A):  # the Sunday email: an open envelope and the week inside it
         o = cyl(0, 0, 0, .36, .1, RED, .03); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, -.42, 1.12)
     group(f, (0, 0, 0), .16); return view((.1, 0, 1.75), 8.4, el=18)
 
+def duty(A):  # one shirt, three extra US duties, to scale from zero: 10% today (solid red), 17% with a deal and up to 25% without one (white: not in force)
+    def shirt(c=BLUE, d=.34):
+        h = [(0, 1.5), (.24, 1.68), (.52, 1.62), (1.0, 1.02), (.7, .78), (.5, 1.0), (.5, 0)]; o = h + [(-x, z) for x, z in h[:0:-1]]; n = len(o)
+        poly([(x, -d / 2, z) for x, z in o] + [(x, d / 2, z) for x, z in o], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], c, .03)
+        for k in (-1, 1): poly([(0, y, 1.47) for y in (-d / 2 - .06, -d / 2 + .02)] + [(k * .27, y, 1.73) for y in (-d / 2 - .06, -d / 2 + .02)] + [(k * .21, y, 1.24) for y in (-d / 2 - .06, -d / 2 + .02)], [(0, 2, 4), (5, 3, 1), (0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 1, 0)], WHITE, .01)
+        box(0, -d / 2 - .01, .04, .1, .03, 1.38, WHITE, .005)
+        for i in range(4): o = cyl(0, 0, 0, .035, .05, INK, 0, n=16); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, -d / 2 - .02, .2 + i * .32)
+    for i, (r, c, ink) in enumerate(((10, RED, WHITE), (17, WHITE, INK), (25, WHITE, INK))):
+        x, h = (i - 1) * 2.3, r * .125; box(x, 0, 0, 2.0, 1.5, h, c, .04); text(f'{r}%', x, -.76, .62, .74, ink, (math.pi / 2, 0, 0), .012); group(shirt, (x, 0, h), 0, 1.08)
+    return view((.25, 0, 2.3), 9.0, az=-68, el=18)
+
 # subjects -----------------------------------------------------------------
 def prices(A):  # a week's shopping, and what it takes to pay for it
     crate(-1.2, .2, 3.0, 1.9, 1.0, .1)
@@ -247,7 +258,7 @@ def debt(A):  # a small economy under a heavy load
 def school(A):  # care, learning and pay
     for i, (w, c) in enumerate(((3.0, RED), (2.7, BLUE), (2.9, GOLD), (2.5, GREEN))): box(-.8 + .08 * (i % 2), .4, i * .5, w, 2.0, .46, c, .05, rot=.08 * (i - 1)); box(-.8 + .08 * (i % 2) + .05, .36, i * .5 + .06, w - .02, 2.0, .34, WHITE, .02, rot=.08 * (i - 1))
     person(-.8, .4, WHITE, 1.35, 2.0); person(1.9, -.4, RED, 1.35); person(2.75, .1, BLUE, 1.0); person(-1.7, -1.8, GOLD, 1.1); return view((0, 0, 1.6), 8.2)
-SCENES = {k: v for k, v in dict(solar=solar_, tags=tags_, stairs=stairs_, table=table_, growth=growthq, horn=horn_, sayno=sayno, outlet=outlet, coop=coop, layers=twolayers, gates=twogates, goldgate=goldgate, vault=vault, letter=letter,
+SCENES = {k: v for k, v in dict(solar=solar_, tags=tags_, stairs=stairs_, table=table_, growth=growthq, horn=horn_, sayno=sayno, outlet=outlet, coop=coop, layers=twolayers, gates=twogates, goldgate=goldgate, vault=vault, letter=letter, duty=duty,
     prices=prices, percent=percent, bank=bankhouse, rupee=rupee, oil=oil, gold=goldbars, trade=trade, tariff=tariff, jobs=jobs, budget=budget, tax=tax, farm=farm, power=power, factory=factory, digital=digital, care=care, markets=markets, city=city, states=states, world=world, rivals=rivals, institution=institution, moon=moon, minerals=minerals, balance=balance, debt=debt, school=school).items()}
 
 def render(name, out, w, h, n):
