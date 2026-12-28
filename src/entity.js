@@ -23,7 +23,7 @@
         c.setOption({ textStyle: { fontFamily: FONT }, animationDuration: 300, grid: { left: 60, right: 20, top: 20, bottom: 40 }, tooltip: { trigger: 'axis', valueFormatter: v => nf(v) },
           xAxis: axis({ type: 'category', data: dates, boundaryGap: false }), yAxis: axis({ type: 'value', scale: true }),
           series: (proj > 0 ? [vals.map((v, i) => i < proj ? v : null), vals.map((v, i) => i >= proj - 1 ? v : null)] : [vals]).map((data, k) => ({ type: 'line', data, showSymbol: E.annual, symbolSize: 4, markLine: k || innerWidth < 760 ? undefined : evLine(dates), step: E.id === 'india-repo' ? 'end' : false, lineStyle: { color: RED, width: 2.2, type: k ? 'dashed' : 'solid' }, itemStyle: { color: RED },
-            areaStyle: k ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(181,54,122,.16)' }, { offset: 1, color: 'rgba(181,54,122,0)' }] } } })) }, true);
+            areaStyle: k ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(21,23,26,.16)' }, { offset: 1, color: 'rgba(21,23,26,0)' }] } } })) }, true);
         $('#en-ct').textContent = E.name; return;
       }
       // compare: rebase both to 100 at the first common date in range (monthly for mixed frequencies)

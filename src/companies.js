@@ -33,7 +33,7 @@
       document.getElementById('co-mode')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.m); const s = document.getElementById('co-say'); if (s) s.textContent = b.dataset.m === 'price' ? 'Closing price, rupees' : 'Set to 100 at the start'; }); }
     const M = window.__CM;
     if (M) { const el = document.getElementById('cm-tree'), ch = echarts.init(el); addEventListener('resize', () => ch.resize());
-      const col = v => v == null ? '#D6D9DE' : v >= 0 ? `rgba(95,127,20,${Math.min(1, 0.25 + Math.abs(v) / (W === 'd1' ? 4 : W === 'm1' ? 12 : 40))})` : `rgba(181,54,122,${Math.min(1, 0.25 + Math.abs(v) / (W === 'd1' ? 4 : W === 'm1' ? 12 : 40))})`;
+      const col = v => v == null ? '#D6D9DE' : v >= 0 ? `rgba(15,121,83,${Math.min(1, 0.25 + Math.abs(v) / (W === 'd1' ? 4 : W === 'm1' ? 12 : 40))})` : `rgba(180,35,24,${Math.min(1, 0.25 + Math.abs(v) / (W === 'd1' ? 4 : W === 'm1' ? 12 : 40))})`;
       let W = 'd1';
       const draw = () => ch.setOption({ tooltip: { formatter: p => p.data.r ? `<b>${p.name}</b><br>₹${(p.value / 1e5).toFixed(2)} lakh cr<br>${p.data.r[W] == null ? '—' : (p.data.r[W] > 0 ? '+' : '') + p.data.r[W].toFixed(1) + '%'}` : p.name },
         series: [{ type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false }, top: 0, left: 0, right: 0, bottom: 0, leafDepth: 2,

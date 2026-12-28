@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const J = u => fetch(u).then(r => r.json());
   const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif';
-  const INK = '#15171A', RULE = '#D6D9DE', MUTE = '#5A6370', UP = '#0F7953', DN = '#BE2C78';
+  const INK = '#15171A', RULE = '#D6D9DE', MUTE = '#5A6370', UP = '#0F7953', DN = '#B42318';
   const PAL = ['#15171A', '#BE2C78', '#2556D6', '#0F7953', '#C2410C', '#6E4FBB', '#64748B'];
   const nf = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
   const charts = [];
@@ -42,7 +42,7 @@
       const ser = [a, b].filter(Boolean).map((n, k) => ({ name: n, type: 'line', showSymbol: false, smooth: false, data: b ? rb(pick(n)) : pick(n), lineStyle: { width: k ? 1.8 : 2.2, color: PAL[k ? 1 : 0] }, itemStyle: { color: PAL[k ? 1 : 0] },
         areaStyle: !b && !log ? { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(23,32,44,.18)' }, { offset: 1, color: 'rgba(23,32,44,0)' }]) } : undefined }));
       ch.setOption({ ...base(), legend: b ? { top: 0, textStyle: { fontFamily: FONT } } : { show: false }, xAxis: { type: 'category', data: d, boundaryGap: false, ...axis() }, yAxis: { type: log ? 'log' : 'value', scale: true, ...axis() },
-        dataZoom: [{ type: 'inside' }, { type: 'slider', height: 22, bottom: 8, borderColor: RULE, fillerColor: 'rgba(181,54,122,.08)', handleStyle: { color: DN }, textStyle: { fontFamily: MONO, fontSize: 10 } }], series: ser }, true);
+        dataZoom: [{ type: 'inside' }, { type: 'slider', height: 22, bottom: 8, borderColor: RULE, fillerColor: 'rgba(180,35,24,.08)', handleStyle: { color: DN }, textStyle: { fontFamily: MONO, fontSize: 10 } }], series: ser }, true);
       const v = I.series[a], L = v.length - 1, chg = (v[L] / v[s0] - 1) * 100;
       $('#mk-chart-note').textContent = `${a}: ${nf(v[L])} on ${I.dates[L]}, ${chg >= 0 ? 'up' : 'down'} ${Math.abs(chg).toFixed(1)}% over the range.${b ? ' Both series rebased to 100 at the start of the range.' : ''}`;
     };
@@ -95,7 +95,7 @@
     ids.forEach((id, yi) => cols.forEach((m, xi) => { const i = M - 12 + xi, v = W.series[id].v[i], p = W.series[id].v[i - 12]; data.push([xi, yi, v != null && p ? +((v / p - 1) * 100).toFixed(1) : '-']); }));
     mk($('#cm-heat')).setOption({ tooltip: { formatter: p => `${W.series[ids[p.value[1]]].name}, ${cols[p.value[0]]}: ${p.value[2]}% y/y` }, grid: { left: 150, right: 20, top: 10, bottom: 60 },
       xAxis: { type: 'category', data: cols, axisLabel: { fontFamily: MONO, fontSize: 10, color: MUTE }, splitArea: { show: false } }, yAxis: { type: 'category', data: ids.map(id => W.series[id].name), axisLabel: { fontFamily: FONT, fontSize: 11, color: INK }, inverse: true },
-      visualMap: { min: -40, max: 40, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 220, text: ['+40%', '−40%'], textStyle: { fontFamily: MONO, fontSize: 10 }, inRange: { color: ['#0F7953', '#A5B97A', '#F3F5F6', '#DB9CBD', '#BE2C78'] } },
+      visualMap: { min: -40, max: 40, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 220, text: ['+40%', '−40%'], textStyle: { fontFamily: MONO, fontSize: 10 }, inRange: { color: ['#0F7953', '#8CC5AE', '#F3F5F6', '#E3A19B', '#B42318'] } },
       series: [{ type: 'heatmap', data, label: { show: true, fontSize: 9, fontFamily: MONO, formatter: p => p.value[2] === '-' ? '' : Math.round(p.value[2]) }, itemStyle: { borderColor: '#fff', borderWidth: 1 } }] });
   });
 })();

@@ -2,7 +2,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif';
-  const INK = '#15171A', RULE = '#D6D9DE', MUTE = '#5A6370', UP = '#0F7953', DN = '#BE2C78', BLUE = '#2556D6', SAFF = '#BE2C78';
+  const INK = '#15171A', RULE = '#D6D9DE', MUTE = '#5A6370', UP = '#0F7953', DN = '#B42318', BLUE = '#2556D6', SAFF = '#BE2C78';
   const PAL = ['#2556D6', '#BE2C78', '#0F7953', '#C2410C', '#6E4FBB', '#64748B', '#2556D6', '#8F1F59', '#5A6370', '#C2410C', '#6E4FBB', '#0F7953', '#BE123C', '#64748B'];
   const nf = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
   const NAME = { INR: 'Indian rupee', EUR: 'Euro', GBP: 'British pound', JPY: 'Japanese yen', CNY: 'Chinese yuan', KRW: 'Korean won', IDR: 'Indonesian rupiah', MYR: 'Malaysian ringgit', PHP: 'Philippine peso', THB: 'Thai baht', SGD: 'Singapore dollar', BRL: 'Brazilian real', MXN: 'Mexican peso', ZAR: 'South African rand', TRY: 'Turkish lira' };
