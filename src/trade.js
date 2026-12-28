@@ -1,9 +1,9 @@
 /* India's trade page charts. Data: window.__TR */
 (function () {
   const T = window.__TR; if (!T) return;
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3', G = '#5F7F14', R = '#B5367A';
-  const PAL = ['#1C7C99', '#B5367A', '#5F7F14', '#B87708', '#6D5BA8', '#5E6B4E', '#1C7C99', '#8A2457', '#57534E', '#B87708', '#6D5BA8', '#5F7F14'];
-  const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAE2' } }, ...x });
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#15171A', MUTE = '#5A6370', RULE = '#D6D9DE', G = '#0F7953', R = '#BE2C78';
+  const PAL = ['#2556D6', '#BE2C78', '#0F7953', '#C2410C', '#6E4FBB', '#64748B', '#2556D6', '#8F1F59', '#5A6370', '#C2410C', '#6E4FBB', '#0F7953'];
+  const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAED' } }, ...x });
   const tip = { trigger: 'axis', backgroundColor: '#fff', borderColor: INK, borderWidth: 1, textStyle: { color: INK, fontFamily: FONT, fontSize: 12 }, valueFormatter: v => v == null ? '—' : '$' + v.toFixed(1) + 'bn' };
   const b = v => v == null ? null : +(v / 1e9).toFixed(2);
   const go = () => { if (!window.echarts) return setTimeout(go, 60);

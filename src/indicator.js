@@ -1,8 +1,8 @@
 /* Chart panels. The headline above says what happened; the chart shows it: one bold line in the section's colour,
    the rest quieter, the latest value printed at the end of each. Solid is published data, dashed is an IMF projection. */
 (function () {
-  const SEC = getComputedStyle(document.body).getPropertyValue('--sec').trim() || '#17202C', INK = '#17202C', SOFT = '#5A6370';
-  const C = [SEC, '#17202C', '#A32C6B', '#17708B', '#C08A1E', '#6552A0', '#55720F', '#7B4B2A'].filter((c, i, a) => a.findIndex(x => x.toLowerCase() === c.toLowerCase()) === i);
+  const SEC = getComputedStyle(document.body).getPropertyValue('--sec').trim() || '#15171A', INK = '#15171A', SOFT = '#5A6370';
+  const C = [SEC, '#15171A', '#BE2C78', '#2556D6', '#D9780A', '#6E4FBB', '#0F7953', '#0E7490'].filter((c, i, a) => a.findIndex(x => x.toLowerCase() === c.toLowerCase()) === i);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // a year is drawn at its middle and a quarter at its middle month, so the axis label below a point is the right one
   const ts = (d, f) => f === 'quarterly' ? Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 2, 15) : Date.parse((f === 'annual' || d.length === 4 ? d.slice(0, 4) + '-07-01' : d.length === 7 ? d + '-15' : d) + 'T00:00:00Z');

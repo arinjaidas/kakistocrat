@@ -3,13 +3,13 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const J = u => fetch(u).then(r => r.json());
   const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif';
-  const INK = '#17202C', RULE = '#D9DED3', MUTE = '#555A61', UP = '#5F7F14', DN = '#B5367A';
-  const PAL = ['#17202C', '#B5367A', '#1C7C99', '#5F7F14', '#B87708', '#6D5BA8', '#5E6B4E'];
+  const INK = '#15171A', RULE = '#D6D9DE', MUTE = '#5A6370', UP = '#0F7953', DN = '#BE2C78';
+  const PAL = ['#15171A', '#BE2C78', '#2556D6', '#0F7953', '#C2410C', '#6E4FBB', '#64748B'];
   const nf = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
   const charts = [];
   const mk = (el) => { const c = echarts.init(el, null, { renderer: 'canvas' }); charts.push(c); return c; };
   addEventListener('resize', () => charts.forEach(c => c.resize()));
-  const axis = (extra = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAE2' } }, ...extra });
+  const axis = (extra = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAED' } }, ...extra });
   const base = () => ({ textStyle: { fontFamily: FONT }, grid: { left: 56, right: 24, top: 28, bottom: 56 }, tooltip: { trigger: 'axis', backgroundColor: '#fff', borderColor: INK, borderWidth: 1, textStyle: { color: INK, fontFamily: FONT, fontSize: 12 }, axisPointer: { type: 'cross', lineStyle: { color: MUTE } } }, animationDuration: 500 });
   const startFor = (dates, r) => { if (r === 'All') return 0; const last = new Date(dates.at(-1)); const t = new Date(last); if (r === 'YTD') t.setMonth(0, 1); else { const n = parseInt(r); r.endsWith('M') ? t.setMonth(t.getMonth() - n) : t.setFullYear(t.getFullYear() - n); } const iso = t.toISOString().slice(0, 10); const i = dates.findIndex(d => d >= iso); return Math.max(0, i); };
   const seg = (root, cb) => $$('button', root).forEach(b => b.addEventListener('click', () => { $$('button', root).forEach(x => x.removeAttribute('aria-pressed')); b.setAttribute('aria-pressed', 'true'); cb(b.dataset.r); }));
@@ -95,7 +95,7 @@
     ids.forEach((id, yi) => cols.forEach((m, xi) => { const i = M - 12 + xi, v = W.series[id].v[i], p = W.series[id].v[i - 12]; data.push([xi, yi, v != null && p ? +((v / p - 1) * 100).toFixed(1) : '-']); }));
     mk($('#cm-heat')).setOption({ tooltip: { formatter: p => `${W.series[ids[p.value[1]]].name}, ${cols[p.value[0]]}: ${p.value[2]}% y/y` }, grid: { left: 150, right: 20, top: 10, bottom: 60 },
       xAxis: { type: 'category', data: cols, axisLabel: { fontFamily: MONO, fontSize: 10, color: MUTE }, splitArea: { show: false } }, yAxis: { type: 'category', data: ids.map(id => W.series[id].name), axisLabel: { fontFamily: FONT, fontSize: 11, color: INK }, inverse: true },
-      visualMap: { min: -40, max: 40, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 220, text: ['+40%', '−40%'], textStyle: { fontFamily: MONO, fontSize: 10 }, inRange: { color: ['#5F7F14', '#A5B97A', '#F2F4EF', '#DB9CBD', '#B5367A'] } },
+      visualMap: { min: -40, max: 40, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 220, text: ['+40%', '−40%'], textStyle: { fontFamily: MONO, fontSize: 10 }, inRange: { color: ['#0F7953', '#A5B97A', '#F3F5F6', '#DB9CBD', '#BE2C78'] } },
       series: [{ type: 'heatmap', data, label: { show: true, fontSize: 9, fontFamily: MONO, formatter: p => p.value[2] === '-' ? '' : Math.round(p.value[2]) }, itemStyle: { borderColor: '#fff', borderWidth: 1 } }] });
   });
 })();
