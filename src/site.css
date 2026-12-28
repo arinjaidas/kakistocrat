@@ -494,3 +494,4 @@ main :is(p,li):has(>.gl-box){position:relative}.gl-box{position:absolute;z-index
   .dw-bars a{grid-template-columns:minmax(0,1fr) 128px;gap:4px 12px;padding:9px 0}.dw-bars span{grid-column:1/-1}
   .dw-tm li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0}.dw-tm time{grid-column:1/-1;color:var(--slate)}}
 main .xr-sec .meta a{text-decoration:underline;text-underline-offset:3px}
+.dw-by{color:var(--slate);font:400 14.5px/1.4 var(--sans)}.dk-s .meta a{margin-right:18px;text-decoration:underline;text-underline-offset:3px}
