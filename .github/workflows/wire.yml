@@ -1,0 +1,23 @@
+name: Every official release
+# Every half hour: all central government releases and company filings, saved to the branch "wire", which the site reads. The site is not rebuilt.
+on:
+  schedule: [{ cron: '9,39 * * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: wire, cancel-in-progress: false }
+jobs:
+  wire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gather
+        run: |
+          curl -sfL -o /tmp/old.json "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/wire/wire.json" || echo "no earlier file"
+          python3 scripts/wire.py /tmp/wire.json /tmp/old.json 1
+      - name: Save
+        run: |
+          mkdir /tmp/w && cp /tmp/wire.json /tmp/w/ && cd /tmp/w && git init -q -b wire
+          git config user.name "kakistocrat-sync"; git config user.email "actions@users.noreply.github.com"
+          git add wire.json && git commit -qm "[CF-Pages-Skip] Every official release"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" wire
