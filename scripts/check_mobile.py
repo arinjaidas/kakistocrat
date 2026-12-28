@@ -3,7 +3,7 @@
 import sys, asyncio, os
 from playwright.async_api import async_playwright
 PAGES = ['/', '/government/', '/industry/', '/industry/power/', '/industry/houses/', '/daily-life/', '/desk/week/', '/desk/archive/', '/economy/jobs/', '/economy/gst/', '/economy/food/', '/economy/banks/', '/economy/rbi-forecasts/', '/states/government/', '/corrections/', '/magazine/', '/beat-the-rbi/', '/quiz/', '/desk/', '/markets/', '/companies/', '/commodities/', '/economy/', '/economy/prices/', '/economy/growth/', '/economy/rates/', '/economy/industry/', '/economy/money/', '/external/balance-of-payments/', '/economy/budget/', '/external/', '/trade/', '/hormuz/',
-         '/states/', '/districts/', '/world/', '/ledger/', '/charts/', '/explore/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/rupee-and-trade/', '/research/oil-rupee/']
+         '/states/', '/districts/', '/world/', '/ledger/', '/charts/', '/explore/', '/s/fx-usdinr/', '/state/kerala/', '/country/china/', '/company/hdfcbank/', '/topic/world/', '/research/oil-rupee/']
 
 async def check_menu(pg, base):
     await pg.goto(base + '/economy/jobs/', wait_until='load')
