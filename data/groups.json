@@ -1,0 +1,14 @@
+{
+  "note": "Business houses and the listed companies each controls, among the 500 largest on the NSE. Membership is set by hand; prices and values come from the exchange. Check it when the index changes (March and September) or a company is sold.",
+  "groups": [
+    { "id": "tata", "name": "Tata", "in": ["TCS", "TMPV", "TMCV", "TATASTEEL", "TITAN", "TATAPOWER", "TATACONSUM", "TRENT", "INDHOTEL", "VOLTAS", "TATACOMM", "TATAELXSI", "TATACHEM", "TATATECH", "TATACAP", "TATAINVEST", "TEJASNET"] },
+    { "id": "reliance", "name": "Reliance", "in": ["RELIANCE", "JIOFIN"] },
+    { "id": "adani", "name": "Adani", "in": ["ADANIENT", "ADANIPORTS", "ADANIPOWER", "ADANIGREEN", "ADANIENSOL", "ATGL", "AMBUJACEM", "ACC"] },
+    { "id": "bajaj", "name": "Bajaj", "in": ["BAJFINANCE", "BAJAJFINSV", "BAJAJ-AUTO", "BAJAJHLDNG", "BAJAJHFL"] },
+    { "id": "aditya-birla", "name": "Aditya Birla", "in": ["GRASIM", "ULTRACEMCO", "HINDALCO", "ABCAPITAL", "ABFRL", "ABLBL", "IDEA", "ABSLAMC"] },
+    { "id": "larsen-toubro", "name": "Larsen & Toubro", "in": ["LT", "LTIM", "LTM", "LTTS", "LTF"] },
+    { "id": "mahindra", "name": "Mahindra", "in": ["M&M", "TECHM", "M&MFIN", "MAHLIFE"] },
+    { "id": "jsw", "name": "JSW", "in": ["JSWSTEEL", "JSWENERGY", "JSWINFRA", "JSWCEMENT"] },
+    { "id": "vedanta", "name": "Vedanta", "in": ["VEDL", "HINDZINC"] }
+  ]
+}
