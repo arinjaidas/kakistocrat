@@ -16,8 +16,9 @@ ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FONTS = os.path.join(HERE, '..', 'static', 'fonts')
 for f in os.listdir(FONTS):
     if f.endswith('.ttf'): fm.fontManager.addfont(os.path.join(FONTS, f))
-SANS, MONO, SERIF = 'IBM Plex Sans', 'IBM Plex Mono', 'Newsreader'
-BG, INK, MUTE, RULE, RED = '#FAF8F4', '#15171A', '#6B7078', '#E2DFD8', '#B42318'
+import brand
+SANS, MONO, SERIF = 'IBM Plex Sans', 'IBM Plex Sans', 'Newsreader'
+BG, INK, MUTE, RULE, LINE = '#FFFFFF', '#15171A', '#5C626B', '#D9DCE1', '#2556D6'  # blue, since red now means worse
 plt.rcParams.update({'font.family': SANS, 'axes.edgecolor': RULE, 'axes.labelcolor': MUTE, 'xtick.color': MUTE, 'ytick.color': MUTE, 'svg.fonttype': 'none'})
 
 def load(p):
@@ -27,6 +28,8 @@ def parse(d):
     if len(d) == 4: return dt.date(int(d), 7, 1)
     if len(d) == 7: return dt.date(int(d[:4]), int(d[5:7]), 15)
     return dt.date.fromisoformat(d)
+
+def when(d): p = parse(d); return d if len(d) == 4 else f'{p:%B %Y}' if len(d) == 7 else f'{p.day} {p:%B %Y}'
 
 def fmt(v):
     a = abs(v)
@@ -48,13 +51,13 @@ def main():
         if len(pts) < 3: continue
         x, y = zip(*pts)
         fig = plt.figure(figsize=(12, 6.75), dpi=100, facecolor=BG)
-        ax = fig.add_axes([0.075, 0.13, 0.86, 0.62], facecolor=BG)
+        ax = fig.add_axes([0.075, 0.225, 0.86, 0.545], facecolor=BG)
         if annual and any(a.year > today.year for a in x):
             k = next(i for i, a in enumerate(x) if a.year > today.year)
-            ax.plot(x[:k], y[:k], color=RED, lw=2.6); ax.plot(x[k - 1:], y[k - 1:], color=RED, lw=2.2, ls=(0, (4, 3)))
+            ax.plot(x[:k], y[:k], color=LINE, lw=2.6); ax.plot(x[k - 1:], y[k - 1:], color=LINE, lw=2.2, ls=(0, (4, 3)))
         else:
-            ax.plot(x, y, color=RED, lw=2.2 if not annual else 2.6)
-            ax.fill_between(x, y, min(y), color=RED, alpha=0.06)
+            ax.plot(x, y, color=LINE, lw=2.2 if not annual else 2.6)
+            ax.fill_between(x, y, min(y), color=LINE, alpha=0.1)
         lo, hi = min(y), max(y); pad = (hi - lo) * 0.08 or abs(hi) * 0.05 or 1
         ax.set_ylim(lo - pad, hi + pad * 1.7)
         # events that fall in range and are tagged for this series (or for everything)
@@ -72,17 +75,16 @@ def main():
             right = (x[-1] - ed).days < span * 0.12
             ax.text(ed, hi + pad * 1.5 - level * pad * 0.62, (e['short'] + ' ') if right else (' ' + e['short']), fontsize=9, color=INK, alpha=0.8, va='top', ha='right' if right else 'left', family=MONO,
                     bbox=dict(facecolor=BG, edgecolor='none', pad=0.6, alpha=0.85))
-        ax.annotate(fmt(y[-1]), xy=(x[-1], y[-1]), xytext=(6, 0), textcoords='offset points', va='center', fontsize=13, fontweight='bold', color=RED, family=MONO)
+        ax.annotate(fmt(y[-1]), xy=(x[-1], y[-1]), xytext=(6, 0), textcoords='offset points', va='center', fontsize=13, fontweight='bold', color=LINE, family=MONO)
         for side in ('top', 'right', 'left'): ax.spines[side].set_visible(False)
-        ax.grid(axis='y', color='#ECE8DF', lw=1); ax.tick_params(length=0, labelsize=11)
+        ax.grid(axis='y', color='#E6E8EB', lw=1); ax.tick_params(length=0, labelsize=11)
         for lab in ax.get_xticklabels() + ax.get_yticklabels(): lab.set_fontfamily(MONO)
         if not annual: ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
         fig.text(0.075, 0.905, c['name'], fontsize=26, color=INK, family=SERIF, fontweight='semibold', va='center')
-        fig.text(0.075, 0.835, f"{c['unit']} · {c['freq']} · last {s['d'][-1]}{' · dashed = IMF projection' if annual and x[-1].year > today.year else ''}", fontsize=13, color=MUTE, va='center')
-        fig.add_artist(plt.Line2D([0, 1], [0.995, 0.995], color=RED, lw=8))
-        fig.text(0.075, 0.045, f"Source: {c['source']}", fontsize=10.5, color=MUTE, va='center')
-        fig.text(0.075, 0.015, 'THE KAKISTOCRAT', fontsize=10.5, color=INK, family=MONO, fontweight='bold', va='center')
-        fig.text(0.935, 0.03, f"kakistocrat.pages.dev/s/{c['id']}/ · updated {today.isoformat()}", fontsize=10.5, color=MUTE, family=MONO, ha='right', va='center')
+        fig.text(0.075, 0.835, f"{c['unit']}, {c['freq']}, latest {when(s['d'][-1])}{'. The dashed part is an IMF projection' if annual and x[-1].year > today.year else ''}", fontsize=13, color=MUTE, va='center')
+        brand.band(fig, SERIF, SANS, 62, f"kakistocrat.pages.dev/s/{c['id']}/", .075)
+        fig.text(0.075, 0.125, f"Source: {c['source']}", fontsize=10.5, color=MUTE, va='center')
+        fig.text(0.935, 0.125, f'Updated {today.day} {today:%B %Y}', fontsize=10.5, color=MUTE, ha='right', va='center')
         fig.savefig(os.path.join(OUT, 'img', 's', c['id'] + '.png'), facecolor=BG)
         plt.close(fig); n += 1
     print(f'Rendered {n} chart images')

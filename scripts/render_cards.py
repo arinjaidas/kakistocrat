@@ -15,8 +15,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else 'dist'
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); FONTS = os.path.join(ROOT, 'static', 'fonts')
 for f in os.listdir(FONTS):
     if f.endswith('.ttf'): fm.fontManager.addfont(os.path.join(FONTS, f))
-SANS, MONO, SERIF = 'IBM Plex Sans', 'IBM Plex Mono', 'Newsreader'
-BG, INK, MUTE, RED, GREEN, DARK = '#FAF8F4', '#15171A', '#6B7078', '#B42318', '#0F6B3A', '#15171A'
+import brand
+SANS, MONO, SERIF = 'IBM Plex Sans', 'IBM Plex Sans', 'Newsreader'
+BG, INK, MUTE, RED, GREEN, DARK = '#FFFFFF', '#15171A', '#5C626B', '#B42318', '#0F7953', '#15171A'
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 def long_date(d): y, m, dd = d.split('-'); return f'{int(dd)} {MON[int(m) - 1]} {y}'
 def load(p):
@@ -24,39 +25,39 @@ def load(p):
 
 def canvas():
     fig = plt.figure(figsize=(12, 6.3), dpi=100); fig.patch.set_facecolor(BG)
-    fig.add_artist(plt.Rectangle((0, 0.985), 1, 0.015, color=RED, transform=fig.transFigure))
-    fig.text(0.05, 0.06, 'The Kakistocrat', family=SERIF, size=22, color=INK)
-    fig.text(0.95, 0.06, 'kakistocrat.pages.dev', family=MONO, size=14, color=MUTE, ha='right')
+    brand.band(fig, SERIF, SANS)
     return fig
 
 def fmtv(v, ind):
     d = ind.get('decimals', 2); s = f"{v:,.{d}f}"
     return f"{ind.get('prefix', '')}{s}{ind.get('unit', '') if ind.get('unit') in ('%',) else ''}"
 
+SER = {'cpi': 'india-cpi', 'repo': 'india-repo', 'inr': 'fx-usdinr', 'g10': 'fbil-par-10', 'brent': 'fred-dcoilbrenteu', 'nifty': 'nse-nifty-50'}  # the feed behind each figure: its line and its source are what the card shows
 def release_cards(tape):
+    cat = {c['id']: c for c in load(os.path.join(OUT, 'api', 'catalog.json'))}
     os.makedirs(os.path.join(OUT, 'img', 'release'), exist_ok=True)
     for ind in tape['indicators']:
         L, P = ind['latest'], ind.get('previous') or {}
         fig = canvas()
-        fig.text(0.05, 0.86, ind['label'].upper(), family=MONO, size=19, color=RED, weight='medium')
+        fig.text(0.05, 0.86, ind['label'], family=SERIF, size=38, color=INK)
         fig.text(0.05, 0.78, L.get('period', ''), family=SANS, size=22, color=MUTE)
-        fig.text(0.05, 0.47, fmtv(L['value'], ind), family=MONO, size=96, color=INK, weight='medium')
+        fig.text(0.05, 0.47, fmtv(L['value'], ind), family=SERIF, size=112 if len(fmtv(L['value'], ind)) < 7 else 88, color=INK)
         if P.get('value') is not None:
             ch = L['value'] - P['value']
-            unit = 'bp' if ind.get('unit') == '%' else ''
-            txt = f"{'+' if ch > 0 else '−' if ch < 0 else '±'}{abs(ch) * 100:.0f}bp" if unit else f"{'+' if ch > 0 else '−' if ch < 0 else '±'}{abs(ch / P['value'] * 100):.1f}%"
-            fig.text(0.05, 0.36, f"{txt} from {fmtv(P['value'], ind)} ({P.get('period', '')})", family=SANS, size=22, color=MUTE)
-        src = (ind.get('sources') or [{}])[0].get('name', '')
-        if src: fig.text(0.05, 0.17, f'Source: {src[:80]}', family=SANS, size=13, color=MUTE)
-        h = [x for x in ind.get('history', []) if x.get('v') is not None]
+            txt = 'Unchanged' if not round(ch, 4) else f"{'Up' if ch > 0 else 'Down'} {abs(ch):.2f} points" if ind.get('unit') == '%' else f"{'Up' if ch > 0 else 'Down'} {abs(ch / P['value'] * 100):.1f}%" if abs(ch / P['value']) >= .0005 else 'Little changed'
+            fig.text(0.05, 0.36, f"{txt} from {fmtv(P['value'], ind)}", family=SANS, size=22, color=MUTE)
+        c = cat.get(SER.get(ind['id'])); src = c['source'] if c else (ind.get('sources') or [{}])[0].get('name', '')
+        if src: fig.text(0.05, 0.17, f'Source: {src if len(src) <= 105 else src[:105].rsplit(" ", 1)[0]}', family=SANS, size=13, color=MUTE)
+        J = load(os.path.join(OUT, 'api', 'series', c['id'] + '.json')) if c else {'d': [], 'v': []}; cut = f"{int(J['d'][-1][:4]) - 2}{J['d'][-1][4:7]}" if J['d'] else ''
+        h = [{'t': f'{MON[int(d[5:7]) - 1][:3]} {d[:4]}', 'v': v} for d, v in zip(J['d'], J['v']) if d >= cut and v is not None]
         if len(h) >= 2:
-            ax = fig.add_axes([0.56, 0.3, 0.39, 0.5]); ax.set_facecolor(BG)
+            ax = fig.add_axes([0.58, 0.3, 0.37, 0.5]); ax.set_facecolor(BG)
             xs = list(range(len(h))); ys = [x['v'] for x in h]
-            ax.plot(xs, ys, color=INK, lw=3); ax.scatter([xs[-1]], [ys[-1]], color=RED, s=90, zorder=3)
+            ax.plot(xs, ys, color=brand.BLUE, lw=4 if len(h) < 60 else 2.6, drawstyle='steps-post' if ind['id'] == 'repo' else 'default'); ax.scatter([xs[-1]], [ys[-1]], color=brand.BLUE, s=90, zorder=3)
             ax.set_xticks([0, len(h) - 1]); ax.set_xticklabels([h[0]['t'], h[-1]['t']], family=MONO, size=12, color=MUTE)
             ax.tick_params(axis='y', labelsize=12, colors=MUTE, length=0); ax.tick_params(axis='x', length=0)
             for s in ax.spines.values(): s.set_visible(False)
-            ax.grid(axis='y', color='#E2DFD8', lw=1)
+            ax.grid(axis='y', color=brand.RULE, lw=1)
         fig.savefig(os.path.join(OUT, 'img', 'release', f"{ind['id']}.png"), facecolor=BG); plt.close(fig)
     return len(tape['indicators'])
 
@@ -66,8 +67,8 @@ def desk_cards():
         S = load(p); out = os.path.join(OUT, 'img', 'desk', f"{S['date']}.png")
         L = {l['id']: l for l in S['lines']}
         fig = canvas()
-        fig.text(0.05, 0.86, 'THE DAILY DESK', family=MONO, size=19, color=RED, weight='medium')
-        fig.text(0.05, 0.76, long_date(S['date']), family=SERIF, size=46, color=INK)
+        fig.text(0.05, 0.875, 'The Desk', family=SANS, size=21, color=MUTE)
+        fig.text(0.05, 0.76, long_date(S['date']), family=SERIF, size=50, color=INK)
         rows = [('nse-nifty-50', 'Nifty 50'), ('nse-nifty-bank', 'Bank Nifty'), ('fx-usdinr', 'Rupee per $'), ('fred-dcoilbrenteu', 'Brent, $'), ('nse-india-vix', 'India VIX')]
         y = 0.62
         for sid, name in rows:
@@ -82,13 +83,14 @@ def desk_cards():
             y -= 0.085
         rel = S.get('releases') or []
         if rel:
-            r = rel[0]; fig.text(0.70, 0.62, 'RELEASED', family=MONO, size=14, color=MUTE)
-            fig.text(0.70, 0.555, f"{r['label']}", family=SANS, size=18, color=INK)
-            fig.text(0.70, 0.44, f"{r['value']}{r.get('unit') or ''}", family=MONO, size=54, color=RED)
+            r = rel[0]; fig.text(0.70, 0.62, 'Just published', family=SANS, size=17, color=MUTE)
+            fig.text(0.70, 0.565, f"{r['label']}", family=SANS, size=18, color=INK)
+            fig.text(0.70, 0.435, f"{r['value']}{r.get('unit') or ''}", family=SERIF, size=56, color=INK)
             fig.text(0.70, 0.385, r.get('period', ''), family=SANS, size=16, color=MUTE)
         fig.savefig(out, facecolor=BG); plt.close(fig); n += 1
     return n
 
 if __name__ == '__main__':
-    a = release_cards(load(os.path.join(ROOT, 'data', 'tape.json'))); b = desk_cards()
+    T = load(next(p for p in (os.path.join(OUT, 'api', 'tape.json'), os.path.join(ROOT, 'data', 'tape.json')) if os.path.exists(p)))  # the built copy: it carries the day's figures
+    a = release_cards(T); b = desk_cards()
     print(f'Cards: {a} release, {b} desk')
