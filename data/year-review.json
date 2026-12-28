@@ -1,1108 +1,1461 @@
 {
-  "asOf": "2026-12-27",
-  "windowStart": "2025-11-14",
-  "series": [
+ "asOf": "2026-12-28",
+ "windowStart": "2025-11-14",
+ "series": [
+  {
+   "id": "tariffs",
+   "title": "America’s Tariff Reset",
+   "question": "Who paid the duties, and which orders moved?",
+   "slug": "americas-tariff-reset",
+   "events": [
+    "S01",
+    "S02",
+    "S03",
+    "S05",
+    "S16",
+    "S19",
+    "S22",
+    "S31",
+    "S53"
+   ],
+   "next": "Check US customs implementation notices, exemptions and Indian export volumes at the product level.",
+   "tool": "/what-if/landed-cost/"
+  },
+  {
+   "id": "oil",
+   "title": "The 2026 Oil Shock",
+   "question": "How did the supply shock reach bills, margins and dollar demand?",
+   "slug": "the-2026-oil-shock",
+   "events": [
+    "S21",
+    "S23",
+    "S24",
+    "S25",
+    "S29",
+    "S40",
+    "S56",
+    "S45",
+    "S48",
+    "S50"
+   ],
+   "next": "Track landed energy costs, commercial LPG deliveries and oil-related import payments.",
+   "tool": "/stories/five-bills/"
+  },
+  {
+   "id": "public-money",
+   "title": "The Politics of Public Money",
+   "question": "Where did changes in tax, transfers and spending land?",
+   "slug": "the-politics-of-public-money",
+   "events": [
+    "S04",
+    "S08",
+    "S14",
+    "S15",
+    "S43",
+    "S66"
+   ],
+   "next": "Compare state and Union actuals against the same elapsed period and their original budgets.",
+   "tool": "/states/fiscal-room/"
+  },
+  {
+   "id": "rates",
+   "title": "From the Repo Rate to the EMI",
+   "question": "How quickly did policy reach borrowers and savers?",
+   "slug": "credit-through-the-cycle",
+   "events": [
+    "S09",
+    "S17",
+    "S32",
+    "S38",
+    "S42",
+    "S44",
+    "S58",
+    "S59",
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S64",
+    "S65"
+   ],
+   "next": "Track December and January CPI breadth, inflation expectations, rural demand, bank lending and deposit rates, and credit by borrower class before the 3–5 February 2027 MPC meeting. Separate the 4 December instrument decision from the stance signal and do not infer causal transmission from simple before/after movements.",
+   "tool": "/research/repo-transmission/"
+  },
+  {
+   "id": "work",
+   "title": "Work, Wages and the Safety Net",
+   "question": "Did access to work and income protection improve?",
+   "slug": "reading-indias-jobs-data",
+   "events": [
+    "S07",
+    "S10",
+    "S12",
+    "S35",
+    "S41",
+    "S47"
+   ],
+   "next": "Check rural work requests, payment delays, participation and hours alongside unemployment.",
+   "tool": "/ledger/#rural-work-guarantee"
+  },
+  {
+   "id": "measurement",
+   "title": "Measuring the Indian Economy",
+   "question": "How much of the change is real, and how much reflects measurement?",
+   "slug": "",
+   "events": [
+    "S06",
+    "S18",
+    "S20",
+    "S33",
+    "S39",
+    "S47",
+    "S49",
+    "S57"
+   ],
+   "next": "Compare the 7 January 2027 First Advance Estimates with the 30 November Q2 vintage and the 26 February Q3 release; preserve the 2022-23 base and track subsequent revisions.",
+   "tool": "/economy/divergence/"
+  },
+  {
+   "id": "trade-deals",
+   "title": "India’s Trade Deals After the Headlines",
+   "question": "Which preferences can firms claim, and do they use them?",
+   "slug": "indias-trade-deals",
+   "events": [
+    "S11",
+    "S13",
+    "S27",
+    "S36",
+    "S54"
+   ],
+   "next": "Measure product-level preference utilisation, origin certificates, quota allocations and trade after the first full quarter.",
+   "tool": "/what-if/landed-cost/"
+  },
+  {
+   "id": "industry",
+   "title": "What India Buys With Industrial Subsidies",
+   "question": "When does funding lead to capacity firms can actually use?",
+   "slug": "testing-indias-subsidies",
+   "events": [
+    "S25",
+    "S30",
+    "S37",
+    "S46",
+    "S55",
+    "S48"
+   ],
+   "next": "Check awards, disbursements, commissioning and qualified output against each scheme’s target.",
+   "tool": "/ledger/"
+  }
+ ],
+ "events": [
+  {
+   "id": "S01",
+   "date": "2025-04-02",
+   "when": "2025-04-02 US / 04-03 IST",
+   "detail": "US reciprocal tariff announcement. Compare Indian exporters with competing suppliers and check exclusions and original Annex I.",
+   "priority": 1,
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/",
+   "articles": [
     {
-      "id": "tariffs",
-      "title": "America’s Tariff Reset",
-      "question": "Who paid the duties, and which orders moved?",
-      "slug": "americas-tariff-reset",
-      "events": [
-        "S01",
-        "S02",
-        "S03",
-        "S05",
-        "S16",
-        "S19",
-        "S22",
-        "S31",
-        "S53"
-      ],
-      "next": "Check US customs implementation notices, exemptions and Indian export volumes at the product level.",
-      "tool": "/what-if/landed-cost/"
-    },
-    {
-      "id": "oil",
-      "title": "The 2026 Oil Shock",
-      "question": "How did the supply shock reach bills, margins and dollar demand?",
-      "slug": "the-2026-oil-shock",
-      "events": [
-        "S21",
-        "S23",
-        "S24",
-        "S25",
-        "S29",
-        "S40",
-        "S56",
-        "S45",
-        "S48",
-        "S50"
-      ],
-      "next": "Track landed energy costs, commercial LPG deliveries and oil-related import payments.",
-      "tool": "/stories/five-bills/"
-    },
-    {
-      "id": "public-money",
-      "title": "The Politics of Public Money",
-      "question": "Where did changes in tax, transfers and spending land?",
-      "slug": "the-politics-of-public-money",
-      "events": [
-        "S04",
-        "S08",
-        "S14",
-        "S15",
-        "S43",
-        "S66"
-      ],
-      "next": "Compare state and Union actuals against the same elapsed period and their original budgets.",
-      "tool": "/states/fiscal-room/"
-    },
-    {
-      "id": "rates",
-      "title": "From the Repo Rate to the EMI",
-      "question": "How quickly did policy reach borrowers and savers?",
-      "slug": "credit-through-the-cycle",
-      "events": [
-        "S09",
-        "S17",
-        "S32",
-        "S38",
-        "S42",
-        "S44",
-        "S58",
-        "S59",
-        "S60",
-        "S61",
-        "S62",
-        "S63",
-        "S64",
-        "S65"
-      ],
-      "next": "Track December and January CPI breadth, inflation expectations, rural demand, bank lending and deposit rates, and credit by borrower class before the 3–5 February 2027 MPC meeting. Separate the 4 December instrument decision from the stance signal and do not infer causal transmission from simple before/after movements.",
-      "tool": "/research/repo-transmission/"
-    },
-    {
-      "id": "work",
-      "title": "Work, Wages and the Safety Net",
-      "question": "Did access to work and income protection improve?",
-      "slug": "reading-indias-jobs-data",
-      "events": [
-        "S07",
-        "S10",
-        "S12",
-        "S35",
-        "S41",
-        "S47"
-      ],
-      "next": "Check rural work requests, payment delays, participation and hours alongside unemployment.",
-      "tool": "/ledger/#rural-work-guarantee"
-    },
-    {
-      "id": "measurement",
-      "title": "Measuring the Indian Economy",
-      "question": "How much of the change is real, and how much reflects measurement?",
-      "slug": "",
-      "events": [
-        "S06",
-        "S18",
-        "S20",
-        "S33",
-        "S39",
-        "S47",
-        "S49",
-        "S57"
-      ],
-      "next": "Compare the 7 January 2027 First Advance Estimates with the 30 November Q2 vintage and the 26 February Q3 release; preserve the 2022-23 base and track subsequent revisions.",
-      "tool": "/economy/divergence/"
-    },
-    {
-      "id": "trade-deals",
-      "title": "India’s Trade Deals After the Headlines",
-      "question": "Which preferences can firms claim, and do they use them?",
-      "slug": "indias-trade-deals",
-      "events": [
-        "S11",
-        "S13",
-        "S27",
-        "S36",
-        "S54"
-      ],
-      "next": "Measure product-level preference utilisation, origin certificates, quota allocations and trade after the first full quarter.",
-      "tool": "/what-if/landed-cost/"
-    },
-    {
-      "id": "industry",
-      "title": "What India Buys With Industrial Subsidies",
-      "question": "When does funding lead to capacity firms can actually use?",
-      "slug": "testing-indias-subsidies",
-      "events": [
-        "S25",
-        "S30",
-        "S37",
-        "S46",
-        "S55",
-        "S48"
-      ],
-      "next": "Check awards, disbursements, commissioning and qualified output against each scheme’s target.",
-      "tool": "/ledger/"
+     "id": 1793,
+     "url": "https://thekakisto.wordpress.com/2025/04/03/india-tariff-april-2025-reciprocal-order/"
     }
-  ],
-  "events": [
+   ],
+   "title": "The US announces reciprocal tariffs",
+   "by": "world"
+  },
+  {
+   "id": "S02",
+   "date": "2025-07-31",
+   "when": "2025-07-31 US",
+   "detail": "Revised country rates changed relative exposure of Asian suppliers before the oil surcharge.",
+   "priority": 2,
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/07/further-modifying-the-reciprocal-tariff-rates/",
+   "articles": [
     {
-      "id": "S01",
-      "date": "2025-04-02",
-      "when": "2025-04-02 US / 04-03 IST",
-      "detail": "US reciprocal tariff announcement. Compare Indian exporters with competing suppliers and check exclusions and original Annex I.",
-      "priority": 1,
-      "source": "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/",
-      "articles": [
-        {
-          "id": 1793,
-          "url": "https://thekakisto.wordpress.com/2025/04/03/india-tariff-april-2025-reciprocal-order/"
-        }
-      ],
-      "title": "The US announces reciprocal tariffs"
+     "id": 1790,
+     "url": "https://thekakisto.wordpress.com/2025/08/27/india-august-2025-russian-oil-export-tariff/"
     },
     {
-      "id": "S02",
-      "date": "2025-07-31",
-      "when": "2025-07-31 US",
-      "detail": "Revised country rates changed relative exposure of Asian suppliers before the oil surcharge.",
-      "priority": 2,
-      "source": "https://www.whitehouse.gov/presidential-actions/2025/07/further-modifying-the-reciprocal-tariff-rates/",
-      "articles": [
-        {
-          "id": 1790,
-          "url": "https://thekakisto.wordpress.com/2025/08/27/india-august-2025-russian-oil-export-tariff/"
-        },
-        {
-          "id": 1821,
-          "url": "https://thekakisto.wordpress.com/2026/11/16/july-2025-us-reciprocal-tariff-india-asian-supplier-gap/"
-        }
-      ],
-      "title": "The US revises tariff rates for Asian suppliers"
-    },
-    {
-      "id": "S03",
-      "date": "2025-08-06",
-      "when": "2025-08-06 US / effective 08-27",
-      "detail": "Russian-oil surcharge fell on covered Indian exports. Exporters could absorb the duty through margins or lose orders.",
-      "priority": 1,
-      "source": "https://www.whitehouse.gov/presidential-actions/2025/08/addressing-threats-to-the-united-states-by-the-government-of-the-russian-federation/",
-      "articles": [
-        {
-          "id": 1790,
-          "url": "https://thekakisto.wordpress.com/2025/08/27/india-august-2025-russian-oil-export-tariff/"
-        }
-      ],
-      "title": "A US surcharge over Russian oil hits Indian exports"
-    },
-    {
-      "id": "S04",
-      "date": "2025-09-03",
-      "when": "2025-09-03 / generally effective 09-22",
-      "detail": "GST Council rate changes. Household prices and domestic tax receipts become separate empirical questions.",
-      "priority": 1,
-      "source": "https://www.gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
-      "articles": [
-        {
-          "id": 1797,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/gst-september-2025-rate-cuts-consumer-price-pass-through-evidence/"
-        }
-      ],
-      "title": "The GST Council changes rates"
-    },
-    {
-      "id": "S05",
-      "date": "2025-11-12",
-      "when": "2025-11-12",
-      "detail": "India’s export credit guarantee shifted some lending risk to the public balance sheet.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189389&lang=1&reg=3",
-      "articles": [
-        {
-          "id": 1069,
-          "url": "https://thekakisto.wordpress.com/2025/11/21/india-export-credit-guarantees-us-tariffs-october-2025/"
-        }
-      ],
-      "title": "India backs exporters with a credit guarantee"
-    },
-    {
-      "id": "S06",
-      "date": "2025-11-12",
-      "when": "2025-11-12",
-      "detail": "October 2025 inflation fell sharply. The composition of that decline mattered for the case for easing.",
-      "priority": 1,
-      "source": "https://mospi.gov.in/sites/default/files/press_release/CPI_PR_12nov25.pdf",
-      "articles": [
-        {
-          "id": 1068,
-          "url": "https://thekakisto.wordpress.com/2025/11/14/india-october-2025-inflation-rbi-base-effects/"
-        }
-      ],
-      "title": "October 2025 inflation falls sharply"
-    },
-    {
-      "id": "S07",
-      "date": "2025-11-21",
-      "when": "2025-11-21",
-      "detail": "Four labour codes commenced. Coverage and enforcement vary by worker and establishment.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463&lang=2&reg=3",
-      "articles": [
-        {
-          "id": 1071,
-          "url": "https://thekakisto.wordpress.com/2025/11/28/india-labour-codes-formal-employment-worker-protection/"
-        }
-      ],
-      "title": "Four labour codes take effect"
-    },
-    {
-      "id": "S08",
-      "date": "2025-12-01",
-      "when": "2025-12-01",
-      "detail": "November GST release. Imports cushioned weaker domestic gross receipts.",
-      "priority": 1,
-      "source": "https://studycafe.in/wp-content/uploads/2025/12/GST-Revenue-Collections-for-Month-of-Nov-2025.pdf",
-      "articles": [
-        {
-          "id": 1792,
-          "url": "https://thekakisto.wordpress.com/2025/12/01/gst-rate-cuts-november-2025-receipts-pass-through/"
-        }
-      ],
-      "title": "November GST: imports cushion weaker domestic receipts"
-    },
-    {
-      "id": "S09",
-      "date": "2025-12-05",
-      "when": "2025-12-05",
-      "detail": "RBI reduced the repo rate to 5.25%. Borrower gains depend on benchmark, reset and spreads.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61749",
-      "articles": [
-        {
-          "id": 1070,
-          "url": "https://thekakisto.wordpress.com/2025/12/05/rbi-december-2025-rate-cut-credit-transmission/"
-        }
-      ],
-      "title": "The RBI cuts the repo rate to 5.25%"
-    },
-    {
-      "id": "S10",
-      "date": null,
-      "when": "2025-12 parliamentary passage",
-      "detail": "Rural jobs legislation changes the guarantee and financing framework. State capacity matters for realised access.",
-      "priority": 1,
-      "source": "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/As%20intro1216202512439PM.pdf?source=legislation",
-      "articles": [
-        {
-          "id": 1074,
-          "url": "https://thekakisto.wordpress.com/2025/12/19/india-rural-jobs-guarantee-state-funding-vb-g-ram-g/"
-        }
-      ],
-      "title": "Parliament passes the rural jobs law"
-    },
-    {
-      "id": "S11",
-      "date": "2025-12-22",
-      "when": "2025-12-22",
-      "detail": "India–NZ negotiations concluded. Agriculture quota design matters for farm prices.",
-      "priority": 2,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207299&lang=1&reg=1",
-      "articles": [
-        {
-          "id": 1073,
-          "url": "https://thekakisto.wordpress.com/2025/12/26/india-new-zealand-fta-apple-quota-farm-prices/"
-        }
-      ],
-      "title": "India and New Zealand conclude trade talks"
-    },
-    {
-      "id": "S12",
-      "date": "2025-12-30",
-      "when": "2025-12-30",
-      "detail": "Draft central industrial relations rules. Verify final instruments and state coverage before claims about employer obligations.",
-      "priority": 2,
-      "source": "https://www.labour.gov.in/static/uploads/2026/01/0ea4e7d1b8f264a8cd27bb4560e9202c.pdf",
-      "articles": [
-        {
-          "id": 1808,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/india-industrial-relations-draft-final-central-rules-2025-2026/"
-        }
-      ],
-      "title": "Draft central industrial relations rules are published"
-    },
-    {
-      "id": "S13",
-      "date": "2026-01-27",
-      "when": "2026-01-27",
-      "detail": "India–EU negotiations concluded. Tariff preferences depend on legal entry, origin, standards and compliance.",
-      "priority": 1,
-      "source": "https://www.commerce.gov.in/files/2026-02/India%E2%80%93EU%20Free%20Trade%20Agreement%20Concluded%20dated%2027.01.2026.pdf",
-      "articles": [
-        {
-          "id": 1080,
-          "url": "https://thekakisto.wordpress.com/2026/01/30/india-eu-trade-deal-export-capability/"
-        }
-      ],
-      "title": "India and the EU conclude trade talks"
-    },
-    {
-      "id": "S14",
-      "date": "2026-01-29",
-      "when": "2026-01-29",
-      "detail": "Economic Survey sets out evidence on investment and infrastructure. Use its tables as a baseline for actual spending and private capex.",
-      "priority": 2,
-      "source": "https://www.indiabudget.gov.in/economicsurvey/",
-      "articles": [
-        {
-          "id": 1809,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/economic-survey-2026-capex-budget-provisional-accounts-execution/"
-        }
-      ],
-      "title": "The Economic Survey is published"
-    },
-    {
-      "id": "S15",
-      "date": "2026-02-01",
-      "when": "2026-02-01",
-      "detail": "Union Budget and 16th Finance Commission. Spending, fiscal space and devolution have different baselines.",
-      "priority": 1,
-      "source": "https://indiabudget.gov.in/doc/bh1.pdf",
-      "articles": [
-        {
-          "id": 1079,
-          "url": "https://thekakisto.wordpress.com/2026/02/06/union-budget-2026-capex-debt-execution/"
-        },
-        {
-          "id": 1490,
-          "url": "https://thekakisto.wordpress.com/2026/02/05/sixteenth-finance-commission-horizontal-devolution-gdp-weight-states/"
-        }
-      ],
-      "title": "The Union Budget and the 16th Finance Commission report"
-    },
-    {
-      "id": "S16",
-      "date": "2026-02-06",
-      "when": "2026-02-06 US / 02-07 IST",
-      "detail": "US–India interim framework. Separate tariff intentions from legal actions and reciprocal concessions.",
-      "priority": 1,
-      "source": "https://www.whitehouse.gov/briefings-statements/2026/02/united-states-india-joint-statement/",
-      "articles": [
-        {
-          "id": 1796,
-          "url": "https://thekakisto.wordpress.com/2026/02/07/india-us-february-2026-trade-framework-oil-duty/"
-        },
-        {
-          "id": 1083,
-          "url": "https://thekakisto.wordpress.com/2026/02/27/india-us-tariffs-section-122-exporter-bargaining/"
-        }
-      ],
-      "title": "The US and India agree an interim trade framework"
-    },
-    {
-      "id": "S17",
-      "date": "2026-02-06",
-      "when": "2026-02-06",
-      "detail": "RBI kept repo at 5.25%. A checkpoint in measuring lending rate pass-through.",
-      "priority": 2,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62169",
-      "articles": [
-        {
-          "id": 1799,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/rbi-february-2026-hold-loan-rate-transmission-retrospective/"
-        }
-      ],
-      "title": "The RBI holds the repo rate at 5.25%"
-    },
-    {
-      "id": "S18",
-      "date": "2026-02-12",
-      "when": "2026-02-12",
-      "detail": "New CPI series. A changed household basket alters how inflation is measured.",
-      "priority": 1,
-      "source": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf",
-      "articles": [
-        {
-          "id": 1081,
-          "url": "https://thekakisto.wordpress.com/2026/02/13/india-new-cpi-2024-base-food-weights-inflation/"
-        }
-      ],
-      "title": "A new consumer price index begins"
-    },
-    {
-      "id": "S19",
-      "date": "2026-02-20",
-      "when": "2026-02-20 US",
-      "detail": "Supreme Court ruled on IEEPA tariff authority. Contract and refund consequences depend on the importer and legal regime.",
-      "priority": 1,
-      "source": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf",
-      "articles": [
-        {
-          "id": 1612,
-          "url": "https://thekakisto.wordpress.com/2026/02/21/us-ieepa-tariff-ruling-importer-contract-incidence/"
-        },
-        {
-          "id": 1614,
-          "url": "https://thekakisto.wordpress.com/2026/02/25/us-section-122-temporary-tariff-inventory-investment/"
-        },
-        {
-          "id": 1083,
-          "url": "https://thekakisto.wordpress.com/2026/02/27/india-us-tariffs-section-122-exporter-bargaining/"
-        }
-      ],
-      "title": "The US Supreme Court rules on emergency tariff powers"
-    },
-    {
-      "id": "S20",
-      "date": "2026-02-27",
-      "when": "2026-02-27",
-      "detail": "New GDP series. Compare statistical revisions to economic changes on matched periods.",
-      "priority": 1,
-      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026227806401.pdf",
-      "articles": [
-        {
-          "id": 1082,
-          "url": "https://thekakisto.wordpress.com/2026/03/06/india-gdp-2022-23-base-double-deflation-informal-economy/"
-        }
-      ],
-      "title": "A new GDP series begins"
-    },
-    {
-      "id": "S21",
-      "date": "2026-03-11",
-      "when": "2026-03-11",
-      "detail": "The IEA announced an emergency stock release as supply through West Asia faced disruption.",
-      "priority": 1,
-      "source": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict",
-      "articles": [
-        {
-          "id": 1085,
-          "url": "https://thekakisto.wordpress.com/2026/03/13/hormuz-oil-stock-release-india-lpg-supply/"
-        }
-      ],
-      "title": "The IEA announces an emergency oil stock release"
-    },
-    {
-      "id": "S22",
-      "date": "2026-03-11",
-      "when": "2026-03-11",
-      "detail": "USTR initiated a Section 301 excess-capacity investigation. The initiation opened a process to gather evidence.",
-      "priority": 1,
-      "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/march/ustr-initiates-section-301-investigations-relating-structural-excess-capacity-and-production",
-      "articles": [
-        {
-          "id": 1613,
-          "url": "https://thekakisto.wordpress.com/2026/03/18/us-section-301-excess-capacity-investigation-economic-test/"
-        }
-      ],
-      "title": "The US opens an investigation into excess industrial capacity"
-    },
-    {
-      "id": "S23",
-      "date": "2026-03-27",
-      "when": "2026-03-27",
-      "detail": "Petrol and diesel excise relief shifted part of the shock onto the public balance sheet.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2245970&lang=2&reg=48",
-      "articles": [
-        {
-          "id": 1087,
-          "url": "https://thekakisto.wordpress.com/2026/04/03/india-petrol-diesel-excise-cut-oil-shock-fiscal-incidence/"
-        }
-      ],
-      "title": "Petrol and diesel excise is cut"
-    },
-    {
-      "id": "S24",
-      "date": "2026-03-28",
-      "when": "2026-03-28",
-      "detail": "Government reported commercial LPG allocation at 70% of pre-crisis levels. Supply restrictions could reach restaurants and commercial users through quantities.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246464&lang=1&reg=3",
-      "articles": [
-        {
-          "id": 1795,
-          "url": "https://thekakisto.wordpress.com/2026/03/28/india-commercial-lpg-allocation-march-2026-oil-shock/"
-        }
-      ],
-      "title": "Commercial LPG is rationed at 70% of pre-crisis levels"
-    },
-    {
-      "id": "S25",
-      "date": "2026-04-08",
-      "when": "2026-04-08 / Kharif period from 04-01",
-      "detail": "P&K fertiliser subsidy rates. Map import costs and administered prices into planting incentives.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2250032&lang=1&reg=35",
-      "articles": [
-        {
-          "id": 1095,
-          "url": "https://thekakisto.wordpress.com/2026/05/22/india-kharif-msp-2026-procurement-paddy-diversification/"
-        },
-        {
-          "id": 1406,
-          "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap/"
-        },
-        {
-          "id": 1828,
-          "url": "https://thekakisto.wordpress.com/2026/11/18/india-april-2026-kharif-fertiliser-nbs-subsidy-sowing-supply/"
-        }
-      ],
-      "title": "Fertiliser subsidy rates are set for the kharif season"
-    },
-    {
-      "id": "S27",
-      "date": "2026-04-27",
-      "when": "2026-04-27",
-      "detail": "India–NZ FTA signed. Publication of preferences supports comparison of agricultural protections.",
-      "priority": 2,
-      "source": "https://www.commerce.gov.in/files/2026-04/final_1.pdf",
-      "articles": [
-        {
-          "id": 1073,
-          "url": "https://thekakisto.wordpress.com/2025/12/26/india-new-zealand-fta-apple-quota-farm-prices/"
-        }
-      ],
-      "title": "India and New Zealand sign their trade agreement"
-    },
-    {
-      "id": "S29",
-      "date": "2026-05-13",
-      "when": "2026-05-13 effective",
-      "detail": "The 13 May 2026 gold-duty increase changed formal import costs, demand and the supply-channel mix.",
-      "priority": 2,
-      "source": "https://egazette.gov.in/WriteReadData/2026/272489.pdf",
-      "articles": [
-        {
-          "id": 1094,
-          "url": "https://thekakisto.wordpress.com/2026/05/15/india-gold-import-duty-15-percent-external-account/"
-        },
-        {
-          "id": 1843,
-          "url": "https://thekakisto.wordpress.com/2026/11/30/india-gold-duty-six-months-official-unofficial-imports-q3-2026/"
-        }
-      ],
-      "title": "The gold import duty is raised"
-    },
-    {
-      "id": "S30",
-      "date": null,
-      "when": "2026-05 Kharif MSP decision",
-      "detail": "MSP changes shape crop incentives through realised procurement.",
-      "priority": 2,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617&lang=2&reg=3",
-      "articles": [
-        {
-          "id": 1095,
-          "url": "https://thekakisto.wordpress.com/2026/05/22/india-kharif-msp-2026-procurement-paddy-diversification/"
-        }
-      ],
-      "title": "Kharif support prices are set"
-    },
-    {
-      "id": "S31",
-      "date": "2026-06-02",
-      "when": "2026-06-02 US",
-      "detail": "USTR forced-labour proposal creates potential compliance costs and differential textile exposure. Later actions require separate legal checks.",
-      "priority": 1,
-      "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/june/ustr-makes-findings-and-proposes-action-60-section-301-investigations-relating-failures-take-action",
-      "articles": [
-        {
-          "id": 1803,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/us-forced-labour-section-301-india-june-july-2026-tariff-investigation/"
-        }
-      ],
-      "title": "The US proposes forced-labour trade measures"
-    },
-    {
-      "id": "S32",
-      "date": "2026-06-05",
-      "when": "2026-06-05",
-      "detail": "The RBI’s June resolution gave policymakers more time to assess the effect of the oil shock on inflation.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24239",
-      "articles": [
-        {
-          "id": 1096,
-          "url": "https://thekakisto.wordpress.com/2026/06/05/rbi-june-2026-repo-pause-oil-inflation-pass-through/"
-        }
-      ],
-      "title": "The RBI’s June decision"
-    },
-    {
-      "id": "S33",
-      "date": "2026-06-05",
-      "when": "2026-06-05",
-      "detail": "MoSPI published provisional full-year GDP estimates on the revised base.",
-      "priority": 1,
-      "source": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
-      "articles": [
-        {
-          "id": 1804,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/india-june-2026-gdp-release-date-audited-data-provisional-revisions/"
-        }
-      ],
-      "title": "Full-year GDP is published on the new base"
-    },
-    {
-      "id": "S35",
-      "date": "2026-07-01",
-      "when": "2026-07-01 effective",
-      "detail": "Rural jobs law takes effect. Track requests, person-days, payment delays and funding across states.",
-      "priority": 1,
-      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026511867901.pdf",
-      "articles": [
-        {
-          "id": 1100,
-          "url": "https://thekakisto.wordpress.com/2026/07/03/india-rural-employment-guarantee-work-applications-july-2026/"
-        }
-      ],
-      "title": "The rural jobs law takes effect"
-    },
-    {
-      "id": "S36",
-      "date": "2026-07-15",
-      "when": "2026-07-15",
-      "detail": "The India–UK agreement entered into force. The commercial test is how much eligible trade claims the preferences.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285085&lang=1&reg=48",
-      "articles": [
-        {
-          "id": 1104,
-          "url": "https://thekakisto.wordpress.com/2026/07/17/uk-india-ceta-tariffs-market-access/"
-        }
-      ],
-      "title": "The India–UK trade agreement enters into force"
-    },
-    {
-      "id": "S37",
-      "date": "2026-07-15",
-      "when": "2026-07-15",
-      "detail": "Cabinet approved Semicon 2.0. Awards, installed capacity and qualified output are later tests.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284784&lang=1&reg=48",
-      "articles": [
-        {
-          "id": 1103,
-          "url": "https://thekakisto.wordpress.com/2026/07/24/india-semicon-2-qualified-suppliers-industrial-policy/"
-        }
-      ],
-      "title": "The Cabinet approves Semicon 2.0"
-    },
-    {
-      "id": "S53",
-      "date": "2026-07-23",
-      "when": "2026-07-23 US / effective 07-24",
-      "detail": "USTR final action puts India in the 10% group for covered goods. Compare applicable product exemptions and the announced textile quota treatment for competing suppliers.",
-      "priority": 1,
-      "source": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
-      "articles": [
-        {
-          "id": 1803,
-          "url": "https://thekakisto.wordpress.com/2026/11/14/us-forced-labour-section-301-india-june-july-2026-tariff-investigation/"
-        }
-      ],
-      "title": "The US puts India in its 10% tariff group"
-    },
-    {
-      "id": "S38",
-      "date": "2026-08-05",
-      "when": "2026-08-05",
-      "detail": "RBI policy resolution gives a pre-October checkpoint for inflation and the rate path.",
-      "priority": 2,
-      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63287",
-      "articles": [
-        {
-          "id": 1114,
-          "url": "https://thekakisto.wordpress.com/2026/10/09/rbi-october-2026-rate-hike-calibrated-tightening-inflation-breadth/"
-        }
-      ],
-      "title": "The RBI’s August decision"
-    },
-    {
-      "id": "S39",
-      "date": "2026-08-31",
-      "when": "2026-08-31",
-      "detail": "April–June GDP release reported 7.8% real growth. Composition and employment matter for interpreting the headline.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2304949&lang=2&reg=48",
-      "articles": [
-        {
-          "id": 1794,
-          "url": "https://thekakisto.wordpress.com/2026/08/31/india-april-june-2026-gdp-private-investment-test/"
-        }
-      ],
-      "title": "GDP grows 7.8% in April–June"
-    },
-    {
-      "id": "S40",
-      "date": "2026-09-01",
-      "when": "2026-09-01",
-      "detail": "RBI first-quarter BoP release. Separate goods, services, income and flows financing the deficit.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=63493",
-      "articles": [
-        {
-          "id": 1109,
-          "url": "https://thekakisto.wordpress.com/2026/09/04/india-current-account-deficit-q1-2026-services-remittances-capital-flows/"
-        }
-      ],
-      "title": "First-quarter balance of payments is published"
-    },
-    {
-      "id": "S41",
-      "date": "2026-09-16",
-      "when": "2026-09-16 / effective 09-17",
-      "detail": "EPFO threshold increase affects payroll deductions, coverage and employer costs.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310973&lang=2&reg=48",
-      "articles": [
-        {
-          "id": 1116,
-          "url": "https://thekakisto.wordpress.com/2026/09/18/india-epfo-wage-ceiling-25000-payroll-savings-incidence/"
-        }
-      ],
-      "title": "The provident fund wage threshold is raised"
-    },
-    {
-      "id": "S42",
-      "date": "2026-09-30",
-      "when": "2026-09-30",
-      "detail": "RBI lending and deposit rate release supplies observed evidence before the October hike.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63702",
-      "articles": [
-        {
-          "id": 1791,
-          "url": "https://thekakisto.wordpress.com/2026/09/30/rbi-easing-fresh-outstanding-loan-rates-september-2026/"
-        }
-      ],
-      "title": "The RBI publishes bank lending and deposit rates"
-    },
-    {
-      "id": "S43",
-      "date": null,
-      "when": "2026-09 · August accounts",
-      "detail": "CGA outturn versus Budget Estimates and prior-year share, with seasonality and transfers.",
-      "priority": 1,
-      "source": "https://cga.nic.in/writereaddata/MonthAccount/82026/DATA2627.htm",
-      "articles": [
-        {
-          "id": 1113,
-          "url": "https://thekakisto.wordpress.com/2026/10/02/india-august-2026-fiscal-deficit-tax-capex-budget-risks/"
-        }
-      ],
-      "title": "Union accounts for August are published"
-    },
-    {
-      "id": "S44",
-      "date": "2026-10-07",
-      "when": "2026-10-07",
-      "detail": "RBI raised the policy rate. Track how breadth and persistence of inflation inform the decision.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-      "articles": [
-        {
-          "id": 1114,
-          "url": "https://thekakisto.wordpress.com/2026/10/09/rbi-october-2026-rate-hike-calibrated-tightening-inflation-breadth/"
-        }
-      ],
-      "title": "The RBI raises the repo rate to 5.50%"
-    },
-    {
-      "id": "S56",
-      "date": "2026-10-10",
-      "when": "2026-10-10 / bank-hedge extension 10-12 / FAQs 10-15",
-      "detail": "RBI tightened INR FX derivatives: prohibited rebooking cancelled INR contracts, reduced specified limits for positions without establishing underlying exposure from USD 100m to USD 5m, and introduced 20% cash FERR for qualifying current-account purchase hedges above USD 2m. The 12 October circular extended FERR to authorised dealers’ own qualifying hedges and restricted non-resident INR NDDCs to hedging.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63783",
-      "articles": [
-        {
-          "id": 1841,
-          "url": "https://thekakisto.wordpress.com/2026/11/25/rbi-ferr-20-percent-forex-hedging-cash-cost-2026/"
-        }
-      ],
-      "title": "The RBI tightens rules on rupee derivatives"
-    },
-    {
-      "id": "S45",
-      "date": "2026-10-12",
-      "when": "2026-10-12 effective",
-      "detail": "RBI opened a dollar window for three public oil marketers. Market liquidity and import costs require different measures.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63784",
-      "articles": [
-        {
-          "id": 1115,
-          "url": "https://thekakisto.wordpress.com/2026/10/16/rbi-oil-dollar-window-rupee-market-liquidity/"
-        }
-      ],
-      "title": "The RBI opens a dollar window for three oil companies"
-    },
-    {
-      "id": "S54",
-      "date": "2026-10-20",
-      "when": "2026-10-20",
-      "detail": "India–New Zealand FTA entered into force. The tariff schedules now operate subject to product-specific origin rules, customs verification and separate quota administration; no post-entry trade or price effect is established yet.",
-      "priority": 2,
-      "source": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2320142&reg=48&lang=1",
-      "articles": [
-        {
-          "id": 1835,
-          "url": "https://thekakisto.wordpress.com/2026/11/21/india-new-zealand-fta-entry-into-force-rules-origin-quotas-2026/"
-        }
-      ],
-      "title": "The India–New Zealand agreement enters into force"
-    },
-    {
-      "id": "S46",
-      "date": "2026-11-04",
-      "when": "2026-11-04",
-      "detail": "Cabinet approved critical-mineral processing support and grid storage funding. Track commissioning and performance alongside awards.",
-      "priority": 2,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2332476&lang=2&reg=3",
-      "articles": [
-        {
-          "id": 1119,
-          "url": "https://thekakisto.wordpress.com/2026/11/06/india-critical-minerals-lithium-nickel-processing-capex-supply-risk/"
-        },
-        {
-          "id": 1578,
-          "url": "https://thekakisto.wordpress.com/2026/11/10/india-92-gwh-storage-vgf-procurement-reliability/"
-        }
-      ],
-      "title": "The Cabinet funds critical-mineral processing and grid storage"
-    },
-    {
-      "id": "S55",
-      "date": "2026-11-06",
-      "when": "2026-11-06",
-      "detail": "MeitY launched the Semicon 2.0 application portal for Pillars 2, 3 and 4. Eligibility, matching finance and verification now govern access; portal launch is not project approval or disbursement.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&lang=2&reg=3",
-      "articles": [
-        {
-          "id": 1837,
-          "url": "https://thekakisto.wordpress.com/2026/11/23/india-semicon-2-0-portal-application-eligibility-matching-funds-2026/"
-        }
-      ],
-      "title": "Applications open for Semicon 2.0"
-    },
-    {
-      "id": "S47",
-      "date": "2026-11-10",
-      "when": "2026-11-10",
-      "detail": "July–September PLFS. Participation, work status and hours give different answers about job quality.",
-      "priority": 1,
-      "source": "https://www.mospi.gov.in/uploads/publications_reports/publications_reports1794297172776_05eae330-7f2d-45ec-84c5-07031201ecf1_PLFS_QB_July-Sept_2026_m.pdf",
-      "articles": [
-        {
-          "id": 1122,
-          "url": "https://thekakisto.wordpress.com/2026/11/11/india-plfs-july-september-2026-jobs-quality/"
-        }
-      ],
-      "title": "July–September labour force survey is published"
-    },
-    {
-      "id": "S48",
-      "date": "2026-11-11",
-      "when": "2026-11-11 / subsidy period from 10-01",
-      "detail": "Rabi P&K subsidy approval. Distinguish approval date from the season the rates cover.",
-      "priority": 1,
-      "source": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2334972&lang=2&reg=48",
-      "articles": [
-        {
-          "id": 1406,
-          "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap/"
-        },
-        {
-          "id": 1120,
-          "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-fertiliser-subsidy-2026-policy-test/"
-        }
-      ],
-      "title": "The rabi fertiliser subsidy is approved"
-    },
-    {
-      "id": "S49",
-      "date": "2026-11-12",
-      "when": "2026-11-12",
-      "detail": "October CPI release. Compare annual inflation, monthly momentum and household exposure.",
-      "priority": 1,
-      "source": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
-      "articles": [
-        {
-          "id": 1786,
-          "url": "https://thekakisto.wordpress.com/2026/11/12/india-october-2026-cpi-food-price-momentum/"
-        }
-      ],
-      "title": "October inflation comes in at 6.09%"
-    },
-    {
-      "id": "S50",
-      "date": "2026-11-13",
-      "when": "2026-11-13",
-      "detail": "The October merchandise deficit widened from September and narrowed from October 2025. The monthly goods balance does not include services, income or remittances.",
-      "priority": 2,
-      "source": "https://www.reuters.com/world/india/indias-october-merchandise-trade-deficit-rose-one-year-high-3988-billion-2026-11-13/",
-      "articles": [
-        {
-          "id": 1789,
-          "url": "https://thekakisto.wordpress.com/2026/11/13/india-october-2026-trade-deficit-imports-services/"
-        }
-      ],
-      "title": "The October trade deficit widens from September"
-    },
-    {
-      "id": "S57",
-      "date": "2026-11-30",
-      "when": "2026-11-30 / release after 16:00 IST",
-      "detail": "MoSPI released Q2 FY2026-27 national accounts on the 2022-23 base: real GDP grew 7.9%, with stronger fixed investment and exports, contracting government final consumption, and divergent sectoral performance. Preserve the 30 November data vintage and distinguish real output, nominal growth and distribution.",
-      "priority": 1,
-      "source": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
-      "articles": [
-        {
-          "id": 1844,
-          "url": "https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/"
-        }
-      ],
-      "title": "GDP grows 7.9% in July–September"
-    },
-    {
-      "id": "S58",
-      "date": "2026-12-04",
-      "when": "2026-12-04 / MPC meeting 12-02 to 12-04",
-      "detail": "MPC raised the repo rate by 50 bps to 6.00% after October's 25 bps increase, retaining calibrated tightening. October CPI reached 6.1%, core excluding precious metals 3.8%; growth projection for FY27 was raised to 7.5%. Distinguish the recorded 5-1 rate vote and 5-1 stance vote from the minutes due 18 December; loan pass-through remains to be measured.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
-      "articles": [
-        {
-          "id": 1845,
-          "url": "https://thekakisto.wordpress.com/2026/12/05/india-december-2026-rbi-repo-rate-hike-mpc-inflation-transmission/"
-        }
-      ],
-      "title": "The RBI raises the repo rate to 6.00%"
-    },
-    {
-      "id": "S59",
-      "date": "2026-12-04",
-      "when": "2026-12-04 / RBI Developmental and Regulatory Policies",
-      "detail": "RBI issued the Single Access Route for eligible non-resident corporate-debt investment and separately consulted on general-purpose bank-bond directions. Distinguish immediate binding access changes from the bank-bond draft.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/scriptS/BS_PressReleaseDisplay.aspx?prid=64118",
-      "articles": [
-        {
-          "id": 1846,
-          "url": "https://thekakisto.wordpress.com/2026/12/07/india-rbi-december-2026-corporate-bond-market-foreign-investment-bank-funding/"
-        }
-      ],
-      "title": "The RBI simplifies foreign access to corporate bonds"
-    },
-    {
-      "id": "S60",
-      "date": "2026-12-08",
-      "when": "2026-12-08 / nine draft amendment directions",
-      "detail": "RBI proposed harmonised public loan-rate disclosures across nine categories of regulated entities, including product-level current rate ranges, previous-quarter weighted averages, benchmark/reset/spread details and microfinance rate publication through SROs. Consultation closes 2026-12-29; proposed commencement 2027-04-01. Draft only, not operative.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64150",
-      "articles": [
-        {
-          "id": 1847,
-          "url": "https://thekakisto.wordpress.com/2026/12/09/rbi-december-2026-loan-rate-disclosure-comparison-apr/"
-        }
-      ],
-      "title": "The RBI proposes common disclosure of loan rates"
-    },
-    {
-      "id": "S61",
-      "date": "2026-12-10",
-      "when": "2026-12-10 / RAAI Guidance issued; follows 2026-12-03 Model Risk Management Guidance",
-      "detail": "RBI published voluntary, non-prescriptive RAAI Guidance for entities across the AI financial-services value chain, following 3 December Model Risk Management Guidance for specified RBI-regulated entities covering internal and third-party models, including AI, and superseding the 2002 Chapter 3 credit-risk model guidance. Distinguish legal status; test adoption and outcomes, not publication alone.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
-      "articles": [
-        {
-          "id": 1849,
-          "url": "https://thekakisto.wordpress.com/2026/12/12/rbi-ai-financial-sector-governance-model-risk-credit-2026/"
-        }
-      ],
-      "title": "The RBI publishes voluntary guidance on AI in finance"
-    },
-    {
-      "id": "S62",
-      "date": "2026-12-10",
-      "when": "2026-12-10 / final directions; effective 2027-04-01",
-      "detail": "RBI finalised a redesigned concentration-risk framework for State and Central Co-operative Banks, separating core and non-core borrowers, setting deposit-tiered agricultural and unsecured limits, retaining real-estate, group and inter-bank caps, and amending housing-credit rules. Replaces the November 2025 directions from 1 April 2027; one proviso begins 1 April 2028.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173",
-      "articles": [
-        {
-          "id": 1850,
-          "url": "https://thekakisto.wordpress.com/2026/12/14/rbi-rural-cooperative-banks-concentration-risk-management-directions-2026/"
-        }
-      ],
-      "title": "The RBI redesigns concentration limits for co-operative banks"
-    },
-    {
-      "id": "S63",
-      "date": "2026-12-15",
-      "when": "2026-12-15 / Payments Banks Branch Authorisation Amendment Directions; effective 2027-04-01",
-      "detail": "RBI replaced the Payments Banks' separate Business Facilitator/Business Correspondent chapter with two BC service formats: fixed-point BC-BOs and digitally mediated BC-BTs. The directions define eligibility, exclusivity, service scope, rural-outlet counting, bank liability, agent remuneration, training and customer safeguards. Effective 1 April 2027; do not infer actual access or income effects before implementation.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13789&Mode=0",
-      "articles": [
-        {
-          "id": 1853,
-          "url": "https://thekakisto.wordpress.com/2026/12/16/rbi-payments-bank-business-correspondent-outlet-touchpoint-reform-2026/"
-        }
-      ],
-      "title": "The RBI sets two formats for payments-bank agents"
-    },
-    {
-      "id": "S64",
-      "date": "2026-12-18",
-      "when": "2026-12-18 / statutory MPC minutes for 2–4 December meeting",
-      "detail": "RBI published the 64th MPC meeting minutes under Section 45ZL of the RBI Act. The 5–1 repo-quantum vote and 5–1 stance vote had different dissenters: Nagesh Kumar preferred 25 bps but supported calibrated tightening; Ram Singh backed 50 bps but preferred neutral. Distinguish instrument choice from forward stance; assess member arguments, inflation breadth, rural/capex risks and transmission without treating minutes as a new policy decision.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64220",
-      "articles": [
-        {
-          "id": 1856,
-          "url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/"
-        }
-      ],
-      "title": "The RBI publishes the December MPC minutes"
-    },
-    {
-      "id": "S65",
-      "date": "2026-12-22",
-      "when": "2026-12-22 / eleven entity-specific final RBI control-function amendment directions; most bank/financial-entity amendments effective 2027-04-01, ARC amendment effective 2027-07-01",
-      "detail": "RBI finalised entity-specific amendments harmonising risk management, compliance and internal audit across 11 classes of regulated entities. Commercial-bank directions require independent CRO, CCO and HIA functions, board access and oversight, protected tenure, non-revenue-linked remuneration, non-outsourcing of core control functions, risk-based audit and accountability for credit decisions contrary to CRO advice. Proportionality and exemptions differ by entity; ARC commencement is 1 July 2027. Test implementation and outcomes, not issuance alone.",
-      "priority": 1,
-      "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64236",
-      "articles": [
-        {
-          "id": 1860,
-          "url": "https://thekakisto.wordpress.com/2026/12/23/rbi-december-2026-control-functions-risk-compliance-internal-audit/"
-        }
-      ],
-      "title": "The RBI strengthens banks’ risk, compliance and audit functions"
-    },
-    {
-      "id": "S66",
-      "date": "2026-12-23",
-      "when": "2026-12-23 / parliamentary approval complete; demands tabled 2026-12-21, Lok Sabha passage 2026-12-22",
-      "detail": "Parliament approved the first batch of Supplementary Demands for Grants 2026-27: ₹1,57,702 crore gross, ₹1,10,427 crore net cash. New and Renewable Energy has the largest net cash share, ₹30,614 crore, including ₹27,455 crore before savings for PM Surya Ghar. Authorisation is not spending; compare with the scheme's revised estimate in the next Budget.",
-      "priority": 1,
-      "source": "https://dea.gov.in/files/budget_division_documents/SDG_0.pdf",
-      "articles": [
-        {
-          "id": 1900,
-          "url": "https://thekakisto.wordpress.com/2026/12/26/pm-surya-ghar-supplementary-grant-rooftop-solar-december-2026/"
-        }
-      ],
-      "title": "Parliament approves ₹1.10 lakh crore of extra net cash spending"
+     "id": 1821,
+     "url": "https://thekakisto.wordpress.com/2026/11/16/july-2025-us-reciprocal-tariff-india-asian-supplier-gap/"
     }
-  ],
-  "coverageLinkedThrough": "2026-12-19"
+   ],
+   "title": "The US revises tariff rates for Asian suppliers",
+   "by": "world"
+  },
+  {
+   "id": "S03",
+   "date": "2025-08-06",
+   "when": "2025-08-06 US / effective 08-27",
+   "detail": "Russian-oil surcharge fell on covered Indian exports. Exporters could absorb the duty through margins or lose orders.",
+   "priority": 1,
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/08/addressing-threats-to-the-united-states-by-the-government-of-the-russian-federation/",
+   "articles": [
+    {
+     "id": 1790,
+     "url": "https://thekakisto.wordpress.com/2025/08/27/india-august-2025-russian-oil-export-tariff/"
+    }
+   ],
+   "title": "A US surcharge over Russian oil hits Indian exports",
+   "by": "world"
+  },
+  {
+   "id": "S04",
+   "date": "2025-09-03",
+   "when": "2025-09-03 / generally effective 09-22",
+   "detail": "GST Council rate changes. Household prices and domestic tax receipts become separate empirical questions.",
+   "priority": 1,
+   "source": "https://www.gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "articles": [
+    {
+     "id": 1797,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/gst-september-2025-rate-cuts-consumer-price-pass-through-evidence/"
+    }
+   ],
+   "title": "The GST Council changes rates",
+   "by": "gov"
+  },
+  {
+   "id": "S05",
+   "date": "2025-11-12",
+   "when": "2025-11-12",
+   "detail": "India’s export credit guarantee shifted some lending risk to the public balance sheet.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189389&lang=1&reg=3",
+   "articles": [
+    {
+     "id": 1069,
+     "url": "https://thekakisto.wordpress.com/2025/11/21/india-export-credit-guarantees-us-tariffs-october-2025/"
+    }
+   ],
+   "title": "India backs exporters with a credit guarantee",
+   "by": "gov"
+  },
+  {
+   "id": "S06",
+   "date": "2025-11-12",
+   "when": "2025-11-12",
+   "detail": "October 2025 inflation fell sharply. The composition of that decline mattered for the case for easing.",
+   "priority": 1,
+   "source": "https://mospi.gov.in/sites/default/files/press_release/CPI_PR_12nov25.pdf",
+   "articles": [
+    {
+     "id": 1068,
+     "url": "https://thekakisto.wordpress.com/2025/11/14/india-october-2025-inflation-rbi-base-effects/"
+    }
+   ],
+   "title": "October 2025 inflation falls sharply",
+   "by": "data"
+  },
+  {
+   "id": "S07",
+   "date": "2025-11-21",
+   "when": "2025-11-21",
+   "detail": "Four labour codes commenced. Coverage and enforcement vary by worker and establishment.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463&lang=2&reg=3",
+   "articles": [
+    {
+     "id": 1071,
+     "url": "https://thekakisto.wordpress.com/2025/11/28/india-labour-codes-formal-employment-worker-protection/"
+    }
+   ],
+   "title": "Four labour codes take effect",
+   "by": "law"
+  },
+  {
+   "id": "S08",
+   "date": "2025-12-01",
+   "when": "2025-12-01",
+   "detail": "November GST release. Imports cushioned weaker domestic gross receipts.",
+   "priority": 1,
+   "source": "https://studycafe.in/wp-content/uploads/2025/12/GST-Revenue-Collections-for-Month-of-Nov-2025.pdf",
+   "articles": [
+    {
+     "id": 1792,
+     "url": "https://thekakisto.wordpress.com/2025/12/01/gst-rate-cuts-november-2025-receipts-pass-through/"
+    }
+   ],
+   "title": "November GST: imports cushion weaker domestic receipts",
+   "by": "data"
+  },
+  {
+   "id": "S09",
+   "date": "2025-12-05",
+   "when": "2025-12-05",
+   "detail": "RBI reduced the repo rate to 5.25%. Borrower gains depend on benchmark, reset and spreads.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61749",
+   "articles": [
+    {
+     "id": 1070,
+     "url": "https://thekakisto.wordpress.com/2025/12/05/rbi-december-2025-rate-cut-credit-transmission/"
+    }
+   ],
+   "title": "The RBI cuts the repo rate to 5.25%",
+   "by": "rbi"
+  },
+  {
+   "id": "S10",
+   "date": null,
+   "when": "2025-12 parliamentary passage",
+   "detail": "Rural jobs legislation changes the guarantee and financing framework. State capacity matters for realised access.",
+   "priority": 1,
+   "source": "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/As%20intro1216202512439PM.pdf?source=legislation",
+   "articles": [
+    {
+     "id": 1074,
+     "url": "https://thekakisto.wordpress.com/2025/12/19/india-rural-jobs-guarantee-state-funding-vb-g-ram-g/"
+    }
+   ],
+   "title": "Parliament passes the rural jobs law",
+   "by": "law"
+  },
+  {
+   "id": "S11",
+   "date": "2025-12-22",
+   "when": "2025-12-22",
+   "detail": "India–NZ negotiations concluded. Agriculture quota design matters for farm prices.",
+   "priority": 2,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2207299&lang=1&reg=1",
+   "articles": [
+    {
+     "id": 1073,
+     "url": "https://thekakisto.wordpress.com/2025/12/26/india-new-zealand-fta-apple-quota-farm-prices/"
+    }
+   ],
+   "title": "India and New Zealand conclude trade talks",
+   "by": "world"
+  },
+  {
+   "id": "S12",
+   "date": "2025-12-30",
+   "when": "2025-12-30",
+   "detail": "Draft central industrial relations rules. Verify final instruments and state coverage before claims about employer obligations.",
+   "priority": 2,
+   "source": "https://www.labour.gov.in/static/uploads/2026/01/0ea4e7d1b8f264a8cd27bb4560e9202c.pdf",
+   "articles": [
+    {
+     "id": 1808,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/india-industrial-relations-draft-final-central-rules-2025-2026/"
+    }
+   ],
+   "title": "Draft central industrial relations rules are published",
+   "by": "gov"
+  },
+  {
+   "id": "S13",
+   "date": "2026-01-27",
+   "when": "2026-01-27",
+   "detail": "India–EU negotiations concluded. Tariff preferences depend on legal entry, origin, standards and compliance.",
+   "priority": 1,
+   "source": "https://www.commerce.gov.in/files/2026-02/India%E2%80%93EU%20Free%20Trade%20Agreement%20Concluded%20dated%2027.01.2026.pdf",
+   "articles": [
+    {
+     "id": 1080,
+     "url": "https://thekakisto.wordpress.com/2026/01/30/india-eu-trade-deal-export-capability/"
+    }
+   ],
+   "title": "India and the EU conclude trade talks",
+   "by": "world"
+  },
+  {
+   "id": "S14",
+   "date": "2026-01-29",
+   "when": "2026-01-29",
+   "detail": "Economic Survey sets out evidence on investment and infrastructure. Use its tables as a baseline for actual spending and private capex.",
+   "priority": 2,
+   "source": "https://www.indiabudget.gov.in/economicsurvey/",
+   "articles": [
+    {
+     "id": 1809,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/economic-survey-2026-capex-budget-provisional-accounts-execution/"
+    }
+   ],
+   "title": "The Economic Survey is published",
+   "by": "data"
+  },
+  {
+   "id": "S15",
+   "date": "2026-02-01",
+   "when": "2026-02-01",
+   "detail": "Union Budget and 16th Finance Commission. Spending, fiscal space and devolution have different baselines.",
+   "priority": 1,
+   "source": "https://indiabudget.gov.in/doc/bh1.pdf",
+   "articles": [
+    {
+     "id": 1079,
+     "url": "https://thekakisto.wordpress.com/2026/02/06/union-budget-2026-capex-debt-execution/"
+    },
+    {
+     "id": 1490,
+     "url": "https://thekakisto.wordpress.com/2026/02/05/sixteenth-finance-commission-horizontal-devolution-gdp-weight-states/"
+    }
+   ],
+   "title": "The Union Budget and the 16th Finance Commission report",
+   "by": "gov"
+  },
+  {
+   "id": "S16",
+   "date": "2026-02-06",
+   "when": "2026-02-06 US / 02-07 IST",
+   "detail": "US–India interim framework. Separate tariff intentions from legal actions and reciprocal concessions.",
+   "priority": 1,
+   "source": "https://www.whitehouse.gov/briefings-statements/2026/02/united-states-india-joint-statement/",
+   "articles": [
+    {
+     "id": 1796,
+     "url": "https://thekakisto.wordpress.com/2026/02/07/india-us-february-2026-trade-framework-oil-duty/"
+    },
+    {
+     "id": 1083,
+     "url": "https://thekakisto.wordpress.com/2026/02/27/india-us-tariffs-section-122-exporter-bargaining/"
+    }
+   ],
+   "title": "The US and India agree an interim trade framework",
+   "by": "world"
+  },
+  {
+   "id": "S17",
+   "date": "2026-02-06",
+   "when": "2026-02-06",
+   "detail": "RBI kept repo at 5.25%. A checkpoint in measuring lending rate pass-through.",
+   "priority": 2,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62169",
+   "articles": [
+    {
+     "id": 1799,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/rbi-february-2026-hold-loan-rate-transmission-retrospective/"
+    }
+   ],
+   "title": "The RBI holds the repo rate at 5.25%",
+   "by": "rbi"
+  },
+  {
+   "id": "S18",
+   "date": "2026-02-12",
+   "when": "2026-02-12",
+   "detail": "New CPI series. A changed household basket alters how inflation is measured.",
+   "priority": 1,
+   "source": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf",
+   "articles": [
+    {
+     "id": 1081,
+     "url": "https://thekakisto.wordpress.com/2026/02/13/india-new-cpi-2024-base-food-weights-inflation/"
+    }
+   ],
+   "title": "A new consumer price index begins",
+   "by": "data"
+  },
+  {
+   "id": "S19",
+   "date": "2026-02-20",
+   "when": "2026-02-20 US",
+   "detail": "Supreme Court ruled on IEEPA tariff authority. Contract and refund consequences depend on the importer and legal regime.",
+   "priority": 1,
+   "source": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf",
+   "articles": [
+    {
+     "id": 1612,
+     "url": "https://thekakisto.wordpress.com/2026/02/21/us-ieepa-tariff-ruling-importer-contract-incidence/"
+    },
+    {
+     "id": 1614,
+     "url": "https://thekakisto.wordpress.com/2026/02/25/us-section-122-temporary-tariff-inventory-investment/"
+    },
+    {
+     "id": 1083,
+     "url": "https://thekakisto.wordpress.com/2026/02/27/india-us-tariffs-section-122-exporter-bargaining/"
+    }
+   ],
+   "title": "The US Supreme Court rules on emergency tariff powers",
+   "by": "world"
+  },
+  {
+   "id": "S20",
+   "date": "2026-02-27",
+   "when": "2026-02-27",
+   "detail": "New GDP series. Compare statistical revisions to economic changes on matched periods.",
+   "priority": 1,
+   "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026227806401.pdf",
+   "articles": [
+    {
+     "id": 1082,
+     "url": "https://thekakisto.wordpress.com/2026/03/06/india-gdp-2022-23-base-double-deflation-informal-economy/"
+    }
+   ],
+   "title": "A new GDP series begins",
+   "by": "data"
+  },
+  {
+   "id": "S21",
+   "date": "2026-03-11",
+   "when": "2026-03-11",
+   "detail": "The IEA announced an emergency stock release as supply through West Asia faced disruption.",
+   "priority": 1,
+   "source": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict",
+   "articles": [
+    {
+     "id": 1085,
+     "url": "https://thekakisto.wordpress.com/2026/03/13/hormuz-oil-stock-release-india-lpg-supply/"
+    }
+   ],
+   "title": "The IEA announces an emergency oil stock release",
+   "by": "world"
+  },
+  {
+   "id": "S22",
+   "date": "2026-03-11",
+   "when": "2026-03-11",
+   "detail": "USTR initiated a Section 301 excess-capacity investigation. The initiation opened a process to gather evidence.",
+   "priority": 1,
+   "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/march/ustr-initiates-section-301-investigations-relating-structural-excess-capacity-and-production",
+   "articles": [
+    {
+     "id": 1613,
+     "url": "https://thekakisto.wordpress.com/2026/03/18/us-section-301-excess-capacity-investigation-economic-test/"
+    }
+   ],
+   "title": "The US opens an investigation into excess industrial capacity",
+   "by": "world"
+  },
+  {
+   "id": "S23",
+   "date": "2026-03-27",
+   "when": "2026-03-27",
+   "detail": "Petrol and diesel excise relief shifted part of the shock onto the public balance sheet.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2245970&lang=2&reg=48",
+   "articles": [
+    {
+     "id": 1087,
+     "url": "https://thekakisto.wordpress.com/2026/04/03/india-petrol-diesel-excise-cut-oil-shock-fiscal-incidence/"
+    }
+   ],
+   "title": "Petrol and diesel excise is cut",
+   "by": "gov"
+  },
+  {
+   "id": "S24",
+   "date": "2026-03-28",
+   "when": "2026-03-28",
+   "detail": "Government reported commercial LPG allocation at 70% of pre-crisis levels. Supply restrictions could reach restaurants and commercial users through quantities.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246464&lang=1&reg=3",
+   "articles": [
+    {
+     "id": 1795,
+     "url": "https://thekakisto.wordpress.com/2026/03/28/india-commercial-lpg-allocation-march-2026-oil-shock/"
+    }
+   ],
+   "title": "Commercial LPG is rationed at 70% of pre-crisis levels",
+   "by": "gov"
+  },
+  {
+   "id": "S25",
+   "date": "2026-04-08",
+   "when": "2026-04-08 / Kharif period from 04-01",
+   "detail": "P&K fertiliser subsidy rates. Map import costs and administered prices into planting incentives.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2250032&lang=1&reg=35",
+   "articles": [
+    {
+     "id": 1095,
+     "url": "https://thekakisto.wordpress.com/2026/05/22/india-kharif-msp-2026-procurement-paddy-diversification/"
+    },
+    {
+     "id": 1406,
+     "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap/"
+    },
+    {
+     "id": 1828,
+     "url": "https://thekakisto.wordpress.com/2026/11/18/india-april-2026-kharif-fertiliser-nbs-subsidy-sowing-supply/"
+    }
+   ],
+   "title": "Fertiliser subsidy rates are set for the kharif season",
+   "by": "gov"
+  },
+  {
+   "id": "S27",
+   "date": "2026-04-27",
+   "when": "2026-04-27",
+   "detail": "India–NZ FTA signed. Publication of preferences supports comparison of agricultural protections.",
+   "priority": 2,
+   "source": "https://www.commerce.gov.in/files/2026-04/final_1.pdf",
+   "articles": [
+    {
+     "id": 1073,
+     "url": "https://thekakisto.wordpress.com/2025/12/26/india-new-zealand-fta-apple-quota-farm-prices/"
+    }
+   ],
+   "title": "India and New Zealand sign their trade agreement",
+   "by": "world"
+  },
+  {
+   "id": "S29",
+   "date": "2026-05-13",
+   "when": "2026-05-13 effective",
+   "detail": "The 13 May 2026 gold-duty increase changed formal import costs, demand and the supply-channel mix.",
+   "priority": 2,
+   "source": "https://egazette.gov.in/WriteReadData/2026/272489.pdf",
+   "articles": [
+    {
+     "id": 1094,
+     "url": "https://thekakisto.wordpress.com/2026/05/15/india-gold-import-duty-15-percent-external-account/"
+    },
+    {
+     "id": 1843,
+     "url": "https://thekakisto.wordpress.com/2026/11/30/india-gold-duty-six-months-official-unofficial-imports-q3-2026/"
+    }
+   ],
+   "title": "The gold import duty is raised",
+   "by": "gov"
+  },
+  {
+   "id": "S30",
+   "date": null,
+   "when": "2026-05 Kharif MSP decision",
+   "detail": "MSP changes shape crop incentives through realised procurement.",
+   "priority": 2,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617&lang=2&reg=3",
+   "articles": [
+    {
+     "id": 1095,
+     "url": "https://thekakisto.wordpress.com/2026/05/22/india-kharif-msp-2026-procurement-paddy-diversification/"
+    }
+   ],
+   "title": "Kharif support prices are set",
+   "by": "gov"
+  },
+  {
+   "id": "S31",
+   "date": "2026-06-02",
+   "when": "2026-06-02 US",
+   "detail": "USTR forced-labour proposal creates potential compliance costs and differential textile exposure. Later actions require separate legal checks.",
+   "priority": 1,
+   "source": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/june/ustr-makes-findings-and-proposes-action-60-section-301-investigations-relating-failures-take-action",
+   "articles": [
+    {
+     "id": 1803,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/us-forced-labour-section-301-india-june-july-2026-tariff-investigation/"
+    }
+   ],
+   "title": "The US proposes forced-labour trade measures",
+   "by": "world"
+  },
+  {
+   "id": "S32",
+   "date": "2026-06-05",
+   "when": "2026-06-05",
+   "detail": "The RBI’s June resolution gave policymakers more time to assess the effect of the oil shock on inflation.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24239",
+   "articles": [
+    {
+     "id": 1096,
+     "url": "https://thekakisto.wordpress.com/2026/06/05/rbi-june-2026-repo-pause-oil-inflation-pass-through/"
+    }
+   ],
+   "title": "The RBI’s June decision",
+   "by": "rbi"
+  },
+  {
+   "id": "S33",
+   "date": "2026-06-05",
+   "when": "2026-06-05",
+   "detail": "MoSPI published provisional full-year GDP estimates on the revised base.",
+   "priority": 1,
+   "source": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
+   "articles": [
+    {
+     "id": 1804,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/india-june-2026-gdp-release-date-audited-data-provisional-revisions/"
+    }
+   ],
+   "title": "Full-year GDP is published on the new base",
+   "by": "data"
+  },
+  {
+   "id": "S35",
+   "date": "2026-07-01",
+   "when": "2026-07-01 effective",
+   "detail": "Rural jobs law takes effect. Track requests, person-days, payment delays and funding across states.",
+   "priority": 1,
+   "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026511867901.pdf",
+   "articles": [
+    {
+     "id": 1100,
+     "url": "https://thekakisto.wordpress.com/2026/07/03/india-rural-employment-guarantee-work-applications-july-2026/"
+    }
+   ],
+   "title": "The rural jobs law takes effect",
+   "by": "law"
+  },
+  {
+   "id": "S36",
+   "date": "2026-07-15",
+   "when": "2026-07-15",
+   "detail": "The India–UK agreement entered into force. The commercial test is how much eligible trade claims the preferences.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285085&lang=1&reg=48",
+   "articles": [
+    {
+     "id": 1104,
+     "url": "https://thekakisto.wordpress.com/2026/07/17/uk-india-ceta-tariffs-market-access/"
+    }
+   ],
+   "title": "The India–UK trade agreement enters into force",
+   "by": "world"
+  },
+  {
+   "id": "S37",
+   "date": "2026-07-15",
+   "when": "2026-07-15",
+   "detail": "Cabinet approved Semicon 2.0. Awards, installed capacity and qualified output are later tests.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284784&lang=1&reg=48",
+   "articles": [
+    {
+     "id": 1103,
+     "url": "https://thekakisto.wordpress.com/2026/07/24/india-semicon-2-qualified-suppliers-industrial-policy/"
+    }
+   ],
+   "title": "The Cabinet approves Semicon 2.0",
+   "by": "gov"
+  },
+  {
+   "id": "S53",
+   "date": "2026-07-23",
+   "when": "2026-07-23 US / effective 07-24",
+   "detail": "USTR final action puts India in the 10% group for covered goods. Compare applicable product exemptions and the announced textile quota treatment for competing suppliers.",
+   "priority": 1,
+   "source": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
+   "articles": [
+    {
+     "id": 1803,
+     "url": "https://thekakisto.wordpress.com/2026/11/14/us-forced-labour-section-301-india-june-july-2026-tariff-investigation/"
+    }
+   ],
+   "title": "The US puts India in its 10% tariff group",
+   "by": "world"
+  },
+  {
+   "id": "S38",
+   "date": "2026-08-05",
+   "when": "2026-08-05",
+   "detail": "RBI policy resolution gives a pre-October checkpoint for inflation and the rate path.",
+   "priority": 2,
+   "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63287",
+   "articles": [
+    {
+     "id": 1114,
+     "url": "https://thekakisto.wordpress.com/2026/10/09/rbi-october-2026-rate-hike-calibrated-tightening-inflation-breadth/"
+    }
+   ],
+   "title": "The RBI’s August decision",
+   "by": "rbi"
+  },
+  {
+   "id": "S39",
+   "date": "2026-08-31",
+   "when": "2026-08-31",
+   "detail": "April–June GDP release reported 7.8% real growth. Composition and employment matter for interpreting the headline.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2304949&lang=2&reg=48",
+   "articles": [
+    {
+     "id": 1794,
+     "url": "https://thekakisto.wordpress.com/2026/08/31/india-april-june-2026-gdp-private-investment-test/"
+    }
+   ],
+   "title": "GDP grows 7.8% in April–June",
+   "by": "data"
+  },
+  {
+   "id": "S40",
+   "date": "2026-09-01",
+   "when": "2026-09-01",
+   "detail": "RBI first-quarter BoP release. Separate goods, services, income and flows financing the deficit.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=63493",
+   "articles": [
+    {
+     "id": 1109,
+     "url": "https://thekakisto.wordpress.com/2026/09/04/india-current-account-deficit-q1-2026-services-remittances-capital-flows/"
+    }
+   ],
+   "title": "First-quarter balance of payments is published",
+   "by": "data"
+  },
+  {
+   "id": "S41",
+   "date": "2026-09-16",
+   "when": "2026-09-16 / effective 09-17",
+   "detail": "EPFO threshold increase affects payroll deductions, coverage and employer costs.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310973&lang=2&reg=48",
+   "articles": [
+    {
+     "id": 1116,
+     "url": "https://thekakisto.wordpress.com/2026/09/18/india-epfo-wage-ceiling-25000-payroll-savings-incidence/"
+    }
+   ],
+   "title": "The provident fund wage threshold is raised",
+   "by": "gov"
+  },
+  {
+   "id": "S42",
+   "date": "2026-09-30",
+   "when": "2026-09-30",
+   "detail": "RBI lending and deposit rate release supplies observed evidence before the October hike.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63702",
+   "articles": [
+    {
+     "id": 1791,
+     "url": "https://thekakisto.wordpress.com/2026/09/30/rbi-easing-fresh-outstanding-loan-rates-september-2026/"
+    }
+   ],
+   "title": "The RBI publishes bank lending and deposit rates",
+   "by": "rbi"
+  },
+  {
+   "id": "S43",
+   "date": null,
+   "when": "2026-09 · August accounts",
+   "detail": "CGA outturn versus Budget Estimates and prior-year share, with seasonality and transfers.",
+   "priority": 1,
+   "source": "https://cga.nic.in/writereaddata/MonthAccount/82026/DATA2627.htm",
+   "articles": [
+    {
+     "id": 1113,
+     "url": "https://thekakisto.wordpress.com/2026/10/02/india-august-2026-fiscal-deficit-tax-capex-budget-risks/"
+    }
+   ],
+   "title": "Union accounts for August are published",
+   "by": "data"
+  },
+  {
+   "id": "S44",
+   "date": "2026-10-07",
+   "when": "2026-10-07",
+   "detail": "RBI raised the policy rate. Track how breadth and persistence of inflation inform the decision.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+   "articles": [
+    {
+     "id": 1114,
+     "url": "https://thekakisto.wordpress.com/2026/10/09/rbi-october-2026-rate-hike-calibrated-tightening-inflation-breadth/"
+    }
+   ],
+   "title": "The RBI raises the repo rate to 5.50%",
+   "by": "rbi"
+  },
+  {
+   "id": "S56",
+   "date": "2026-10-10",
+   "when": "2026-10-10 / bank-hedge extension 10-12 / FAQs 10-15",
+   "detail": "RBI tightened INR FX derivatives: prohibited rebooking cancelled INR contracts, reduced specified limits for positions without establishing underlying exposure from USD 100m to USD 5m, and introduced 20% cash FERR for qualifying current-account purchase hedges above USD 2m. The 12 October circular extended FERR to authorised dealers’ own qualifying hedges and restricted non-resident INR NDDCs to hedging.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63783",
+   "articles": [
+    {
+     "id": 1841,
+     "url": "https://thekakisto.wordpress.com/2026/11/25/rbi-ferr-20-percent-forex-hedging-cash-cost-2026/"
+    }
+   ],
+   "title": "The RBI tightens rules on rupee derivatives",
+   "by": "rbi"
+  },
+  {
+   "id": "S45",
+   "date": "2026-10-12",
+   "when": "2026-10-12 effective",
+   "detail": "RBI opened a dollar window for three public oil marketers. Market liquidity and import costs require different measures.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63784",
+   "articles": [
+    {
+     "id": 1115,
+     "url": "https://thekakisto.wordpress.com/2026/10/16/rbi-oil-dollar-window-rupee-market-liquidity/"
+    }
+   ],
+   "title": "The RBI opens a dollar window for three oil companies",
+   "by": "rbi"
+  },
+  {
+   "id": "S54",
+   "date": "2026-10-20",
+   "when": "2026-10-20",
+   "detail": "India–New Zealand FTA entered into force. The tariff schedules now operate subject to product-specific origin rules, customs verification and separate quota administration; no post-entry trade or price effect is established yet.",
+   "priority": 2,
+   "source": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2320142&reg=48&lang=1",
+   "articles": [
+    {
+     "id": 1835,
+     "url": "https://thekakisto.wordpress.com/2026/11/21/india-new-zealand-fta-entry-into-force-rules-origin-quotas-2026/"
+    }
+   ],
+   "title": "The India–New Zealand agreement enters into force",
+   "by": "world"
+  },
+  {
+   "id": "S46",
+   "date": "2026-11-04",
+   "when": "2026-11-04",
+   "detail": "Cabinet approved critical-mineral processing support and grid storage funding. Track commissioning and performance alongside awards.",
+   "priority": 2,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2332476&lang=2&reg=3",
+   "articles": [
+    {
+     "id": 1119,
+     "url": "https://thekakisto.wordpress.com/2026/11/06/india-critical-minerals-lithium-nickel-processing-capex-supply-risk/"
+    },
+    {
+     "id": 1578,
+     "url": "https://thekakisto.wordpress.com/2026/11/10/india-92-gwh-storage-vgf-procurement-reliability/"
+    }
+   ],
+   "title": "The Cabinet funds critical-mineral processing and grid storage",
+   "by": "gov"
+  },
+  {
+   "id": "S55",
+   "date": "2026-11-06",
+   "when": "2026-11-06",
+   "detail": "MeitY launched the Semicon 2.0 application portal for Pillars 2, 3 and 4. Eligibility, matching finance and verification now govern access; portal launch is not project approval or disbursement.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&lang=2&reg=3",
+   "articles": [
+    {
+     "id": 1837,
+     "url": "https://thekakisto.wordpress.com/2026/11/23/india-semicon-2-0-portal-application-eligibility-matching-funds-2026/"
+    }
+   ],
+   "title": "Applications open for Semicon 2.0",
+   "by": "gov"
+  },
+  {
+   "id": "S47",
+   "date": "2026-11-10",
+   "when": "2026-11-10",
+   "detail": "July–September PLFS. Participation, work status and hours give different answers about job quality.",
+   "priority": 1,
+   "source": "https://www.mospi.gov.in/uploads/publications_reports/publications_reports1794297172776_05eae330-7f2d-45ec-84c5-07031201ecf1_PLFS_QB_July-Sept_2026_m.pdf",
+   "articles": [
+    {
+     "id": 1122,
+     "url": "https://thekakisto.wordpress.com/2026/11/11/india-plfs-july-september-2026-jobs-quality/"
+    }
+   ],
+   "title": "July–September labour force survey is published",
+   "by": "data"
+  },
+  {
+   "id": "S48",
+   "date": "2026-11-11",
+   "when": "2026-11-11 / subsidy period from 10-01",
+   "detail": "Rabi P&K subsidy approval. Distinguish approval date from the season the rates cover.",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2334972&lang=2&reg=48",
+   "articles": [
+    {
+     "id": 1406,
+     "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap/"
+    },
+    {
+     "id": 1120,
+     "url": "https://thekakisto.wordpress.com/2026/11/11/india-rabi-fertiliser-subsidy-2026-policy-test/"
+    }
+   ],
+   "title": "The rabi fertiliser subsidy is approved",
+   "by": "gov"
+  },
+  {
+   "id": "S49",
+   "date": "2026-11-12",
+   "when": "2026-11-12",
+   "detail": "October CPI release. Compare annual inflation, monthly momentum and household exposure.",
+   "priority": 1,
+   "source": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+   "articles": [
+    {
+     "id": 1786,
+     "url": "https://thekakisto.wordpress.com/2026/11/12/india-october-2026-cpi-food-price-momentum/"
+    }
+   ],
+   "title": "October inflation comes in at 6.09%",
+   "by": "data"
+  },
+  {
+   "id": "S50",
+   "date": "2026-11-13",
+   "when": "2026-11-13",
+   "detail": "The October merchandise deficit widened from September and narrowed from October 2025. The monthly goods balance does not include services, income or remittances.",
+   "priority": 2,
+   "source": "https://www.reuters.com/world/india/indias-october-merchandise-trade-deficit-rose-one-year-high-3988-billion-2026-11-13/",
+   "articles": [
+    {
+     "id": 1789,
+     "url": "https://thekakisto.wordpress.com/2026/11/13/india-october-2026-trade-deficit-imports-services/"
+    }
+   ],
+   "title": "The October trade deficit widens from September",
+   "by": "data"
+  },
+  {
+   "id": "S57",
+   "date": "2026-11-30",
+   "when": "2026-11-30 / release after 16:00 IST",
+   "detail": "MoSPI released Q2 FY2026-27 national accounts on the 2022-23 base: real GDP grew 7.9%, with stronger fixed investment and exports, contracting government final consumption, and divergent sectoral performance. Preserve the 30 November data vintage and distinguish real output, nominal growth and distribution.",
+   "priority": 1,
+   "source": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+   "articles": [
+    {
+     "id": 1844,
+     "url": "https://thekakisto.wordpress.com/2026/12/02/india-q2-fy2026-27-gdp-growth-spending-mix-measurement/"
+    }
+   ],
+   "title": "GDP grows 7.9% in July–September",
+   "by": "data"
+  },
+  {
+   "id": "S58",
+   "date": "2026-12-04",
+   "when": "2026-12-04 / MPC meeting 12-02 to 12-04",
+   "detail": "MPC raised the repo rate by 50 bps to 6.00% after October's 25 bps increase, retaining calibrated tightening. October CPI reached 6.1%, core excluding precious metals 3.8%; growth projection for FY27 was raised to 7.5%. Distinguish the recorded 5-1 rate vote and 5-1 stance vote from the minutes due 18 December; loan pass-through remains to be measured.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+   "articles": [
+    {
+     "id": 1845,
+     "url": "https://thekakisto.wordpress.com/2026/12/05/india-december-2026-rbi-repo-rate-hike-mpc-inflation-transmission/"
+    }
+   ],
+   "title": "The RBI raises the repo rate to 6.00%",
+   "by": "rbi"
+  },
+  {
+   "id": "S59",
+   "date": "2026-12-04",
+   "when": "2026-12-04 / RBI Developmental and Regulatory Policies",
+   "detail": "RBI issued the Single Access Route for eligible non-resident corporate-debt investment and separately consulted on general-purpose bank-bond directions. Distinguish immediate binding access changes from the bank-bond draft.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/scriptS/BS_PressReleaseDisplay.aspx?prid=64118",
+   "articles": [
+    {
+     "id": 1846,
+     "url": "https://thekakisto.wordpress.com/2026/12/07/india-rbi-december-2026-corporate-bond-market-foreign-investment-bank-funding/"
+    }
+   ],
+   "title": "The RBI simplifies foreign access to corporate bonds",
+   "by": "rbi"
+  },
+  {
+   "id": "S60",
+   "date": "2026-12-08",
+   "when": "2026-12-08 / nine draft amendment directions",
+   "detail": "RBI proposed harmonised public loan-rate disclosures across nine categories of regulated entities, including product-level current rate ranges, previous-quarter weighted averages, benchmark/reset/spread details and microfinance rate publication through SROs. Consultation closes 2026-12-29; proposed commencement 2027-04-01. Draft only, not operative.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64150",
+   "articles": [
+    {
+     "id": 1847,
+     "url": "https://thekakisto.wordpress.com/2026/12/09/rbi-december-2026-loan-rate-disclosure-comparison-apr/"
+    }
+   ],
+   "title": "The RBI proposes common disclosure of loan rates",
+   "by": "rbi"
+  },
+  {
+   "id": "S61",
+   "date": "2026-12-10",
+   "when": "2026-12-10 / RAAI Guidance issued; follows 2026-12-03 Model Risk Management Guidance",
+   "detail": "RBI published voluntary, non-prescriptive RAAI Guidance for entities across the AI financial-services value chain, following 3 December Model Risk Management Guidance for specified RBI-regulated entities covering internal and third-party models, including AI, and superseding the 2002 Chapter 3 credit-risk model guidance. Distinguish legal status; test adoption and outcomes, not publication alone.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
+   "articles": [
+    {
+     "id": 1849,
+     "url": "https://thekakisto.wordpress.com/2026/12/12/rbi-ai-financial-sector-governance-model-risk-credit-2026/"
+    }
+   ],
+   "title": "The RBI publishes voluntary guidance on AI in finance",
+   "by": "rbi"
+  },
+  {
+   "id": "S62",
+   "date": "2026-12-10",
+   "when": "2026-12-10 / final directions; effective 2027-04-01",
+   "detail": "RBI finalised a redesigned concentration-risk framework for State and Central Co-operative Banks, separating core and non-core borrowers, setting deposit-tiered agricultural and unsecured limits, retaining real-estate, group and inter-bank caps, and amending housing-credit rules. Replaces the November 2025 directions from 1 April 2027; one proviso begins 1 April 2028.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173",
+   "articles": [
+    {
+     "id": 1850,
+     "url": "https://thekakisto.wordpress.com/2026/12/14/rbi-rural-cooperative-banks-concentration-risk-management-directions-2026/"
+    }
+   ],
+   "title": "The RBI redesigns concentration limits for co-operative banks",
+   "by": "rbi"
+  },
+  {
+   "id": "S63",
+   "date": "2026-12-15",
+   "when": "2026-12-15 / Payments Banks Branch Authorisation Amendment Directions; effective 2027-04-01",
+   "detail": "RBI replaced the Payments Banks' separate Business Facilitator/Business Correspondent chapter with two BC service formats: fixed-point BC-BOs and digitally mediated BC-BTs. The directions define eligibility, exclusivity, service scope, rural-outlet counting, bank liability, agent remuneration, training and customer safeguards. Effective 1 April 2027; do not infer actual access or income effects before implementation.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13789&Mode=0",
+   "articles": [
+    {
+     "id": 1853,
+     "url": "https://thekakisto.wordpress.com/2026/12/16/rbi-payments-bank-business-correspondent-outlet-touchpoint-reform-2026/"
+    }
+   ],
+   "title": "The RBI sets two formats for payments-bank agents",
+   "by": "rbi"
+  },
+  {
+   "id": "S64",
+   "date": "2026-12-18",
+   "when": "2026-12-18 / statutory MPC minutes for 2–4 December meeting",
+   "detail": "RBI published the 64th MPC meeting minutes under Section 45ZL of the RBI Act. The 5–1 repo-quantum vote and 5–1 stance vote had different dissenters: Nagesh Kumar preferred 25 bps but supported calibrated tightening; Ram Singh backed 50 bps but preferred neutral. Distinguish instrument choice from forward stance; assess member arguments, inflation breadth, rural/capex risks and transmission without treating minutes as a new policy decision.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+   "articles": [
+    {
+     "id": 1856,
+     "url": "https://thekakisto.wordpress.com/2026/12/19/india-rbi-december-2026-mpc-minutes-two-dissents-policy-stance/"
+    }
+   ],
+   "title": "The RBI publishes the December MPC minutes",
+   "by": "rbi"
+  },
+  {
+   "id": "S65",
+   "date": "2026-12-22",
+   "when": "2026-12-22 / eleven entity-specific final RBI control-function amendment directions; most bank/financial-entity amendments effective 2027-04-01, ARC amendment effective 2027-07-01",
+   "detail": "RBI finalised entity-specific amendments harmonising risk management, compliance and internal audit across 11 classes of regulated entities. Commercial-bank directions require independent CRO, CCO and HIA functions, board access and oversight, protected tenure, non-revenue-linked remuneration, non-outsourcing of core control functions, risk-based audit and accountability for credit decisions contrary to CRO advice. Proportionality and exemptions differ by entity; ARC commencement is 1 July 2027. Test implementation and outcomes, not issuance alone.",
+   "priority": 1,
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64236",
+   "articles": [
+    {
+     "id": 1860,
+     "url": "https://thekakisto.wordpress.com/2026/12/23/rbi-december-2026-control-functions-risk-compliance-internal-audit/"
+    }
+   ],
+   "title": "The RBI strengthens banks’ risk, compliance and audit functions",
+   "by": "rbi"
+  },
+  {
+   "id": "S66",
+   "date": "2026-12-23",
+   "when": "2026-12-23 / parliamentary approval complete; demands tabled 2026-12-21, Lok Sabha passage 2026-12-22",
+   "detail": "Parliament approved the first batch of Supplementary Demands for Grants 2026-27: ₹1,57,702 crore gross, ₹1,10,427 crore net cash. New and Renewable Energy has the largest net cash share, ₹30,614 crore, including ₹27,455 crore before savings for PM Surya Ghar. Authorisation is not spending; compare with the scheme's revised estimate in the next Budget.",
+   "priority": 1,
+   "source": "https://dea.gov.in/files/budget_division_documents/SDG_0.pdf",
+   "articles": [
+    {
+     "id": 1900,
+     "url": "https://thekakisto.wordpress.com/2026/12/26/pm-surya-ghar-supplementary-grant-rooftop-solar-december-2026/"
+    }
+   ],
+   "title": "Parliament approves ₹1.10 lakh crore of extra net cash spending",
+   "by": "law"
+  },
+  {
+   "id": "S67",
+   "date": "2026-03-18",
+   "when": "2026-03-18",
+   "detail": "The Cabinet funds 100 ready-built industrial parks, ₹33,660 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241814&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet funds 100 ready-built industrial parks, ₹33,660 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S68",
+   "date": "2026-03-25",
+   "when": "2026-03-25",
+   "detail": "The Cabinet extends the regional flights scheme for ten years, ₹28,840 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245096&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet extends the regional flights scheme for ten years, ₹28,840 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S69",
+   "date": "2026-03-25",
+   "when": "2026-03-25",
+   "detail": "The Cabinet sets India’s climate targets for 2031 to 2035",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245209&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet sets India’s climate targets for 2031 to 2035",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S70",
+   "date": "2026-04-18",
+   "when": "2026-04-18",
+   "detail": "The Cabinet backs a shipping insurance pool with a ₹12,980 crore guarantee",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253242&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet backs a shipping insurance pool with a ₹12,980 crore guarantee",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S71",
+   "date": "2026-05-05",
+   "when": "2026-05-05",
+   "detail": "The Cabinet approves a cotton mission, ₹5,659 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258120&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet approves a cotton mission, ₹5,659 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S72",
+   "date": "2026-05-13",
+   "when": "2026-05-13",
+   "detail": "The Cabinet funds plants that turn coal into gas, ₹37,500 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260622&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet funds plants that turn coal into gas, ₹37,500 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S73",
+   "date": "2026-06-03",
+   "when": "2026-06-03",
+   "detail": "The Cabinet approves up to ₹10,000 crore to steady jet fuel prices",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2268338&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet approves up to ₹10,000 crore to steady jet fuel prices",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S74",
+   "date": "2026-07-15",
+   "when": "2026-07-15",
+   "detail": "The Cabinet approves a mobile phone manufacturing scheme, ₹62,500 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284789&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet approves a mobile phone manufacturing scheme, ₹62,500 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S75",
+   "date": "2026-07-15",
+   "when": "2026-07-15",
+   "detail": "The Cabinet sets new terms for investment in urea plants",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284800&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet sets new terms for investment in urea plants",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S76",
+   "date": "2026-07-24",
+   "when": "2026-07-24",
+   "detail": "The Cabinet approves three chemical parks, ₹3,030 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288866&reg=3&lang=1",
+   "articles": [
+    {
+     "id": 1105,
+     "url": "https://thekakisto.wordpress.com/2026/07/31/india-bhavya-rasayan-chemical-parks-common-infrastructure/"
+    }
+   ],
+   "title": "The Cabinet approves three chemical parks, ₹3,030 crore",
+   "by": "gov"
+  },
+  {
+   "id": "S77",
+   "date": "2026-07-31",
+   "when": "2026-07-31",
+   "detail": "The Cabinet extends PM-KISAN to 2030–31, ₹3.15 lakh crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2292460&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet extends PM-KISAN to 2030–31, ₹3.15 lakh crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S78",
+   "date": "2026-08-06",
+   "when": "2026-08-06",
+   "detail": "The Cabinet approves a biogas scheme, ₹23,731 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295494&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet approves a biogas scheme, ₹23,731 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S79",
+   "date": "2026-09-30",
+   "when": "2026-09-30",
+   "detail": "The Cabinet approves new power lines for green energy, ₹54,082 crore of central support",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316948&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet approves new power lines for green energy, ₹54,082 crore of central support",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S80",
+   "date": "2026-09-30",
+   "when": "2026-09-30",
+   "detail": "The monsoon ends with rain at 87% of the long-period average",
+   "priority": 1,
+   "source": "https://www.imdpune.gov.in/latestnews/features_9_2026.pdf",
+   "articles": [],
+   "title": "The monsoon ends with rain at 87% of the long-period average",
+   "by": "data",
+   "record": true
+  },
+  {
+   "id": "S81",
+   "date": "2026-10-14",
+   "when": "2026-10-14",
+   "detail": "The Cabinet extends pensions for poor, elderly and disabled people to 2030–31, ₹53,428 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2323266&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet extends pensions for poor, elderly and disabled people to 2030–31, ₹53,428 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S82",
+   "date": "2026-10-28",
+   "when": "2026-10-28",
+   "detail": "Dearness allowance for central staff and pensioners rises by 3 points",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329484&reg=3&lang=1",
+   "articles": [],
+   "title": "Dearness allowance for central staff and pensioners rises by 3 points",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S83",
+   "date": "2026-10-28",
+   "when": "2026-10-28",
+   "detail": "The Cabinet funds shipping container manufacturing, ₹10,000 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329476&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet funds shipping container manufacturing, ₹10,000 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S84",
+   "date": "2026-11-25",
+   "when": "2026-11-25",
+   "detail": "The Cabinet funds construction equipment manufacturing, ₹11,000 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341185&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet funds construction equipment manufacturing, ₹11,000 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S85",
+   "date": "2026-12-09",
+   "when": "2026-12-09",
+   "detail": "The Cabinet extends schemes for the Northeast to 2030–31, ₹30,000 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347426&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet extends schemes for the Northeast to 2030–31, ₹30,000 crore",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S86",
+   "date": "2026-12-09",
+   "when": "2026-12-09",
+   "detail": "The Cabinet approves Sagarmala 2.0 for ports and coasts, ₹8,872 crore over ten years",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347430",
+   "articles": [],
+   "title": "The Cabinet approves Sagarmala 2.0 for ports and coasts, ₹8,872 crore over ten years",
+   "by": "gov",
+   "record": true
+  },
+  {
+   "id": "S87",
+   "date": "2026-12-14",
+   "when": "2026-12-14",
+   "detail": "India and the US report substantial conclusion of interim trade talks",
+   "priority": 1,
+   "source": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/JS%20on%20Interim%20BTA%2012.14.2026.pdf",
+   "articles": [],
+   "title": "India and the US report substantial conclusion of interim trade talks",
+   "by": "world",
+   "record": true
+  },
+  {
+   "id": "S88",
+   "date": "2026-12-14",
+   "when": "2026-12-14",
+   "detail": "November inflation comes in at 6.17%",
+   "priority": 1,
+   "source": "https://mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf",
+   "articles": [],
+   "title": "November inflation comes in at 6.17%",
+   "by": "data",
+   "record": true
+  },
+  {
+   "id": "S89",
+   "date": "2026-12-16",
+   "when": "2026-12-16",
+   "detail": "India and the EU sign their trade agreement; it is not yet in force",
+   "priority": 1,
+   "source": "https://ddnews.gov.in/en/india-eu-sign-landmark-free-trade-agreement-agree-to-deepen-strategic-cooperation/",
+   "articles": [],
+   "title": "India and the EU sign their trade agreement; it is not yet in force",
+   "by": "world",
+   "record": true
+  },
+  {
+   "id": "S90",
+   "date": "2026-12-24",
+   "when": "2026-12-24",
+   "detail": "The Cabinet approves two coal rail lines in Odisha, ₹11,220 crore",
+   "priority": 1,
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354585&reg=3&lang=1",
+   "articles": [],
+   "title": "The Cabinet approves two coal rail lines in Odisha, ₹11,220 crore",
+   "by": "gov",
+   "record": true
+  }
+ ],
+ "coverageLinkedThrough": "2026-12-19"
 }
