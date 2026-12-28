@@ -1,0 +1,284 @@
+{
+ "note": "Decisions that matter, one entry each. 'by': centre, parliament, regulator, court, company, state, world. 'tags' are the pages an entry also appears on. 'claim' marks a hope or figure that is the announcer's own.",
+ "entries": [
+  {
+   "id": "2026-12-28-yes-bank",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Yes Bank",
+   "what": "Yes Bank does not confirm or deny a report that Japan’s SMBC plans to buy it for $8 billion",
+   "who": "Shareholders and depositors. The bank says the report has no impact on it. Its board meets on 30 December about raising money.",
+   "stage": "Reported",
+   "source": "https://nsearchives.nseindia.in/corporate/YESBANK_28122026122716_NSE_Response_signed.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/company/yesbank/",
+    "/industry/financial-services/"
+   ]
+  },
+  {
+   "id": "2026-12-28-lt-nvidia",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Larsen & Toubro",
+   "what": "Larsen & Toubro unveils an AI computing business with NVIDIA as a founding investor",
+   "who": "Firms that rent computing power. It says it plans a gigawatt-scale centre in India.",
+   "stage": "Announced",
+   "source": "https://nsearchives.nseindia.in/corporate/PAM_28122026094704_PressRelease28122026.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/company/lt/",
+    "/industry/construction/"
+   ],
+   "claim": true
+  },
+  {
+   "id": "2026-12-28-sona-gears",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Sona Comstar",
+   "what": "Sona Comstar will spend ₹149 crore to make far more gears for electric vehicles",
+   "who": "Carmakers and its workers. Yearly capacity is to rise from 3,000 to 4 lakh by 2027–28.",
+   "stage": "Approved",
+   "source": "https://nsearchives.nseindia.in/corporate/SONACOMS_28122026113251_Outcome_of_Board_Meeting.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/company/sonacoms/",
+    "/industry/automobile-and-auto-components/"
+   ],
+   "crore": 149
+  },
+  {
+   "id": "2026-12-28-tejas-bharatnet",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Tejas Networks",
+   "what": "Tejas Networks wins an order for more than 20,000 routers for rural broadband",
+   "who": "Villages in Rajasthan, Haryana and Assam covered by BharatNet.",
+   "stage": "Ordered",
+   "source": "https://nsearchives.nseindia.in/corporate/TEJAS2000_28122026150842_Tejas_Networks_and_Pratap_Technocrats__PTPL_.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/company/tejasnet/",
+    "/industry/telecommunication/",
+    "/state/rajasthan/",
+    "/state/haryana/",
+    "/state/assam/"
+   ],
+   "claim": true
+  },
+  {
+   "id": "2026-12-28-sharda-haridwar",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Sharda Motor Industries",
+   "what": "Sharda Motor starts production at a new plant in Haridwar",
+   "who": "Workers and vehicle makers in Uttarakhand.",
+   "stage": "Started",
+   "source": "https://nsearchives.nseindia.in/corporate/SHARDACHIRAG_28122026144855_SMIL_Stx_Intimation-_New_Plant.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/industry/automobile-and-auto-components/",
+    "/state/uttarakhand/"
+   ]
+  },
+  {
+   "id": "2026-12-28-manaksia-kutch",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Manaksia Coated Metals",
+   "what": "Manaksia starts a second colour coating line in Kutch, Gujarat",
+   "who": "Buyers of coated steel. Yearly capacity rises from 86,000 to 2.36 lakh tonnes.",
+   "stage": "Started",
+   "source": "https://nsearchives.nseindia.in/corporate/MANAKCOAT_28122026093741_Press_Releases.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/industry/metals-and-mining/",
+    "/state/gujarat/"
+   ]
+  },
+  {
+   "id": "2026-12-28-kcp-arakkonam",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "KCP",
+   "what": "KCP will close its cement packing plant at Arakkonam, Tamil Nadu",
+   "who": "People who work there. The plant stops on 31 December.",
+   "stage": "Approved",
+   "source": "https://nsearchives.nseindia.in/corporate/radhika_28122026110600_SE_UpdateonArakonamplant1.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/industry/construction-materials/",
+    "/state/tamil-nadu/"
+   ],
+   "starts": "2026-12-31"
+  },
+  {
+   "id": "2026-12-28-swan-tugs",
+   "date": "2026-12-28",
+   "by": "company",
+   "body": "Swan Defence",
+   "what": "Swan Defence wins an order for four more tugs from Denmark’s Svitzer",
+   "who": "Its shipyard at Pipavav, Gujarat. Deliveries start towards the end of 2028.",
+   "stage": "Ordered",
+   "source": "https://nsearchives.nseindia.in/corporate/SWANRNEL_28122026091020_SDHI_Press_Release_28_12_2026.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/industry/capital-goods/",
+    "/state/gujarat/"
+   ]
+  },
+  {
+   "id": "2026-12-24-nh65",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet approves six lanes between Hyderabad and Vijayawada, ₹10,287 crore",
+   "who": "Drivers and freight firms, who will pay tolls by distance. The drive is meant to fall from about 4.5 hours to 3.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354581&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/telangana/",
+    "/state/andhra-pradesh/",
+    "/industry/construction/"
+   ],
+   "crore": 10287
+  },
+  {
+   "id": "2026-12-24-online-safety",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "IT ministry",
+   "what": "The government asks for views on new duties for online platforms and AI services",
+   "who": "Social media users and technology firms. Platforms would have to explain how they recommend posts.",
+   "stage": "Proposed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355871&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/information-technology/"
+   ]
+  },
+  {
+   "id": "2026-12-22-up-kamal",
+   "date": "2026-12-22",
+   "by": "state",
+   "body": "Uttar Pradesh",
+   "what": "Uttar Pradesh pays a first ₹10,000 to 1 crore women under CM KAMAL",
+   "who": "Women aged 18 to 60, one in each family. A second ₹10,000 is promised.",
+   "stage": "Paid in part",
+   "source": "https://www.deccanherald.com/india/uttar-pradesh/cm-kamal-yojna-pm-modi-transfers-first-instalment-to-women-beneficiaries-in-up-4263450",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-12-odisha-rivers",
+   "date": "2026-12-12",
+   "by": "state",
+   "body": "Odisha",
+   "what": "Odisha approves ₹1,500 crore to clear rivers and river mouths",
+   "who": "Farmers and people who live on flood-prone coasts. The work runs for five years.",
+   "stage": "Approved",
+   "source": "https://theprint.in/india/odisha-cabinet-clears-rs-1500-crore-river-projects-shrimp-mission-to-boost-exports/3124838/",
+   "sourceName": "PTI, in ThePrint",
+   "tags": [
+    "/state/odisha/"
+   ],
+   "crore": 1500
+  },
+  {
+   "id": "2026-12-09-ganga-rail",
+   "date": "2026-12-09",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet approves two more rail lines and a new Ganga bridge at Malda, ₹5,451 crore",
+   "who": "Passengers and freight in West Bengal and Jharkhand.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347444&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/west-bengal/",
+    "/state/jharkhand/",
+    "/industry/construction/"
+   ],
+   "crore": 5451
+  },
+  {
+   "id": "2026-12-09-heritage",
+   "date": "2026-12-09",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet lets private firms run visitor services at protected monuments",
+   "who": "Visitors: ticketed monuments are to rise from 144 to 500. Conservation stays with the government.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347436&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/consumer-services/"
+   ]
+  },
+  {
+   "id": "2026-12-09-copra",
+   "date": "2026-12-09",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The support price of milling copra rises by ₹401 to ₹12,428 a quintal for 2027",
+   "who": "Coconut growers.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347450&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-07-tn-power",
+   "date": "2026-12-07",
+   "by": "regulator",
+   "body": "Tamil Nadu’s electricity regulator",
+   "what": "Tamil Nadu allows a 3.48% rise in electricity prices, and the state covers it for homes and farms",
+   "who": "Homes, farms and small industry, whose bills stay the same. The state pays ₹1,054 crore a year.",
+   "stage": "In force",
+   "source": "https://www.dtnext.in/news/tamilnadu/tnerc-clears-348-power-tariff-hike-but-tamil-nadu-govt-to-absorb-rs-1054-crore-burden",
+   "sourceName": "DT Next",
+   "tags": [
+    "/state/tamil-nadu/",
+    "/industry/power/",
+    "/daily-life/"
+   ],
+   "crore": 1054
+  },
+  {
+   "id": "2026-12-07-telangana-industry",
+   "date": "2026-12-07",
+   "by": "state",
+   "body": "Telangana",
+   "what": "Telangana launches 13 industrial policies and 51 industrial parks",
+   "who": "Firms that build there. The state hopes for ₹6.3 lakh crore of investment by 2031.",
+   "stage": "Announced",
+   "source": "https://yourstory.com/2026/12/telangana-unveils-sector-policies-industrial-parks-invest-telangana-global-summit",
+   "sourceName": "YourStory",
+   "tags": [
+    "/state/telangana/"
+   ],
+   "claim": true
+  },
+  {
+   "id": "2026-12-02-karnataka-ai",
+   "date": "2026-12-02",
+   "by": "state",
+   "body": "Karnataka",
+   "what": "Karnataka clears a bill for an AI university",
+   "who": "Students and technology firms.",
+   "stage": "Approved",
+   "source": "https://news.careers360.com/karnataka-ai-university-gets-cabinet-nod-rs-200-crore-investment-ug-phd-courses-planned",
+   "sourceName": "Careers360",
+   "tags": [
+    "/state/karnataka/"
+   ]
+  }
+ ]
+}
