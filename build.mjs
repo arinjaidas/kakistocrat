@@ -105,6 +105,11 @@ const SECTIONS = [
   { cls: 'places', name: 'States and world', url: '/states/', blurb: 'States, districts and countries compared', tabs: [['/states/', 'States compared', 'Income, growth, prices and debt'], ['/states/government/', 'Who governs', 'Chief ministers, debt and cash transfers'], ['/districts/', 'Districts', '640 districts on one map'], ['/world/', 'India in the world', 'Where India ranks among 197 economies']], match: ['/states/', '/state/', '/districts/', '/world/', '/country/'] },
   { cls: 'explore', name: 'All data', url: '/explore/', blurb: 'Every series, to chart or download', tabs: [['/explore/', 'Every series', 'The full directory'], ['/charts/', 'Compare series', 'Plot any number against any other'], ['/api/', 'Downloads', 'Free data files, no sign-up']], match: ['/explore/', '/charts/', '/api/', '/s/'] },
 ];
+// Always in view under the header, on every page and every screen, so nobody has to open the menu to find these. Do not hide them.
+const PICKS = [['/magazine/', 'Magazine'], ['/magazine/#ten-charts', 'Economy in ten charts'], ['/series/', 'Series'], ['/beat-the-rbi/', 'Beat the RBI'], ['/quiz/', 'Weekly quiz']];
+const newest = dir => (existsSync(`static/${dir}`) ? readdirSync(`static/${dir}`).filter(f => /^\d{4}-\d{2}\.pdf$/.test(f)).map(f => f.slice(0, -4)).sort().at(-1) : null);
+const monthName = i => `${MONTHS[+i.slice(5, 7) - 1]} ${i.slice(0, 4)}`;
+const thumb = (dir, i) => existsSync(`static/${dir}/${i}-small.webp`) ? `/${dir}/${i}-small.webp` : `/${dir}/${i}.png`;
 // the most specific match wins, so /desk/chronology/ belongs to Timeline and /desk/ to the Desk
 const sectionOf = path => { let best = null, n = 0; for (const S of SECTIONS) for (const x of S.match) if (path.startsWith(x) && x.length > n) { best = S; n = x.length; } return best; };
 const areaOf = path => sectionOf(path)?.name || '';
@@ -290,8 +295,9 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <a class="brand" href="/">${MARK}The Kakistocrat</a>
 <nav class="menu" id="menu" aria-label="Main">${SECTIONS.map(x => `<div class="ma k-${x.cls}"${x === S ? ' data-here' : ''}><a class="ma-t" href="${x.url}">${esc(x.name)}${chev}</a><div class="mp${x.tabs.length > 6 ? ' two' : ''}"><ul>${x.tabs.map(([u, t, d]) => `<li><a href="${u}"${tab && x === S && tab[0] === u ? ' aria-current="page"' : ''}><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>${x.name === 'Articles' ? `<p class="mp-t">${TOPIC_ORDER.map(t => `<a href="/topic/${t}/">${esc(TOPICS[t].name)}</a>`).join('')}</p>` : ''}</div></div>`).join('')}<a class="menu-sub" href="https://${SITE}/join/">Subscribe<span> by email, one letter on Sundays</span></a></nav>
 <a href="/explore/" data-qs class="find" aria-label="Search"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span></a>
-<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6.5h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17.5h18"/></svg></button>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6.5h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17.5h18"/></svg><span>Menu</span></button>
 </div></header>
+<nav class="qn" aria-label="Quick links"><div class="wrap"><div class="qn-s">${SECTIONS.map(x => `<a href="${x.url}" class="k-${x.cls}${x === S ? ' on' : ''}">${esc(x.name)}</a>`).join('')}</div><div class="qn-p">${PICKS.map(([u, t]) => `<a href="${u}"${u === path ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>
 ${bar}
 <main id="main">${body}${read}</main>
 ${onward}
@@ -336,6 +342,12 @@ function standing({ SD, byId }, ids = STAND) {
 }
 const evDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const noteTiles = xs => `<div class="tiles">${xs.map(([cls, u, t, d]) => `<a class="tile-n k-${cls}" href="${u}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>`;
+// the easiest ways in for someone new, with real covers
+function startHere() {
+  const mag = newest('magazine'), ten = newest('ten-charts'), I = mag && existsSync(`data/magazine/${mag}.json`) ? JSON.parse(readFileSync(`data/magazine/${mag}.json`, 'utf8')) : null;
+  const card = (u, img, t, d, w, h) => `<a href="${u}">${img ? `<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy">` : ''}<span><b>${esc(t)}</b><em>${esc(d)}</em></span></a>`;
+  return `<section class="sh"><h2>New here? Start with these</h2><div>${mag ? card(`/magazine/${mag}.pdf`, thumb('magazine', mag), `${monthName(mag)} magazine`, I ? I.cover.title : 'The month in one file', 910, 1287) : ''}${ten ? card(`/ten-charts/${ten}.pdf`, thumb('ten-charts', ten), 'The economy in ten charts', 'One chart a page, in plain words', 1080, 1350) : ''}${card('/beat-the-rbi/', '', 'Beat the RBI', 'Guess the next inflation number')}${card('/quiz/', '', 'Weekly quiz', 'Five questions on the news')}</div></section>`;
+}
 function home(m, tape, ledger, X = {}) {
   const { SD = {}, byId = {} } = X, CO = globalThis.__CONCEPT_OF || {};
   const A = m.articles, lead = A[0], next = A.slice(1, 4), more = A.slice(4, 10), used = new Set([lead, ...next, ...more]);
@@ -349,7 +361,7 @@ function home(m, tape, ledger, X = {}) {
   const fam = new Set(), mv = (MK?.unusual || []).filter(u => { const k = u.flow ? 'flow' : u.id.split('-').slice(0, 2).join('-'); return !fam.has(k) && fam.add(k); }).slice(0, 7);
   return `<div class="home wrap"><h1 class="sr">The Kakistocrat: India’s economy, with the evidence</h1>
 <section class="fold"><div class="fold-l"><a class="lead" href="${lead.url}">${kicker(lead)}<h2>${esc(lead.title)}</h2><p>${esc(lead.excerpt)}</p><span class="meta">${esc(longDate(lead.date))}, ${lead.minutes} min read</span></a>
-  <div class="next">${next.map(a => `<a href="${a.url}">${kicker(a)}<h3>${esc(a.title)}</h3><span class="meta">${esc(shortDate(a.date))}</span></a>`).join('')}</div></div>
+  <div class="next">${next.map(a => `<a href="${a.url}">${kicker(a)}<h3>${esc(a.title)}</h3><span class="meta">${esc(shortDate(a.date))}</span></a>`).join('')}</div>${startHere()}</div>
  <aside class="stand note" aria-label="Where India’s economy stands"><h2>Where India’s economy stands</h2><div class="st-t">${standing({ SD, byId })}</div><p>Updated ${esc(upd)} IST. <a href="/economy/">Every indicator</a></p></aside></section>
 <section class="trio"><div><h2>Coming up</h2>${ev.map(e => `<a class="ln" href="${e.url}"><time datetime="${e.date}">${esc(evDate(e.date))}</time><span>${esc(e.name)}${e.ref ? `<em>${esc(e.ref)}</em>` : ''}</span></a>`).join('')}<a class="go" href="/desk/calendar/">Full calendar</a></div>
  <div><h2>Latest releases</h2>${REL.map(({ id, m: mm, r }) => `<a class="ln v" href="${CO[id] || `/s/${id}/`}"><span>${esc(mm.short || mm.name)}<em>${esc(period(r.at, mm.freq))}</em></span><b>${fv(r.last, mm)}<em>was ${fv(r.prev, mm)}</em></b></a>`).join('')}<a class="go" href="/economy/">Every headline number</a></div>
@@ -1134,7 +1146,7 @@ async function main() {
     await write('explore/index.html', P({ title: 'Explore', path: '/explore/', description: 'Every data series on India’s economy on this site, with a chart, its source and a free download for each.', body: explorePage({ keepC: globalThis.__KEEP_C, nSeries: readdirSync(join(OUT, 'api/series')).length, sections: SECTIONS, catalog, S: states, W, ment, articles: m.articles, net, unusual: UNUSUAL }) })); }
   // site-wide search index: [type, name, url, extra]
   const searchIdx = [
-    ...SECTIONS.flatMap(S => S.tabs.map(([u, t, d]) => ['p', t, u, d])), ...RESEARCH.map(([u, t]) => ['p', t, u, 'Research']), ['p', 'Corrections', '/corrections/', 'What was wrong, and when it was fixed'],
+    ...SECTIONS.flatMap(S => S.tabs.map(([u, t, d]) => ['p', t, u, d])), ...RESEARCH.map(([u, t]) => ['p', t, u, 'Research']), ['p', 'India’s economy in ten charts', '/magazine/#ten-charts', 'One chart a page, for students and exam groups'], ['p', 'Corrections', '/corrections/', 'What was wrong, and when it was fixed'],
     ...posters.filter(p => p.id !== 'countries').map(p => ['m', `Map: ${p.kicker}`, `/states/#${p.id}`, p.title]),
     ...catalog.map(c => ['s', c.name, `/s/${c.id}/`, c.group]),
     ...states.states.map(st => ['st', st.name, `/state/${slugify(st.name)}/`, 'State']),
