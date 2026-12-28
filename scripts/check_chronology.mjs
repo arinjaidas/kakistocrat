@@ -14,6 +14,7 @@ for (const e of review.events) {
   if (!e.date && !e.when) fail.push('Missing date description: ' + e.id);
   if (!e.detail || e.detail.length < 20) fail.push('Empty event context: ' + e.id);
   if (!e.source || !/^https:\/\//.test(e.source)) fail.push('Missing HTTPS documentary source: ' + e.id);
+  if (!['gov', 'law', 'rbi', 'world', 'data'].includes(e.by)) fail.push('Say who acted (by): ' + e.id);
   if (!Array.isArray(e.articles)) fail.push('Missing article array: ' + e.id);
   events.set(e.id, e);
 }
@@ -35,7 +36,8 @@ for (const c of editorial.commissions) {
   if (commissioned.has(c.event)) fail.push('Duplicate commission: ' + c.event);
   commissioned.add(c.event);
 }
-const actual = [...events.values()].filter(e => !(e.articles || []).length).map(e => e.id);
+// "record": a decision listed for completeness, with no article planned
+const actual = [...events.values()].filter(e => !(e.articles || []).length && !e.record).map(e => e.id);
 for (const id of actual) if (!commissioned.has(id)) fail.push('Uncommissioned linked-analysis gap: ' + id);
 // Prevent duplicate historical research commissions and orphaned publication links.
 const register = load('data/historical-research-register.json');
