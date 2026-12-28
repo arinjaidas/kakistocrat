@@ -878,16 +878,23 @@ def imf_world():
 PW = 'https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query'
 CHOKE = ['Strait of Hormuz', 'Bab el-Mandeb Strait', 'Suez Canal', 'Cape of Good Hope', 'Malacca Strait']
 def portwatch():
-    out = {}
+    old = load('portwatch', {}).get('chokepoints', {}); out = {}
     for name in CHOKE:
-        rows, off = [], 0
+        rows, off, err = [], 0, None
         while True:
             q = urllib.parse.urlencode({'where': f"portname='{name}' AND date >= DATE '2023-01-01'", 'outFields': 'date,n_total,n_tanker,n_container,n_dry_bulk,capacity,capacity_tanker',
                                         'orderByFields': 'date', 'resultOffset': off, 'resultRecordCount': 1000, 'f': 'json'})
-            j = json.loads(get(f'{PW}?{q}', timeout=60)); feats = [f['attributes'] for f in j.get('features', [])]
+            try: j = json.loads(get(f'{PW}?{q}', timeout=60))
+            except Exception as e: err = repr(e); break
+            if 'features' not in j: err = j.get('error') or 'no features'; break   # ArcGIS reports throttling as HTTP 200 with an error body
+            feats = [f['attributes'] for f in j.get('features', [])]
             rows += feats; off += len(feats)
             if not j.get('exceededTransferLimit') or not feats: break
-        if not rows: continue
+        # a failed or cut-short reply must not replace the saved history
+        if err or not rows or (name in old and rows[-1]['date'] < old[name]['d'][-1]):
+            print('  PortWatch', name, 'incomplete, keeping saved data:', err or f'{len(rows)} rows')
+            if name in old: out[name] = old[name]
+            time.sleep(1); continue
         out[name] = {k: [r.get(src) for r in rows] for k, src in [('d', 'date'), ('total', 'n_total'), ('tanker', 'n_tanker'), ('container', 'n_container'), ('bulk', 'n_dry_bulk'), ('cap', 'capacity'), ('capT', 'capacity_tanker')]}
         time.sleep(1)
     if out: save('portwatch', {'source': 'IMF PortWatch, Daily Chokepoint Transit Calls and Trade Volume Estimates', 'chokepoints': out})
