@@ -3,9 +3,9 @@
 (function () {
   const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
   const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const INK = '#17202C', SOFT = '#5A6370', LINE = '#E3E7EA';
+  const INK = '#15171A', SOFT = '#5A6370', LINE = '#E3E7EA';
   // older colours in page scripts, mapped to the current palette
-  const MAP = { '#b5367a': '#A32C6B', '#5f7f14': '#55720F', '#b87708': '#935E05', '#1c7c99': '#17708B', '#6d5ba8': '#6552A0', '#5e6b4e': '#56634A', '#9aa0a8': '#A9B1BA', '#d4a017': '#C08A1E' };
+  const MAP = { '#9aa0a8': '#A9B1BA' };
   const paint = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 7) return; for (const k in o) { const v = o[k]; if (typeof v === 'string' && v[0] === '#') { const n = MAP[v.toLowerCase()]; if (n) o[k] = n; } else if (k !== 'data' || (Array.isArray(v) && v.length < 80)) paint(v, d + 1); } };
   const small = el => el.clientWidth < 520;
   // every other chart on the site gets the house look here: bold first line, rounded bars, latest value printed at the end
@@ -40,7 +40,7 @@
     if (o.tooltip) o.tooltip = { ...o.tooltip, backgroundColor: '#fff', borderColor: '#C3C9CF', borderWidth: 1, padding: [8, 11], transitionDuration: 0, confine: true, extraCssText: 'box-shadow:0 6px 24px rgba(23,32,44,.14);border-radius:0', textStyle: { color: INK, fontSize: 13, fontFamily: 'IBM Plex Sans, system-ui, sans-serif' }, axisPointer: { type: 'line', lineStyle: { color: INK, width: 1, type: 'solid', opacity: .45 } } };
     bold(o, el); o.animation = false; paint(o);
     const sec = css('--sec'), f = list(o.series)[0];
-    if (sec && f && (!f.type || f.type === 'line' || f.type === 'bar')) { for (const k of ['lineStyle', 'itemStyle']) if (f[k] && /^#17202c$/i.test(f[k].color || '')) f[k] = { ...f[k], color: sec }; }
+    if (sec && f && (!f.type || f.type === 'line' || f.type === 'bar')) { for (const k of ['lineStyle', 'itemStyle']) if (f[k] && /^#15171A$/i.test(f[k].color || '')) f[k] = { ...f[k], color: sec }; }
     return o;
   }
   // Horizontal bars, drawn like the site's social cards: name, thick bar, big number. rows: { n, v, t: label, c: colour, u: link }
@@ -81,7 +81,7 @@
   let names; const index = () => names || (names = fetch('/api/search.json').then(r => r.json()).then(s => { const m = {}; s.forEach(x => { if (/^(co|st|c|s)$/.test(x[0])) { m[x[1].toLowerCase()] = x[2]; if (x[0] === 'co') m[x[1].replace(/ \([^)]*\)$/, '').toLowerCase()] = x[2]; } }); return m; }));
   function wrap(e) {
     const init = e.init, sec = css('--sec') || INK;
-    e.registerTheme('kk', { color: [sec, INK, '#A32C6B', '#17708B', '#935E05', '#6552A0', '#55720F', '#7B4B2A'].filter((c, i, a) => a.findIndex(x => x.toLowerCase() === c.toLowerCase()) === i), textStyle: { fontFamily: 'IBM Plex Sans, system-ui, sans-serif' }, categoryAxis: { axisLabel: { color: SOFT } }, valueAxis: { axisLabel: { color: SOFT } }, timeAxis: { axisLabel: { color: SOFT } } });
+    e.registerTheme('kk', { color: [sec, INK, '#BE2C78', '#2556D6', '#C2410C', '#6E4FBB', '#0F7953', '#0E7490'].filter((c, i, a) => a.findIndex(x => x.toLowerCase() === c.toLowerCase()) === i), textStyle: { fontFamily: 'IBM Plex Sans, system-ui, sans-serif' }, categoryAxis: { axisLabel: { color: SOFT } }, valueAxis: { axisLabel: { color: SOFT } }, timeAxis: { axisLabel: { color: SOFT } } });
     e.init = function (el, th, op) {
       const c = init.call(this, el, th || 'kk', op); if (!el || !el.closest) return c;
       if (!el.closest('.term')) { const set = c.setOption; c.setOption = function (o, ...r) { try { if (o && !el.closest('.ig') && plainBars(o)) { asBars(o, el); return; } if (o) { tidy(o, el); if (!list(o.series).some(s => s.type === 'graph')) keyFor(o, el, c); const y = list(o.yAxis)[0]; if (y && y.type === 'category' && Array.isArray(y.data)) { const h = y.data.length * 25 + 60; if (h > el.clientHeight) { el.style.maxHeight = 'none'; el.style.height = h + 'px'; c.resize(); } y.axisLabel = { ...y.axisLabel, interval: 0 }; } } } catch (x) { console.warn('chart kit', x); } return set.call(this, o, ...r); }; }

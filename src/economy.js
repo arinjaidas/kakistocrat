@@ -1,9 +1,9 @@
 /* Real-economy tracker charts. Data: window.__EC */
 (function () {
   const E = window.__EC; if (!E) return;
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3';
-  const PAL = ['#17202C', '#1C7C99', '#B87708', '#5F7F14', '#B5367A', '#6D5BA8'];
-  const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAE2' } }, ...x });
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#15171A', MUTE = '#5A6370', RULE = '#D6D9DE';
+  const PAL = ['#15171A', '#2556D6', '#C2410C', '#0F7953', '#BE2C78', '#6E4FBB'];
+  const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAED' } }, ...x });
   const tip = { trigger: 'axis', backgroundColor: '#fff', borderColor: INK, borderWidth: 1, textStyle: { color: INK, fontFamily: FONT, fontSize: 12 } };
   const go = () => { if (!window.echarts) return setTimeout(go, 60);
     const mk = id => { const el = document.getElementById(id); if (!el) return null; const c = echarts.init(el); addEventListener('resize', () => c.resize()); return c; };
@@ -12,7 +12,7 @@
       h.setOption({ textStyle: { fontFamily: FONT }, grid: { left: 210, right: 16, top: 8, bottom: 60 }, tooltip: { formatter: p => `${E.heat[p.value[1]].n}, ${E.months[p.value[0]]}: ${p.value[2] === '-' ? 'n/a' : (p.value[2] > 0 ? '+' : '') + p.value[2] + '%'}` },
         xAxis: axis({ type: 'category', data: E.months, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 10, rotate: 45 }, splitArea: { show: false } }),
         yAxis: axis({ type: 'category', data: E.heat.map(r => r.n), inverse: true, axisLabel: { color: INK, fontSize: 12 } }),
-        visualMap: { show: false, min: -10, max: 10, inRange: { color: ['#8A2457', '#DB9CBD', '#F2F4EF', '#A5B97A', '#4E6B12'] } },
+        visualMap: { show: false, min: -10, max: 10, inRange: { color: ['#8F1F59', '#DB9CBD', '#F3F5F6', '#A5B97A', '#4E6B12'] } },
         series: [{ type: 'heatmap', data, label: { show: innerWidth > 700, fontFamily: MONO, fontSize: 9.5, color: INK, formatter: p => p.value[2] === '-' ? '' : Math.round(p.value[2]) }, itemStyle: { borderColor: '#fff', borderWidth: 1.5 } }] });
       h.on('click', p => { const r = E.heat[p.value[1]]; if (r) location.href = `/s/${r.id}/`; }); }
     const lines = (id, sers, from) => { const c = mk(id); if (!c) return; const ds = [...new Set(sers.flatMap(s => s.d))].sort().filter(d => !from || d >= from);
@@ -25,8 +25,8 @@
     if (t) { const k = E.trade.d.findIndex(d => d >= '2019-01-01'), d = E.trade.d.slice(k), x = E.trade.x.slice(k), m = E.trade.m.slice(k);
       t.setOption({ textStyle: { fontFamily: FONT }, grid: { left: 50, right: 20, top: 36, bottom: 30 }, tooltip: { ...tip, valueFormatter: v => v == null ? '—' : '$' + v + 'bn' }, legend: { top: 0, textStyle: { color: MUTE } },
         xAxis: axis({ type: 'category', data: d.map(s => s.slice(0, 7)) }), yAxis: axis({ type: 'value', axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11, formatter: '${value}bn' } }),
-        series: [{ name: 'Exports', type: 'line', showSymbol: false, data: x, lineStyle: { color: '#5F7F14', width: 2 }, itemStyle: { color: '#5F7F14' } }, { name: 'Imports', type: 'line', showSymbol: false, data: m, lineStyle: { color: '#B5367A', width: 2 }, itemStyle: { color: '#B5367A' } },
-          { name: 'Deficit', type: 'bar', data: x.map((v, i) => v == null || m[i] == null ? null : +(v - m[i]).toFixed(2)), itemStyle: { color: '#C9CFC3' } }] }); }
+        series: [{ name: 'Exports', type: 'line', showSymbol: false, data: x, lineStyle: { color: '#0F7953', width: 2 }, itemStyle: { color: '#0F7953' } }, { name: 'Imports', type: 'line', showSymbol: false, data: m, lineStyle: { color: '#BE2C78', width: 2 }, itemStyle: { color: '#BE2C78' } },
+          { name: 'Deficit', type: 'bar', data: x.map((v, i) => v == null || m[i] == null ? null : +(v - m[i]).toFixed(2)), itemStyle: { color: '#C3C9CF' } }] }); }
   };
   go();
 })();

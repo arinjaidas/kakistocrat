@@ -1,0 +1,9 @@
+{
+ "note": "One picture per article, by WordPress post number. pic: file in static/pic. bg: the flat colour behind it. alt: what it shows, for readers who can't see it. num and cap: the figure shown when there is no picture.",
+ "posts": {
+  "1900": { "pic": "solar.jpg", "full": true, "bg": "#79C6F0", "alt": "A small house with solar panels on its roof beside two stacks of gold coins" },
+  "1847": { "pic": "tags.jpg", "full": true, "bg": "#FF9DB4", "alt": "Three price tags on a rail, marked lowest, average and highest" },
+  "1845": { "pic": "stairs.jpg", "full": true, "bg": "#2556D6", "alt": "A staircase of white blocks ending in red blocks, with a small house on top" },
+  "1856": { "pic": "table.jpg", "full": true, "bg": "#0F7953", "alt": "A round table with six chairs, one red and one yellow" }
+ }
+}

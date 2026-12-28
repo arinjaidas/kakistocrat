@@ -37,6 +37,8 @@ import { fcnrFinancingPage, fcnrCsv, financingCsv } from './lib/fcnr-financing.m
 import { deskSnapshot, deskPage, deskArchive, weekPage, weekOf, weekArticles, scoreboardHTML } from './lib/desk.mjs';
 import { publicSeries, payTable, jobStates, gstLead, gstStates, badLoans, rbiPage, foodPage, governPage, sortJs, gstMonths } from './lib/public.mjs';
 import { readingFor, missingPicks } from './lib/reading.mjs';
+import { cover, paperOf } from './lib/pictures.mjs';
+import { plain } from './lib/plain.mjs';
 import { slugify, cleanCountry, mentions, correlations, seriesPage as entitySeriesPage, statePage, countryPage, explorePage, STATE_ALIAS, COUNTRY_ALIAS, SKIP_COUNTRY, SERIES_KW, rx, unusualMoves, movesHTML, autolink, storyCards } from './lib/entities.mjs';
 let MK = null;
 
@@ -48,10 +50,10 @@ const BUILT = new Date();
 
 // Articles sit in the same four sections as the menu, with the same names and colours.
 const TOPICS = {
-  'economy':           { name: 'Economy',           short: 'Economy',           color: '#935E05', blurb: 'Growth, jobs, prices, farming, energy and the budget.' },
-  'money-and-markets': { name: 'Money and markets', short: 'Money and markets', color: '#2C6A55', blurb: 'The RBI, interest rates, banks, investors and new forms of money.' },
-  'rupee-and-trade':   { name: 'Rupee and trade',   short: 'Rupee and trade',   color: '#17708B', blurb: 'The rupee, reserves, trade deals, tariffs, oil and shipping.' },
-  'states-and-world':  { name: 'States and world',  short: 'States and world',  color: '#7B4B2A', blurb: 'India’s states and cities, and the countries around them.' },
+  'economy':           { name: 'Economy',           short: 'Economy',           color: '#C2410C', blurb: 'Growth, jobs, prices, farming, energy and the budget.' },
+  'money-and-markets': { name: 'Money and markets', short: 'Money and markets', color: '#0F7953', blurb: 'The RBI, interest rates, banks, investors and new forms of money.' },
+  'rupee-and-trade':   { name: 'Rupee and trade',   short: 'Rupee and trade',   color: '#2556D6', blurb: 'The rupee, reserves, trade deals, tariffs, oil and shipping.' },
+  'states-and-world':  { name: 'States and world',  short: 'States and world',  color: '#0E7490', blurb: 'India’s states and cities, and the countries around them.' },
 };
 // WordPress categories have the same addresses as these sections since 27 December 2026. The older ones below are retired:
 // nothing should be filed there again, but a post that is still lands in the right place.
@@ -106,7 +108,7 @@ const SECTIONS = [
   { cls: 'explore', name: 'All data', url: '/explore/', blurb: 'Every series, to chart or download', tabs: [['/explore/', 'Every series', 'The full directory'], ['/charts/', 'Compare series', 'Plot any number against any other'], ['/api/', 'Downloads', 'Free data files, no sign-up']], match: ['/explore/', '/charts/', '/api/', '/s/'] },
 ];
 // Always in view under the header, on every page and every screen, so nobody has to open the menu to find these. Do not hide them.
-const PICKS = [['/magazine/', 'Magazine'], ['/magazine/#ten-charts', 'Economy in ten charts'], ['/series/', 'Series'], ['/beat-the-rbi/', 'Beat the RBI'], ['/quiz/', 'Weekly quiz']];
+const PICKS = [['/magazine/', 'Magazine'], ['/magazine/#ten-charts', 'Ten charts'], ['/series/', 'Series'], ['/beat-the-rbi/', 'Beat the RBI'], ['/quiz/', 'Quiz']];
 const newest = dir => (existsSync(`static/${dir}`) ? readdirSync(`static/${dir}`).filter(f => /^\d{4}-\d{2}\.pdf$/.test(f)).map(f => f.slice(0, -4)).sort().at(-1) : null);
 const monthName = i => `${MONTHS[+i.slice(5, 7) - 1]} ${i.slice(0, 4)}`;
 const thumb = (dir, i) => existsSync(`static/${dir}/${i}-small.webp`) ? `/${dir}/${i}-small.webp` : `/${dir}/${i}.png`;
@@ -229,9 +231,10 @@ const tapeVal = (ind, v) => `${ind.prefix || ''}${Number(v).toLocaleString('en-I
 const tickPeriod = (iso, label = '') => `<span class="p">${esc(isoOrMonth(iso))}${label ? ' · ' + esc(label) : ''}</span>`;
 const NOTE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">${ribbon({ w: 900, h: 210, lines: 15, waves: 6, stroke: '#fff', opacity: .55 }).replace(/<svg[^>]*>/, '<g transform="translate(0 215)">').replace('</svg>', '</g>')}${rosette({ size: 640, stroke: '#fff', opacity: .6, width: .9 }).replace(/<svg[^>]*>/, '<g transform="translate(460 0)">').replace('</svg>', '</g>')}</svg>`.replace(/ vector-effect="non-scaling-stroke"| pathLength="1"| style="--k:\d"/g, '');
 // The logo: a crown knocked on its side, which reads as a K. Files for other uses are in static/brand.
-const LOGO = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='180' fill='#F6B800'/><rect x='226' y='222' width='140' height='556' rx='18' fill='#14181F'/><path d='M432 412 690 262 576 500 690 738 432 588Z' fill='#14181F' stroke='#14181F' stroke-width='40' stroke-linejoin='round'/><circle cx='752' cy='236' r='56' fill='#DE2A22'/><circle cx='752' cy='764' r='56' fill='#DE2A22'/></svg>`);
+const LOGO = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='180' fill='#F6B801'/><rect x='226' y='222' width='140' height='556' rx='18' fill='#15171A'/><path d='M432 412 690 262 576 500 690 738 432 588Z' fill='#15171A' stroke='#15171A' stroke-width='40' stroke-linejoin='round'/><circle cx='752' cy='236' r='56' fill='#DE2A22'/><circle cx='752' cy='764' r='56' fill='#DE2A22'/></svg>`);
 const MARK = `<svg class="mark" viewBox="200 170 620 660" aria-hidden="true"><rect x="226" y="222" width="140" height="556" rx="18" fill="currentColor"/><path d="M432 412 690 262 576 500 690 738 432 588Z" fill="currentColor" stroke="currentColor" stroke-width="40" stroke-linejoin="round"/><circle cx="752" cy="236" r="56" fill="#DE2A22"/><circle cx="752" cy="764" r="56" fill="#DE2A22"/></svg>`;
 // Search engines cut titles at about 60 characters and descriptions at about 160.
+const TAGLINE = 'India’s economy, explained with the official numbers';
 const SUFFIX = ' · The Kakistocrat';
 function seoTitle(t) { if (!t) return 'The Kakistocrat: India’s economy, with the evidence'; if ((t + SUFFIX).length <= 62) return t + SUFFIX; if (t.length <= 65) return t;
   const head = t.split(/: | \| /)[0]; if (head.length >= 24 && head.length <= 65) return (head + SUFFIX).length <= 62 ? head + SUFFIX : head; return t; }
@@ -272,7 +275,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
     if (DATA_PAGES.has(path)) jsonld['@graph'].push({ '@type': 'Dataset', name: SEARCH_TITLES[path] || title, description: desc.length < 50 ? desc + ' Free to download from The Kakistocrat.' : desc, url: BASE_URL + path, isAccessibleForFree: true, creator: { '@type': 'Person', name: 'Arinjai Das' }, spatialCoverage: 'India', includedInDataCatalog: { '@type': 'DataCatalog', name: 'The Kakistocrat data', url: BASE_URL + '/api/' } }); }
   const at = S ? S.tabs.findIndex(t => tab && t[0] === tab[0]) : -1, long = path.startsWith('/a/');
   const chev = '<svg class="cv" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const bar = !S || long ? '' : `<nav class="abar k-${S.cls}" aria-label="${esc(S.name)} pages"><div class="wrap"><button type="button" class="bar-m" data-open="${S.cls}" aria-controls="menu"><span>${esc(S.name)}</span><b>${esc(tab ? tab[1] : title)}</b>${chev}</button><div class="bar-l">${S.tabs.map(([u, t]) => `<a href="${u}"${tab && tab[0] === u ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>`;
+  const bar = !S || long ? '' : `<nav class="abar k-${S.cls}" aria-label="${esc(S.name)} pages"><div class="wrap"><div class="bar-l">${S.tabs.map(([u, t]) => `<a href="${u}"${tab && tab[0] === u ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>`;
   const prev = at > 0 ? S.tabs[at - 1] : null, next = at >= 0 && at < S.tabs.length - 1 ? S.tabs[at + 1] : null;
   const onward = S && !long && at >= 0 && S.tabs.length > 1 ? `<nav class="onward k-${S.cls}" aria-label="More in ${esc(S.name)}"><div class="wrap">${[[prev, 'Previous'], [next, 'Next']].map(([t, l]) => t ? `<a href="${t[0]}" class="${l === 'Next' ? 'nx' : 'pv'}"><span>${l}</span><b>${esc(t[1])}</b><em>${esc(t[2])}</em></a>` : '<i></i>').join('')}</div></nav>` : '';
   // every data page ends with the articles on its subject, and says so at the top
@@ -287,22 +290,27 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <link rel="canonical" href="${esc(canonical || BASE_URL + path)}">
 <meta property="og:title" content="${esc(title || 'The Kakistocrat')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(BASE_URL + path)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 
-<link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#ffffff">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
+<link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#F6B801">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
 <link rel="icon" href="${LOGO}"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head><body class="sec-${cls}"${topicStyle}>
 <a class="sr skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
 <a class="brand" href="/">${MARK}The Kakistocrat</a>
-<nav class="menu" id="menu" aria-label="Main">${SECTIONS.map(x => `<div class="ma k-${x.cls}"${x === S ? ' data-here' : ''}><a class="ma-t" href="${x.url}">${esc(x.name)}${chev}</a><div class="mp${x.tabs.length > 6 ? ' two' : ''}"><ul>${x.tabs.map(([u, t, d]) => `<li><a href="${u}"${tab && x === S && tab[0] === u ? ' aria-current="page"' : ''}><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>${x.name === 'Articles' ? `<p class="mp-t">${TOPIC_ORDER.map(t => `<a href="/topic/${t}/">${esc(TOPICS[t].name)}</a>`).join('')}</p>` : ''}</div></div>`).join('')}<a class="menu-sub" href="https://${SITE}/join/">Subscribe<span> by email, one letter on Sundays</span></a></nav>
-<a href="/explore/" data-qs class="find" aria-label="Search"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span></a>
+<p class="tag">${TAGLINE}</p>
+<a href="/explore/" data-qs class="find" aria-label="Search"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 15 15" stroke="currentColor" stroke-width="1.8"/></svg><span>Search</span></a>
+<a class="join" href="https://${SITE}/join/">Get the Sunday email</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 6.5h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17.5h18"/></svg><span>Menu</span></button>
 </div></header>
-<nav class="qn" aria-label="Quick links"><div class="wrap"><div class="qn-s">${SECTIONS.map(x => `<a href="${x.url}" class="k-${x.cls}${x === S ? ' on' : ''}">${esc(x.name)}</a>`).join('')}</div><div class="qn-p">${PICKS.map(([u, t]) => `<a href="${u}"${u === path ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></div></nav>
+${path === '/' ? `<p class="tag-m">${TAGLINE}</p>` : ''}
+<div class="navbar"><div class="wrap">
+<nav class="menu" id="menu" aria-label="Main">${SECTIONS.map(x => `<div class="ma k-${x.cls}"${x === S ? ' data-here' : ''}><a class="ma-t" href="${x.url}">${esc(x.name)}${chev}</a><div class="mp${x.tabs.length > 6 ? ' two' : ''}"><ul>${x.tabs.map(([u, t, d]) => `<li><a href="${u}"${tab && x === S && tab[0] === u ? ' aria-current="page"' : ''}><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>${x.name === 'Articles' ? `<p class="mp-t">${TOPIC_ORDER.map(t => `<a href="/topic/${t}/">${esc(TOPICS[t].name)}</a>`).join('')}</p>` : ''}</div></div>`).join('')}<a class="menu-sub" href="https://${SITE}/join/">Get the Sunday email<span>One letter a week, free</span></a></nav>
+<nav class="qn" aria-label="Quick links"><div class="qn-s">${SECTIONS.map(x => `<a href="${x.url}" class="k-${x.cls}${x === S ? ' on' : ''}">${esc(x.name)}</a>`).join('')}</div><div class="qn-p">${PICKS.map(([u, t]) => `<a href="${u}"${u === path ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</div></nav>
+</div></div>
 ${bar}
 <main id="main">${body}${read}</main>
 ${onward}
 <footer class="foot"><div class="wrap foot-grid">
-<div class="foot-id"><a class="brand" href="/">${MARK}The Kakistocrat</a><p>India’s economy and the politics around it, with the evidence. Written by Arinjai Das.</p><p><a href="https://${SITE}/about/">About</a> <a href="https://${SITE}/contact/">Contact</a> <a href="/corrections/">Corrections</a> <a href="https://${SITE}/corrections-and-methodology/">Methods</a> <a href="https://${SITE}/feed/">RSS</a></p><p><a class="foot-join" href="https://${SITE}/join/">Get the Sunday email</a></p><p>Follow: <a href="https://t.me/kakistocrat_india">Telegram</a> <a href="https://www.instagram.com/thekakistocrat/">Instagram</a> <a href="https://www.linkedin.com/company/the-kakistocrat/">LinkedIn</a> <a href="https://x.com/theKakistocrat">X</a></p><p class="meta">Data last updated ${esc(longDate(new Date(BUILT.getTime() + 330 * 60000).toISOString()))}. Articles are also published at <a href="https://${SITE}/">thekakisto.wordpress.com</a>. This site counts visits without cookies.</p></div>
+<div class="foot-id"><a class="brand" href="/">${MARK}The Kakistocrat</a><p>${TAGLINE}. Written by Arinjai Das.</p><p><a href="https://${SITE}/about/">About</a> <a href="https://${SITE}/contact/">Contact</a> <a href="/corrections/">Corrections</a> <a href="https://${SITE}/corrections-and-methodology/">Methods</a> <a href="https://${SITE}/feed/">RSS</a></p><p><a class="foot-join" href="https://${SITE}/join/">Get the Sunday email</a></p><p>Follow: <a href="https://t.me/kakistocrat_india">Telegram</a> <a href="https://www.instagram.com/thekakistocrat/">Instagram</a> <a href="https://www.linkedin.com/company/the-kakistocrat/">LinkedIn</a> <a href="https://x.com/theKakistocrat">X</a></p><p class="meta">Data last updated ${esc(longDate(new Date(BUILT.getTime() + 330 * 60000).toISOString()))}. Articles are also published at <a href="https://${SITE}/">thekakisto.wordpress.com</a>. This site counts visits without cookies.</p></div>
 ${SECTIONS.map(a => `<div><h2><a href="${a.url}">${esc(a.name)}</a></h2><ul>${a.tabs.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`).join('')}
 </div></footer>
 <script src="/app.js?v=${BUILT.getTime()}" defer></script><script src="/search.js?v=${BUILT.getTime()}" defer></script>
@@ -327,49 +335,38 @@ const subscribeBox = (h = 'One email on Sunday', p = 'What moved in India’s ec
 const pageHead = (kick, title, p, cards = '') => `<div class="mk-top ip-top ph-top">${ribbon({ cls: 'ip-rib' })}<div class="wrap"><header class="mk-head"><div><span class="kicker">${kick}</span><h1>${esc(title)}</h1>${p ? `<p class="dek sm">${p}</p>` : ''}</div></header>${cards ? `<div class="mk-cards">${cards}</div>` : ''}</div></div>`;
 
 // ---------------------------------------------------------------- pages
-// One line of the economy: latest value, change and period. Only market prices take a colour.
-const STAND = [['india-cpi', 'Inflation', '%', '/economy/prices/'], ['gdp-q', 'GDP growth', '%', '/economy/growth/'], ['jobs-ur', 'Unemployment', '%', '/economy/jobs/'], ['india-repo', 'RBI repo rate', '%', '/economy/rates/'], ['rbi-gsec10', '10-year bond yield', '%', '/economy/rates/#gsec'], ['iip-general', 'Industrial output', '%', '/economy/industry/'],
-  ['fx-usdinr', 'Rupees per dollar', '', '/external/'], ['rbi-fx-total', 'Foreign reserves', 'bn', '/external/#xt-res'], ['nse-nifty-50', 'Nifty 50', '', '/markets/', 1], ['fred-dcoilbrenteu', 'Brent crude', '$', null, 1]];
-function standing({ SD, byId }, ids = STAND) {
-  const CO = globalThis.__CONCEPT_OF || {};
-  const spark = v => { const s = v.slice(-60), lo = Math.min(...s), hi = Math.max(...s), W = 96, H = 26; return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${s.map((x, i) => `${i ? 'L' : 'M'}${(i / Math.max(1, s.length - 1) * W).toFixed(1)},${(H - 3 - (hi === lo ? .5 : (x - lo) / (hi - lo)) * (H - 6)).toFixed(1)}`).join('')}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`; };
-  return ids.filter(([id]) => SD[id] && byId[id]).map(([id, label, u, href]) => {
-    const meta = byId[id], r = readings(meta, SD[id]); if (!r) return ''; const A = actuals(meta, SD[id]);
-    const v = u === 'bn' ? `$${(r.last / 1000).toFixed(1)}bn` : u === '$' ? `$${r.last.toFixed(2)}` : r.last >= 1000 ? Math.round(r.last).toLocaleString('en-IN') : r.last.toFixed(2).replace(/0$/, meta.freq === 'quarterly' ? '' : '0') + (u === '%' ? '%' : '');
-    const d = r.dPrev, sign = d > 0 ? '+' : d < 0 ? '−' : '', ch = d == null ? '' : Math.abs(d) < 1e-9 ? 'no change' : r.rate ? `${sign}${Math.abs(d).toFixed(2)} pts` : `${sign}${Math.abs(d).toFixed(Math.abs(d) < 0.1 ? 2 : 1)}%`;
-    const per = period(r.at, meta.freq);
-    return `<a class="st-r" href="${href || CO[id] || `/s/${id}/`}"><span class="st-n">${esc(label)}</span><span class="st-v">${v}</span><span class="st-c">${ch}</span><span class="st-s">${spark(A.v)}</span><span class="st-p">${esc(per)}</span></a>`; }).join('');
-}
 const evDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const noteTiles = xs => `<div class="tiles">${xs.map(([cls, u, t, d]) => `<a class="tile-n k-${cls}" href="${u}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>`;
 // the easiest ways in for someone new, with real covers
 function startHere() {
   const mag = newest('magazine'), ten = newest('ten-charts'), I = mag && existsSync(`data/magazine/${mag}.json`) ? JSON.parse(readFileSync(`data/magazine/${mag}.json`, 'utf8')) : null;
-  const card = (u, img, t, d, w, h) => `<a href="${u}">${img ? `<img src="${img}" width="${w}" height="${h}" alt="" loading="lazy">` : ''}<span><b>${esc(t)}</b><em>${esc(d)}</em></span></a>`;
-  return `<section class="sh"><h2>New here? Start with these</h2><div>${mag ? card(`/magazine/${mag}.pdf`, thumb('magazine', mag), `${monthName(mag)} magazine`, I ? I.cover.title : 'The month in one file', 910, 1287) : ''}${ten ? card(`/ten-charts/${ten}.pdf`, thumb('ten-charts', ten), 'The economy in ten charts', 'One chart a page, in plain words', 1080, 1350) : ''}${card('/beat-the-rbi/', '', 'Beat the RBI', 'Guess the next inflation number')}${card('/quiz/', '', 'Weekly quiz', 'Five questions on the news')}</div></section>`;
+  const card = (u, img, t, d, w, h) => `<a class="sh-c" href="${u}"><img src="${img}" width="${w}" height="${h}" alt="" loading="lazy"><span><b>${esc(t)}</b><em>${esc(d)}</em></span></a>`;
+  const box = (u, t, d) => `<a href="${u}"><b>${esc(t)}</b><em>${esc(d)}</em></a>`;
+  return `<section class="band" aria-labelledby="new"><h2 class="h2" id="new">New here? Start with these</h2><div class="sh">${mag ? card(`/magazine/${mag}.pdf`, thumb('magazine', mag), `The ${MONTHS[+mag.slice(5) - 1]} magazine`, `${I ? I.cover.title + '. ' : ''}The month in one file.`, 910, 1287) : ''}${ten ? card(`/ten-charts/${ten}.pdf`, thumb('ten-charts', ten), 'The economy in ten charts', 'One chart a page, in plain words.', 1080, 1350) : ''}<div class="sh-2">${box('/beat-the-rbi/', 'Beat the RBI', 'Guess the next inflation number')}${box('/quiz/', 'Weekly quiz', 'Five questions on the news')}</div></div></section>`;
 }
-function home(m, tape, ledger, X = {}) {
-  const { SD = {}, byId = {} } = X, CO = globalThis.__CONCEPT_OF || {};
-  const A = m.articles, lead = A[0], next = A.slice(1, 4), more = A.slice(4, 10), used = new Set([lead, ...next, ...more]);
-  const REL = ['india-cpi', 'wpi', 'iip-general', 'rbi-credit-yoy', 'rbi-m3-yoy', 'in-exports', 'in-imports', 'oil-crude-bill', 'oil-consumption-yoy', 'rbi-cd-ratio'].filter(id => SD[id] && byId[id])
-    .map(id => ({ id, m: byId[id], r: readings(byId[id], SD[id]) })).filter(x => x.r).sort((a, b) => b.r.at.localeCompare(a.r.at)).slice(0, 7);
-  const fv = (x, mm) => x == null ? '—' : mm.unit === 'US$ mn' ? `$${(x / 1000).toFixed(1)}bn` : /^US\$ bn/.test(mm.unit) ? `$${x.toFixed(1)}bn` : (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString('en-IN') : x.toFixed(2)) + (/%/.test(mm.unit) ? '%' : '');
-  const ev = (globalThis.__EVENTS || []).filter(e => e.rule !== 'weekday' && !/Weekly Statistical/.test(e.name)).slice(0, 7);
-  const upd = BUILT.toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-  const topics = TOPIC_ORDER.map(t => { const it = A.filter(a => a.topic === t && !used.has(a)).slice(0, 3); return it.length ? `<div class="tp" style="--desk:${TOPICS[t].color}"><h3><a href="/topic/${t}/">${esc(TOPICS[t].name)}</a></h3>${it.map(a => `<a class="tp-a" href="${a.url}">${esc(a.title)}</a>`).join('')}</div>` : ''; }).join('');
-  const featured = FEATURED_SERIES.map(slug => m.series.find(s => s.slug === slug)).filter(Boolean);
-  const fam = new Set(), mv = (MK?.unusual || []).filter(u => { const k = u.flow ? 'flow' : u.id.split('-').slice(0, 2).join('-'); return !fam.has(k) && fam.add(k); }).slice(0, 7);
-  return `<div class="home wrap"><h1 class="sr">The Kakistocrat: India’s economy, with the evidence</h1>
-<section class="fold"><div class="fold-l"><a class="lead" href="${lead.url}">${kicker(lead)}<h2>${esc(lead.title)}</h2><p>${esc(lead.excerpt)}</p><span class="meta">${esc(longDate(lead.date))}, ${lead.minutes} min read</span></a>
-  <div class="next">${next.map(a => `<a href="${a.url}">${kicker(a)}<h3>${esc(a.title)}</h3><span class="meta">${esc(shortDate(a.date))}</span></a>`).join('')}</div>${startHere()}</div>
- <aside class="stand note" aria-label="Where India’s economy stands"><h2>Where India’s economy stands</h2><div class="st-t">${standing({ SD, byId })}</div><p>Updated ${esc(upd)} IST. <a href="/economy/">Every indicator</a></p></aside></section>
-<section class="trio"><div><h2>Coming up</h2>${ev.map(e => `<a class="ln" href="${e.url}"><time datetime="${e.date}">${esc(evDate(e.date))}</time><span>${esc(e.name)}${e.ref ? `<em>${esc(e.ref)}</em>` : ''}</span></a>`).join('')}<a class="go" href="/desk/calendar/">Full calendar</a></div>
- <div><h2>Latest releases</h2>${REL.map(({ id, m: mm, r }) => `<a class="ln v" href="${CO[id] || `/s/${id}/`}"><span>${esc(mm.short || mm.name)}<em>${esc(period(r.at, mm.freq))}</em></span><b>${fv(r.last, mm)}<em>was ${fv(r.prev, mm)}</em></b></a>`).join('')}<a class="go" href="/economy/">Every headline number</a></div>
- <div><h2>Moving more than usual</h2>${mv.map(u => `<a class="ln v" href="${CO[u.id] || `/s/${u.id}/`}"><span>${esc(u.name)}</span><b>${u.ch > 0 ? '+' : '−'}${u.flow ? '₹' + Math.round(Math.abs(u.ch)).toLocaleString('en-IN') + ' cr' : Math.abs(u.ch).toFixed(u.rate ? 2 : 1) + (u.rate ? ' pts' : '%')}</b></a>`).join('') || '<p class="meta">Nothing unusual in the latest readings.</p>'}<a class="go" href="/desk/">${DESK ? `What moved on ${esc(evDate(DESK.date))}` : 'The Daily Desk'}</a></div></section>
-<section class="block"><h2>Find your way around</h2>${directory(SECTIONS.filter(x => !/^(Articles|The Desk)$/.test(x.name)))}</section>
-<section class="block"><h2>More analysis</h2><div class="more6">${more.map(a => `<a href="${a.url}">${kicker(a)}<h3>${esc(a.title)}</h3><span class="meta">${esc(shortDate(a.date))}</span></a>`).join('')}</div><a class="go" href="/archive/">All ${A.length} pieces</a></section>
-<section class="block"><h2>Articles by section</h2><div class="topics">${topics}</div></section>
-<section class="block"><h2>Series</h2><div class="more6 ser">${featured.map(s => `<a href="/series/${s.slug}/"><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><span class="meta">${s.items.length} parts, latest ${esc(shortDate(s.items.at(-1).date))}</span></a>`).join('')}</div><a class="go" href="/series/">All series</a></section>
+// The front page leads with a real story, never the Sunday email or a notice. A Saturday special leads for two days.
+// To hold a story at the top: data/front.json, { "lead": 1900, "until": "2027-01-05" }.
+const NOTICE = a => /^This week in India|^What to expect from The Kakistocrat|Daily Desk,/i.test(a.title);
+export function frontOrder(articles, now = BUILT) {
+  const real = articles.filter(a => !NOTICE(a)), F = existsSync('data/front.json') ? JSON.parse(readFileSync('data/front.json', 'utf8')) : {};
+  const held = F.lead && F.until >= now.toISOString().slice(0, 10) && real.find(a => a.id === F.lead);
+  const lead = held || real.find(a => a.special && now - new Date(a.date + '+05:30') < 48 * 36e5) || real[0];
+  return [lead, ...real.filter(a => a !== lead)];
+}
+// what each release is about, for people who don't know its name
+const EVENT_PLAIN = [[/^CPI/, 'inflation'], [/^WPI/, 'wholesale prices'], [/^Merchandise trade/, 'exports and imports'], [/core industries/, 'coal, steel, power and other basics'], [/^Industrial production/, 'what factories made'], [/^GST/, 'GST collected'], [/^UPI/, 'UPI payments'], [/^Union government/, 'what the government has earned and spent'], [/^Quarterly GDP/, 'how fast the economy grew']];
+const eventPlain = e => { const hit = EVENT_PLAIN.find(([r]) => r.test(e.name)); if (!hit) return e.name.replace('RBI monetary policy decision', 'The RBI decides its interest rate'); const ref = (e.ref || '').replace(/ \d{4}$/, ''); return hit[1].startsWith('w') && !hit[1].startsWith('wholesale') || hit[1].startsWith('how') ? `${hit[1][0].toUpperCase()}${hit[1].slice(1)}${ref ? `, ${ref}` : ''}` : ref ? `${ref} ${hit[1]}` : hit[1][0].toUpperCase() + hit[1].slice(1); };
+function home(m, X = {}) {
+  const say = plain(X), A = frontOrder(m.articles), [lead, ...rest] = A, three = rest.slice(0, 3), more = m.articles.filter(a => a !== lead && !three.includes(a)).slice(0, 5);
+  const P0 = paperOf(lead), nums = ['prices', 'loans', 'jobs', 'rupee'].map(say).filter(Boolean);
+  const seen = new Set(), ev = (globalThis.__EVENTS || []).filter(e => e.rule !== 'weekday' && !/Weekly Statistical/.test(e.name)).slice(0, 6);
+  const by = (a, f) => `${esc(TOPICS[a.topic].name)}, ${esc(f(a.date))}`;
+  return `<div class="home"><h1 class="sr">The Kakistocrat: ${TAGLINE}</h1>
+<section class="hero" style="--bg:${P0.bg};--fg:${P0.fg}" aria-label="Main story"><a href="${lead.url}"><div class="hero-t"><h2>${esc(lead.title)}</h2><p>${esc(lead.excerpt)}</p><span class="by">${by(lead, longDate)}</span></div>${cover(lead, { eager: true, describe: true, sizes: '(max-width:900px) 100vw, 600px' })}</a></section>
+<section class="band three" aria-label="More stories">${three.map(a => `<a class="st" href="${a.url}">${cover(a)}<h3>${esc(a.title)}</h3><p>${esc(seoDesc(a.excerpt))}</p><span class="meta">${by(a, d => longDate(d).replace(/ \d{4}$/, ''))}</span></a>`).join('')}</section>
+<section class="now" aria-labelledby="now"><div class="band"><div class="now-h"><h2 id="now">How India’s economy is doing</h2><a href="/economy/">See every number</a></div><div class="nums">${nums.map(n => `<a href="${n.url}"><b>${n.label}</b><strong>${n.big}</strong><span>${esc(n.say)}</span><em>${esc(n.what)}</em></a>`).join('')}</div></div></section>
+${startHere()}
+<section class="band low"><div><h2 class="ruled">More articles</h2>${more.map(a => `<a class="li" href="${a.url}">${esc(a.title)}</a>`).join('')}<a class="go" href="/archive/">All ${m.articles.length} articles</a></div>
+<div><h2 class="ruled">Coming up</h2>${ev.map(e => `<a class="dt" href="${e.url}"><time datetime="${e.date}">${esc(evDate(e.date))}</time><span>${esc(eventPlain(e))}</span></a>`).join('')}<a class="go" href="/desk/calendar/">Full calendar</a></div></section>
 </div>`;
 }
 
@@ -678,7 +675,7 @@ async function main() {
       if (RHf.autoDetected?.length) await writeFile('data/repo_history.json', JSON.stringify(RHf, null, 1));
       const ri = tape.indicators.find(x => x.id === 'repo'), lc = RHf.changes.at(-1);
       if (ri && lc && lc[0] > (ri.latest.released || '')) { ri.previous = { value: ri.latest.value, period: ri.latest.period, status: 'Policy rate' }; ri.latest = { value: lc[1], period: `Since ${new Date(lc[0] + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}`, released: lc[0], status: 'Policy rate (from the RBI weekly statistical supplement)' }; } }
-    const RH = RHf; const ds = [], vs = []; let r = RH.start.rate;
+    const RH = RHf; globalThis.__REPO = RHf; const ds = [], vs = []; let r = RH.start.rate;
     for (let t = new Date(RH.start.date + 'T00:00:00Z'); t <= BUILT; t.setUTCMonth(t.getUTCMonth() + 1)) { const me = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).toISOString().slice(0, 10); for (const [d, x] of RH.changes) if (d <= me) r = x; ds.push(me.slice(0, 7)); vs.push(r); }
     await addSeries('india-repo', 'RBI repo rate', 'India: macro releases', '%', 'monthly', 'RBI monetary policy decisions', ds, vs); }
   // CPI: the 2012-base history from MoSPI's API (to Dec 2025) linked to the 2024-base releases from Jan 2026
@@ -1190,7 +1187,7 @@ async function main() {
   await write('research/fcnr-2026/index.html', P({ title: '2026 NRI deposit financing: RBI facility and balance-of-payments bridge', path: '/research/fcnr-2026/', description: 'How much the RBI’s 2026 NRI deposit window raised, set against what the balance of payments records, with a stress test.', body: fcnrFinancingPage({data:fcnrFinancing,pageHead}) }));
   await write('desk/chronology/index.html', P({ title: 'Timeline of India’s economy, 2025–26', path: '/desk/chronology/', description: 'Every big economic decision and release since April 2025, in order, with the official source and our analysis.', body: chronologyPage({ review, articles: m.articles, pageHead }) }));
   reviewPaths.push('/desk/chronology/', '/research/fy26-capex/', '/research/china-inputs/', '/research/fcnr-2026/');
-  await write('index.html', P({ title: '', path: '/', description: 'India’s growth, inflation, jobs, budget, rupee and markets in plain charts, updated daily, with articles that show their evidence. By Arinjai Das.', body: home(m, tape, ledger, { SD, byId, n: readdirSync(join(OUT, 'api/series')).length }) }));
+  await write('index.html', P({ title: '', path: '/', description: 'India’s growth, inflation, jobs, budget, rupee and markets in plain charts, updated daily, with articles that show their evidence. By Arinjai Das.', body: home(m, { SD, byId, repo: globalThis.__REPO }) }));
   for (const a of m.articles) await write(`a/${a.slug}/index.html`, P({ title: a.title, description: a.excerpt, path: a.url, canonical: a.wpLink, active: a.topic, type: 'article', body: articlePage(a, m) }));
   for (const t of TOPIC_ORDER) await write(`topic/${t}/index.html`, P({ title: TOPICS[t].name, description: TOPICS[t].blurb, path: `/topic/${t}/`, active: t, body: topicPage(t, m) }));
   await write('series/index.html', P({ title: 'Series', path: '/series/', description: 'Longer questions about India’s economy, such as the FCNR(B) scheme or trade deals, followed across several articles.', body: seriesIndex(m) }));

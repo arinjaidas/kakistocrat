@@ -1,9 +1,9 @@
 /* Entity pages: series chart with compare, state locator map, and the explore network. */
 (function () {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#17202C', MUTE = '#555A61', RULE = '#D9DED3', RED = '#B5367A', BLUE = '#1C7C99';
+  const FONT = '"IBM Plex Sans", system-ui, sans-serif', MONO = '"IBM Plex Sans", system-ui, sans-serif', INK = '#15171A', MUTE = '#5A6370', RULE = '#D6D9DE', RED = '#BE2C78', BLUE = '#2556D6';
   const nf = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAE2' } }, ...x });
+  const axis = (x = {}) => ({ axisLine: { lineStyle: { color: RULE } }, axisTick: { show: false }, axisLabel: { color: MUTE, fontFamily: MONO, fontSize: 11 }, splitLine: { lineStyle: { color: '#E6EAED' } }, ...x });
   const slug = t => t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => navigator.clipboard?.writeText(b.dataset.copy).then(() => { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = t, 1400); })));
   const ready = fn => { if (window.echarts) fn(); else setTimeout(() => ready(fn), 60); };
@@ -58,11 +58,11 @@
   /* ---- explore: network of co-mentions ---- */
   if (window.__NET) ready(() => {
     const N = window.__NET, c = echarts.init($('#ex-net')); addEventListener('resize', () => c.resize());
-    const COL = { state: '#7B4B2A', country: '#1C7C99', series: '#B87708' };
+    const COL = { state: '#0E7490', country: '#2556D6', series: '#C2410C' };
     c.setOption({ tooltip: { formatter: p => p.dataType === 'node' ? `<b>${p.data.name}</b><br>${p.data.value} articles` : `${p.data.source} — ${p.data.target}: ${p.data.value} articles together` },
       legend: { data: ['state', 'country', 'series'].map(n => ({ name: n })), formatter: n => ({ state: 'States', country: 'Countries', series: 'Commodities and indicators' }[n]), textStyle: { color: '#3A3E44' }, top: 10 },
       series: [{ type: 'graph', layout: 'force', roam: true, draggable: true, categories: ['state', 'country', 'series'].map(n => ({ name: n, itemStyle: { color: COL[n] } })),
-        force: { repulsion: 140, edgeLength: [40, 180], gravity: 0.08 }, label: { show: true, color: '#17202C', fontFamily: FONT, fontSize: 11, position: 'right' }, labelLayout: { hideOverlap: true },
+        force: { repulsion: 140, edgeLength: [40, 180], gravity: 0.08 }, label: { show: true, color: '#15171A', fontFamily: FONT, fontSize: 11, position: 'right' }, labelLayout: { hideOverlap: true },
         lineStyle: { color: 'source', opacity: 0.35, curveness: 0.1 }, emphasis: { focus: 'adjacency', lineStyle: { opacity: 0.9 } },
         data: N.nodes.map(n => ({ ...n, category: ['state', 'country', 'series'].indexOf(n.t), symbolSize: 6 + Math.sqrt(n.value) * 5 })),
         links: N.links.map(l => ({ ...l, lineStyle: { width: Math.min(6, 0.5 + l.value * 0.6) } })) }] });
