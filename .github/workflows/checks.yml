@@ -19,6 +19,8 @@ jobs:
         run: SKIP_IMG=1 node build.mjs
       - name: Chronology register
         run: node scripts/check_chronology.mjs
+      - name: Decisions record
+        run: node scripts/check_watch.mjs dist
       - name: Editorial research source checks
         run: node scripts/check_editorial_research.mjs
       - name: RBI FCNR and net-financing source checks

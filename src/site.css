@@ -495,3 +495,10 @@ main :is(p,li):has(>.gl-box){position:relative}.gl-box{position:absolute;z-index
   .dw-tm li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0}.dw-tm time{grid-column:1/-1;color:var(--slate)}}
 main .xr-sec .meta a{text-decoration:underline;text-underline-offset:3px}
 .dw-by{color:var(--slate);font:400 14.5px/1.4 var(--sans)}.dk-s .meta a{margin-right:18px;text-decoration:underline;text-underline-offset:3px}
+
+/* decisions */
+.wt .wt-w{margin:3px 0 0;max-width:84ch;font:400 16px/1.5 var(--sans)}.wt .wt-w b{font-weight:600}.wt .dw-by{margin-top:4px}.wt .dw-by b{margin-left:10px;padding:1px 8px;border:1px solid var(--rule-2);border-radius:3px;font-weight:600;color:var(--ink)}.wt .dw-by i{margin-left:10px}
+.wt.nd li{grid-template-columns:minmax(0,1fr) auto}.wt li[hidden],.wt-d[hidden]{display:none}.wt li:target{background:var(--sec-wash)}
+.wt-d{border-top:1px solid var(--ink);padding:14px 0 22px}.wt-d h2{margin:0 0 4px;font:500 24px/1.2 var(--serif)}.wt-p .filters{margin:8px 0 26px}
+.wt .tm-s{max-width:120px;text-align:right}.wt-p>.meta a{margin-right:18px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.wt li,.wt.nd li{grid-template-columns:minmax(0,1fr)}.wt .tm-s{grid-column:1;max-width:none;text-align:left;padding:4px 0}}
