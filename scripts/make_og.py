@@ -19,7 +19,7 @@ while todo:
     for block in nav.findall(h):
         for u in re.findall(r'href="(/[^"#?]*)"', block):
             if u not in urls and os.path.exists(page(u)): urls.append(u); todo.append(u)
-urls += [f'/topic/{t}/' for t in ('economy', 'money-and-markets', 'rupee-and-trade', 'states-and-world')]
+urls += [f'/topic/{t}/' for t in ('government', 'industry', 'states', 'economy', 'money-and-markets', 'daily-life', 'world')]
 slug = lambda u: u.strip('/').replace('/', '-') or 'default'
 TPL = '''<meta charset="utf-8"><style>FACES
 *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:ACC;color:FG;position:relative;overflow:hidden}

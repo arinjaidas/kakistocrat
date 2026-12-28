@@ -49,16 +49,18 @@ const BASE_URL = process.env.SITE_URL || 'https://kakistocrat.pages.dev';
 const OUT = 'dist';
 const BUILT = new Date();
 
-// Articles sit in the same four sections as the menu, with the same names and colours.
+// Articles sit behind the same doors as the pages, with the same names and colours. WordPress categories have the same addresses.
 const TOPICS = {
-  'economy':           { name: 'Economy',           short: 'Economy',           color: '#C2410C', blurb: 'Growth, jobs, prices, farming, energy and the budget.' },
-  'money-and-markets': { name: 'Money and markets', short: 'Money and markets', color: '#0F7953', blurb: 'The RBI, interest rates, banks, investors and new forms of money.' },
-  'rupee-and-trade':   { name: 'Rupee and trade',   short: 'Rupee and trade',   color: '#2556D6', blurb: 'The rupee, reserves, trade deals, tariffs, oil and shipping.' },
-  'states-and-world':  { name: 'States and world',  short: 'States and world',  color: '#0E7490', blurb: 'India’s states and cities, and the countries around them.' },
+  'government':        { name: 'Government',        short: 'Government',        color: '#6E4FBB', blurb: 'What the Centre decides, what it costs, and whether it works: the Budget, subsidies, schemes and laws.' },
+  'industry':          { name: 'Industry',          short: 'Industry',          color: '#9F1239', blurb: 'Factories, power, chips, telecom, technology and freight.' },
+  'states':            { name: 'States',            short: 'States',            color: '#0E7490', blurb: 'India’s states, cities and villages: their money, their services and how they are run.' },
+  'economy':           { name: 'Economy',           short: 'Economy',           color: '#C2410C', blurb: 'Growth, jobs, prices and tax receipts, and how well they are measured.' },
+  'money-and-markets': { name: 'Money and markets', short: 'Money and markets', color: '#0F7953', blurb: 'The RBI, interest rates, banks, the rupee, gold and investors.' },
+  'daily-life':        { name: 'Daily life',        short: 'Daily life',        color: '#A16207', blurb: 'Food, farms, health, care and savings: what economic decisions mean for a home.' },
+  'world':             { name: 'World',             short: 'World',             color: '#2556D6', blurb: 'Trade deals, tariffs, oil and shipping, and the economies around India.' },
 };
-// WordPress categories have the same addresses as these sections since 27 December 2026. The older ones below are retired:
-// nothing should be filed there again, but a post that is still lands in the right place.
-const TOPIC_WAS = { 'growth-jobs-industry': 'economy', 'money-finance': 'money-and-markets', 'trade-external-sector': 'rupee-and-trade', 'world-geopolitics': 'states-and-world', 'public-finance': 'economy', 'rural-economy-welfare': 'economy', 'energy-climate': 'economy' };
+// Retired sections, emptied on 28 December 2026. Nothing should be filed there again, but a post that is still lands somewhere sensible.
+const TOPIC_WAS = { 'rupee-and-trade': 'world', 'states-and-world': 'world', 'growth-jobs-industry': 'economy', 'money-finance': 'money-and-markets', 'trade-external-sector': 'world', 'world-geopolitics': 'world', 'public-finance': 'government', 'rural-economy-welfare': 'daily-life', 'energy-climate': 'industry' };
 const TOPIC_OF = { ...TOPIC_WAS, ...Object.fromEntries(Object.keys(TOPICS).map(k => [k, k])) };
 const TOPIC_ORDER = Object.keys(TOPICS);
 const FEATURED_SERIES = ['the-2026-oil-shock', 'the-politics-of-public-money', 'americas-tariff-reset'];
@@ -290,7 +292,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
   const reading = globalThis.__ARTS && readingFor(path, { articles: globalThis.__ARTS, industry: globalThis.__CO_IND?.[path], body });
   let read = '';
   if (reading?.list.length) { const tk = TOPIC_ORDER.find(k => TOPICS[k].name === S?.name) || reading.list[0].topic, t = TOPICS[tk], nT = globalThis.__ARTS.filter(a => a.topic === tk).length;
-    read = `<section class="read-on" id="articles" aria-labelledby="read-h"><div class="wrap"><h2 id="read-h">Articles on this subject</h2><div class="ro-g">${reading.list.map(a => `<a href="${a.url}"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><span>${esc(shortDate(a.date))}, ${a.minutes} min read</span></a>`).join('')}</div><p class="ro-all"><a href="/topic/${tk}/">All ${nT} articles on ${esc(t.name[0].toLowerCase() + t.name.slice(1))}</a><a href="/archive/">Search every article</a></p></div></section>`;
+    read = `<section class="read-on" id="articles" aria-labelledby="read-h"><div class="wrap"><h2 id="read-h">Articles on this subject</h2><div class="ro-g">${reading.list.map(a => `<a href="${a.url}"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><span>${esc(shortDate(a.date))}, ${a.minutes} min read</span></a>`).join('')}</div><p class="ro-all"><a href="/topic/${tk}/">All ${nT} articles in ${esc(t.name)}</a><a href="/archive/">Search every article</a></p></div></section>`;
     body = body.replace(/(<div class="mk-top ip-top[\s\S]*?<\/h1>(?:\s*<p class="dek[^>]*>[\s\S]*?<\/p>)?)/, `$1<p class="ro-jump"><a href="#articles">Read ${reading.list.length} articles on this subject</a></p>`); }
   const topicStyle = TOPICS[active] ? ` style="--sec:${TOPICS[active].note || TOPICS[active].color}"` : '';
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -432,11 +434,11 @@ function topicPage(slug, m) {
   const series = m.series.filter(s => s.items.some(a => a.topic === slug));
   const TD = m.topicData?.[slug];
   return pageHead(`<span style="color:${t.color}">Articles</span>`, t.name, esc(m.topicDesc[slug] || t.blurb)) +
-  (TD ? `<div class="wrap"><section class="topic-space" style="--desk:${t.color}"><div class="ss-head"><span class="kicker" style="color:${t.color}">The numbers behind ${esc(t.short.toLowerCase())}</span><span>${TD.tools.map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join(' ')}</span></div><div class="sd-cards tp">${TD.cards}</div>
-   ${TD.subjects.length ? `<div class="ss-places"><span>Most discussed here</span><div class="en-chips">${TD.subjects.map(x => `<a href="${x.u}" class="sd-${x.type}">${esc(x.t)} <small>${x.n}</small></a>`).join('')}</div></div>` : ''}</section></div>` : '') +
   `<div class="wrap listing"><div data-more="25"><p class="meta">${items.length} articles</p>${listPage(items)}</div>
   <aside class="rail">${series.length ? `<div class="module"><span class="kicker">Series in this section</span><div class="rule-list" style="margin-top:8px">${series.map(s => `<a class="story" href="/series/${s.slug}/"><h3 class="h-4">${esc(s.name)}</h3><div class="meta">${s.items.length} parts</div></a>`).join('')}</div></div>` : ''}
-  <div class="module"><span class="kicker">Other sections</span><div class="rule-list" style="margin-top:8px">${TOPIC_ORDER.filter(x => x !== slug).map(x => `<a class="story" href="/topic/${x}/"><span class="h-4" style="font:500 15px var(--serif)">${esc(TOPICS[x].name)}</span></a>`).join('')}</div></div></aside></div>`;
+  <div class="module"><span class="kicker">Other sections</span><div class="rule-list" style="margin-top:8px">${TOPIC_ORDER.filter(x => x !== slug).map(x => `<a class="story" href="/topic/${x}/"><span class="h-4" style="font:500 15px var(--serif)">${esc(TOPICS[x].name)}</span></a>`).join('')}</div></div></aside></div>` +
+  (TD ? `<div class="wrap"><section class="topic-space" style="--desk:${t.color}"><div class="ss-head"><span class="kicker" style="color:${t.color}">The numbers behind ${esc(t.short.toLowerCase())}</span><span>${TD.tools.map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join(' ')}</span></div><div class="sd-cards tp">${TD.cards}</div>
+   ${TD.subjects.length ? `<div class="ss-places"><span>Most discussed here</span><div class="en-chips">${TD.subjects.map(x => `<a href="${x.u}" class="sd-${x.type}">${esc(x.t)} <small>${x.n}</small></a>`).join('')}</div></div>` : ''}</section></div>` : '');
 }
 
 function seriesIndex(m) {
@@ -874,11 +876,16 @@ async function main() {
   const TOPIC_SERIES = {
     'economy': ['india-cpi', 'iip-general', 'wpi', 'rbi-credit-yoy', 'wb-urea', 'nse-nifty-infrastructure'],
     'money-and-markets': ['india-repo', 'india-cpi', 'nse-nifty-10-yr-benchmark-g-sec', 'nse-nifty-bank', 'nse-nifty-50', 'fred-dff'],
-    'rupee-and-trade': ['fx-usdinr', 'in-exports', 'in-imports', 'fred-dcoilbrenteu', 'pw-strait-of-hormuz', 'fred-dtwexbgs'],
-    'states-and-world': ['fred-dtwexbgs', 'fred-dcoilbrenteu', 'wb-gold', 'fx-usdcny', 'fred-dgs10', 'pw-bab-el-mandeb-strait'],
+    'world': ['in-exports', 'in-imports', 'fred-dcoilbrenteu', 'pw-strait-of-hormuz', 'fx-usdcny', 'fred-dtwexbgs'],
+    'government': ['india-cpi', 'nse-nifty-10-yr-benchmark-g-sec', 'wb-urea', 'nse-nifty-infrastructure'],
+    'industry': ['iip-general', 'iip-manufacturing', 'iip-electricity', 'iip-mining', 'nse-nifty-energy', 'nse-nifty-infrastructure'],
+    'states': ['india-cpi', 'jobs-ur', 'nse-nifty-infrastructure'],
+    'daily-life': ['cpi-food', 'jobs-ur', 'bank-loan-new', 'india-cpi', 'wb-urea'],
   };
-  const TOPIC_TOOLS = { 'economy': [['/economy/growth/', 'Growth'], ['/economy/jobs/', 'Jobs and pay'], ['/economy/budget/', 'Union Budget']], 'money-and-markets': [['/economy/rates/', 'Interest rates'], ['/economy/banks/', 'Loan and deposit rates'], ['/markets/', 'Stock market']],
-    'rupee-and-trade': [['/external/', 'Rupee and reserves'], ['/trade/', 'Trade'], ['/hormuz/', 'Shipping and oil']], 'states-and-world': [['/states/', 'States compared'], ['/states/government/', 'Who governs'], ['/world/', 'India in the world']] };
+  const TOPIC_TOOLS = { 'economy': [['/economy/growth/', 'Growth'], ['/economy/jobs/', 'Jobs and pay'], ['/economy/prices/', 'Inflation']], 'money-and-markets': [['/economy/rates/', 'Interest rates'], ['/external/', 'Rupee and reserves'], ['/markets/', 'Stock market']],
+    'government': [['/government/', 'Latest decisions'], ['/economy/budget/', 'Union Budget'], ['/ledger/', 'Policy Ledger']], 'industry': [['/industry/', 'Every industry'], ['/economy/industry/', 'Industrial output'], ['/companies/', 'Companies']],
+    'states': [['/states/', 'States compared'], ['/states/government/', 'Who governs'], ['/districts/', 'Districts']], 'daily-life': [['/daily-life/', 'What things cost'], ['/economy/food/', 'Food, rain and water'], ['/economy/banks/', 'Loan and deposit rates']],
+    'world': [['/trade/', 'Trade'], ['/hormuz/', 'Shipping and oil'], ['/world/', 'India in the world']] };
   // every article reaches the data: articles that name no series get their topic's main series and dashboards
   for (const a of m.articles) {
     a.topicTools = TOPIC_TOOLS[a.topic] || [];
@@ -1206,7 +1213,7 @@ async function main() {
   reviewPaths.push('/desk/chronology/', '/research/fy26-capex/', '/research/china-inputs/', '/research/fcnr-2026/');
   await write('index.html', P({ title: '', path: '/', description: 'India’s growth, inflation, jobs, budget, rupee and markets in plain charts, updated daily, with articles that show their evidence. By Arinjai Das.', body: home(m, { SD, byId, repo: globalThis.__REPO, states }) }));
   for (const a of m.articles) await write(`a/${a.slug}/index.html`, P({ title: a.title, description: a.excerpt, path: a.url, canonical: a.wpLink, active: a.topic, type: 'article', ogImage: shareImage(a), body: articlePage(a, m) }));
-  for (const t of TOPIC_ORDER) await write(`topic/${t}/index.html`, P({ title: TOPICS[t].name, description: TOPICS[t].blurb, path: `/topic/${t}/`, active: t, body: topicPage(t, m) }));
+  for (const t of TOPIC_ORDER) await write(`topic/${t}/index.html`, P({ title: `${TOPICS[t].name}: articles`, description: TOPICS[t].blurb, path: `/topic/${t}/`, active: t, body: topicPage(t, m) }));
   await write('series/index.html', P({ title: 'Series', path: '/series/', description: 'Longer questions about India’s economy, such as the FCNR(B) scheme or trade deals, followed across several articles.', body: seriesIndex(m) }));
   for (const s of m.series) await write(`series/${s.slug}/index.html`, P({ title: s.name, path: `/series/${s.slug}/`, description: s.description, body: seriesPage(s, review, m.series) }));
   await write('archive/index.html', P({ title: 'Archive and search', path: '/archive/', description: 'Every article on India’s economy and politics, searchable by word, section, format and year.', body: archivePage(m) }));
