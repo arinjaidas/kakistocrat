@@ -1,5 +1,5 @@
 """Every other shape of an article's picture, made from its one master (see scripts/pictures.py) and its record in data/pictures.json.
-Usage, after a build: python3 scripts/crops.py            the link previews, for every picture and colour in use
+Usage, after a build: python3 scripts/crops.py            the link previews, for every picture and colour in use, and static/pic/wide/<post>.jpg for WordPress
                       python3 scripts/crops.py <post> <folder>   for one article: wide (WordPress and link previews, 1600x840), post (1080x1350), square (1080x1080) and page (A4, 1240x1754)
                       python3 scripts/crops.py card <post> <folder> "Headline" "One or two sentences" ["Source"]   a single-image post, 1080x1350, for Instagram and LinkedIn
 Nothing is posted from here."""
@@ -42,6 +42,10 @@ if __name__ == '__main__':
         for (p, bg), r in want.items():
             f = f'{p[:-5]}-{bg[1:].lower()}.jpg'; keep.add(f)
             if not os.path.exists(f'static/pic/share/{f}') or os.path.getmtime(f'static/pic/share/{f}') < os.path.getmtime(f'static/pic/{p}'): lay(r, 1200, 630, (206, 0, 788), f'static/pic/share/{f}', mark=52)
+        os.makedirs('static/pic/wide', exist_ok=True); own = json.load(open('data/pictures.json'))['posts']  # the WordPress picture of each article with one of its own
+        for i, r in own.items():
+            f = f'static/pic/wide/{i}.jpg'
+            if not os.path.exists(f) or os.path.getmtime(f) < os.path.getmtime(f'static/pic/{r["pic"]}'): lay(r, 1600, 840, (275, 0, 1050), f)
         for f in set(os.listdir('static/pic/share')) - keep: os.remove(f'static/pic/share/{f}')
         print(len(keep), 'link previews')
     elif a[0] == 'card': r = ALL[int(a[1])]; card(r, a[2], a[1], a[3], a[4], a[5] if len(a) > 5 else '')
