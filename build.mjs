@@ -23,7 +23,7 @@ import { externalPage } from './lib/external.mjs';
 import { tradePage, tradeBlock } from './lib/trade.mjs';
 import { economyPage, IIP_ORDER, iipId } from './lib/economy.mjs';
 import { loadCompanies, companyPage, companiesHub, companyRows } from './lib/companies.mjs';
-import { loadWatch, watchPage, tagged, list as wList, latest } from './lib/watch.mjs';
+import { loadWatch, watchPage, releasesPage, tagged, list as wList, latest } from './lib/watch.mjs';
 import { decisions, governmentPage, lifePage, industryFront, industryPage, housesPage, industries, houses } from './lib/doors.mjs';
 import { districtsPage } from './lib/districts.mjs';
 import { indicatorPage as conceptPage, heatTable, dashboardPage, readings, actuals, period } from './lib/indicators.mjs';
@@ -104,7 +104,7 @@ const TOOLS = [
 // A page that isn't here can't be found, so add new pages here first. [address, name, what it answers]
 // Nine doors, each a question a reader has, then All data. A page has one home here; other pages link to it.
 const SECTIONS = [
-  { cls: 'desk', name: 'Today', url: '/desk/', blurb: 'What happened, and what happens next', tabs: [['/desk/', 'Today', 'The week’s articles, and what moved'], ['/desk/decisions/', 'Decisions', 'What was decided in India, day by day'], ['/desk/week/', 'This week', 'The week’s moves and releases'], ['/desk/calendar/', 'Release calendar', 'When the next numbers come out'], ['/desk/chronology/', 'Timeline', 'Every big economic decision since April 2025'], ['/desk/archive/', 'Past days', 'Every trading day so far']], match: ['/desk/'] },
+  { cls: 'desk', name: 'Today', url: '/desk/', blurb: 'What happened, and what happens next', tabs: [['/desk/', 'Today', 'The week’s articles, and what moved'], ['/desk/decisions/', 'Decisions', 'What was decided in India, day by day'], ['/desk/releases/', 'Every release', 'Every ministry’s releases and company filings, as they come out'], ['/desk/week/', 'This week', 'The week’s moves and releases'], ['/desk/calendar/', 'Release calendar', 'When the next numbers come out'], ['/desk/chronology/', 'Timeline', 'Every big economic decision since April 2025'], ['/desk/archive/', 'Past days', 'Every trading day so far']], match: ['/desk/'] },
   { cls: 'gov', name: 'Government', url: '/government/', blurb: 'What the state is doing, and whether it keeps its word', tabs: [['/government/', 'Overview', 'The latest decisions, and what they cost'], ['/economy/budget/', 'Union Budget', 'What the Centre earns, spends and borrows'], ['/research/fy26-capex/', 'Public building', 'Roads, rail and defence: planned and spent'], ['/ledger/', 'Policy Ledger', 'Government promises, checked against results']], match: ['/government/', '/economy/budget/', '/ledger/', '/research/fy26-capex/'] },
   { cls: 'industry', name: 'Industry', url: '/industry/', blurb: 'What business is building, buying and losing', tabs: [['/industry/', 'Industries', 'Twenty industries, each with its own page'], ['/industry/houses/', 'Business houses', 'Tata, Reliance, Adani and what each owns'], ['/companies/', 'Companies', 'The 500 largest listed companies'], ['/economy/industry/', 'Output', 'What factories, mines and power stations make'], ['/research/china-inputs/', 'Parts from China', 'How much Indian industry imports']], match: ['/industry/', '/companies/', '/company/', '/economy/industry/', '/research/china-inputs/'] },
   { cls: 'places', name: 'States', url: '/states/', blurb: 'What is different where you live', tabs: [['/states/', 'States compared', 'Income, growth, prices and debt'], ['/states/government/', 'Who governs', 'Chief ministers, debt and cash transfers'], ['/districts/', 'Districts', '640 districts on one map']], match: ['/states/', '/state/', '/districts/'] },
@@ -608,7 +608,7 @@ async function main() {
   await cp('src/external.js', join(OUT, 'external.js'));
   await cp('src/trade.js', join(OUT, 'trade.js'));
   await cp('src/economy.js', join(OUT, 'economy.js'));
-  await cp('src/companies.js', join(OUT, 'companies.js'));
+  await cp('src/companies.js', join(OUT, 'companies.js')); await cp('src/wire.js', join(OUT, 'wire.js'));
   await cp('src/districts.js', join(OUT, 'districts.js'));
   if (existsSync('static')) await cp('static', OUT, { recursive: true });
   // fixed addresses for the newest covers, used by the front page of the blog
@@ -1163,6 +1163,7 @@ async function main() {
   }
   for (const c of catalog) if (!CONCEPT_OF[c.id]) await write(`s/${c.id}/index.html`, P({ jsonld: { '@context': 'https://schema.org', '@type': 'Dataset', name: c.name, description: `${c.name}${c.unit ? ', ' + c.unit : ''}, ${c.freq}. Source: ${c.source}. Updated automatically.`, url: `${BASE_URL}/s/${c.id}/`, creator: { '@type': 'Person', name: 'Arinjai Das' }, isAccessibleForFree: true, temporalCoverage: c.first && c.last ? `${c.first}/${c.last}` : undefined, distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${BASE_URL}/api/series/${c.id}.json` }] }, title: c.name, path: `/s/${c.id}/`, ogImage: TAPE_INV[c.id] ? `/img/release/${TAPE_INV[c.id]}.png` : undefined, description: `${c.name}: ${c.unit}, ${c.freq}, ${c.first} to ${c.last}. Chart, history, what moves with it, and the articles that mention it.`, body: entitySeriesPage(c, SD[c.id], { catalog, corr, ment, byId, crumbsFor, tapeBy }) }));
   await write('desk/decisions/index.html', P({ title: 'What was decided in India, day by day', path: '/desk/decisions/', description: 'Decisions by India’s government, Parliament, regulators, courts, companies and states: what changed, who it touches, and the source of each.', body: watchPage(WATCH, { pageHead, today: TODAY_IST }) }));
+  await write('desk/releases/index.html', P({ title: 'Every government release and company filing', path: '/desk/releases/', description: 'Every release by every ministry of the Government of India, with the RBI, SEBI and company filings, read every half hour. Search it or choose a ministry.', body: releasesPage({ pageHead }) }));
   await write('api/decisions.json', JSON.stringify({ built: TODAY_IST, entries: WATCH }));
   for (const st of states.states) await write(`state/${slugify(st.name)}/index.html`, P({ title: `${st.name} economy: income, growth and debt`, path: `/state/${slugify(st.name)}/`, description: `${st.name}: income, growth, inflation, debt and finances, ranked against every state, with similar states and related articles.`, body: statePage(st, { S: states, SC, ment, posters, news: latest(WATCH, `/state/${slugify(st.name)}/`) }) }));
   if (W) { const fxCodes = new Set(Object.keys(MK.fx?.rates || {}));

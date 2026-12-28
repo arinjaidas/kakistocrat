@@ -6,15 +6,16 @@
    "date": "2026-12-28",
    "by": "company",
    "body": "Yes Bank",
-   "what": "Yes Bank does not confirm or deny a report that Japan’s SMBC plans to buy it for $8 billion",
-   "who": "Shareholders and depositors. The bank says the report has no impact on it. Its board meets on 30 December about raising money.",
+   "what": "Japan’s SMFG looks at taking over half of Yes Bank; the bank has not confirmed it",
+   "who": "Depositors and shareholders. The group owns 24.99% now. A deal would need the RBI’s approval, and the bank’s board meets on 30 December.",
    "stage": "Reported",
-   "source": "https://nsearchives.nseindia.in/corporate/YESBANK_28122026122716_NSE_Response_signed.pdf",
-   "sourceName": "Filing to NSE",
+   "source": "https://m.economictimes.com/industry/banking/finance/banking/japans-smfg-set-to-acquire-indias-yes-bank-in-rs-74000-crore-deal/articleshow/137081130.cms",
+   "sourceName": "Economic Times",
    "tags": [
     "/company/yesbank/",
     "/industry/financial-services/"
-   ]
+   ],
+   "big": true
   },
   {
    "id": "2026-12-28-lt-nvidia",
@@ -672,6 +673,269 @@
     "/world/",
     "/trade/"
    ]
+  },
+  {
+   "id": "2026-12-27-benapole-road",
+   "date": "2026-12-27",
+   "by": "world",
+   "body": "India and Bangladesh",
+   "what": "Goods stop crossing at Petrapole, the main land route to Bangladesh, for two days",
+   "who": "Exporters and truckers. Clearing agents in Bangladesh stopped work on 27 and 28 December. Neither government ordered it.",
+   "stage": "Stopped",
+   "source": "https://www.deccanherald.com/business/trade-at-petrapole-border-halted-amid-hasinas-planned-return-4268977",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/world/",
+    "/trade/",
+    "/state/west-bengal/"
+   ]
+  },
+  {
+   "id": "2026-12-26-jute-duty",
+   "date": "2026-12-26",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "India puts a five-year duty on jute goods from Bangladesh and Nepal",
+   "who": "Jute mills in India gain; buyers of sacks and yarn pay more. The duty is $55 to $140 a tonne.",
+   "stage": "In force",
+   "source": "https://www.thestatesman.com/world/finance-ministry-slaps-countervailing-duty-on-jute-imports-from-bangladesh-nepal-1503679492.html",
+   "sourceName": "The Statesman",
+   "tags": [
+    "/world/",
+    "/trade/",
+    "/industry/textiles/",
+    "/state/west-bengal/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-25-bengal-farmers",
+   "date": "2026-12-25",
+   "by": "state",
+   "body": "West Bengal",
+   "what": "West Bengal starts paying 33 lakh farmers ₹4,000 or ₹6,000 each",
+   "who": "Farmers, by the size of their land. The first round costs ₹1,610 crore.",
+   "stage": "Paid in part",
+   "source": "https://www.deccanherald.com/india/west-bengal/bengal-cm-adhikari-launches-scheme-for-financial-aid-to-farmers-rs-1610-crore-to-be-transferred-to-33-lakh-4267356",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/state/west-bengal/",
+    "/daily-life/"
+   ],
+   "crore": 1610
+  },
+  {
+   "id": "2026-12-24-driving-points",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet backs penalty points that could cost repeat traffic offenders their licence",
+   "who": "Drivers. The bill still has to go to Parliament.",
+   "stage": "Approved",
+   "source": "https://deccanherald.com/india/govt-proposes-major-amendments-to-motor-vehicles-act-repeat-traffic-offenders-may-face-cancellation-of-driving-licences-4267570",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/daily-life/",
+    "/industry/automobile-and-auto-components/"
+   ]
+  },
+  {
+   "id": "2026-12-24-tn-projects",
+   "date": "2026-12-24",
+   "by": "state",
+   "body": "Tamil Nadu",
+   "what": "Tamil Nadu clears 17 projects worth ₹97,060 crore and drops the Parandur airport",
+   "who": "Job seekers: the state expects 40,335 jobs. It will give the firms ₹54,784 crore in incentives.",
+   "stage": "Approved",
+   "source": "https://thefederal.com/category/states/south/tamil-nadu/tn-govt-clears-industrial-projects-worth-rs-97060-cr-ratifies-cancellation-of-parandur-airport-267332",
+   "sourceName": "PTI, in The Federal",
+   "tags": [
+    "/state/tamil-nadu/"
+   ],
+   "crore": 97060,
+   "claim": true,
+   "big": true
+  },
+  {
+   "id": "2026-12-24-ap-data-centres",
+   "date": "2026-12-24",
+   "by": "state",
+   "body": "Andhra Pradesh",
+   "what": "Andhra Pradesh clears two data centre sites worth about ₹1.03 lakh crore",
+   "who": "Anakapalli district. The two sites would use 1,800 MW of power.",
+   "stage": "Approved",
+   "source": "https://www.socialnews.xyz/2026/12/24/andhra-pradesh-cabinet-clears-rs-1-03-lakh-crore-data-centre-campuses-in-anakapalli/",
+   "sourceName": "Social News XYZ",
+   "tags": [
+    "/state/andhra-pradesh/",
+    "/industry/information-technology/"
+   ],
+   "crore": 103000,
+   "claim": true,
+   "big": true
+  },
+  {
+   "id": "2026-12-24-rajasthan-cyber",
+   "date": "2026-12-24",
+   "by": "state",
+   "body": "Rajasthan",
+   "what": "Rajasthan takes more than 100 government websites offline after signs of a cyberattack",
+   "who": "People registering property or filing online. Officials say no data was stolen.",
+   "stage": "Stopped",
+   "source": "https://www.outlookindia.com/national/rajasthan-takes-over-100-govt-websites-offline-after-a-ransomware-scare",
+   "sourceName": "Outlook",
+   "tags": [
+    "/state/rajasthan/"
+   ]
+  },
+  {
+   "id": "2026-12-24-qatar-prisoners",
+   "date": "2026-12-24",
+   "by": "world",
+   "body": "India and Qatar",
+   "what": "A treaty lets Indians jailed in Qatar serve the rest of their sentence at home",
+   "who": "Indian prisoners in Qatar and their families, subject to conditions.",
+   "stage": "In force",
+   "source": "https://www.prameyanews.com/bringing-jailed-citizens-closer-to-families-as-india-and-qatar-operationalise-2015-prisoner-transfer-pact",
+   "sourceName": "Prameya News",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-23-delhi-colonies",
+   "date": "2026-12-23",
+   "by": "parliament",
+   "body": "Parliament",
+   "what": "Parliament shields Delhi’s slums and unauthorised colonies from demolition until 2030",
+   "who": "Slum families, street vendors and residents of these colonies. The old protection ends on 31 December.",
+   "stage": "Passed",
+   "source": "https://newsable.asianetnews.com/india/parliament-passes-bill-extending-protection-for-delhi-unauthorized-colonies-articleshow-rire4fq",
+   "sourceName": "ANI, in Asianet News",
+   "tags": [
+    "/state/delhi/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-23-china-duties",
+   "date": "2026-12-23",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "India puts five-year duties on Chinese mobile covers and circuit board tools",
+   "who": "Indian makers of these goods, and phone and electronics firms that import them.",
+   "stage": "In force",
+   "source": "https://www.siliconindia.com/news/general/india-imposes-antidumping-duties-on-chinese-mobile-covers-and-pcb-tools-for-five-years-nid-243591-cid-1.html",
+   "sourceName": "SiliconIndia",
+   "tags": [
+    "/world/",
+    "/trade/"
+   ]
+  },
+  {
+   "id": "2026-12-22-bangladesh-rail",
+   "date": "2026-12-22",
+   "by": "world",
+   "body": "Bangladesh",
+   "what": "Bangladesh stops goods trains from India until 31 December",
+   "who": "Indian suppliers of stone, gypsum and animal feed. Eight loaded trains were reported stuck on the Indian side.",
+   "stage": "Stopped",
+   "source": "https://www.business-standard.com/amp/external-affairs-defence-security/news/bangladesh-suspends-indian-cargo-trains-till-dec-31-over-security-fears-126122400146_1.html",
+   "sourceName": "Business Standard",
+   "tags": [
+    "/world/",
+    "/trade/",
+    "/state/west-bengal/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-22-jsw-singur",
+   "date": "2026-12-22",
+   "by": "company",
+   "body": "JSW Group",
+   "what": "JSW proposes a ₹45,000 crore electric vehicle hub at Singur, where Tata’s Nano plant failed",
+   "who": "Singur’s landowners and job seekers. ₹25,000 crore would come first, and the state still has to buy the land.",
+   "stage": "Proposed",
+   "source": "https://freepressjournal.in/business/jsw-group-plans-to-set-up-electric-vehicle-manufacturing-plant-in-singur-says-west-bengal-cm-adhikari",
+   "sourceName": "Free Press Journal",
+   "tags": [
+    "/state/west-bengal/",
+    "/industry/automobile-and-auto-components/",
+    "/industry/houses/"
+   ],
+   "crore": 45000,
+   "claim": true,
+   "big": true
+  },
+  {
+   "id": "2026-12-22-birla-sprng",
+   "date": "2026-12-22",
+   "by": "company",
+   "body": "Aditya Birla Group",
+   "what": "Aditya Birla Group completes its ₹17,200 crore purchase of Sprng Energy from Shell",
+   "who": "Buyers of solar and wind power. The combined business has about 9.3 GW.",
+   "stage": "Delivered",
+   "source": "https://solarquarter.com/2026/12/25/aditya-birla-renewables-completes-inr-17200-crore-sprng-energy-acquisition-expands-portfolio-to-9-3-gwp/",
+   "sourceName": "SolarQuarter",
+   "tags": [
+    "/company/grasim/",
+    "/industry/power/",
+    "/industry/houses/"
+   ],
+   "crore": 17200
+  },
+  {
+   "id": "2026-12-18-adani-bengal",
+   "date": "2026-12-18",
+   "by": "company",
+   "body": "Adani Group",
+   "what": "Adani signs a 25-year deal to supply West Bengal with 2,500 MW of clean power",
+   "who": "Electricity users in the state. The group says it will invest over ₹50,000 crore.",
+   "stage": "Signed",
+   "source": "https://www.thehindubusinessline.com/companies/adani-group-to-invest-over-50000-crore-in-green-energy-in-west-bengal/article71831682.ece",
+   "sourceName": "BusinessLine",
+   "tags": [
+    "/state/west-bengal/",
+    "/industry/power/",
+    "/industry/houses/"
+   ],
+   "crore": 50000,
+   "claim": true
+  },
+  {
+   "id": "2026-12-18-kotak-indusind",
+   "date": "2026-12-18",
+   "by": "company",
+   "body": "Kotak Mahindra Bank",
+   "what": "The RBI lets Kotak Mahindra Bank buy up to 9.99% of IndusInd Bank",
+   "who": "Shareholders of both banks. Kotak has one year to do it.",
+   "stage": "Approved",
+   "source": "https://m.economictimes.com/industry/banking/finance/banking/kotak-mahindra-bank-gets-rbi-nod-to-acquire-9-99-stake-in-indusind-bank/articleshow/136856206.cms",
+   "sourceName": "Economic Times",
+   "tags": [
+    "/industry/financial-services/"
+   ]
+  },
+  {
+   "id": "2026-12-16-venezuela-oil",
+   "date": "2026-12-16",
+   "by": "company",
+   "body": "Reliance and ONGC Videsh",
+   "what": "Reliance, ONGC Videsh and Repsol sign up to run an oil block in Venezuela",
+   "who": "India’s refiners. The partners aim to lift output from 7,000 to 2.1 lakh barrels a day.",
+   "stage": "Signed",
+   "source": "https://swarajyamag.com/world/reliance-ongc-videsh-and-spains-repsol-to-jointly-develop-venezuelan-oil-block-eye-crude-production-rise-from-7000-to-210000-bpd",
+   "sourceName": "Swarajya",
+   "tags": [
+    "/world/",
+    "/company/reliance/",
+    "/company/ongc/",
+    "/industry/oil-gas-and-consumable-fuels/",
+    "/industry/houses/"
+   ],
+   "claim": true,
+   "big": true
   }
  ]
 }
