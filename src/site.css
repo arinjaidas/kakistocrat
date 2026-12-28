@@ -474,4 +474,4 @@ main :is(p,li):has(>.gl-box){position:relative}.gl-box{position:absolute;z-index
 .embed-fig main{padding:14px 16px}.embed-fig .fig{margin:0;border:0;padding:0}.embed-fig .fig-t{font-size:24px}.embed-fig .ip-chart,.embed-fig .ip-grid .ip-chart{height:260px}.embed-fig .fig-f a{flex:none;font:500 18px var(--serif);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:640px){.mine .nums{margin-top:4px}.mine select{width:100%}}
 @media (max-width:700px){.filters .lbl{margin-left:0!important}}
-@media (max-width:700px){.ss-head{display:block}.ss-head>span+span{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 14px}.ss-head>span+span a{font-size:15px}}
+@media (max-width:700px){.ss-head{display:block}.ss-head>span+span{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 14px}.ss-head>span+span a{font-size:15px;margin-left:0!important}}
