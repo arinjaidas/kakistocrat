@@ -66,7 +66,7 @@
     o.legend = { ...L, show: false }; if (o.grid && !Array.isArray(o.grid)) o.grid = { ...o.grid, top: Math.min(+o.grid.top || 14, 18) }; list(o.yAxis).forEach(a => { delete a.name; });
   }
   // Save image: the chart as a 1080 by 1350 card in the site's style, ready to post
-  window.KK = { bars, async card({ box, option, key = [] }) {
+  const draw = async function ({ box, option, key = [] }) {
     const sec = css('--sec') || INK, el = document.createElement('div'), W = 1080, H = 1350; el.style.cssText = 'position:fixed;left:-9999px;top:0;width:468px;height:380px'; document.body.append(el);
     const t = (box.querySelector('.fig-t,h2,h3') || {}).textContent || document.title, sub = (box.querySelector('.fig-s') || {}).textContent || '', c = echarts.init(el); c.setOption(option, true);
     const im = new Image(); im.src = c.getDataURL({ pixelRatio: 3, backgroundColor: '#fff' }); await im.decode(); c.dispose(); el.remove(); await document.fonts.ready;
@@ -77,7 +77,14 @@
     const hh = Math.min(1215 - y, 936 * im.height / im.width), ww = Math.min(936, hh * im.width / im.height); g.drawImage(im, 72, y + (1215 - y - hh) / 2, ww, hh);
     g.fillStyle = INK; g.fillRect(72, 1240, 936, 2); g.font = '500 34px Newsreader, Georgia, serif'; g.textAlign = 'right'; g.fillText('The Kakistocrat', 1008, 1288); g.textAlign = 'left'; g.fillStyle = SOFT; g.font = '400 22px "IBM Plex Sans", sans-serif';
     const src = 'Source: ' + (box.dataset.src || 'see kakistocrat.pages.dev'); g.fillText(src.length > 58 ? src.slice(0, 57) + '…' : src, 72, 1286);
-    const a = document.createElement('a'); a.download = 'kakistocrat-' + (box.id || 'chart') + '.png'; a.href = cv.toDataURL('image/png'); a.click(); return cv; } };
+    return cv; };
+  const fileName = box => 'kakistocrat-' + (box.id || 'chart') + '.png', probe = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }) && matchMedia('(pointer:coarse)').matches); } catch (e) { return false; } };
+  window.KK = { bars, canShare: probe,
+    async card(x) { const cv = await draw(x), a = document.createElement('a'); a.download = fileName(x.box); a.href = cv.toDataURL('image/png'); a.click(); return cv; },
+    // a phone opens its own share sheet with the picture; a computer opens WhatsApp with the headline and the link
+    async share(x) { const t = (x.box.querySelector('.fig-t,h2,h3') || {}).textContent.trim(), u = location.origin + location.pathname + (x.box.id ? '#' + x.box.id : ''), text = t + '\n' + u;
+      if (probe()) { try { const cv = await draw(x), b = await new Promise(r => cv.toBlob(r, 'image/png')); await navigator.share({ files: [new File([b], fileName(x.box), { type: 'image/png' })], title: t, text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); } };
   let names; const index = () => names || (names = fetch('/api/search.json').then(r => r.json()).then(s => { const m = {}; s.forEach(x => { if (/^(co|st|c|s)$/.test(x[0])) { m[x[1].toLowerCase()] = x[2]; if (x[0] === 'co') m[x[1].replace(/ \([^)]*\)$/, '').toLowerCase()] = x[2]; } }); return m; }));
   function wrap(e) {
     const init = e.init, sec = css('--sec') || INK;

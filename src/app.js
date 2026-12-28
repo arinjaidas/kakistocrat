@@ -38,6 +38,23 @@
       const r = b.getBoundingClientRect(), w = Math.min(320, innerWidth - 24), host = box.offsetParent.getBoundingClientRect(); box.style.width = w + 'px'; box.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) - host.left + 'px'; box.style.top = r.bottom - host.top + 6 + 'px'; });
     addEventListener('keydown', e => { if (e.key === 'Escape') shut(); }); addEventListener('resize', shut); }
 
+  /* ---------- kept on the reader's own device, never sent anywhere: a chosen state and the time of the last visit ---------- */
+  const keep = { get(k) { try { return JSON.parse(localStorage.getItem('kk-' + k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('kk-' + k) : localStorage.setItem('kk-' + k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+  { const sel = $('#mine-s'), out = $('#mine-r'), note = $('.mine-n');
+    if (sel) { const show = n => { if (!n) { out.innerHTML = ''; note.hidden = false; return; } fetch('/api/mystate.json').then(r => r.json()).then(L => { const s = L.find(x => x.n === n); if (!s) return; note.hidden = true;
+        out.innerHTML = s.r.map(([l, v, i, y]) => `<a href="${s.u}"><b>${esc(l)}</b><strong>${esc(v)}</strong><span>${esc(i)}</span><em>${esc(n)}, ${esc(y)}</em></a>`).join(''); }).catch(() => {}); };
+      const had = keep.get('state'); if (had && [...sel.options].some(o => o.text === had)) { sel.value = had; show(had); }
+      sel.addEventListener('change', () => { keep.set('state', sel.value || null); show(sel.value); }); }
+    const b = $('.my-state'); if (b) { const n = b.dataset.state, paint = () => { const on = keep.get('state') === n; b.setAttribute('aria-pressed', on); b.textContent = on ? `${n} is your state. Its numbers are on the front page` : `Make ${n} my state`; }; paint(); b.addEventListener('click', () => { keep.set('state', keep.get('state') === n ? null : n); paint(); }); } }
+  { const now = Date.now(), last = keep.get('last'), v = keep.get('visit') || {}; // a new visit starts after six quiet hours
+    if (!last || now - last > 216e5) keep.set('visit', { from: last || 0, nums: keep.get('nums') || null }); keep.set('last', now);
+    const box = $('#since'), V = keep.get('visit') || v;
+    if (box) { const D = JSON.parse($('script', box).textContent), was = V.nums || {}, A = V.from ? D.a.filter(a => new Date(a[0] + '+05:30') > V.from) : [], N = V.from ? D.n.filter(n => was[n[0]] && was[n[0]] !== n[1]) : [];
+      const name = { Prices: 'Inflation', Loans: 'The RBI’s rate', Jobs: 'Unemployment', 'The rupee': 'A dollar' };
+      if (A.length || N.length) { const d = new Date(V.from), day = `${d.getDate()} ${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]}`;
+        $('.band', box).innerHTML = `<h2 class="ruled">New since your last visit on ${day}</h2><div>${A.slice(0, 4).map(a => `<a class="li" href="${a[2]}">${esc(a[1])}</a>`).join('')}${N.map(n => `<a class="li num" href="${n[2]}">${name[n[0]] || n[0]} is now ${esc(n[1])}. It was ${esc(was[n[0]])}</a>`).join('')}</div>${A.length > 4 ? `<a class="go" href="/archive/">${A.length - 4} more articles</a>` : ''}`; box.hidden = false; }
+      keep.set('nums', Object.fromEntries(D.n.map(n => [n[0], n[1]]))); } }
+
   /* ---------- long lists: show a first batch, then more on request ---------- */
   $$('[data-more]').forEach(box => {
     const step = +box.dataset.more || 25, rows = [...box.children].filter(x => !x.matches('.meta,script')); if (rows.length <= step + 5) return;
