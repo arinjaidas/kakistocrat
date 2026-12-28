@@ -2,6 +2,264 @@
  "note": "Decisions that matter, one entry each. 'by': centre, parliament, regulator, court, company, state, world. 'tags' are the pages an entry also appears on. 'claim' marks a hope or figure that is the announcer's own.",
  "entries": [
   {
+   "id": "2026-12-28-gst-parliament",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Parliament",
+   "what": "Parliament passes the bills that end GST officers’ power to arrest taxpayers",
+   "who": "Businesses. Prosecution would start at ₹5 crore. The central changes are due from 1 April 2027, once the President signs.",
+   "stage": "Passed",
+   "source": "https://www.dtnext.in/news/business/parliament-approves-3-gst-amendment-bills",
+   "sourceName": "PTI, in DT Next",
+   "tags": [
+    "/economy/gst/",
+    "/government/"
+   ],
+   "big": true,
+   "starts": "2027-04-01"
+  },
+  {
+   "id": "2026-12-28-railways-bill",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Rajya Sabha",
+   "what": "A bill to punish damage to trains faster and set rules for high-speed rail enters the Rajya Sabha",
+   "who": "Rail passengers. It covers building, running, safety and claims on bullet trains. Opposition members objected to how it was brought in.",
+   "stage": "Proposed",
+   "source": "https://www.business-standard.com/india-news/vaishnaw-introduces-railways-bill-seeks-stricter-penalties-safety-reforms-126122800579_1.html",
+   "sourceName": "PTI, in Business Standard",
+   "tags": [
+    "/government/"
+   ]
+  },
+  {
+   "id": "2026-12-28-tobacco-bill",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Lok Sabha",
+   "what": "A bill would let registered tobacco growers run curing barns without a separate licence",
+   "who": "Virginia tobacco growers in Andhra Pradesh and Karnataka. They must still register, and the Tobacco Board still sets how much they may grow.",
+   "stage": "Proposed",
+   "source": "https://openthemagazine.com/india/piyush-goyal-introduces-tobacco-board-amendment-bill-2026-what-changes-for-farmers-and-what-stays-the-same",
+   "sourceName": "Open",
+   "tags": [
+    "/state/andhra-pradesh/",
+    "/state/karnataka/",
+    "/economy/food/"
+   ]
+  },
+  {
+   "id": "2026-12-12-lok-sabha-850",
+   "date": "2026-12-12",
+   "by": "parliament",
+   "body": "The President",
+   "what": "The most seats the Lok Sabha can have rises from 550 to 850, and a state assembly from 500 to 650",
+   "who": "Voters in every state. The President has signed the two laws. Boundaries must be redrawn before any seat is added.",
+   "stage": "Passed",
+   "source": "https://www.barandbench.com/news/president-grants-assent-to-delimitation-act-and-constitutional-amendment-act-to-raise-lok-sabha-strength-to-850",
+   "sourceName": "Bar and Bench",
+   "tags": [
+    "/government/",
+    "/states/government/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-24-us-offshoring",
+   "date": "2026-12-24",
+   "by": "world",
+   "body": "United States",
+   "what": "America orders a review of office jobs that its companies move abroad",
+   "who": "India’s back offices for foreign firms, with over 23 lakh workers. It looks at whether federal contractors can be stopped from moving jobs. Nothing is banned yet.",
+   "stage": "Ordered",
+   "source": "https://www.deccanherald.com/world/us/us-offshoring-jobs-review-4267124",
+   "sourceName": "PTI, in Deccan Herald",
+   "tags": [
+    "/world/",
+    "/industry/information-technology/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-12-mp-civil-code",
+   "date": "2026-12-12",
+   "by": "state",
+   "body": "Madhya Pradesh",
+   "what": "Madhya Pradesh will apply one civil code to all religions from 1 January, its chief minister says",
+   "who": "People who marry, divorce or inherit. Marriages and live-in relationships must be registered, and polygamy is banned. Tribal communities are left out.",
+   "stage": "Announced",
+   "source": "https://www.outlookindia.com/national/madhya-pradesh-to-implement-ucc-from-january-1-says-cm-mohan-yadav",
+   "sourceName": "PTI, in Outlook",
+   "tags": [
+    "/state/madhya-pradesh/",
+    "/states/government/"
+   ],
+   "big": true,
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-15-maharashtra-drought",
+   "date": "2026-12-15",
+   "by": "state",
+   "body": "Maharashtra",
+   "what": "Maharashtra announces a ₹57,557 crore drought package",
+   "who": "Farmers and villages in 316 of 358 talukas: crop payments, grain, fodder, water and work. Opposition parties question its size and timing.",
+   "stage": "Announced",
+   "source": "https://www.deccanherald.com/india/maharashtra/maharashtras-rs-57557-crore-drought-package-faces-scrutiny-4265649",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/state/maharashtra/",
+    "/economy/food/",
+    "/daily-life/"
+   ],
+   "crore": 57557,
+   "big": true
+  },
+  {
+   "id": "2026-12-24-up-power-bills",
+   "date": "2026-12-24",
+   "by": "state",
+   "body": "Uttar Pradesh",
+   "what": "Uttar Pradesh will drop all interest and late fees on old power bills cleared in January",
+   "who": "Homes and firms with unpaid bills; the state expects over 1.75 crore to gain. The waiver on interest and late fees falls to half in February.",
+   "stage": "Started",
+   "source": "https://www.theweek.in/wire-updates/business/2026/12/24/up-cm-launches-scheme-to-settle-pending-power-bills-without-interest-and-surcharge.html",
+   "sourceName": "PTI, in The Week",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/industry/power/",
+    "/daily-life/"
+   ],
+   "claim": true,
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-22-sebi-small-ipo",
+   "date": "2026-12-22",
+   "by": "regulator",
+   "body": "SEBI",
+   "what": "SEBI halves the smallest bid for a small-company share sale to ₹1 lakh",
+   "who": "Small investors, who had to put in ₹2 lakh. The board also agreed to end extra ownership disclosures for foreign funds. No start date is given.",
+   "stage": "Approved",
+   "source": "https://www.deccanherald.com/business/sebi-board-clears-easier-fpi-disclosure-rules-cuts-sme-ipo-application-size-to-rs-1-lakh-4263858",
+   "sourceName": "PTI, in Deccan Herald",
+   "tags": [
+    "/markets/",
+    "/industry/financial-services/"
+   ]
+  },
+  {
+   "id": "2026-12-25-mundra-plant",
+   "date": "2026-12-25",
+   "by": "centre",
+   "body": "Ministry of Power",
+   "what": "Tata Power’s Mundra plant in Gujarat must keep running until 31 May 2027",
+   "who": "Power users in Gujarat, Maharashtra, Punjab, Haryana and Rajasthan. The order for the 4,150 MW coal plant was to end on 31 December.",
+   "stage": "Ordered",
+   "source": "https://newsable.asianetnews.com/business/centre-extends-operations-of-tata-power-mundra-plant-till-may-2027-articleshow-ylviymv",
+   "sourceName": "ANI, in Asianet Newsable",
+   "tags": [
+    "/company/tatapower/",
+    "/industry/power/",
+    "/state/gujarat/"
+   ]
+  },
+  {
+   "id": "2026-12-14-neelachal-merger",
+   "date": "2026-12-14",
+   "by": "court",
+   "body": "Company law tribunal, Cuttack",
+   "what": "A tribunal lets Tata Steel absorb Neelachal Ispat Nigam, the Odisha steel maker it owns",
+   "who": "Its workers move to Tata Steel with their service unbroken. The merger takes effect once the order is filed with the company registrars.",
+   "stage": "Approved",
+   "source": "https://www.psuconnect.in/corporate-news/tata-steel-ninl-merger-approved-by-nclt-what-changes/69619",
+   "sourceName": "PSU Connect",
+   "tags": [
+    "/company/tatasteel/",
+    "/industry/metals-and-mining/",
+    "/state/odisha/"
+   ]
+  },
+  {
+   "id": "2026-12-21-laptop-imports",
+   "date": "2026-12-21",
+   "by": "centre",
+   "body": "Directorate General of Foreign Trade",
+   "what": "Laptops, tablets and servers will still need import approval through 2027",
+   "who": "Computer makers and sellers, who must apply online. Approvals run from 1 January to 31 December 2027.",
+   "stage": "Ordered",
+   "source": "https://www.business-standard.com/economy/news/centre-opens-2027-import-authorisation-window-for-restricted-it-hardware-126122300435_1.html",
+   "sourceName": "Business Standard",
+   "tags": [
+    "/trade/",
+    "/industry/information-technology/"
+   ],
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-25-gujarat-piped-gas",
+   "date": "2026-12-25",
+   "by": "state",
+   "body": "Gujarat",
+   "what": "Gujarat will pay homes up to ₹6,000 to give up gas cylinders for piped gas",
+   "who": "Families in the Ujjwala 2.0 scheme get ₹6,000 and others ₹3,000, once. New gas-run buses and heavy trucks pay no road tax.",
+   "stage": "Announced",
+   "source": "https://www.amarujala.com/india-news/gujarat-to-give-ujjwala-beneficiaries-rs-6-000-for-switching-from-lpg-to-png-connections-2026-12-25",
+   "sourceName": "PTI, in Amar Ujala (Hindi)",
+   "tags": [
+    "/state/gujarat/",
+    "/industry/oil-gas-and-consumable-fuels/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-24-himachal-health",
+   "date": "2026-12-24",
+   "by": "state",
+   "body": "Himachal Pradesh",
+   "what": "Himachal Pradesh approves cashless hospital care of up to ₹10 lakh a year for each family",
+   "who": "Families in 17 groups, who pay different premiums. The state plans to launch it on 1 January.",
+   "stage": "Approved",
+   "source": "https://newsable.asianetnews.com/india/himachal-cabinet-approves-health-insurance-scheme-with-10-lakh-coverage-articleshow-4o2dp98",
+   "sourceName": "ANI, in Asianet Newsable",
+   "tags": [
+    "/state/himachal-pradesh/",
+    "/daily-life/"
+   ],
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-24-shimla-building",
+   "date": "2026-12-24",
+   "by": "state",
+   "body": "Himachal Pradesh",
+   "what": "Himachal Pradesh bans new building in Shimla’s green and core areas",
+   "who": "People who own plots there. Those with approved plans get time to build, and the state says it may buy land from owners who want to sell.",
+   "stage": "Approved",
+   "source": "https://newsable.asianetnews.com/india/himachal-cabinet-approves-2000-new-jobs-and-major-infrastructure-plans-articleshow-6kqu5gq",
+   "sourceName": "ANI, in Asianet Newsable",
+   "tags": [
+    "/state/himachal-pradesh/"
+   ]
+  },
+  {
+   "id": "2026-12-25-amca-bidder",
+   "date": "2026-12-25",
+   "by": "company",
+   "body": "Bharat Forge, BEML and Data Patterns",
+   "what": "A Bharat Forge group is the lowest bidder for India’s own stealth fighter, the AMCA",
+   "who": "The air force, and the three firms. They must set up a new company, which would then get the order.",
+   "stage": "Announced",
+   "source": "https://www.arthneeti.com/announcements/bharat-forge-ltd-announcement-under-regulation-30-lodr-press-release-media-release-25-dec-2026",
+   "sourceName": "Company filing, on Arthneeti",
+   "tags": [
+    "/company/bharatforg/",
+    "/company/beml/",
+    "/company/datapattns/",
+    "/industry/capital-goods/"
+   ]
+  },
+  {
    "id": "2026-12-28-yes-bank",
    "date": "2026-12-28",
    "by": "company",
@@ -324,8 +582,7 @@
    "sourceName": "The Indian Wire",
    "tags": [
     "/economy/gst/"
-   ],
-   "big": true
+   ]
   },
   {
    "id": "2026-12-24-investment-treaty",
