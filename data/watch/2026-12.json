@@ -279,6 +279,399 @@
    "tags": [
     "/state/karnataka/"
    ]
+  },
+  {
+   "id": "2026-12-28-kandla-terminal",
+   "date": "2026-12-28",
+   "by": "centre",
+   "body": "Deendayal Port Authority",
+   "what": "Essar wins a 30-year right to build and run a ₹2,276 crore cargo terminal at Kandla, Gujarat",
+   "who": "Exporters and importers in western India. It should open by 2031.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355896&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/gujarat/",
+    "/industry/services/"
+   ],
+   "crore": 2276
+  },
+  {
+   "id": "2026-12-24-shanti",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Department of Atomic Energy",
+   "what": "The law that opens nuclear power to private firms comes into force",
+   "who": "Power companies. They still have to wait for the detailed rules before they can take part.",
+   "stage": "In force",
+   "source": "https://theprint.in/india/shanti-act-comes-into-force-following-govt-notification/3135703/",
+   "sourceName": "PTI, in ThePrint",
+   "tags": [
+    "/industry/power/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-24-gst-bills",
+   "date": "2026-12-24",
+   "by": "parliament",
+   "body": "Lok Sabha",
+   "what": "The Lok Sabha votes to end GST officers’ power to arrest taxpayers",
+   "who": "Businesses. Prosecution would start at ₹5 crore, up from ₹1 crore. The lower house has passed the bills; they are not yet law.",
+   "stage": "Passed",
+   "source": "https://www.theindianwire.com/business/lok-sabha-passes-gst-amendment-bills-arrest-powers-rs-5-crore-prosecution-357174/",
+   "sourceName": "The Indian Wire",
+   "tags": [
+    "/economy/gst/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-24-investment-treaty",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet is reported to have cleared new terms for treaties that protect foreign investors",
+   "who": "Foreign firms in India, and Indian firms abroad. No official release has been seen yet.",
+   "stage": "Reported",
+   "source": "https://www.millenniumpost.in/business/cabinet-approves-revamped-model-bilateral-investment-treaty-to-boost-foreign-investment-688333",
+   "sourceName": "PTI, in Millennium Post",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-24-drought-work",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Rural development ministry",
+   "what": "Rural families in drought-hit parts of five states get 50 more days of paid work",
+   "who": "Households in Karnataka, Andhra Pradesh, Rajasthan, Telangana and Maharashtra. Their yearly guarantee rises to 175 days.",
+   "stage": "Approved",
+   "source": "https://www.deccanherald.com/india/centre-approves-50-extra-days-of-rural-employment-in-five-drought-hit-states-including-karnataka-under-vb-g-ram-g-scheme-4266628",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/daily-life/",
+    "/state/karnataka/",
+    "/state/andhra-pradesh/",
+    "/state/rajasthan/",
+    "/state/telangana/",
+    "/state/maharashtra/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-22-leased-lines",
+   "date": "2026-12-22",
+   "by": "regulator",
+   "body": "Telecom regulator",
+   "what": "The telecom regulator removes its price limits on leased data lines",
+   "who": "Banks, offices and government bodies that rent private lines. Sellers can now set their own prices.",
+   "stage": "Ordered",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352971&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/telecommunication/"
+   ]
+  },
+  {
+   "id": "2026-12-18-chip-design",
+   "date": "2026-12-18",
+   "by": "centre",
+   "body": "IT ministry",
+   "what": "The government opens applications for its chip design programme, Semicon 2.0",
+   "who": "Indian chip designers, universities and start-ups.",
+   "stage": "Started",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351749&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/information-technology/"
+   ]
+  },
+  {
+   "id": "2026-12-18-toll-ruling",
+   "date": "2026-12-18",
+   "by": "court",
+   "body": "Supreme Court",
+   "what": "The Supreme Court rules that full toll cannot be charged on unfinished or broken highways",
+   "who": "Drivers. Two toll plazas on NH-44, at Lakhanpur and Bann, stay at 20% of the old rate until the road is ready.",
+   "stage": "Ruled",
+   "source": "https://www.siasat.com/nhai-cant-charge-full-toll-on-poorly-maintained-highways-sc-3603997/",
+   "sourceName": "Siasat Daily",
+   "tags": [
+    "/state/jammu-and-kashmir/",
+    "/daily-life/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-18-delhi-metro-loan",
+   "date": "2026-12-18",
+   "by": "world",
+   "body": "Japan",
+   "what": "Japan lends India ₹6,624 crore for three new Delhi Metro stretches",
+   "who": "Delhi commuters. The lines cover 16 km and 13 stations, and cost ₹12,015 crore in all.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351689&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/delhi/",
+    "/world/"
+   ],
+   "crore": 6624
+  },
+  {
+   "id": "2026-12-18-pulses-msp",
+   "date": "2026-12-18",
+   "by": "centre",
+   "body": "Agriculture ministry",
+   "what": "The Centre will buy over 3 lakh tonnes of pulses and oilseeds in Uttar Pradesh and Chhattisgarh",
+   "who": "Farmers there, who can sell at the support price instead of a lower market price.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351620&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/state/chhattisgarh/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-17-climate-taxonomy",
+   "date": "2026-12-17",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "The finance ministry sets out what counts as a climate investment",
+   "who": "Banks, investors and firms that want to raise green money.",
+   "stage": "Announced",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351143&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/financial-services/"
+   ]
+  },
+  {
+   "id": "2026-12-16-eu-deal",
+   "date": "2026-12-16",
+   "by": "world",
+   "body": "India and the European Union",
+   "what": "India and the EU sign their free trade agreement",
+   "who": "Exporters. It covers over 99% of Indian exports to the EU and 96% of EU exports to India, and is not in force yet.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350736&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/",
+    "/trade/"
+   ],
+   "big": true,
+   "replaces": [
+    "S89"
+   ]
+  },
+  {
+   "id": "2026-12-16-eu-research",
+   "date": "2026-12-16",
+   "by": "world",
+   "body": "India and the European Union",
+   "what": "India joins the EU’s research programme and gets a €500 million climate package",
+   "who": "Scientists and start-ups, who can take part in Horizon Europe projects.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350738&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-16-ganga-floodplain",
+   "date": "2026-12-16",
+   "by": "court",
+   "body": "Supreme Court",
+   "what": "The Supreme Court bans all building on the floodplains of the Ganga and its tributaries",
+   "who": "Builders and landowners in 11 states. Structures without permission must be removed.",
+   "stage": "Ruled",
+   "source": "https://www.livelaw.in/top-stories/supreme-court-directs-construction-entire-ganga-floodplain-unauthorised-structures-removed-563072",
+   "sourceName": "LiveLaw",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/state/bihar/",
+    "/state/uttarakhand/",
+    "/state/west-bengal/",
+    "/state/jharkhand/",
+    "/industry/realty/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-16-belgium",
+   "date": "2026-12-16",
+   "by": "world",
+   "body": "India and Belgium",
+   "what": "India and Belgium agree to closer ties on migration, food safety and start-ups",
+   "who": "Workers and students moving between the two countries.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350607&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-15-g20",
+   "date": "2026-12-15",
+   "by": "world",
+   "body": "G20 leaders",
+   "what": "The G20 summit in Miami ends with a declaration that Brazil refuses to back",
+   "who": "Importers of energy, food and fertiliser, India included. Leaders asked for open sea routes. The text does not bind anyone.",
+   "stage": "Announced",
+   "source": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+   "sourceName": "Text of the declaration",
+   "tags": [
+    "/world/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-14-us-deal",
+   "date": "2026-12-14",
+   "by": "world",
+   "body": "India and the United States",
+   "what": "India and the US finish most of the talks on an interim trade deal; it is not signed",
+   "who": "Exporters of clothes, jewellery, toys and seafood. India kept dairy, maize and cereals out.",
+   "stage": "Announced",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349658&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/",
+    "/trade/"
+   ],
+   "big": true,
+   "replaces": [
+    "S87"
+   ]
+  },
+  {
+   "id": "2026-12-12-canada-deal",
+   "date": "2026-12-12",
+   "by": "world",
+   "body": "India and Canada",
+   "what": "India and Canada conclude talks on a trade agreement, to be signed in 2027",
+   "who": "Exporters: 97% of Canada’s tariff lines would be duty-free from the first day. India opens 84% of its own.",
+   "stage": "Announced",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349174&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/",
+    "/trade/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-12-women-seats",
+   "date": "2026-12-12",
+   "by": "parliament",
+   "body": "Parliament and the states",
+   "what": "The Constitution is amended to reserve a third of Lok Sabha and state assembly seats for women",
+   "who": "Voters. The number of seats is to rise by half, and boundaries must be redrawn before the change is felt.",
+   "stage": "In force",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348852&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/government/",
+    "/states/government/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-12-ganga-treaty",
+   "date": "2026-12-12",
+   "by": "world",
+   "body": "India and Bangladesh",
+   "what": "The 30-year Ganga water treaty between India and Bangladesh ends with no replacement",
+   "who": "Farmers and towns on both sides of the border, who depend on dry-season water.",
+   "stage": "Ended",
+   "source": "https://www.indiatvnews.com/news/india/ganges-water-treaty-expires-bangladesh-seeks-fresh-deal-with-india-as-30-year-agreement-ends-2026-12-14-1061814",
+   "sourceName": "India TV",
+   "tags": [
+    "/world/",
+    "/state/west-bengal/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-11-adb-loans",
+   "date": "2026-12-11",
+   "by": "world",
+   "body": "Asian Development Bank",
+   "what": "The ADB lends India $366 million for colleges, towns and roads in three states",
+   "who": "Karnataka, Nagaland and Sikkim.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348278&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/karnataka/",
+    "/state/nagaland/",
+    "/state/sikkim/"
+   ]
+  },
+  {
+   "id": "2026-12-10-us-energy",
+   "date": "2026-12-10",
+   "by": "world",
+   "body": "India and the United States",
+   "what": "India and the US launch a partnership on energy trade and supply",
+   "who": "Oil, gas and power firms. It sets up joint groups; no sums are promised.",
+   "stage": "Started",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348000&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/",
+    "/industry/oil-gas-and-consumable-fuels/"
+   ]
+  },
+  {
+   "id": "2026-12-10-czech",
+   "date": "2026-12-10",
+   "by": "world",
+   "body": "India and the Czech Republic",
+   "what": "India and the Czech Republic sign seven agreements, from nuclear energy to railways",
+   "who": "Defence, rail and nuclear firms in both countries.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348111&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-09-high-seas",
+   "date": "2026-12-09",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet ratifies the High Seas Treaty on protecting the open ocean",
+   "who": "Fishing, shipping and research beyond national waters.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347874&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-09-myanmar-ships",
+   "date": "2026-12-09",
+   "by": "centre",
+   "body": "Cabinet",
+   "what": "The Cabinet approves a coastal shipping agreement with Myanmar",
+   "who": "Shipping firms and traders on the east coast and in the Northeast.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347690&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/world/",
+    "/trade/"
+   ]
   }
  ]
 }

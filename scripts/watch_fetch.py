@@ -1,6 +1,6 @@
 # Collects the day's raw material for the decisions record (data/watch). It only gathers; what goes in is chosen by reading.
 # Usage: python3 scripts/watch_fetch.py out.json [days]   Prints a short list per source, and says plainly which source failed.
-import sys, re, html, json, datetime as dt, subprocess, concurrent.futures as cf
+import sys, re, html, json, datetime as dt, subprocess, tempfile, urllib.parse, concurrent.futures as cf
 OUT, DAYS = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30)); NOW = dt.datetime.now(IST); FROM = (NOW - dt.timedelta(days=DAYS)).date()
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
@@ -29,12 +29,26 @@ def pib_cabinet():
     for a in re.finditer(r'href=[\'"]([^\'"]*PRID=(\d+)[^\'"]*)[\'"][^>]*>([\s\S]*?)</a>', get('https://www.pib.gov.in/EventDetail.aspx?ID=1234&reg=3&lang=1')): out.append((int(a[2]), txt(a[3])))
     out = sorted(set(x for x in out if len(x[1]) > 20), reverse=True)[:12]
     return [{'title': t, 'url': f'https://www.pib.gov.in/PressReleasePage.aspx?PRID={i}&reg=3&lang=1', 'date': None} for i, t in out]
-def pib_all():
-    s = get('https://www.pib.gov.in/allRel.aspx?reg=3&lang=1'); out, mn = [], ''
-    for m in re.finditer(r'<h3[^>]*>([\s\S]*?)</h3>|href=[\'"][^\'"]*PRID=(\d+)[^\'"]*[\'"][^>]*>([\s\S]*?)</a>', s):
-        if m[1] is not None: mn = txt(m[1])
-        elif len(txt(m[3])) > 20: out.append({'body': mn, 'title': txt(m[3]), 'url': f'https://www.pib.gov.in/PressReleasePage.aspx?PRID={m[2]}&reg=3&lang=1', 'date': NOW.date()})
-    return out
+CEREMONY = r'condole|greet|tribute|Subhashit|birthday|homage|remembers|Sanskrit|convocation|festival|shares an? (?:article|case)|Mann Ki Baat|prayers|wishes|exhibition|workshop|webinar|sports|curtain|jayanti|darshan|PARLIAMENT QUESTION'
+_pib = {}
+def pib_days():
+    # the press archive, one day at a time, so nothing released late in the evening or during a visit abroad is lost
+    if _pib: return _pib
+    u = 'https://www.pib.gov.in/allRel.aspx?reg=3&lang=1'; jar = tempfile.mktemp()
+    c = lambda *a: subprocess.run(['curl', '-sfL', '-m', '60', '--compressed', '-A', UA, '-b', jar, '-c', jar, *a], capture_output=True).stdout.decode('utf8', 'ignore')
+    s = c(u)
+    for back in range(DAYS + 1):
+        d = NOW.date() - dt.timedelta(days=back); f = {m[1]: html.unescape(m[2]) for m in re.finditer(r'<input[^>]*type="hidden"[^>]*name="([^"]+)"[^>]*value="([^"]*)"', s)}
+        f.update({'ctl00$Bar1$ddlregion': '3', 'ctl00$Bar1$ddlLang': '1', 'ctl00$ContentPlaceHolder1$ddlMinistry': '0', 'ctl00$ContentPlaceHolder1$ddlday': str(d.day), 'ctl00$ContentPlaceHolder1$ddlMonth': str(d.month), 'ctl00$ContentPlaceHolder1$ddlYear': str(d.year), '__EVENTTARGET': 'ctl00$ContentPlaceHolder1$ddlday'})
+        r = c('-d', urllib.parse.urlencode(f), u); mn, L = '', []
+        for m in re.finditer(r'<h3[^>]*>([\s\S]*?)</h3>|href=[\'"][^\'"]*PRID=(\d+)[^\'"]*[\'"][^>]*>([\s\S]*?)</a>', r):
+            if m[1] is not None: mn = txt(m[1])
+            elif len(txt(m[3])) > 20: L.append({'body': mn, 'title': txt(m[3]), 'url': f'https://www.pib.gov.in/PressReleasePage.aspx?PRID={m[2]}&reg=3&lang=1', 'date': d})
+        if not L and back: raise RuntimeError(f'no releases read for {d}')
+        _pib[d] = L; s = r if 'VIEWSTATE' in r else s
+    return _pib
+def pmo(): return [x for L in pib_days().values() for x in L if "Prime Minister's Office" in x['body'] and not re.search(CEREMONY, x['title'], re.I)]
+def ministries(): return [x for L in pib_days().values() for x in L if "Prime Minister's Office" not in x['body'] and not re.search(CEREMONY, x['title'], re.I)]
 # filings that are only paperwork
 DULL = r'NAV\b|Net Asset Value|Trading Window|Newspaper|Loss of Share|Duplicate Share|Certificate under|Reg(?:ulation)?\.? ?74|Analyst|Institutional Investor|Con\. ?Call|Record Date|ESOP|ESPS|Allotment of (?:Sec|Equity)|sought clarification from .* for the quarter|Annual Impact|Prohibition of Insider|Takeover|Shareholding|IEPF|Postal Ballot|General Meeting|Scrutini|Appointment|Resignation|Cessation|Change in Director|Investor Presentation|Investor Meet|Redemption|Interest Payment|Reg\. ?5[07]|Regulation 5[07]|Superannuation|unaudited financial results|Unaudited Financial results|Movement in Price|Significant (?:increase|movement)|Allotment of Units'
 KEEP = r'order|contract|acqui|stake|merger|amalgam|demerger|capacity|plant|commission|commercial production|expansion|capex|capital expenditure|joint venture|agreement|MoU|memorandum|insolven|resolution|default|rating|fund.?rais|QIP|preferential|penalt|litigation|settle|approval|USFDA|launch|closure|shut|strike|fire|buyback|Bagging|Press Release|Outcome of Board'
@@ -67,7 +81,7 @@ def cag():
     s = get('https://cag.gov.in/en/audit-report')
     return [{'title': txt(m[2])[:400], 'date': day(m[1]), 'url': (re.search(r'href="([^"]+\.pdf)"', m[2]) or ['', 'https://cag.gov.in/en/audit-report'])[1]} for m in re.finditer(r'class="dtn">([^<]+)</span>([\s\S]*?)(?=class="AuditReportlisting"|$)', s)]
 SRC = {
-    'cabinet': pib_cabinet, 'ministries': pib_all, 'companies': nse,
+    "prime minister's office": pmo, 'cabinet': pib_cabinet, 'ministries': ministries, 'companies': nse,
     'rbi': lambda: rss('https://www.rbi.org.in/pressreleases_rss.xml'), 'sebi': lambda: rss('https://www.sebi.gov.in/sebirss.xml'),
     'trai': trai,
     'foreign trade': lambda: table('https://www.dgft.gov.in/CP/?opt=notification', 'https://www.dgft.gov.in'), 'power regulator': lambda: table('https://cercind.gov.in/recent_orders.html', 'https://cercind.gov.in'),
@@ -77,6 +91,8 @@ SRC = {
 def run(k):
     try: r = SRC[k](); return k, [x for x in r if x['date'] is None or x['date'] >= FROM], len(r), None
     except Exception as e: return k, [], 0, f'{type(e).__name__}: {e}'[:120]
+try: pib_days()
+except Exception: pass
 with cf.ThreadPoolExecutor(6) as ex: R = list(ex.map(run, SRC))
 json.dump({'at': NOW.isoformat(), 'from': str(FROM), 'sources': {k: v for k, v, _, _ in R}, 'failed': {k: e or 'nothing readable on the page' for k, _, n, e in R if e or not n}}, open(OUT, 'w'), ensure_ascii=False, indent=1, default=str)
 for k, v, n, e in R: print(f'{k:16} {len(v):4} of {n:4}', '' if not (e or not n) else f'FAILED {e or "nothing readable"}')
