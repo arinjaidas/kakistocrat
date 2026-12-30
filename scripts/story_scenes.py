@@ -534,40 +534,84 @@ def shirt_(x, y, z, s=1.0, c=BLUE, d=.34):  # a buttoned shirt standing at x, y,
     P = bpy.data.objects.new('shirt', None); bpy.context.collection.objects.link(P)
     for q in set(bpy.data.objects) - old - {P}: q.parent = P
     P.location = (x, y, z); P.scale = (s, s, s); return P
-def tariff_(A):  # ten slides: one Indian shirt and its US duty. Every block is .085 high for each point of duty (or dollar), from zero
-    U, n, K = 8.6, 10, .085; X = [(i - (n - 1) / 2) * U for i in range(n)]
-    up = lambda s, x, y, z, size, c: text(s, x, y, z, size, c, (math.pi / 2, 0, 0), .012)
-    def block(x, r, c, w=2.2, ink=INK, size=.62, y=0): box(x, y, 0, w, 1.5, r * K, c, .04); up(f'{r}%', x, y - .765, min(r * K / 2, .62), size, ink)
-    x = X[0]; shirt_(x - 1.35, .2, 0, 2.15)  # the shirt and the number in the headlines
-    box(x + 2.3, .2, 0, .12, .12, 1.5, INK, .01); box(x + 2.3, .1, 1.35, 2.7, .16, 1.75, WHITE, .05); up('17%', x + 2.3, 0, 2.22, 1.05, RED)
-    x = X[1]; block(x - .9, 10, RED, ink=WHITE, y=.4, size=.5); shirt_(x - .9, .4, 10 * K, 1.25)  # the customs post
-    box(x + 2.55, .3, 0, 1.5, 1.4, 2.5, WHITE, .04); box(x + 2.55, .3, 2.5, 1.85, 1.75, .22, INK, .03); box(x + 2.55, -.42, 1.2, 1.0, .05, .85, SKY, .01); up('US', x + 2.55, -.42, .84, .42, INK); up('customs', x + 2.55, -.42, .42, .36, INK)
-    box(x - 2.45, .3, 0, .26, .26, 1.35, INK, .02)
-    for i in range(4): box(x - 2.7 - i * .4, .3, 1.02, .4, .1, .22, RED if i % 2 else WHITE, 0)
-    x = X[2]; block(x - 2.35, 10, RED, ink=WHITE); block(x + .2, 17, WHITE); shirt_(x + .2, 0, 17 * K, 1.2)  # the deal, not signed
-    o = box(x + 2.95, -.1, 0, 1.75, .06, 2.35, WHITE, .01); up('Deal', x + 2.95, -.15, 1.98, .4, INK)
-    for i in range(3): box(x + 2.95, -.14, 1.55 - i * .24, 1.3, .02, .07, '#C9D0DB', 0)
-    box(x + 2.95, -.14, .42, 1.3, .02, .04, INK, 0); up('Not signed', x + 2.95, -.15, .62, .32, RED)
-    x = X[3]
-    for q, r, c, t in ((-2.6, 10, RED, WHITE), (0, 17, WHITE, INK), (2.6, 25, WHITE, INK)): block(x + q, r, c, ink=t)
-    shirt_(x + 2.6, 0, 25 * K, 1.05)
-    x = X[4]  # the whole duty on a $100 shirt: the normal 19.70 below, the extra above
-    for q, e in ((-2.6, 10), (0, 17), (2.6, 25)): box(x + q, 0, 0, 2.0, 1.5, 19.7 * K, '#C9D0DB', .03); box(x + q, 0, 19.7 * K, 2.0, 1.5, e * K, RED, .03); up('$19.70', x + q, -.765, .75, .42, INK); up(f'+${e}', x + q, -.765, (19.7 + e / 2) * K, .5, WHITE)
-    x = X[5]  # the factory's price, before and after it keeps the buyer's cost the same
-    for q, t, c in ((-1.95, '$100', INK), (1.95, '$94.88', RED)): shirt_(x + q, .3, 1.2, 1.35); box(x + q, .3, 0, 3.3, 1.5, 1.2, WHITE, .05); up(t, x + q, -.47, .6, .8, c)
-    x = X[6]  # 100 crates, one for each percent of India's exports to the US
-    for q, k, c in ((-2.75, 53, RED), (.1, 40, WHITE), (2.85, 7, INK)):
-        for i in range(k): box(x + q + (i % 6 - 2.5) * .4, 0, i // 6 * .4, .37, .37, .37, c, .03)
-    x = X[7]
-    for i, (r, c) in enumerate(((17, BLUE), (18, GREEN), (18, ORANGE), (20, GOLD), (20, INK))): q = x + (i - 2) * 1.58; block(q, r, WHITE, 1.36, size=.5); shirt_(q, 0, r * K, .66, c)
-    x = X[8]
-    for q, r, c, b in ((-2.6, 17, BLUE, WHITE), (0, 10, '#8B5CC7', RED), (2.6, 10, SKY, RED)): block(x + q, r, b, ink=INK if b == WHITE else WHITE); shirt_(x + q, 0, r * K, 1.1, c)
-    x = X[9]  # three dates
-    for q, d, m in ((-2.65, '5', 'January'), (0, '25', 'January'), (2.65, '11', 'March')):
-        box(x + q, 0, 0, 2.3, .4, 2.75, WHITE, .05); box(x + q, -.03, 2.1, 2.32, .42, .68, RED, .05); up(m, x + q, -.25, 2.42, .4, WHITE); up(d, x + q, -.21, 1.05, 1.35, INK)
-    for i in range(int((n - 1) * U / .43)):  # the path from slide to slide
-        a = X[0] + 1.0 + i * .43; cyl(a, -1.35, 0, .07, .03, INK, 0, n=20)
+def container(x, y, z, c, w=1.5, d=.8, h=.75):  # a shipping container with ribs on its long side
+    box(x, y, z, w, d, h, c, .015)
+    for i in range(int(w / .17)): box(x - w / 2 + .11 + i * (w - .22) / max(1, int(w / .17) - 1), y - d / 2 - .012, z + .07, .05, .03, h - .14, c, 0)
+def ship(x, y, s=1.0, hull=INK, name='', cargo=(), ink=WHITE, cab=1.35, size=.5):  # x is the middle; the bow points right. cargo: rows of container colours, bottom row first
+    old = set(bpy.data.objects); L, W_, H = 5.0, 1.3, .95; v = []
+    for z, k in ((0, .9), (H, 1.0)): v += [(-L / 2 * k, -W_ / 2 * k, z), (L / 2 * k - .9, -W_ / 2 * k, z), (L / 2 * k, 0, z), (L / 2 * k - .9, W_ / 2 * k, z), (-L / 2 * k, W_ / 2 * k, z)]
+    poly(v, [(4, 3, 2, 1, 0), (5, 6, 7, 8, 9)] + [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)], hull, .03)
+    box(-L / 2 + .55, 0, H, .85, 1.0, cab, WHITE, .04); box(-L / 2 + .55, 0, H + cab, 1.0, 1.15, .1, RED if hull != RED else INK, .02)
+    for i in range(3): box(-L / 2 + .3 + i * .25, -.51, H + cab - .43, .16, .02, .2, INK, 0)
+    for j, row in enumerate(cargo):
+        for i, c in enumerate(row): container(-.95 + i * 1.02, 0, H + j * .52, c, .98, .85, .5)
+    if name: text(name, .05, -W_ / 2 - .02, .5, size, ink, (math.pi / 2, 0, 0), .01)
+    P = bpy.data.objects.new('ship', None); bpy.context.collection.objects.link(P)
+    for q in set(bpy.data.objects) - old - {P}: q.parent = P
+    P.location = (x, y, 0); P.scale = (s, s, s); return P
+def waves(x, y, n=3, w=.7, c=WHITE):
+    for i in range(n): box(x + i * (w + .3), y, 0, w, .07, .03, c, .01)
+def gate_(x, y, label, sub, c, built=True, w=2.6, h=2.9):  # a customs gate; one still being built stands in scaffolding
+    k = c if built else '#E9EDF2'
+    for d in (-w / 2, w / 2): box(x + d, y, 0, .42, .6, h, k, .03)
+    box(x, y, h, w + .95, .75, 1.3, INK, .05); up(label, x, y - .4, h + .85, .85, WHITE if built else GOLD); up(sub, x, y - .4, h + .28, .4, WHITE if built else GOLD)
+    if not built:
+        for d in (-w / 2 - .42, -w / 2 + .42, w / 2 - .42, w / 2 + .42): cyl(x + d, y - .62, 0, .045, h + .0, ORANGE, 0, n=12)
+        for z in (.6, 1.35, 2.1):
+            for d in (-w / 2, w / 2): box(x + d, y - .62, z, 1.0, .1, .08, '#D9A066', 0)
+    else:
+        for i in range(6): e = (w - .42) / 6; box(x - w / 2 + .21 + e * (i + .5), y - .1, 1.05, e, .1, .22, RED if i % 2 else WHITE, 0).rotation_euler = (0, 0, 0)
+def factory(x, y, s=1.0, c=WHITE):
+    old = set(bpy.data.objects); box(0, 0, 0, 3.6, 2.0, 1.75, c, .03)
+    for i in range(3):
+        q = -1.8 + i * 1.2; v = [(q + a, d, z) for d in (-1.0, 1.0) for a, z in ((0, 1.75), (1.2, 1.75), (0, 2.5))]; poly(v, [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], RED if False else GREEN, .02)
+    for i in range(3): box(-1.2 + i * .85, -1.02, .75, .58, .05, .55, SKY, .01)
+    box(1.35, -1.02, 0, .6, .05, 1.1, INK, .01); cyl(1.45, .5, 1.75, .19, 1.15, '#C9D0DB', .02); cyl(1.45, .5, 2.6, .2, .2, RED, .01)
+    P = bpy.data.objects.new('f', None); bpy.context.collection.objects.link(P)
+    for q in set(bpy.data.objects) - old - {P}: q.parent = P
+    P.location = (x, y, 0); P.scale = (s, s, s); return P
+def truck(x, y, s=1.0, c=INK):
+    box(x - .35 * s, y, .32 * s, 2.7 * s, 1.1 * s, .16 * s, '#93A0B5', .02); box(x + 1.45 * s, y, .32 * s, .85 * s, 1.1 * s, 1.15 * s, c, .1 * s); box(x + 1.62 * s, y - .56 * s, .85 * s, .45 * s, .02, .4 * s, SKY, .01)
+    for d in (-1.3, -.7, 1.4): hcyl(x + d * s, y - .5 * s, .27 * s, .27 * s, .2 * s, INK); hcyl(x + d * s, y - .61 * s, .27 * s, .12 * s, .03 * s, WHITE)
+def tariff_(A):  # ten slides: one red shirt goes from an Indian factory to an American shop. Coins, containers and the ships' places are to scale
+    U, n = 8.6, 10; X = [(i - (n - 1) / 2) * U for i in range(n)]; GREY = '#C9D0DB'
+    x = X[0]; factory(x - 1.85, 1.5, 1.08); truck(x + 1.75, -.25, 1.2); shirt_(x + 1.3, -.25, .58, 1.12, RED)  # leaving the factory
+    x = X[1]; ship(x - .1, .3, 1.45, WHITE, 'INDIA', [[GOLD, SKY, GREEN], [PINK, ORANGE]], INK); shirt_(x + 1.75, .3, .95 * 1.45 + .5 * 1.45, .85, RED)  # at sea
+    waves(x - 2.6, 2.6, 3, .9)
+    x = X[2]; gate_(x + .5, .6, '10%', 'today', WHITE, True, 3.0, 2.35); shirt_(x - 2.55, -.35, .0, 1.5, RED); box(x + 3.35, .9, 0, .9, 1.0, 1.75, WHITE, .03); box(x + 3.35, .9, 1.75, 1.1, 1.2, .16, RED, .02); box(x + 3.35, .39, .85, .6, .03, .5, SKY, .01); person(x + 2.75, -.5, INK, 1.1)
+    x = X[3]; gate_(x - 1.95, .7, '17%', 'with the deal', WHITE, False, 2.3, 2.2); gate_(x + 1.95, .7, '25%', 'at most, without', WHITE, False, 2.3, 2.2); shirt_(x, -1.0, 0, .85, RED)
+    for d, c in ((-3.1, GOLD), (3.1, GOLD)): person(x + d + (.55 if d < 0 else -.55), -.75, c, .85)
+    x = X[4]  # the shop, and the duty in coins: one coin is one dollar, the normal duty white and the extra red
+    H = .066
+    for q, e in ((-2.55, 10), (0, 17), (2.55, 25)):
+        for j in range(20): cyl(x + q + .025 * math.sin(j * 2.1), .2, j * H, .82, H * (.92 if j < 19 else .64), WHITE, .01)
+        for j in range(e): cyl(x + q + .025 * math.sin(j * 1.7), .2, (19.7 + j) * H, .82, H * .92, RED, .01)
+    x = X[5]  # the phone call
+    box(x + 1.75, .5, 0, 2.5, .34, 3.95, INK, .22); box(x + 1.75, .31, .3, 2.2, .03, 3.35, WHITE, .1); up('Your buyer', x + 1.75, .27, 3.2, .34, INK); up('$100', x + 1.75, .27, 2.42, .56, '#93A0B5'); box(x + 1.75, .26, 2.4, 1.6, .02, .06, RED, 0); up('$94.88', x + 1.75, .27, 1.62, .62, RED)
+    for d, c in ((-.55, RED), (.55, GREEN)): hcyl(x + 1.75 + d, .29, .78, .27, .05, c)
+    factory(x - 2.05, 1.6, .92); person(x - 1.75, -.55, INK, 1.25); shirt_(x - 3.05, -.7, 0, .8, RED)
+    x = X[6]  # the yard: 100 containers, one for each percent of India's exports to the US
+    k = 0
+    for q, m, c in ((-2.72, 53, RED), (.12, 40, WHITE), (2.82, 7, '#5B6472')):
+        for i in range(m): container(x + q + (i % 4 - 1.5) * .66, 0, i // 4 * .27, c, .63, .5, .25)
+    # the race: the lower the duty, the further ahead. One point is the same distance on both slides
+    P_ = 1.0; Z = lambda r: X[7] + 1.35 + (17 - r) * P_
+    for y, r, nm, c in ((4.7, 20, 'Vietnam', GREEN), (2.65, 18, 'Indonesia', ORANGE), (.6, 18, 'Bangladesh', '#8B5CC7'), (-1.45, 17, 'India', WHITE)): racer(Z(r), y, nm, r, c, INK if c == WHITE else WHITE, r == 17)
+    for y, r, nm, c in ((2.9, 10, 'Pakistan', INK), (.6, 10, 'Sri Lanka', GOLD)): racer(Z(r), y, nm, r, c, INK if c == GOLD else WHITE)
+    x = X[8]; box(x + 3.75, .6, 0, 1.1, 5.2, .35, GREY, .03)  # the American quay
+    for z in range(6): box(x + 3.45, .4, .35 + z * .55, .2, .2, .55, RED, 0)
+    box(x + 3.0, .4, 3.65, 2.1, .22, .24, RED, .01); box(x + 2.6, .4, 2.9, .03, .03, .75, INK, 0); container(x + 2.6, .4, 2.4, SKY, .9, .5, .5)
+    x = X[9]; cyl(x + 1.1, .4, 0, .13, 4.05, INK, .02)  # the crossroads
+    for z, t, c, k, d in ((3.2, '10% today', WHITE, INK, -1), (2.3, '17% deal', GREEN, WHITE, 1), (1.4, '25% no deal', RED, WHITE, 1)):
+        w = 2.75; q = x + 1.1 + d * .75; v = [(q + a, y, z + h) for y in (.12, .24) for a, h in ((-w / 2, 0), (w / 2, 0), (w / 2, .72), (-w / 2, .72), (d * (w / 2 + .35), .36))]; o = [0, 1, 4, 2, 3] if d > 0 else [0, 1, 2, 3, 4]
+        poly(v, [tuple(o), tuple(i + 5 for i in o[::-1])] + [(o[i], o[i] + 5, o[(i + 1) % 5] + 5, o[(i + 1) % 5]) for i in range(5)], c, .02); up(t, q, .1, z + .34, .42, k)
+    shirt_(x - 2.35, .0, 0, 1.75, RED)
+    trail([(X[0] + 3.2, -1.5), (X[0] + 4.3, -1.75), (X[1] - 3.8, -1.7)], c=RED)
+    for i, (l, r) in enumerate(((X[1] + 3.6, X[2] - 3.4), (X[2] - 1.4, X[3] - .9), (X[3] + .9, X[4] - 3.9))): trail([(l, -1.55), ((l + r) / 2, -1.8), (r, -1.55)], c=RED)
     return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
+def racer(x, y, name, r, c, ink, lead=False):  # a small cargo ship in the race; its bow is at x + 1.3
+    ship(x, y, .52, c, name, [[SKY, PINK, GREEN] if c == GOLD else [GOLD, SKY, PINK]], ink, .8, .62); up(f'{r}%', x + 1.95, y - .2, .3, .62, WHITE); waves(x - 1.95, y - .1, 1, .5)
+    if lead: shirt_(x + .16, y, (.95 + .5) * .52, .32, RED)
 SCENES = {'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
