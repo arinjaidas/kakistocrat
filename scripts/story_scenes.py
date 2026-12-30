@@ -1,8 +1,9 @@
-"""3D scenes for the five-slide story posts: one long picture, five slides wide, that the reader swipes along.
+"""3D scenes for the story posts: one long picture, 5 to 20 slides wide (as many as the story needs), that the reader swipes along.
 Usage, after a build: python3 scripts/story_scenes.py <scene> <out.png> 5400 1350 18 dy=0.039   (about 5 minutes on two cores)
 Writes <out.png>.png with a clear background; save that as data/stories/art/<name>.webp, then run scripts/story.py <name>.
 Needs: pip install bpy pillow. Every height, count or length that stands for a figure is to scale from zero.
-A new scene: write a function that adds objects with the helpers, returns the camera, and is named in SCENES. Keep the top 40% of each slide free for words."""
+A new scene: write a function that adds objects with the helpers, returns the camera, and is named in SCENES. Keep the top 40% of each slide free for words.
+Width of the picture = 1080 x slides (5400 for five, 8640 for eight); the camera's ortho = slides x U."""
 import json, math, os, sys
 import bpy
 from mathutils import Vector
@@ -524,7 +525,50 @@ def bank_(A):
         z = 3.1 - j*.98; t = up(a, x-1.55, .72, z, .4, WHITE); t.data.align_x = 'LEFT'; t = up(b, x+1.55, .72, z, .6, c); t.data.align_x = 'RIGHT'
     shift(-.9)
     return cam((0, 0, 1.0), 60, -90, 30, ortho=5*U)
-SCENES = {'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def shirt_(x, y, z, s=1.0, c=BLUE, d=.34):  # a buttoned shirt standing at x, y, z; about 2 wide and 1.7 high at s=1
+    old = set(bpy.data.objects); h = [(0, 1.5), (.24, 1.68), (.52, 1.62), (1.0, 1.02), (.7, .78), (.5, 1.0), (.5, 0)]; o = h + [(-a, b) for a, b in h[:0:-1]]; n = len(o)
+    poly([(a, -d / 2, b) for a, b in o] + [(a, d / 2, b) for a, b in o], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)], c, .03)
+    for k in (-1, 1): poly([(0, q, 1.47) for q in (-d / 2 - .06, -d / 2 + .02)] + [(k * .27, q, 1.73) for q in (-d / 2 - .06, -d / 2 + .02)] + [(k * .21, q, 1.24) for q in (-d / 2 - .06, -d / 2 + .02)], [(0, 2, 4), (5, 3, 1), (0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 1, 0)], WHITE, .01)
+    box(0, -d / 2 - .01, .04, .1, .03, 1.38, WHITE, .005)
+    for i in range(4): b = cyl(0, 0, 0, .035, .05, INK, 0, n=16); b.rotation_euler = (math.pi / 2, 0, 0); b.location = (0, -d / 2 - .02, .2 + i * .32)
+    P = bpy.data.objects.new('shirt', None); bpy.context.collection.objects.link(P)
+    for q in set(bpy.data.objects) - old - {P}: q.parent = P
+    P.location = (x, y, z); P.scale = (s, s, s); return P
+def tariff_(A):  # ten slides: one Indian shirt and its US duty. Every block is .085 high for each point of duty (or dollar), from zero
+    U, n, K = 8.6, 10, .085; X = [(i - (n - 1) / 2) * U for i in range(n)]
+    up = lambda s, x, y, z, size, c: text(s, x, y, z, size, c, (math.pi / 2, 0, 0), .012)
+    def block(x, r, c, w=2.2, ink=INK, size=.62, y=0): box(x, y, 0, w, 1.5, r * K, c, .04); up(f'{r}%', x, y - .765, min(r * K / 2, .62), size, ink)
+    x = X[0]; shirt_(x - 1.35, .2, 0, 2.15)  # the shirt and the number in the headlines
+    box(x + 2.3, .2, 0, .12, .12, 1.5, INK, .01); box(x + 2.3, .1, 1.35, 2.7, .16, 1.75, WHITE, .05); up('17%', x + 2.3, 0, 2.22, 1.05, RED)
+    x = X[1]; block(x - .9, 10, RED, ink=WHITE, y=.4, size=.5); shirt_(x - .9, .4, 10 * K, 1.25)  # the customs post
+    box(x + 2.55, .3, 0, 1.5, 1.4, 2.5, WHITE, .04); box(x + 2.55, .3, 2.5, 1.85, 1.75, .22, INK, .03); box(x + 2.55, -.42, 1.2, 1.0, .05, .85, SKY, .01); up('US', x + 2.55, -.42, .84, .42, INK); up('customs', x + 2.55, -.42, .42, .36, INK)
+    box(x - 2.45, .3, 0, .26, .26, 1.35, INK, .02)
+    for i in range(4): box(x - 2.7 - i * .4, .3, 1.02, .4, .1, .22, RED if i % 2 else WHITE, 0)
+    x = X[2]; block(x - 2.35, 10, RED, ink=WHITE); block(x + .2, 17, WHITE); shirt_(x + .2, 0, 17 * K, 1.2)  # the deal, not signed
+    o = box(x + 2.95, -.1, 0, 1.75, .06, 2.35, WHITE, .01); up('Deal', x + 2.95, -.15, 1.98, .4, INK)
+    for i in range(3): box(x + 2.95, -.14, 1.55 - i * .24, 1.3, .02, .07, '#C9D0DB', 0)
+    box(x + 2.95, -.14, .42, 1.3, .02, .04, INK, 0); up('Not signed', x + 2.95, -.15, .62, .32, RED)
+    x = X[3]
+    for q, r, c, t in ((-2.6, 10, RED, WHITE), (0, 17, WHITE, INK), (2.6, 25, WHITE, INK)): block(x + q, r, c, ink=t)
+    shirt_(x + 2.6, 0, 25 * K, 1.05)
+    x = X[4]  # the whole duty on a $100 shirt: the normal 19.70 below, the extra above
+    for q, e in ((-2.6, 10), (0, 17), (2.6, 25)): box(x + q, 0, 0, 2.0, 1.5, 19.7 * K, '#C9D0DB', .03); box(x + q, 0, 19.7 * K, 2.0, 1.5, e * K, RED, .03); up('$19.70', x + q, -.765, .75, .42, INK); up(f'+${e}', x + q, -.765, (19.7 + e / 2) * K, .5, WHITE)
+    x = X[5]  # the factory's price, before and after it keeps the buyer's cost the same
+    for q, t, c in ((-1.95, '$100', INK), (1.95, '$94.88', RED)): shirt_(x + q, .3, 1.2, 1.35); box(x + q, .3, 0, 3.3, 1.5, 1.2, WHITE, .05); up(t, x + q, -.47, .6, .8, c)
+    x = X[6]  # 100 crates, one for each percent of India's exports to the US
+    for q, k, c in ((-2.75, 53, RED), (.1, 40, WHITE), (2.85, 7, INK)):
+        for i in range(k): box(x + q + (i % 6 - 2.5) * .4, 0, i // 6 * .4, .37, .37, .37, c, .03)
+    x = X[7]
+    for i, (r, c) in enumerate(((17, BLUE), (18, GREEN), (18, ORANGE), (20, GOLD), (20, INK))): q = x + (i - 2) * 1.58; block(q, r, WHITE, 1.36, size=.5); shirt_(q, 0, r * K, .66, c)
+    x = X[8]
+    for q, r, c, b in ((-2.6, 17, BLUE, WHITE), (0, 10, '#8B5CC7', RED), (2.6, 10, SKY, RED)): block(x + q, r, b, ink=INK if b == WHITE else WHITE); shirt_(x + q, 0, r * K, 1.1, c)
+    x = X[9]  # three dates
+    for q, d, m in ((-2.65, '5', 'January'), (0, '25', 'January'), (2.65, '11', 'March')):
+        box(x + q, 0, 0, 2.3, .4, 2.75, WHITE, .05); box(x + q, -.03, 2.1, 2.32, .42, .68, RED, .05); up(m, x + q, -.25, 2.42, .4, WHITE); up(d, x + q, -.21, 1.05, 1.35, INK)
+    for i in range(int((n - 1) * U / .43)):  # the path from slide to slide
+        a = X[0] + 1.0 + i * .43; cyl(a, -1.35, 0, .07, .03, INK, 0, n=20)
+    return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
+SCENES = {'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)
@@ -538,6 +582,10 @@ def main():
     for loc, e, size in (((-9, -13, 17), 2.45, 5), ): l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.angle = .09; o = bpy.data.objects.new('s', l); bpy.context.collection.objects.link(o); o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     W = S.world or bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; bg = W.node_tree.nodes['Background']; q = lin(paper); bg.inputs[0].default_value = tuple(.72 + .28 * x for x in q[:3]) + (1,); bg.inputs[1].default_value = .62
     S.render.engine = 'CYCLES'; S.cycles.samples = n; S.cycles.use_denoising = True; S.cycles.max_bounces = 8; S.render.film_transparent = True; S.view_settings.view_transform = 'Standard'
-    S.render.resolution_x, S.render.resolution_y = w, h; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; S.render.filepath = out + '.png'; bpy.ops.render.render(write_still=True)
+    S.render.resolution_x, S.render.resolution_y = w, h; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; T = 2160 if w > 5400 else w; whole = Image.new('RGBA', (w, h))  # a long story is drawn two slides at a time, or memory runs out
+    for a in range(0, w, T):
+        if T < w: S.render.use_border = S.render.use_crop_to_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = a / w, min(a + T, w) / w, 0, 1
+        S.render.filepath = out + '.part.png'; bpy.ops.render.render(write_still=True); whole.paste(Image.open(out + '.part.png').convert('RGBA'), (a, 0))
+    whole.save(out + '.png'); os.remove(out + '.part.png')
     im = Image.open(out + '.png'); base = Image.new('RGBA', im.size, paper); base.alpha_composite(im); im.save(out); print(name, im.size, os.path.getsize(out) // 1024, 'KB')
 if __name__ == '__main__': main()
