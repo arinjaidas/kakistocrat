@@ -2,6 +2,275 @@
  "note": "Decisions that matter, one entry each. 'by': centre, parliament, regulator, court, company, state, world. 'tags' are the pages an entry also appears on. 'claim' marks a hope or figure that is the announcer's own.",
  "entries": [
   {
+   "id": "2026-12-29-gi-bill",
+   "date": "2026-12-29",
+   "by": "parliament",
+   "body": "Rajya Sabha",
+   "what": "The Rajya Sabha passes a bill to better protect regional products such as Banaras sarees",
+   "who": "Weavers, farmers and artisans. They could use the regional tag without registering one by one, and it would not expire. The Lok Sabha is still to vote.",
+   "stage": "Passed",
+   "source": "https://m.economictimes.com/news/politics-and-nation/rajya-sabha-passes-gi-amendment-bill-to-strengthen-protection-for-indian-products/articleshow/137146642.cms",
+   "sourceName": "PTI, in The Economic Times",
+   "tags": [
+    "/government/",
+    "/industry/textiles/"
+   ]
+  },
+  {
+   "id": "2026-12-29-maharashtra-solar",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Maharashtra",
+   "what": "Maharashtra makes solar power compulsory on all new government buildings",
+   "who": "Public offices. Another ₹409.65 crore will put rooftop panels on 3,291 existing government buildings.",
+   "stage": "Approved",
+   "source": "https://money.rediff.com/news/market/maharashtra-mandates-rooftop-solar-for-new-govt-buildings/61028520261229",
+   "sourceName": "PTI, in Rediff",
+   "tags": [
+    "/state/maharashtra/",
+    "/industry/power/"
+   ],
+   "crore": 409.65
+  },
+  {
+   "id": "2026-12-29-ev-chargers",
+   "date": "2026-12-29",
+   "by": "centre",
+   "body": "Heavy industries ministry",
+   "what": "The Centre has now approved 11,864 public chargers for electric vehicles, ₹1,177 crore",
+   "who": "Drivers of electric vehicles in 14 states and three Union Territories. The scheme has ₹2,000 crore for chargers.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356543&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/automobile-and-auto-components/",
+    "/daily-life/"
+   ],
+   "crore": 1177
+  },
+  {
+   "id": "2026-12-29-rbi-digital-banking",
+   "date": "2026-12-29",
+   "by": "regulator",
+   "body": "RBI",
+   "what": "The RBI updates its rules for digital banking after a string of cyberattacks on banks",
+   "who": "Banks and their customers. Banks must follow RBI rules on outsourced technology, cybersecurity, payment safety and fraud, from now.",
+   "stage": "In force",
+   "source": "https://www.thehindubusinessline.com/money-and-banking/cyberattacks-on-banks-rbi-issues-digital-banking-amendment-directions/article71869779.ece",
+   "sourceName": "BusinessLine",
+   "tags": [
+    "/industry/financial-services/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-29-nbfc-branches",
+   "date": "2026-12-29",
+   "by": "regulator",
+   "body": "RBI",
+   "what": "The RBI proposes easier rules for finance companies that want to close branches",
+   "who": "Finance companies that are not banks, and their customers. Anyone can comment until 19 January 2027.",
+   "stage": "Proposed",
+   "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64278",
+   "sourceName": "Reserve Bank of India",
+   "tags": [
+    "/industry/financial-services/"
+   ]
+  },
+  {
+   "id": "2026-12-29-jio-allianz",
+   "date": "2026-12-29",
+   "by": "regulator",
+   "body": "IRDAI",
+   "what": "The insurance regulator lets Jio Allianz sell general insurance in India",
+   "who": "People buying motor, property and travel cover. It is the 30th general insurer; no start date was given.",
+   "stage": "Approved",
+   "source": "https://www.tribuneindia.com/news/business/jio-allianz-gets-irdai-approval-to-start-general-insurance-business-in-india/",
+   "sourceName": "ANI, in The Tribune",
+   "tags": [
+    "/industry/financial-services/",
+    "/company/jiofin/"
+   ]
+  },
+  {
+   "id": "2026-12-29-hinduja-leyland-merger",
+   "date": "2026-12-29",
+   "by": "company",
+   "body": "Ashok Leyland",
+   "what": "Ashok Leyland’s lending arm, Hinduja Leyland Finance, merges into NDL Ventures",
+   "who": "Shareholders of the lender. They get NDL shares, with 5 February 2027 as the record date.",
+   "stage": "Delivered",
+   "source": "https://nsearchives.nseindia.in/corporate/ASHOK_30122026090713_59PR.pdf",
+   "sourceName": "Ashok Leyland, NSE filing",
+   "tags": [
+    "/industry/financial-services/",
+    "/company/ashokley/"
+   ]
+  },
+  {
+   "id": "2026-12-29-spicejet",
+   "date": "2026-12-29",
+   "by": "company",
+   "body": "SpiceJet",
+   "what": "SpiceJet cancels all scheduled flights until 21 January; it has not flown them since 5 December",
+   "who": "Passengers and staff. The airline says it will not shut down and is talking to investors.",
+   "stage": "Stopped",
+   "source": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/spicejet-extends-flight-suspension-until-at-least-january-20/articleshow/137142461.cms",
+   "sourceName": "The Economic Times",
+   "tags": [
+    "/industry/services/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-29-unpaid-bills-securities",
+   "date": "2026-12-29",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "Small firms’ unpaid bills are pooled and sold to an investor for the first time",
+   "who": "Small businesses waiting to be paid. The aim is to bring in more investors so that more of their bills can be paid early.",
+   "stage": "Started",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356379&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/financial-services/"
+   ],
+   "claim": true
+  },
+  {
+   "id": "2026-12-29-jk-limestone",
+   "date": "2026-12-29",
+   "by": "centre",
+   "body": "Mines ministry",
+   "what": "Ten limestone blocks in Jammu and Kashmir go up for auction",
+   "who": "Cement and building firms, and people in Anantnag, Poonch and Rajouri. All ten had been offered before.",
+   "stage": "Started",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356735&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/jammu-and-kashmir/",
+    "/industry/construction-materials/"
+   ]
+  },
+  {
+   "id": "2026-12-28-trade-marks-bill",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Rajya Sabha",
+   "what": "A bill would let firms protect sounds and smells as trade marks and speed up registration",
+   "who": "Businesses that own or challenge a brand name. The time to object would fall from four months to two.",
+   "stage": "Proposed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356087&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/government/"
+   ]
+  },
+  {
+   "id": "2026-12-28-designs-bill",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Parliament",
+   "what": "A bill would extend design protection to icons, typefaces and app screens",
+   "who": "Designers and software firms. One application could cover up to 100 designs, and they would have 12 months to test the market before filing.",
+   "stage": "Proposed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356077&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/government/",
+    "/industry/information-technology/"
+   ]
+  },
+  {
+   "id": "2026-12-28-highways-vehicles-bills",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Lok Sabha",
+   "what": "Bills on highway land payments and driving penalty points go to a parliamentary committee",
+   "who": "Landowners on highway routes and drivers. One sets time limits for compensation, the other adds points for repeat offences.",
+   "stage": "Proposed",
+   "source": "https://economictimes.indiatimes.com/industry/transportation/roadways/gadkaris-two-bills-on-highway-land-acquisition-and-traffic-violations-sent-to-parliamentary-panel/articleshow/137136383.cms",
+   "sourceName": "PTI, in The Economic Times",
+   "tags": [
+    "/government/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-28-export-freight",
+   "date": "2026-12-28",
+   "by": "centre",
+   "body": "Foreign trade office",
+   "what": "The Centre will repay small exporters 40% of eligible freight costs, up from 30%",
+   "who": "Micro and small exporters. Medium firms stay at 30%, and the most one exporter can get is ₹20 lakh a year.",
+   "stage": "Ordered",
+   "source": "https://a2ztaxcorp.net/dgft-enhances-freight-reimbursement-to-40-for-micro-and-small-enterprises-under-export-promotion-mission-simplifies-claim-process/",
+   "sourceName": "Trade Notice 38/2026-27, at A2Z Taxcorp",
+   "tags": [
+    "/world/"
+   ]
+  },
+  {
+   "id": "2026-12-24-research-fund",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Technology Development Board",
+   "what": "The Centre commits ₹1,214 crore to 23 research projects by private companies",
+   "who": "Firms working on AI, robots, batteries, medical devices and space. The projects cost ₹5,699.68 crore in all.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354715&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/government/"
+   ],
+   "crore": 1214.33
+  },
+  {
+   "id": "2026-12-24-pf-trust-amnesty",
+   "date": "2026-12-24",
+   "by": "centre",
+   "body": "Labour ministry",
+   "what": "Firms that run their own provident fund trusts get until 28 June 2027 to seek formal exemption",
+   "who": "Employers without a formal exemption, and their workers. 15 have applied so far, with ₹6,470 crore in their funds.",
+   "stage": "Ordered",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354405&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/financial-services/"
+   ]
+  },
+  {
+   "id": "2026-12-15-jio-credit-bofa",
+   "date": "2026-12-15",
+   "by": "regulator",
+   "body": "RBI and Competition Commission",
+   "what": "Bank of America gets approval to buy up to 49.9% of Jio Credit for up to ₹18,268 crore",
+   "who": "Borrowers and shareholders of Jio Financial, which would keep 50.1%. The bank first takes 26.5%.",
+   "stage": "Approved",
+   "source": "https://www.kotakneo.com/news/stocks/jio-financial-services-gets-rbi-cci-nod-for-bank-of-america-rs-18268-crore-jio-credit-investment/",
+   "sourceName": "Kotak Neo",
+   "tags": [
+    "/industry/financial-services/",
+    "/company/jiofin/"
+   ],
+   "crore": 18268
+  },
+  {
+   "id": "2026-12-02-haryana-building-case",
+   "date": "2026-12-02",
+   "by": "court",
+   "body": "Supreme Court",
+   "what": "The Supreme Court orders a CBI case on how Haryana regulates building, but holds it back for now",
+   "who": "Home buyers and five state bodies, including the town planning department. The case is not to be registered yet.",
+   "stage": "Ordered",
+   "source": "https://www.livelaw.in/top-stories/supreme-court-slams-haryana-authorities-over-real-estate-regulatory-lapses-orders-cbi-probe-against-5-departments-564290",
+   "sourceName": "Live Law",
+   "tags": [
+    "/state/haryana/",
+    "/industry/realty/"
+   ]
+  },
+  {
    "id": "2026-12-29-railways-passed",
    "date": "2026-12-29",
    "by": "parliament",
