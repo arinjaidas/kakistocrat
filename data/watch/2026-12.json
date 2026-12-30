@@ -2,6 +2,200 @@
  "note": "Decisions that matter, one entry each. 'by': centre, parliament, regulator, court, company, state, world. 'tags' are the pages an entry also appears on. 'claim' marks a hope or figure that is the announcer's own.",
  "entries": [
   {
+   "id": "2026-12-30-oil-dollars",
+   "date": "2026-12-30",
+   "by": "regulator",
+   "body": "RBI",
+   "what": "The RBI is reported to let state oil firms buy most of their dollars in the open market again",
+   "who": "Indian Oil, HPCL and BPCL. Two sources told Reuters about 70% now comes from the market, up from half earlier in December. The RBI has not commented.",
+   "stage": "Reported",
+   "source": "https://www.business-standard.com/markets/news/indian-state-oil-refiners-shift-bulk-of-dollar-purchases-back-to-open-mkt-126123000089_1.html",
+   "sourceName": "Reuters, in Business Standard",
+   "tags": [
+    "/industry/oil-gas-and-consumable-fuels/",
+    "/markets/"
+   ]
+  },
+  {
+   "id": "2026-12-30-textile-pli",
+   "date": "2026-12-30",
+   "by": "centre",
+   "body": "Textiles ministry",
+   "what": "Textile makers get until 28 February 2027 to apply for the factory reward scheme",
+   "who": "Makers of clothes and fabrics from man-made fibre, and of technical textiles. The scheme pays firms for making more in India.",
+   "stage": "Ordered",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356904&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/textiles/"
+   ],
+   "ministry": [
+    "textiles"
+   ]
+  },
+  {
+   "id": "2026-12-30-bihar-land",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Bihar",
+   "what": "Bihar approves buying 2,050 acres in Vaishali for an industrial zone, ₹2,606 crore",
+   "who": "Landowners in Rajapakar, Mahua and Jandaha blocks, whose land would be bought.",
+   "stage": "Approved",
+   "source": "https://english.punjabkesari.com/india/bihar-cabinet-clears-rs-2606-crore-land-acquisition-for-industrial-zone-approves-lichchavi-university-and-major-infrastructure-projects",
+   "sourceName": "IANS, in Punjab Kesari",
+   "tags": [
+    "/state/bihar/"
+   ],
+   "crore": 2606
+  },
+  {
+   "id": "2026-12-30-bihar-crop-loan",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Bihar",
+   "what": "Bihar lets its cooperative bank borrow up to ₹5,000 crore to buy farm produce",
+   "who": "Farmers and the cooperatives that buy from them, for the 2026-27 monsoon crop and the 2027-28 winter crop.",
+   "stage": "Approved",
+   "source": "https://english.punjabkesari.com/india/bihar-cabinet-clears-rs-2606-crore-land-acquisition-for-industrial-zone-approves-lichchavi-university-and-major-infrastructure-projects/",
+   "sourceName": "IANS, in Punjab Kesari",
+   "tags": [
+    "/state/bihar/",
+    "/economy/food/"
+   ],
+   "crore": 5000
+  },
+  {
+   "id": "2026-12-29-rare-earth-magnets",
+   "date": "2026-12-29",
+   "by": "centre",
+   "body": "Heavy industries ministry",
+   "what": "Five firms are picked to make 5,400 tonnes of rare earth magnets a year under a ₹7,280 crore scheme",
+   "who": "Makers of electric vehicles, green power equipment and defence gear, who now lean on imports. The five firms have two years to build their plants.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356561&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/capital-goods/",
+    "/trade/"
+   ],
+   "ministry": [
+    "heavy-industries"
+   ],
+   "crore": 7280
+  },
+  {
+   "id": "2026-12-28-medical-teachers",
+   "date": "2026-12-28",
+   "by": "regulator",
+   "body": "National Medical Commission",
+   "what": "A draft rule would let medical college teachers work until 75 instead of 70",
+   "who": "Teachers and students at medical colleges. Anyone can send comments within 30 days of 28 December.",
+   "stage": "Proposed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356881&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/daily-life/"
+   ],
+   "ministry": [
+    "health"
+   ]
+  },
+  {
+   "id": "2026-12-28-power-banks",
+   "date": "2026-12-28",
+   "by": "world",
+   "body": "IATA, the airline body",
+   "what": "From 1 January airline body rules allow two power banks per flyer, none above 100 watt-hours",
+   "who": "Air travellers. Banks of 100 to 160 watt-hours, allowed until now with the airline’s consent, are out. Power banks go only in cabin bags.",
+   "stage": "Announced",
+   "source": "https://www.thedailyjagran.com/india/news/air-travel-rules-changing-from-january-1-how-many-power-bank-can-passengers-carry-spare-batteries-10341631",
+   "sourceName": "The Daily Jagran",
+   "tags": [
+    "/daily-life/",
+    "/world/"
+   ],
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-28-china-tariffs",
+   "date": "2026-12-28",
+   "by": "world",
+   "body": "China",
+   "what": "China will cut import duties on 936 goods from 1 January",
+   "who": "Sellers of these goods to China. Eye lenses, fuel cell parts, shrimp feed meal, lemon oil and crude glycerol are among them.",
+   "stage": "Announced",
+   "source": "https://www.businesstoday.com.my/2026/12/28/china-to-lower-tariffs-on-936-products-from-jan-1-2027-maintain-preferential-rates-with-asean/",
+   "sourceName": "Business Today, Malaysia",
+   "tags": [
+    "/trade/",
+    "/world/"
+   ],
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-27-saudi-visa",
+   "date": "2026-12-27",
+   "by": "world",
+   "body": "Saudi Arabia",
+   "what": "Saudi Arabia is reported to let single-entry tourists stay 90 days, up from 30",
+   "who": "Indian visitors, including those living in Gulf countries, for whom some conditions for applying are also eased.",
+   "stage": "Reported",
+   "source": "https://www.onmanorama.com/travel/travel-news/2026/12/27/saudi-arabia-single-entry-tourist-visa.amp.html",
+   "sourceName": "Onmanorama",
+   "tags": [
+    "/world/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-23-karnataka-loans",
+   "date": "2026-12-23",
+   "by": "state",
+   "body": "Karnataka",
+   "what": "Karnataka tells banks to stop loan recovery notices to farmers in 226 drought-hit taluks",
+   "who": "Farmers in 31 districts. Loan periods are also stretched by three years, and by up to five where drought is severe.",
+   "stage": "Ordered",
+   "source": "https://daijiworld.com/news/newsDisplay?newsID=1340212",
+   "sourceName": "Daijiworld",
+   "tags": [
+    "/state/karnataka/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-17-navi-mumbai-airport",
+   "date": "2026-12-17",
+   "by": "company",
+   "body": "Navi Mumbai International Airport",
+   "what": "Navi Mumbai airport invites bids for a ₹39,369 crore expansion",
+   "who": "Flyers and builders. Yearly room for passengers would rise from 2 crore to 7 crore. Bids close on 13 January 2027; no contract is given yet.",
+   "stage": "Announced",
+   "source": "https://swarajyamag.com/infrastructure/navi-mumbai-airport-floats-rs-39369-crore-expansion-tender-to-raise-annual-passenger-capacity-to-70-million",
+   "sourceName": "Swarajya",
+   "tags": [
+    "/state/maharashtra/",
+    "/industry/services/"
+   ],
+   "crore": 39369
+  },
+  {
+   "id": "2026-12-04-repo-rate",
+   "date": "2026-12-04",
+   "by": "regulator",
+   "body": "RBI",
+   "what": "The RBI raises the rate at which it lends to banks by half a point to 6%, to fight rising prices",
+   "who": "Borrowers with loans tied to this rate could pay more each month. The RBI expects price rises to stay near or above 6% for three quarters.",
+   "stage": "In force",
+   "source": "https://www.theweek.in/news/biz-tech/2026/12/04/rbi-raises-repo-rate-to-6-percent-dec.amp.html",
+   "sourceName": "The Week",
+   "tags": [
+    "/daily-life/",
+    "/industry/financial-services/",
+    "/markets/"
+   ],
+   "big": true
+  },
+  {
    "id": "2026-12-29-gi-bill",
    "date": "2026-12-29",
    "by": "parliament",
@@ -14,6 +208,9 @@
    "tags": [
     "/government/",
     "/industry/textiles/"
+   ],
+   "ministry": [
+    "commerce"
    ]
   },
   {
@@ -46,7 +243,10 @@
     "/industry/automobile-and-auto-components/",
     "/daily-life/"
    ],
-   "crore": 1177
+   "crore": 1177,
+   "ministry": [
+    "heavy-industries"
+   ]
   },
   {
    "id": "2026-12-29-rbi-digital-banking",
@@ -135,7 +335,10 @@
    "tags": [
     "/industry/financial-services/"
    ],
-   "claim": true
+   "claim": true,
+   "ministry": [
+    "finance"
+   ]
   },
   {
    "id": "2026-12-29-jk-limestone",
@@ -150,6 +353,9 @@
    "tags": [
     "/state/jammu-and-kashmir/",
     "/industry/construction-materials/"
+   ],
+   "ministry": [
+    "mines"
    ]
   },
   {
@@ -164,6 +370,9 @@
    "sourceName": "Press Information Bureau",
    "tags": [
     "/government/"
+   ],
+   "ministry": [
+    "commerce"
    ]
   },
   {
@@ -179,6 +388,9 @@
    "tags": [
     "/government/",
     "/industry/information-technology/"
+   ],
+   "ministry": [
+    "commerce"
    ]
   },
   {
@@ -194,6 +406,9 @@
    "tags": [
     "/government/",
     "/daily-life/"
+   ],
+   "ministry": [
+    "road-transport"
    ]
   },
   {
@@ -208,6 +423,9 @@
    "sourceName": "Trade Notice 38/2026-27, at A2Z Taxcorp",
    "tags": [
     "/world/"
+   ],
+   "ministry": [
+    "commerce"
    ]
   },
   {
@@ -223,7 +441,10 @@
    "tags": [
     "/government/"
    ],
-   "crore": 1214.33
+   "crore": 1214.33,
+   "ministry": [
+    "science"
+   ]
   },
   {
    "id": "2026-12-24-pf-trust-amnesty",
@@ -237,6 +458,9 @@
    "sourceName": "Press Information Bureau",
    "tags": [
     "/industry/financial-services/"
+   ],
+   "ministry": [
+    "labour"
    ]
   },
   {
