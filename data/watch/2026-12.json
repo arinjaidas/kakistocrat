@@ -2,6 +2,211 @@
  "note": "Decisions that matter, one entry each. 'by': centre, parliament, regulator, court, company, state, world. 'tags' are the pages an entry also appears on. 'claim' marks a hope or figure that is the announcer's own.",
  "entries": [
   {
+   "id": "2026-12-29-railways-passed",
+   "date": "2026-12-29",
+   "by": "parliament",
+   "body": "Parliament",
+   "what": "Parliament passes the bill on fines for damage to trains and rules for bullet trains",
+   "who": "Rail passengers. Railway police could fine people for theft, damage and stone-throwing. It also sets rules for building, funding and running high-speed lines.",
+   "stage": "Passed",
+   "source": "https://www.business-standard.com/india-news/parliament-passes-railways-amendment-bill-vaishnaw-rules-out-privatisation-126123000016_1.html",
+   "sourceName": "PTI, in Business Standard",
+   "tags": [
+    "/government/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-29-tn-drought",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Tamil Nadu",
+   "what": "Tamil Nadu declares all 38 districts hit by drought and sets aside ₹6,000 crore",
+   "who": "Farmers and farm workers: ₹3,000 crore for crop relief and drinking water, and ₹3,000 crore for paid rural work. The first ₹1,000 crore was announced earlier.",
+   "stage": "Announced",
+   "source": "https://www.deccanherald.com/india/tamil-nadu/tamil-nadu-battles-statewide-drought-cm-vijay-announces-rs-6000-crore-for-relief-jobs-4270909",
+   "sourceName": "PTI, in Deccan Herald",
+   "tags": [
+    "/state/tamil-nadu/",
+    "/economy/food/"
+   ],
+   "crore": 6000,
+   "big": true
+  },
+  {
+   "id": "2026-12-29-doping",
+   "date": "2026-12-29",
+   "by": "parliament",
+   "body": "Parliament",
+   "what": "Parliament passes a bill to jail people who supply banned drugs to athletes",
+   "who": "Suppliers and traffickers: five to ten years in jail and fines of ₹2 lakh to ₹5 lakh. Athletes who fail tests face sports bans, not criminal cases.",
+   "stage": "Passed",
+   "source": "https://thebridge.in/others/parliament-clears-amendments-national-anti-doping-act-58804",
+   "sourceName": "PTI, in The Bridge",
+   "tags": [
+    "/government/"
+   ]
+  },
+  {
+   "id": "2026-12-29-maha-court-posts",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Maharashtra Cabinet",
+   "what": "Maharashtra approves 3,313 more posts for the Bombay High Court",
+   "who": "People with cases in the court, and job seekers. The state will also pay the salaries.",
+   "stage": "Approved",
+   "source": "https://www.uniindia.com/west-india/maha-cabinet-clears-key-proposals/292999",
+   "sourceName": "United News of India",
+   "tags": [
+    "/state/maharashtra/"
+   ]
+  },
+  {
+   "id": "2026-12-29-maha-bike-taxi",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Maharashtra Cabinet",
+   "what": "Maharashtra gives bike taxi apps until 31 January 2028 to switch to electric two-wheelers",
+   "who": "Uber, Rapido and Ola, and their riders. The state’s 2025 policy allows only electric bike taxis.",
+   "stage": "Approved",
+   "source": "https://www.freepressjournal.in/mumbai/maharashtra-cabinet-grants-one-year-extension-to-bike-taxi-aggregators-for-ev-transition-providing-relief-to-app-based-operators",
+   "sourceName": "Free Press Journal",
+   "tags": [
+    "/state/maharashtra/",
+    "/industry/automobile-and-auto-components/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-29-telangana-ev",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Telangana",
+   "what": "Telangana will charge no road tax on electric vehicles for one more year, to 31 December 2027",
+   "who": "Buyers of electric vehicles. The state expects to give up nearly ₹2,577 crore. The formal order is still to come.",
+   "stage": "Announced",
+   "source": "https://telanganatoday.com/telangana-extends-100pc-road-tax-exemption-for-evs-until-december-2027",
+   "sourceName": "Telangana Today",
+   "tags": [
+    "/state/telangana/",
+    "/industry/automobile-and-auto-components/",
+    "/daily-life/"
+   ],
+   "crore": 2577
+  },
+  {
+   "id": "2026-12-29-uttarakhand-cane",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Uttarakhand Cabinet",
+   "what": "Uttarakhand raises the price mills must pay for sugarcane by up to ₹50, to ₹455 a quintal",
+   "who": "Cane growers and sugar mills, for the 2026–27 season. Early varieties go from ₹405 to ₹455, and general ones from ₹395 to ₹435.",
+   "stage": "Approved",
+   "source": "https://eng.ruralvoice.in/state/uttarakhand-raises-sugarcane-prices-by-up-to-rs-50-offers-highest-sap-in-india-at-rs-455-per-quintal.html",
+   "sourceName": "Rural Voice",
+   "tags": [
+    "/state/uttarakhand/",
+    "/economy/food/"
+   ]
+  },
+  {
+   "id": "2026-12-29-assam-chips",
+   "date": "2026-12-29",
+   "by": "state",
+   "body": "Assam Cabinet",
+   "what": "Assam clears three factory proposals worth over ₹1,831 crore, led by one for chip materials",
+   "who": "Silwerk plans a ₹1,618 crore plant for silicon carbide wafers. The others would make arms and drones near Sonapur, and tiles in Tezpur.",
+   "stage": "Approved",
+   "source": "https://www.pratidintime.com/guwahati-news-breaking-latest/assam-cabinet-industrial-investment-projects-semiconductor-defence-12961431",
+   "sourceName": "Pratidin Time",
+   "tags": [
+    "/state/assam/",
+    "/industry/information-technology/"
+   ],
+   "crore": 1831,
+   "claim": true
+  },
+  {
+   "id": "2026-12-29-petrapole-open",
+   "date": "2026-12-29",
+   "by": "world",
+   "body": "India and Bangladesh",
+   "what": "Goods trucks cross again at Petrapole and Ghojadanga after a two-day halt",
+   "who": "Exporters and truckers. About 600 to 700 trucks had been stuck at Petrapole, clearing agents say.",
+   "stage": "Started",
+   "source": "https://thekashmirimages.com/2026/12/29/day-after-hasinas-failed-bid-to-return-to-bdesh-trade-resumes-at-south-bengals-border-land-ports/",
+   "sourceName": "PTI, in Kashmir Images",
+   "tags": [
+    "/world/",
+    "/trade/",
+    "/state/west-bengal/"
+   ]
+  },
+  {
+   "id": "2026-12-29-sugar-stock",
+   "date": "2026-12-29",
+   "by": "centre",
+   "body": "Food ministry",
+   "what": "Big users of sugar may hold 30 days of stock instead of 15, if the extra is imported",
+   "who": "Firms that use more than 10 tonnes a month to make other goods. The limit on sugar bought in India stays at 15 days.",
+   "stage": "Ordered",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356584&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/economy/food/"
+   ],
+   "starts": "2027-01-01"
+  },
+  {
+   "id": "2026-12-29-bond-ads",
+   "date": "2026-12-29",
+   "by": "regulator",
+   "body": "SEBI",
+   "what": "SEBI makes online bond sellers warn that “fixed returns are not guaranteed returns”",
+   "who": "Small savers who buy bonds on apps and websites. Adverts for a bond must also show its credit rating and who issued it.",
+   "stage": "Ordered",
+   "source": "https://www.sebi.gov.in/legal/circulars/dec-2026/advertisement-code-for-online-bond-platform-providers-obpps-_106527.html",
+   "sourceName": "SEBI",
+   "tags": [
+    "/markets/",
+    "/industry/financial-services/"
+   ],
+   "starts": "2027-04-08"
+  },
+  {
+   "id": "2026-12-29-solar-export",
+   "date": "2026-12-29",
+   "by": "company",
+   "body": "Solar Industries",
+   "what": "Solar Industries wins export orders for defence products worth ₹3,400 crore",
+   "who": "Its factories and workers. Supply runs over five years. The buyers are not named.",
+   "stage": "Ordered",
+   "source": "https://nsearchives.nseindia.in/corporate/SOLARINDS_29122026143843_order3400crsd.pdf",
+   "sourceName": "Filing to NSE",
+   "tags": [
+    "/company/solarinds/",
+    "/industry/chemicals/"
+   ],
+   "crore": 3400
+  },
+  {
+   "id": "2026-12-29-yokohama-vizag",
+   "date": "2026-12-29",
+   "by": "company",
+   "body": "Yokohama Rubber",
+   "what": "Japan’s Yokohama will spend about ₹1,000 crore to make more car tyres in Visakhapatnam",
+   "who": "Carmakers and drivers. Its yearly capacity in India would rise from 45 lakh to 62 lakh tyres. The new line is due in the third quarter of 2028.",
+   "stage": "Announced",
+   "source": "https://www.deccanchronicle.com/business/autos/yokohama-invests-rs-1000-crore-in-vizag-raise-indias-annual-tyre-capacity-by-38-2018433",
+   "sourceName": "Deccan Chronicle",
+   "tags": [
+    "/state/andhra-pradesh/",
+    "/industry/automobile-and-auto-components/"
+   ],
+   "crore": 1000,
+   "claim": true
+  },
+  {
    "id": "2026-12-28-gst-parliament",
    "date": "2026-12-28",
    "by": "parliament",
@@ -1193,6 +1398,52 @@
    ],
    "claim": true,
    "big": true
+  },
+  {
+   "id": "2026-12-28-gi-bill",
+   "date": "2026-12-28",
+   "by": "parliament",
+   "body": "Rajya Sabha",
+   "what": "A bill would let every genuine maker of a protected regional product use its name",
+   "who": "Weavers, farmers and craftspeople. They would no longer have to register one by one, and the protection would not need renewing every ten years.",
+   "stage": "Proposed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356088&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/trade/",
+    "/government/"
+   ]
+  },
+  {
+   "id": "2026-12-24-bank-bill",
+   "date": "2026-12-24",
+   "by": "parliament",
+   "body": "Lok Sabha",
+   "what": "A bill would let foreigners own up to 49% of government banks, up from 20%",
+   "who": "State Bank of India and other government banks. The RBI would have to approve anyone else buying 5% or more. A House committee will study the bill first.",
+   "stage": "Proposed",
+   "source": "https://www.businessworld.in/article/fm-tables-banking-reforms-bill-house-panel-to-examine-it-639845",
+   "sourceName": "BW Businessworld",
+   "tags": [
+    "/industry/financial-services/",
+    "/government/"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-03-asean-visa",
+   "date": "2026-12-03",
+   "by": "centre",
+   "body": "Tourism ministry",
+   "what": "India makes its 30-day tourist e-visa free for all 11 countries of the ASEAN group",
+   "who": "Visitors from Singapore, Vietnam, Cambodia, Laos, Brunei and Timor-Leste, who used to pay $10 or $25. The other five already paid nothing.",
+   "stage": "Announced",
+   "source": "https://visasnews.com/en/india-makes-30-day-tourist-e-visas-free-for-all-11-asean-countries/",
+   "sourceName": "VisasNews",
+   "tags": [
+    "/world/",
+    "/industry/consumer-services/"
+   ]
   }
  ]
 }
