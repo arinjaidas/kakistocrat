@@ -1937,6 +1937,176 @@
     "/world/",
     "/industry/consumer-services/"
    ]
+  },
+  {
+   "id": "2026-12-30-drought-central",
+   "date": "2026-12-30",
+   "by": "centre",
+   "body": "Agriculture ministry",
+   "what": "The Centre sanctions ₹10,339 crore of drought relief for Maharashtra and Karnataka",
+   "who": "Farmers in drought-hit areas. Maharashtra gets ₹7,112 crore and Karnataka ₹3,227 crore. They had asked for ₹30,221 crore and ₹22,400 crore.",
+   "stage": "Approved",
+   "source": "https://www.business-standard.com/amp/industry/agriculture/centre-sanctions-10-339-crore-drought-relief-for-maharashtra-karnataka-126123000924_1.html",
+   "sourceName": "Business Standard",
+   "tags": [
+    "/state/maharashtra/",
+    "/state/karnataka/",
+    "/government/"
+   ],
+   "crore": 10339,
+   "ministry": [
+    "agriculture"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-30-delimitation-panel",
+   "date": "2026-12-30",
+   "by": "centre",
+   "body": "Law ministry",
+   "what": "The government sets up a commission to redraw Lok Sabha and state assembly seats",
+   "who": "Every voter. Justice Satish Chandra Sharma heads it for two years. It must publish draft boundaries and hear objections before its orders become law.",
+   "stage": "Ordered",
+   "source": "https://www.thehawk.in/news/india/centre-constitutes-delimitation-commission-under-justice-satish-chandra-sharma-cec-gyanesh-kumar-named-ex-officio-member",
+   "sourceName": "The Hawk (IANS)",
+   "tags": [
+    "/government/",
+    "/states/government/"
+   ],
+   "ministry": [
+    "law"
+   ],
+   "big": true
+  },
+  {
+   "id": "2026-12-30-yes-bank-board",
+   "date": "2026-12-30",
+   "by": "company",
+   "body": "Yes Bank",
+   "what": "Yes Bank’s board approves selling control to Japan’s SMBC, for up to ₹53,180 crore of new money",
+   "who": "Shareholders and depositors. SMBC would go from 24.9% to 62% and offer others ₹22.10 a share. Shareholders, the RBI and the government must still approve.",
+   "stage": "Approved",
+   "source": "https://www.tribuneindia.com/news/business/yes-bank-board-approves-up-to-rs-53180-crore-investment-by-japans-smbc-targets-62-stake",
+   "sourceName": "The Tribune (ANI)",
+   "tags": [
+    "/company/yesbank/",
+    "/industry/financial-services/"
+   ],
+   "crore": 53180,
+   "big": true
+  },
+  {
+   "id": "2026-12-11-reliance-gas",
+   "date": "2026-12-11",
+   "by": "company",
+   "body": "Reliance Industries",
+   "what": "Reliance agrees to pay the government ₹16,371 crore to settle a long dispute over gas in the KG basin",
+   "who": "The government gets it in two halves, in December 2026 and April 2027. Reliance does not admit fault. Its partner BP, with a third share, is still talking.",
+   "stage": "Announced",
+   "source": "https://www.deccanchronicle.com/amp/business/reliance-to-pay-16371-cr-to-settle-decade-long-kg-d6-gas-migration-dispute-2012882",
+   "sourceName": "Deccan Chronicle",
+   "tags": [
+    "/company/reliance/",
+    "/industry/oil-gas-and-consumable-fuels/"
+   ],
+   "crore": 16371,
+   "big": true
+  },
+  {
+   "id": "2026-12-30-tn-pongal",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Tamil Nadu government",
+   "what": "Tamil Nadu will give ₹1,000 and a food packet to 2.26 crore families for Pongal, ₹2,597.90 crore",
+   "who": "Families with rice ration cards and those in Sri Lankan Tamil camps. They also get rice, sugar and sugarcane from ration shops. The dates are not out yet.",
+   "stage": "Announced",
+   "source": "https://newstodaynet.com/2026/12/30/tamil-nadu-govt-announces-rs-1000-pongal-cash-gift-for-families/",
+   "sourceName": "News Today",
+   "tags": [
+    "/state/tamil-nadu/",
+    "/daily-life/"
+   ],
+   "crore": 2597.9,
+   "big": true
+  },
+  {
+   "id": "2026-12-30-mahanadi",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Odisha cabinet",
+   "what": "Odisha approves a deal with Chhattisgarh on sharing the Mahanadi river, after about ten years",
+   "who": "People and farms along the river in both states. The terms are not public. Odisha will now file it with the tribunal hearing the dispute.",
+   "stage": "Approved",
+   "source": "https://www.orissapost.com/odisha-cabinet-approves-cwc-report-agreement-on-mahanadi-water-dispute/",
+   "sourceName": "OrissaPOST (PTI)",
+   "tags": [
+    "/state/odisha/",
+    "/state/chhattisgarh/"
+   ]
+  },
+  {
+   "id": "2026-12-30-baini-bhuli",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Uttarakhand government",
+   "what": "Uttarakhand pays women ₹10,000 each, the first part of ₹20,000 to help them earn on their own",
+   "who": "Women aged 18 to 70 linked to self-help groups, in all 13 districts. The money goes straight to their bank accounts.",
+   "stage": "Paid in part",
+   "source": "https://ianslive.in/uttarakhand-cm-dhami-launches-baini-bhuli-scheme-to-make-women-self-reliant--20261230185742",
+   "sourceName": "IANS",
+   "tags": [
+    "/state/uttarakhand/"
+   ]
+  },
+  {
+   "id": "2026-12-30-kitex",
+   "date": "2026-12-30",
+   "by": "company",
+   "body": "Kitex Garments",
+   "what": "Kitex will close its fabric processing unit in Kerala on 31 December and move the work to Telangana",
+   "who": "Workers at Kizhakkambalam in Ernakulam district. The company says it has already moved 1,000 workers to Telangana.",
+   "stage": "Announced",
+   "source": "https://www.theweek.in/news/biz-tech/2026/12/30/kitex-garments-shuts-keralam-unit-relocates-operations-telangana.html",
+   "sourceName": "The Week",
+   "tags": [
+    "/state/kerala/",
+    "/state/telangana/",
+    "/industry/textiles/"
+   ]
+  },
+  {
+   "id": "2026-12-28-puducherry-adb",
+   "date": "2026-12-28",
+   "by": "world",
+   "body": "Asian Development Bank",
+   "what": "The ADB lends India $139.55 million for water, sewers and public spaces in Puducherry",
+   "who": "People in Puducherry. The plan includes new water pipes, desalination plants and a sewage plant that can treat 50 million litres a day.",
+   "stage": "Signed",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357334&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/state/puducherry/"
+   ],
+   "ministry": [
+    "finance"
+   ]
+  },
+  {
+   "id": "2026-12-30-tvs-credit",
+   "date": "2026-12-30",
+   "by": "regulator",
+   "body": "Competition Commission of India",
+   "what": "The competition regulator clears Home Credit India’s merger into TVS Credit",
+   "who": "Borrowers and shareholders of the two lenders. TVS Credit will take in Home Credit and TVS Housing Finance. A third firm with little business folds into Home Credit first.",
+   "stage": "Approved",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357494&reg=3&lang=1",
+   "sourceName": "Press Information Bureau",
+   "tags": [
+    "/industry/financial-services/"
+   ],
+   "ministry": [
+    "corporate-affairs"
+   ]
   }
  ]
 }
