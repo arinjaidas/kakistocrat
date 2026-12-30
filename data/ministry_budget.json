@@ -1,0 +1,5134 @@
+{
+ "year": "2026-27",
+ "before": "2025-26",
+ "total": 5347314.81,
+ "source": "https://www.indiabudget.gov.in/doc/eb/allsbe.pdf",
+ "sourceName": "Expenditure Budget 2026-27, Ministry of Finance",
+ "ministries": [
+  {
+   "name": "MINISTRY OF AGRICULTURE AND FARMERS WELFARE",
+   "total": 140528.78,
+   "departments": [
+    {
+     "no": 1,
+     "name": "Department of Agriculture and Farmers Welfare",
+     "now": 130561.38,
+     "was": 127290.16,
+     "revised": 123089.3,
+     "items": [
+      {
+       "name": "Pradhan Mantri Kisan Samman Nidhi (PM-Kisan)",
+       "now": 63500.0,
+       "revised": 63500.0,
+       "was": 63500.0
+      },
+      {
+       "name": "Modified Interest Subvention Scheme (MISS)",
+       "now": 22600.0,
+       "revised": 22600.0,
+       "was": 22600.0
+      },
+      {
+       "name": "Crop Insurance Scheme",
+       "now": 12200.0,
+       "revised": 12267.0,
+       "was": 12242.27
+      },
+      {
+       "name": "Krishionnati Yojna",
+       "now": 11200.0,
+       "revised": 6800.0,
+       "was": 8000.0
+      },
+      {
+       "name": "Rashtriya Krishi Vikas Yojna",
+       "now": 8550.0,
+       "revised": 7000.0,
+       "was": 8500.0
+      },
+      {
+       "name": "Pradhan Mantri Annadata Aay Sanrakshan Yojna (PM- AASHA)",
+       "now": 7200.0,
+       "revised": 6941.36,
+       "was": 6941.36
+      },
+      {
+       "name": "Agriculture Infrastructure Fund (AIF)",
+       "now": 910.0,
+       "revised": 900.0,
+       "was": 900.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 781.06,
+       "revised": 754.86,
+       "was": 795.17
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "name": "Department of Agricultural Research and Education",
+     "now": 9967.4,
+     "was": 10466.39,
+     "revised": 10280.83,
+     "items": [
+      {
+       "name": "ICAR Headquarters",
+       "now": 6275.0,
+       "revised": 6559.42,
+       "was": 6425.83
+      },
+      {
+       "name": "Crop Science for Food and Nutritional Security",
+       "now": 969.5,
+       "revised": 965.46,
+       "was": 965.46
+      },
+      {
+       "name": "Central Agricultural Universities",
+       "now": 821.27,
+       "revised": 753.75,
+       "was": 774.17
+      },
+      {
+       "name": "Strengthening Agricultural Education, Management & Social Sciences",
+       "now": 514.87,
+       "revised": 645.0,
+       "was": 708.94
+      },
+      {
+       "name": "Research, Education and Technology Development for Sustainable Livestock Health and Production towards Nutritional Security",
+       "now": 416.95,
+       "revised": 417.04,
+       "was": 504.04
+      },
+      {
+       "name": "Natural Resource Management",
+       "now": 232.05,
+       "revised": 198.09,
+       "was": 229.09
+      },
+      {
+       "name": "Technology based support in improvement and management of horticulture crops towards enhanced and sustainable productivity for nutritional security (Horticultural Science)",
+       "now": 220.0,
+       "revised": 262.91,
+       "was": 318.91
+      },
+      {
+       "name": "Strengthening of Krishi Vigyan Kendras (KVKs)",
+       "now": 210.0,
+       "revised": 182.23,
+       "was": 204.23
+      }
+     ]
+    }
+   ],
+   "was": 137756.55,
+   "revised": 133370.13
+  },
+  {
+   "name": "DEPARTMENT OF ATOMIC ENERGY",
+   "total": 24123.92,
+   "departments": [
+    {
+     "no": 3,
+     "name": "Atomic Energy",
+     "now": 24123.92,
+     "was": 24049.1,
+     "revised": 24411.47,
+     "items": [
+      {
+       "name": "Nuclear Power Corporation of India Limited (NPCIL)",
+       "now": 5300.0,
+       "revised": 8092.0,
+       "was": 7389.0
+      },
+      {
+       "name": "Atomic Research Centres",
+       "now": 4891.71,
+       "revised": 4801.84,
+       "was": 4745.67
+      },
+      {
+       "name": "Other Autonomous Bodies",
+       "now": 4168.67,
+       "revised": 3759.97,
+       "was": 3529.36
+      },
+      {
+       "name": "Nuclear Power Projects",
+       "now": 2500.0,
+       "revised": 1332.83,
+       "was": 2086.0
+      },
+      {
+       "name": "R&D projects of Bhabha Atomic Research Centre (BARC)",
+       "now": 1800.0,
+       "revised": 918.91,
+       "was": 1100.0
+      },
+      {
+       "name": "Research and Development Projects",
+       "now": 1200.0,
+       "revised": 1200.0,
+       "was": 1250.0
+      },
+      {
+       "name": "Fuel Cycle Facility (Nuclear Regulatory Board)",
+       "now": 950.79,
+       "revised": 904.16,
+       "was": 740.61
+      },
+      {
+       "name": "Fuel Recycle Projects (NRB)",
+       "now": 750.0,
+       "revised": 750.0,
+       "was": 500.0
+      }
+     ]
+    }
+   ],
+   "was": 24049.1,
+   "revised": 24411.47
+  },
+  {
+   "name": "MINISTRY OF AYUSH",
+   "total": 4408.93,
+   "departments": [
+    {
+     "no": 4,
+     "name": "Ministry of Ayush",
+     "now": 4408.93,
+     "was": 3992.9,
+     "revised": 3671.82,
+     "items": [
+      {
+       "name": "National AYUSH Mission",
+       "now": 1300.0,
+       "revised": 780.96,
+       "was": 1275.0
+      },
+      {
+       "name": "Other Autonomous Bodies",
+       "now": 990.15,
+       "revised": 740.7,
+       "was": 783.94
+      },
+      {
+       "name": "Central Council for Research in Ayurvedic Sciences",
+       "now": 524.05,
+       "revised": 518.85,
+       "was": 457.2
+      },
+      {
+       "name": "All India Institute of Ayurveda",
+       "now": 270.2,
+       "revised": 306.2,
+       "was": 251.2
+      },
+      {
+       "name": "Central Council for Research in Homoeopathy",
+       "now": 227.25,
+       "revised": 214.0,
+       "was": 165.0
+      },
+      {
+       "name": "Institute of Teaching and Research in Ayurveda",
+       "now": 219.05,
+       "revised": 279.24,
+       "was": 165.2
+      },
+      {
+       "name": "Central Council for Research in Unani Medicine",
+       "now": 208.5,
+       "revised": 199.0,
+       "was": 214.5
+      },
+      {
+       "name": "Promotion of International Cooperation",
+       "now": 156.0,
+       "revised": 142.75,
+       "was": 136.0
+      }
+     ]
+    }
+   ],
+   "was": 3992.9,
+   "revised": 3671.82
+  },
+  {
+   "name": "MINISTRY OF CHEMICALS AND FERTILISERS",
+   "total": 177061.47,
+   "departments": [
+    {
+     "no": 5,
+     "name": "Department of Chemicals and Petrochemicals",
+     "now": 185.72,
+     "was": 194.05,
+     "revised": 185.57,
+     "items": [
+      {
+       "name": "Central Institute of Petrochemicals Engineering and Technology (CIPET)",
+       "now": 70.0,
+       "revised": 76.35,
+       "was": 78.48
+      },
+      {
+       "name": "New Schemes of Petrochemicals",
+       "now": 52.5,
+       "revised": 45.5,
+       "was": 50.5
+      },
+      {
+       "name": "Secretariat",
+       "now": 28.2,
+       "revised": 28.91,
+       "was": 32.07
+      },
+      {
+       "name": "Assistance related to Bhopal Gas Leak Disaster",
+       "now": 26.08,
+       "revised": 22.66,
+       "was": 20.85
+      },
+      {
+       "name": "Institute of Pesticides Formulation Technology (IPFT)",
+       "now": 8.94,
+       "revised": 12.15,
+       "was": 12.15
+      }
+     ]
+    },
+    {
+     "no": 6,
+     "name": "Department of Fertilisers",
+     "now": 170944.53,
+     "was": 156502.44,
+     "revised": 186630.63,
+     "items": [
+      {
+       "name": "Urea Subsidy",
+       "now": 116805.0,
+       "revised": 126475.4,
+       "was": 118899.5
+      },
+      {
+       "name": "Nutrient Based Subsidy",
+       "now": 54000.0,
+       "revised": 60000.0,
+       "was": 49000.0
+      },
+      {
+       "name": "Policy on Promotion of Organic Fertilizers",
+       "now": 90.0,
+       "revised": 108.0,
+       "was": 150.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 48.53,
+       "revised": 46.53,
+       "was": 51.44
+      },
+      {
+       "name": "Scheme for promotion of flagging of merchant ships in India",
+       "now": 1.0,
+       "revised": 0.7,
+       "was": 1.5
+      }
+     ]
+    },
+    {
+     "no": 7,
+     "name": "Department of Pharmaceuticals",
+     "now": 5931.22,
+     "was": 5268.72,
+     "revised": 4369.7,
+     "items": [
+      {
+       "name": "Production Linked Incentive Schemes",
+       "now": 2499.84,
+       "revised": 2492.71,
+       "was": 2444.93
+      },
+      {
+       "name": "Development of Pharmaceutical Indsutry",
+       "now": 967.84,
+       "revised": 936.92,
+       "was": 1615.0
+      },
+      {
+       "name": "Promotion of Research and Innovation in Pharma Med- Tech (PRIP)",
+       "now": 750.0,
+       "revised": 245.0,
+       "was": 245.0
+      },
+      {
+       "name": "Chemical Parks",
+       "now": 600.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Bio-pharma SHAKTI",
+       "now": 500.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "National Institutes of Pharmaceutical Education and Research (NIPERs)",
+       "now": 215.0,
+       "revised": 281.07,
+       "was": 200.07
+      },
+      {
+       "name": "Jan Aushadhi Scheme",
+       "now": 200.5,
+       "revised": 190.0,
+       "was": 353.5
+      },
+      {
+       "name": "Strengthening of Medical Device Industry",
+       "now": 124.17,
+       "revised": 177.09,
+       "was": 360.0
+      }
+     ]
+    }
+   ],
+   "was": 161965.21,
+   "revised": 191185.9
+  },
+  {
+   "name": "MINISTRY OF CIVIL AVIATION",
+   "total": 2102.87,
+   "departments": [
+    {
+     "no": 8,
+     "name": "Ministry of Civil Aviation",
+     "now": 2102.87,
+     "was": 2400.31,
+     "revised": 2055.49,
+     "items": [
+      {
+       "name": "Air India Asset Holding Limited(SPV)",
+       "now": 758.39,
+       "revised": 945.51,
+       "was": 1025.51
+      },
+      {
+       "name": "Regional Connectivity Scheme",
+       "now": 550.0,
+       "revised": 434.5,
+       "was": 540.0
+      },
+      {
+       "name": "Directorate General of Civil Aviation",
+       "now": 342.0,
+       "revised": 330.0,
+       "was": 330.0
+      },
+      {
+       "name": "Providing Medical Benefit to Retired Employees of Air India",
+       "now": 132.41,
+       "revised": 125.0,
+       "was": 125.0
+      },
+      {
+       "name": "Bureau of Civil Aviation Security",
+       "now": 114.0,
+       "revised": 88.0,
+       "was": 95.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 76.0,
+       "revised": 68.0,
+       "was": 90.0
+      },
+      {
+       "name": "Customs Cost Recovery (CCR) charges to Airport Authority of India (AAI) and AAI Cargo Logistics and Allied Services Company Ltd. (AAICLAS) for tier II / III cities' airports",
+       "now": 47.39,
+       "revised": 1.17,
+       "was": 142.75
+      },
+      {
+       "name": "Indira Gandhi Rashtriya Udaan Academy and National Aviation University",
+       "now": 34.92,
+       "revised": 19.0,
+       "was": 10.02
+      }
+     ]
+    }
+   ],
+   "was": 2400.31,
+   "revised": 2055.49
+  },
+  {
+   "name": "MINISTRY OF COAL",
+   "total": 3635.32,
+   "departments": [
+    {
+     "no": 9,
+     "name": "Ministry of Coal",
+     "now": 3635.32,
+     "was": 501.2,
+     "revised": 490.96,
+     "items": [
+      {
+       "name": "Scheme for Promotion of Coal/ Lignite Gasification",
+       "now": 3525.0,
+       "revised": 285.0,
+       "was": 300.0
+      },
+      {
+       "name": "Exploration of Coal and Lignite",
+       "now": 755.0,
+       "revised": 750.0,
+       "was": 750.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 58.27,
+       "revised": 60.04,
+       "was": 45.77
+      },
+      {
+       "name": "Research and Development",
+       "now": 21.0,
+       "revised": 20.0,
+       "was": 30.0
+      },
+      {
+       "name": "Statutory Bodies, Attached and Sub-ordinate Offices",
+       "now": 20.69,
+       "revised": 22.67,
+       "was": 22.5
+      },
+      {
+       "name": "Coal Mines Pension Scheme",
+       "now": 10.36,
+       "revised": 10.75,
+       "was": 10.43
+      }
+     ]
+    }
+   ],
+   "was": 501.2,
+   "revised": 490.96
+  },
+  {
+   "name": "MINISTRY OF COMMERCE AND INDUSTRY",
+   "total": 17843.9,
+   "departments": [
+    {
+     "no": 10,
+     "name": "Department of Commerce",
+     "now": 5873.07,
+     "was": 5300.99,
+     "revised": 6606.02,
+     "items": [
+      {
+       "name": "Export Promotion Mission",
+       "now": 2300.0,
+       "revised": 2250.0,
+       "was": 2250.0
+      },
+      {
+       "name": "National Export Insurance Account",
+       "now": 887.3,
+       "revised": 1800.0,
+       "was": 0.0
+      },
+      {
+       "name": "Tea Board",
+       "now": 380.0,
+       "revised": 278.47,
+       "was": 771.55
+      },
+      {
+       "name": "Rubber Board",
+       "now": 367.52,
+       "revised": 350.0,
+       "was": 360.31
+      },
+      {
+       "name": "Trade Commissioners",
+       "now": 312.86,
+       "revised": 294.83,
+       "was": 253.43
+      },
+      {
+       "name": "Foreign Trade and Export Promotion",
+       "now": 294.86,
+       "revised": 259.75,
+       "was": 274.35
+      },
+      {
+       "name": "Coffee Board",
+       "now": 285.6,
+       "revised": 290.0,
+       "was": 280.0
+      },
+      {
+       "name": "Duty Drawback Scheme",
+       "now": 185.54,
+       "revised": 182.29,
+       "was": 181.9
+      }
+     ]
+    },
+    {
+     "no": 11,
+     "name": "Department for Promotion of Industry and Internal Trade",
+     "now": 11970.83,
+     "was": 13145.06,
+     "revised": 8616.15,
+     "items": [
+      {
+       "name": "National Industrial Corridor Development and Implementation Trust (NICDIT)",
+       "now": 3000.0,
+       "revised": 3000.0,
+       "was": 2500.0
+      },
+      {
+       "name": "New Scheme for Plug and Play Industrial Parks",
+       "now": 3000.0,
+       "revised": 250.0,
+       "was": 2500.0
+      },
+      {
+       "name": "Fund of Funds",
+       "now": 1200.0,
+       "revised": 1200.0,
+       "was": 1200.0
+      },
+      {
+       "name": "Production Linked Incentive Scheme (PLI) for White Goods (ACs and LED Lights)",
+       "now": 1003.54,
+       "revised": 303.54,
+       "was": 444.54
+      },
+      {
+       "name": "Startup India Fund of Funds 2.0",
+       "now": 900.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Refund of Central and Integrated GST to Industrial Units in North Eastern Region and Himalayan States",
+       "now": 724.21,
+       "revised": 1510.76,
+       "was": 1852.83
+      },
+      {
+       "name": "Industrial Development of UT of Jammu and Kashmir",
+       "now": 410.0,
+       "revised": 400.0,
+       "was": 300.0
+      },
+      {
+       "name": "Intellectual Property",
+       "now": 375.5,
+       "revised": 378.67,
+       "was": 321.34
+      }
+     ]
+    }
+   ],
+   "was": 18446.05,
+   "revised": 15222.17
+  },
+  {
+   "name": "MINISTRY OF COMMUNICATIONS",
+   "total": 102267.02,
+   "departments": [
+    {
+     "no": 12,
+     "name": "Department of Posts",
+     "now": 28276.08,
+     "was": 27099.86,
+     "revised": 26369.98,
+     "items": [
+      {
+       "name": "Expenditure relating to establishment",
+       "now": 27037.06,
+       "revised": 25236.85,
+       "was": 26034.49
+      },
+      {
+       "name": "IT Modernization Project 2.0",
+       "now": 759.0,
+       "revised": 783.5,
+       "was": 729.0
+      },
+      {
+       "name": "Postal Operation",
+       "now": 324.99,
+       "revised": 190.0,
+       "was": 177.0
+      },
+      {
+       "name": "Estates Management",
+       "now": 120.01,
+       "revised": 124.16,
+       "was": 120.0
+      },
+      {
+       "name": "Human Resource Management",
+       "now": 35.0,
+       "revised": 35.47,
+       "was": 39.37
+      }
+     ]
+    },
+    {
+     "no": 13,
+     "name": "Department of Telecommunications",
+     "now": 73990.94,
+     "was": 81005.24,
+     "revised": 53398.17,
+     "items": [
+      {
+       "name": "Support to Public Sector Undertakings",
+       "now": 30188.45,
+       "revised": 8820.6,
+       "was": 35063.09
+      },
+      {
+       "name": "Compensation to Service Providers for creation and augmentation of telecom infrastructure",
+       "now": 24000.0,
+       "revised": 9650.0,
+       "was": 28400.0
+      },
+      {
+       "name": "Pensions",
+       "now": 21064.0,
+       "revised": 19685.0,
+       "was": 20133.42
+      },
+      {
+       "name": "Domestic Industry Incentivisation Scheme",
+       "now": 1989.72,
+       "revised": 1982.05,
+       "was": 2006.34
+      },
+      {
+       "name": "Secretariat -Economic Services",
+       "now": 1108.87,
+       "revised": 1061.82,
+       "was": 1294.31
+      },
+      {
+       "name": "Optical Fibre Cable based network for Defence Services",
+       "now": 975.0,
+       "revised": 706.0,
+       "was": 1456.25
+      },
+      {
+       "name": "Centre for Development of Telematics (C-DoT)",
+       "now": 600.0,
+       "revised": 587.18,
+       "was": 400.0
+      },
+      {
+       "name": "SATCOM Monitoring-Facility",
+       "now": 192.8,
+       "revised": 5.28,
+       "was": 0.0
+      }
+     ]
+    }
+   ],
+   "was": 108105.1,
+   "revised": 79768.15
+  },
+  {
+   "name": "MINISTRY OF CONSUMER AFFAIRS, FOOD AND PUBLIC DISTRIBUTION",
+   "total": 239521.37,
+   "departments": [
+    {
+     "no": 14,
+     "name": "Department of Consumer Affairs",
+     "now": 4474.17,
+     "was": 4360.72,
+     "revised": 3361.82,
+     "items": [
+      {
+       "name": "Price Stabilisation Fund",
+       "now": 4100.0,
+       "revised": 3018.89,
+       "was": 4019.83
+      },
+      {
+       "name": "Secretariat",
+       "now": 152.17,
+       "revised": 141.79,
+       "was": 129.9
+      },
+      {
+       "name": "National Test House",
+       "now": 67.0,
+       "revised": 58.0,
+       "was": 65.8
+      },
+      {
+       "name": "Strengthening of Weights and Measures Infrastructure and Strengthening of Regional Reference Standard Laboratories and Indian Institute of Legal Metrology",
+       "now": 65.0,
+       "revised": 54.3,
+       "was": 54.3
+      },
+      {
+       "name": "CONFONET",
+       "now": 52.0,
+       "revised": 50.0,
+       "was": 52.0
+      },
+      {
+       "name": "Consumer Awareness (Advertising and Publicity)",
+       "now": 18.0,
+       "revised": 17.94,
+       "was": 17.99
+      },
+      {
+       "name": "Strengthening Consumer Forum, Consumer Counseling and Mediation",
+       "now": 10.0,
+       "revised": 10.0,
+       "was": 11.0
+      },
+      {
+       "name": "Consumer Protection Cell",
+       "now": 9.0,
+       "revised": 9.9,
+       "was": 8.9
+      }
+     ]
+    },
+    {
+     "no": 15,
+     "name": "Department of Food and Public Distribution",
+     "now": 235047.2,
+     "was": 211406.37,
+     "revised": 235047.65,
+     "items": [
+      {
+       "name": "Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY)",
+       "now": 227429.0,
+       "revised": 227753.65,
+       "was": 203000.0
+      },
+      {
+       "name": "Assistance to States Agencies for Intra-State Movement of Foodgrains and FPS Dealers Margin under NFSA",
+       "now": 6500.0,
+       "revised": 6000.0,
+       "was": 7075.0
+      },
+      {
+       "name": "Scheme for extending financial assistance to sugar mills for enhancement and augmentation of ethanol production capacity",
+       "now": 600.0,
+       "revised": 600.0,
+       "was": 600.0
+      },
+      {
+       "name": "Sugar Subsidy payable under Public Distribution System",
+       "now": 200.0,
+       "revised": 400.0,
+       "was": 420.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 126.08,
+       "revised": 123.47,
+       "was": 98.19
+      },
+      {
+       "name": "Scheme for Modernization and Reforms through Technology in Public Distribution System (SMART-PDS)",
+       "now": 77.0,
+       "revised": 60.0,
+       "was": 76.0
+      },
+      {
+       "name": "National Sugar Institute, Kanpur",
+       "now": 36.55,
+       "revised": 34.03,
+       "was": 33.96
+      },
+      {
+       "name": "Other Establishment Expenditure of Food, Storage and Warehousing",
+       "now": 31.05,
+       "revised": 30.47,
+       "was": 22.36
+      }
+     ]
+    }
+   ],
+   "was": 215767.09,
+   "revised": 238409.47
+  },
+  {
+   "name": "MINISTRY OF COOPERATION",
+   "total": 1744.74,
+   "departments": [
+    {
+     "no": 16,
+     "name": "Ministry of Cooperation",
+     "now": 1744.74,
+     "was": 1186.29,
+     "revised": 981.31,
+     "items": [
+      {
+       "name": "Grant-in-aid to National Cooperative Development Corporation (NCDC)",
+       "now": 500.0,
+       "revised": 500.0,
+       "was": 500.0
+      },
+      {
+       "name": "Grants-in-aid to National Co-operative Exports Limited (NCEL)",
+       "now": 450.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Computerization of Primary Agricultural Credit Societies",
+       "now": 364.0,
+       "revised": 150.0,
+       "was": 560.0
+      },
+      {
+       "name": "Co-operative Education",
+       "now": 300.0,
+       "revised": 200.0,
+       "was": 0.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 47.77,
+       "revised": 53.04,
+       "was": 48.29
+      },
+      {
+       "name": "National Council for Cooperative Training (NCCT)",
+       "now": 46.96,
+       "revised": 44.27,
+       "was": 42.0
+      },
+      {
+       "name": "Centrally Sponsored Project for Strengthening of Cooperatives through IT Interventions",
+       "now": 26.0,
+       "revised": 25.0,
+       "was": 25.0
+      },
+      {
+       "name": "Vaikunthlal Mehta National Institute of Cooperative Management (VAMNICOM)",
+       "now": 10.0,
+       "revised": 9.0,
+       "was": 11.0
+      }
+     ]
+    }
+   ],
+   "was": 1186.29,
+   "revised": 981.31
+  },
+  {
+   "name": "MINISTRY OF CORPORATE AFFAIRS",
+   "total": 5561.86,
+   "departments": [
+    {
+     "no": 17,
+     "name": "Ministry of Corporate Affairs",
+     "now": 5561.86,
+     "was": 11561.19,
+     "revised": 8919.43,
+     "items": [
+      {
+       "name": "PM Internship Scheme",
+       "now": 4788.45,
+       "revised": 526.39,
+       "was": 10831.07
+      },
+      {
+       "name": "Corporate Law Regulation",
+       "now": 423.66,
+       "revised": 409.14,
+       "was": 411.74
+      },
+      {
+       "name": "Secretariat",
+       "now": 185.01,
+       "revised": 205.77,
+       "was": 199.12
+      },
+      {
+       "name": "Competition Commission of India",
+       "now": 54.2,
+       "revised": 54.63,
+       "was": 54.21
+      },
+      {
+       "name": "Investors Education and Protection Fund",
+       "now": 50.0,
+       "revised": 7592.19,
+       "was": 0.0
+      },
+      {
+       "name": "National Financial Reporting Authority",
+       "now": 49.0,
+       "revised": 50.0,
+       "was": 0.0
+      },
+      {
+       "name": "Corporate Data Management (CDM)",
+       "now": 11.51,
+       "revised": 15.0,
+       "was": 11.0
+      }
+     ]
+    }
+   ],
+   "was": 11561.19,
+   "revised": 8919.43
+  },
+  {
+   "name": "MINISTRY OF CULTURE",
+   "total": 3416.63,
+   "departments": [
+    {
+     "no": 18,
+     "name": "Ministry of Culture",
+     "now": 3416.63,
+     "was": 3360.96,
+     "revised": 3550.09,
+     "items": [
+      {
+       "name": "Archaeological Survey of India (ASI)",
+       "now": 1235.78,
+       "revised": 1181.86,
+       "was": 1278.49
+      },
+      {
+       "name": "Support to Akademies",
+       "now": 460.62,
+       "revised": 455.8,
+       "was": 411.42
+      },
+      {
+       "name": "Support to Museums",
+       "now": 390.51,
+       "revised": 374.83,
+       "was": 379.58
+      },
+      {
+       "name": "Libraries and Archives",
+       "now": 170.9,
+       "revised": 164.23,
+       "was": 156.55
+      },
+      {
+       "name": "Buddhist Tibetan Institutions and Memorials",
+       "now": 158.55,
+       "revised": 146.35,
+       "was": 158.6
+      },
+      {
+       "name": "Kala Sanskriti Vikas Yojana",
+       "now": 150.0,
+       "revised": 375.0,
+       "was": 198.5
+      },
+      {
+       "name": "Development of Museums",
+       "now": 150.0,
+       "revised": 287.0,
+       "was": 210.72
+      },
+      {
+       "name": "Museums",
+       "now": 135.19,
+       "revised": 139.68,
+       "was": 126.63
+      }
+     ]
+    }
+   ],
+   "was": 3360.96,
+   "revised": 3550.09
+  },
+  {
+   "name": "MINISTRY OF DEFENCE",
+   "total": 784678.28,
+   "departments": [
+    {
+     "no": 19,
+     "name": "Ministry of Defence (Civil)",
+     "now": 28554.61,
+     "was": 28682.97,
+     "revised": 27101.0,
+     "items": [
+      {
+       "name": "Coast Guard Organisation",
+       "now": 8392.85,
+       "revised": 7783.0,
+       "was": 9676.7
+      },
+      {
+       "name": "Works under Border Roads Development Board",
+       "now": 7380.0,
+       "revised": 7134.5,
+       "was": 7134.5
+      },
+      {
+       "name": "Border Roads Development Board Secretariat",
+       "now": 4470.88,
+       "revised": 4258.06,
+       "was": 4013.0
+      },
+      {
+       "name": "Secretariat General Services",
+       "now": 3813.53,
+       "revised": 3605.27,
+       "was": 3746.77
+      },
+      {
+       "name": "Jammu and Kashmir Light Infantry",
+       "now": 2106.7,
+       "revised": 2021.94,
+       "was": 2074.03
+      },
+      {
+       "name": "Other works",
+       "now": 1490.0,
+       "revised": 1390.0,
+       "was": 1300.0
+      },
+      {
+       "name": "Defence Estates Organisation",
+       "now": 896.81,
+       "revised": 864.71,
+       "was": 652.94
+      },
+      {
+       "name": "Maintenance and Repairs to Defence Accounts Department/Defence Estates Organisation/Canteen Stores Department Staff Quarters",
+       "now": 75.0,
+       "revised": 67.9,
+       "was": 70.35
+      }
+     ]
+    },
+    {
+     "no": 20,
+     "name": "Defence Services (Revenue)",
+     "now": 365478.98,
+     "was": 311732.3,
+     "revised": 349770.06,
+     "items": [
+      {
+       "name": "Army",
+       "now": 175531.91,
+       "revised": 163445.52,
+       "was": 207520.0
+      },
+      {
+       "name": "Army.",
+       "now": 67707.07,
+       "revised": 67391.43,
+       "was": 0.0
+      },
+      {
+       "name": "Air Force.",
+       "now": 38708.97,
+       "revised": 39938.46,
+       "was": 0.0
+      },
+      {
+       "name": "Navy.",
+       "now": 26758.0,
+       "revised": 25387.86,
+       "was": 0.0
+      },
+      {
+       "name": "Air Force",
+       "now": 24441.03,
+       "revised": 23161.54,
+       "was": 53700.0
+      },
+      {
+       "name": "Navy",
+       "now": 20042.0,
+       "revised": 18549.85,
+       "was": 38149.8
+      },
+      {
+       "name": "Research and Development",
+       "now": 6809.0,
+       "revised": 6541.45,
+       "was": 11893.0
+      },
+      {
+       "name": "Research and Development.",
+       "now": 5041.0,
+       "revised": 4861.55,
+       "was": 0.0
+      }
+     ]
+    },
+    {
+     "no": 21,
+     "name": "Capital Outlay on Defence Services",
+     "now": 219306.47,
+     "was": 180000.0,
+     "revised": 186454.2,
+     "items": [
+      {
+       "name": "Other Equipments",
+       "now": 82217.82,
+       "revised": 50760.27,
+       "was": 63099.03
+      },
+      {
+       "name": "Aircraft and Aero Engines",
+       "now": 63733.94,
+       "revised": 72780.15,
+       "was": 48614.06
+      },
+      {
+       "name": "Naval Fleet",
+       "now": 25023.63,
+       "revised": 21396.81,
+       "was": 24390.95
+      },
+      {
+       "name": "Research and Development",
+       "now": 17250.25,
+       "revised": 15343.82,
+       "was": 14923.82
+      },
+      {
+       "name": "Construction Works",
+       "now": 11752.1,
+       "revised": 10105.82,
+       "was": 11451.74
+      },
+      {
+       "name": "Heavy and Medium Vehicles",
+       "now": 4580.16,
+       "revised": 3696.46,
+       "was": 3650.52
+      },
+      {
+       "name": "Naval Dockyard/ Projects",
+       "now": 4333.7,
+       "revised": 4500.0,
+       "was": 4500.0
+      },
+      {
+       "name": "Joint Staff",
+       "now": 3138.72,
+       "revised": 1689.16,
+       "was": 2352.82
+      }
+     ]
+    },
+    {
+     "no": 22,
+     "name": "Defence Pensions",
+     "now": 171338.22,
+     "was": 160795.0,
+     "revised": 169186.5,
+     "items": [
+      {
+       "name": "Pensions and other Retirement Benefits",
+       "now": 179300.79,
+       "revised": 169150.39,
+       "was": 168768.3
+      },
+      {
+       "name": "Rewards-Army, Navy and Air Force",
+       "now": 33.43,
+       "revised": 31.61,
+       "was": 22.2
+      },
+      {
+       "name": "Service Charges to Banks",
+       "now": 4.0,
+       "revised": 4.5,
+       "was": 4.5
+      }
+     ]
+    }
+   ],
+   "was": 681210.27,
+   "revised": 732511.76
+  },
+  {
+   "name": "MINISTRY OF DEVELOPMENT OF NORTH EASTERN REGION",
+   "total": 6812.3,
+   "departments": [
+    {
+     "no": 23,
+     "name": "Ministry of Development of North Eastern Region",
+     "now": 6812.3,
+     "was": 5915.0,
+     "revised": 4479.2,
+     "items": [
+      {
+       "name": "North East Special Infrastructure Development Scheme (NESIDS)",
+       "now": 2500.0,
+       "revised": 1600.0,
+       "was": 2481.0
+      },
+      {
+       "name": "Prime Minister's Development Initiative for North East Region (PM-DevINE)",
+       "now": 2306.0,
+       "revised": 1600.5,
+       "was": 2296.96
+      },
+      {
+       "name": "Special Development Packages",
+       "now": 1046.0,
+       "revised": 165.0,
+       "was": 200.0
+      },
+      {
+       "name": "Schemes of North East Council",
+       "now": 825.0,
+       "revised": 1000.0,
+       "was": 822.0
+      },
+      {
+       "name": "North East Enterprise Development Scheme (NEEDS) erstwhile Loan to North East Development Finance Corporation",
+       "now": 100.0,
+       "revised": 80.0,
+       "was": 80.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 35.3,
+       "revised": 33.7,
+       "was": 35.04
+      }
+     ]
+    }
+   ],
+   "was": 5915.0,
+   "revised": 4479.2
+  },
+  {
+   "name": "MINISTRY OF EARTH SCIENCES",
+   "total": 3789.23,
+   "departments": [
+    {
+     "no": 24,
+     "name": "Ministry of Earth Sciences",
+     "now": 3789.23,
+     "was": 3649.81,
+     "revised": 3380.0,
+     "items": [
+      {
+       "name": "Mission Mausam",
+       "now": 1342.29,
+       "revised": 840.0,
+       "was": 1329.0
+      },
+      {
+       "name": "Prithvi Vigyan (PRITHVI)",
+       "now": 800.0,
+       "revised": 850.0,
+       "was": 700.0
+      },
+      {
+       "name": "Meteorology",
+       "now": 639.79,
+       "revised": 617.15,
+       "was": 624.91
+      },
+      {
+       "name": "Deep Ocean Mission (DOM)",
+       "now": 625.0,
+       "revised": 660.0,
+       "was": 600.0
+      },
+      {
+       "name": "Indian Institute of Tropical Meteorology (IITM)",
+       "now": 103.0,
+       "revised": 103.0,
+       "was": 91.5
+      },
+      {
+       "name": "Secretariat",
+       "now": 93.19,
+       "revised": 86.88,
+       "was": 86.83
+      },
+      {
+       "name": "National Institute of Ocean Technology (NIOT)",
+       "now": 79.0,
+       "revised": 71.38,
+       "was": 68.0
+      },
+      {
+       "name": "National Centre for Polar and Ocean Research, Goa (NCPOR)",
+       "now": 37.0,
+       "revised": 34.0,
+       "was": 32.0
+      }
+     ]
+    }
+   ],
+   "was": 3649.81,
+   "revised": 3380.0
+  },
+  {
+   "name": "MINISTRY OF EDUCATION",
+   "total": 139289.48,
+   "departments": [
+    {
+     "no": 25,
+     "name": "Department of School Education and Literacy",
+     "now": 83562.26,
+     "was": 78572.1,
+     "revised": 70567.14,
+     "items": [
+      {
+       "name": "Samagra Shiksha",
+       "now": 42100.02,
+       "revised": 38000.02,
+       "was": 41250.0
+      },
+      {
+       "name": "Pradhan Mantri Poshan Shakti Nirman (PM POSHAN)",
+       "now": 12750.0,
+       "revised": 10600.0,
+       "was": 12500.0
+      },
+      {
+       "name": "Kendriya Vidyalaya Sangathan (KVS)",
+       "now": 10129.41,
+       "revised": 9503.84,
+       "was": 9503.84
+      },
+      {
+       "name": "PM Schools for Rising India (PM SHRI)",
+       "now": 7500.0,
+       "revised": 4500.0,
+       "was": 7500.0
+      },
+      {
+       "name": "Navodaya Vidyalaya Samiti (NVS)",
+       "now": 6025.0,
+       "revised": 5750.0,
+       "was": 5305.23
+      },
+      {
+       "name": "Atal Tinkering Labs (ATL) Scheme",
+       "now": 3200.0,
+       "revised": 500.0,
+       "was": 0.0
+      },
+      {
+       "name": "National Council of Educational Research and Training (NCERT)",
+       "now": 681.79,
+       "revised": 623.16,
+       "was": 593.71
+      },
+      {
+       "name": "Strengthening Teaching-Learning and Results for States (STARS)",
+       "now": 500.0,
+       "revised": 500.0,
+       "was": 1250.0
+      }
+     ]
+    },
+    {
+     "no": 26,
+     "name": "Department of Higher Education",
+     "now": 55727.22,
+     "was": 50077.95,
+     "revised": 51381.67,
+     "items": [
+      {
+       "name": "Support to Central Universities (CUs)",
+       "now": 17440.0,
+       "revised": 17085.14,
+       "was": 16691.31
+      },
+      {
+       "name": "Support to Indian Institutes of Technology",
+       "now": 12123.0,
+       "revised": 11525.0,
+       "was": 11349.0
+      },
+      {
+       "name": "Support to National Institutes of Technology (NITs) and IIEST",
+       "now": 6260.0,
+       "revised": 5854.0,
+       "was": 5687.47
+      },
+      {
+       "name": "University Grants Commission (UGC)",
+       "now": 3709.0,
+       "revised": 3470.0,
+       "was": 3335.97
+      },
+      {
+       "name": "PM One Nation One Subscription (PM-ONOS)",
+       "now": 2200.0,
+       "revised": 2023.25,
+       "was": 0.0
+      },
+      {
+       "name": "Pradhan Mantri Uchchatar Shiksha Abhiyan (PM-USHA)",
+       "now": 1850.0,
+       "revised": 800.0,
+       "was": 1815.0
+      },
+      {
+       "name": "PM Uchchatar Shiksha Protsahan (PM-USP) Yojna",
+       "now": 1560.0,
+       "revised": 1450.0,
+       "was": 1560.0
+      },
+      {
+       "name": "Support to Indian Institute(s) of Science, Education and Research (IISER)",
+       "now": 1319.0,
+       "revised": 1357.0,
+       "was": 1353.33
+      }
+     ]
+    }
+   ],
+   "was": 128650.05,
+   "revised": 121948.81
+  },
+  {
+   "name": "MINISTRY OF ELECTRONICS AND INFORMATION TECHNOLOGY",
+   "total": 21632.96,
+   "departments": [
+    {
+     "no": 27,
+     "name": "Ministry of Electronics and Information Technology",
+     "now": 21632.96,
+     "was": 26026.25,
+     "revised": 20232.95,
+     "items": [
+      {
+       "name": "Modified Programme for Development of Semiconductors and Display Manufacturing Ecosystem in India",
+       "now": 8000.0,
+       "revised": 4300.08,
+       "was": 7000.0
+      },
+      {
+       "name": "National Informatics Centre",
+       "now": 1595.0,
+       "revised": 1550.0,
+       "was": 1600.0
+      },
+      {
+       "name": "Production Linked Incentive Scheme (PLI)",
+       "now": 1527.04,
+       "revised": 7000.0,
+       "was": 9000.0
+      },
+      {
+       "name": "Electronics Components Manufacturing Scheme",
+       "now": 1500.0,
+       "revised": 6.8,
+       "was": 0.0
+      },
+      {
+       "name": "R and D in IT/Electronics/CCBT",
+       "now": 1248.33,
+       "revised": 1249.75,
+       "was": 1249.75
+      },
+      {
+       "name": "IndiaAI Mission",
+       "now": 1000.0,
+       "revised": 800.0,
+       "was": 2000.0
+      },
+      {
+       "name": "India Semiconductor Mission 2.0",
+       "now": 1000.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Cyber Security Projects",
+       "now": 790.0,
+       "revised": 600.0,
+       "was": 782.0
+      }
+     ]
+    }
+   ],
+   "was": 26026.25,
+   "revised": 20232.95
+  },
+  {
+   "name": "MINISTRY OF ENVIRONMENT, FORESTS AND CLIMATE CHANGE",
+   "total": 3759.46,
+   "departments": [
+    {
+     "no": 28,
+     "name": "Ministry of Environment, Forests and Climate Change",
+     "now": 3759.46,
+     "was": 3412.82,
+     "revised": 3481.61,
+     "items": [
+      {
+       "name": "Control of Pollution",
+       "now": 1091.0,
+       "revised": 1300.0,
+       "was": 853.9
+      },
+      {
+       "name": "Attached/Subordinate Offices",
+       "now": 814.13,
+       "revised": 629.02,
+       "was": 596.49
+      },
+      {
+       "name": "Integrated Development of Wildlife Habitats",
+       "now": 404.78,
+       "revised": 265.57,
+       "was": 450.0
+      },
+      {
+       "name": "Indian Council of Forestry Research and Education",
+       "now": 331.0,
+       "revised": 320.8,
+       "was": 354.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 302.03,
+       "revised": 387.84,
+       "was": 304.95
+      },
+      {
+       "name": "National Mission for a Green India",
+       "now": 212.5,
+       "revised": 95.7,
+       "was": 220.0
+      },
+      {
+       "name": "Central Pollution Control Board",
+       "now": 123.0,
+       "revised": 116.2,
+       "was": 126.0
+      },
+      {
+       "name": "Environment Education, Awareness, Research and Skill Development",
+       "now": 104.0,
+       "revised": 75.0,
+       "was": 101.96
+      }
+     ]
+    }
+   ],
+   "was": 3412.82,
+   "revised": 3481.61
+  },
+  {
+   "name": "MINISTRY OF EXTERNAL AFFAIRS",
+   "total": 22118.97,
+   "departments": [
+    {
+     "no": 29,
+     "name": "Ministry of External Affairs",
+     "now": 22118.97,
+     "was": 20516.61,
+     "revised": 21742.74,
+     "items": [
+      {
+       "name": "Embassies and Missions",
+       "now": 5059.3,
+       "revised": 4632.27,
+       "was": 4206.22
+      },
+      {
+       "name": "Special Diplomatic Expenditure",
+       "now": 4120.0,
+       "revised": 5032.3,
+       "was": 4900.0
+      },
+      {
+       "name": "Passport and Emigration",
+       "now": 2435.13,
+       "revised": 2008.7,
+       "was": 1913.47
+      },
+      {
+       "name": "Bhutan",
+       "now": 2288.56,
+       "revised": 1950.0,
+       "was": 2150.0
+      },
+      {
+       "name": "Support to International Training/Programmes",
+       "now": 1292.0,
+       "revised": 1312.5,
+       "was": 1247.0
+      },
+      {
+       "name": "Other Expenditure of Ministry",
+       "now": 1265.89,
+       "revised": 806.05,
+       "was": 756.28
+      },
+      {
+       "name": "Nepal",
+       "now": 800.0,
+       "revised": 830.0,
+       "was": 700.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 761.21,
+       "revised": 705.56,
+       "was": 676.44
+      }
+     ]
+    }
+   ],
+   "was": 20516.61,
+   "revised": 21742.74
+  },
+  {
+   "name": "MINISTRY OF FINANCE",
+   "total": 1972509.48,
+   "departments": [
+    {
+     "no": 30,
+     "name": "Department of Economic Affairs",
+     "now": 20559.11,
+     "was": 49013.87,
+     "revised": 130644.87,
+     "items": [
+      {
+       "name": "Technology in National Security",
+       "now": 9800.0,
+       "revised": 31631.0,
+       "was": 0.0
+      },
+      {
+       "name": "National Investment and Infrastructure Fund (NIIF)",
+       "now": 3001.23,
+       "revised": 1700.0,
+       "was": 3001.12
+      },
+      {
+       "name": "Other Expenditure",
+       "now": 2091.63,
+       "revised": 35798.97,
+       "was": 41823.27
+      },
+      {
+       "name": "Lines of Credit under Indian Development and Economic Assistance Scheme (IDEAS)",
+       "now": 1675.18,
+       "revised": 4885.0,
+       "was": 27.1
+      },
+      {
+       "name": "Infrastructure Risk Guarantee Fund",
+       "now": 1000.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Reserve Funds",
+       "now": 674.87,
+       "revised": 52465.28,
+       "was": 697.21
+      },
+      {
+       "name": "Affordable housing for middle income group (SWAMIH)",
+       "now": 650.0,
+       "revised": 1500.0,
+       "was": 1500.0
+      },
+      {
+       "name": "SME Growth Fund",
+       "now": 500.0,
+       "revised": 0.0,
+       "was": 0.0
+      }
+     ]
+    },
+    {
+     "no": 31,
+     "name": "Department of Expenditure",
+     "now": 525.53,
+     "was": 603.83,
+     "revised": 510.87,
+     "items": [
+      {
+       "name": "Secretariat General Services",
+       "now": 475.89,
+       "revised": 480.07,
+       "was": 558.64
+      },
+      {
+       "name": "8th Central Pay Commission",
+       "now": 23.42,
+       "revised": 6.74,
+       "was": 20.2
+      },
+      {
+       "name": "Institute of Government Accounts and Finance",
+       "now": 15.28,
+       "revised": 14.85,
+       "was": 13.8
+      },
+      {
+       "name": "National Institute of Financial Management",
+       "now": 10.94,
+       "revised": 9.21,
+       "was": 11.19
+      }
+     ]
+    },
+    {
+     "no": 32,
+     "name": "Department of Financial Services",
+     "now": 3746.95,
+     "was": 1688.14,
+     "revised": 3696.63,
+     "items": [
+      {
+       "name": "Incentive scheme for promotion of RuPay Debit Cards and low-value BHIM-UPI transactions (person-to- merchant)",
+       "now": 2000.0,
+       "revised": 2196.21,
+       "was": 437.0
+      },
+      {
+       "name": "Pradhan Mantri Vaya Vandana Yojana (PMVVY)",
+       "now": 596.4,
+       "revised": 597.33,
+       "was": 423.01
+      },
+      {
+       "name": "Government Co-contribution to Atal Pension Yojana",
+       "now": 547.75,
+       "revised": 459.5,
+       "was": 308.0
+      },
+      {
+       "name": "Direction and Administration",
+       "now": 349.21,
+       "revised": 266.42,
+       "was": 267.26
+      },
+      {
+       "name": "Interest Subsidy to LIC for Pension Plan for Senior Citizens",
+       "now": 160.0,
+       "revised": 81.46,
+       "was": 159.2
+      },
+      {
+       "name": "Secretariat- General Services",
+       "now": 92.68,
+       "revised": 94.89,
+       "was": 92.79
+      }
+     ]
+    },
+    {
+     "no": 33,
+     "name": "Department of Public Enterprises",
+     "now": 29.6,
+     "was": 29.17,
+     "revised": 27.26,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 22.85,
+       "revised": 20.77,
+       "was": 22.68
+      },
+      {
+       "name": "Research, Development, Consultancy & Reorientation (RDCR)",
+       "now": 6.75,
+       "revised": 0.0,
+       "was": 0.0
+      }
+     ]
+    },
+    {
+     "no": 34,
+     "name": "Department of Investment and Public Asset Management (DIPAM)",
+     "now": 55.92,
+     "was": 57.13,
+     "revised": 33.71,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 55.92,
+       "revised": 33.71,
+       "was": 57.13
+      }
+     ]
+    },
+    {
+     "no": 35,
+     "name": "Department of Revenue",
+     "now": 2513.02,
+     "was": 132844.36,
+     "revised": 20313.73,
+     "items": [
+      {
+       "name": "Enforcement Directorate",
+       "now": 594.97,
+       "revised": 606.5,
+       "was": 550.75
+      },
+      {
+       "name": "Secretariat- General Services",
+       "now": 465.37,
+       "revised": 453.43,
+       "was": 463.47
+      },
+      {
+       "name": "User Charges to GSTN(Goods and Services Tax Network)",
+       "now": 400.0,
+       "revised": 339.14,
+       "was": 350.0
+      },
+      {
+       "name": "Capital Outlay on Public Works",
+       "now": 389.82,
+       "revised": 383.5,
+       "was": 383.5
+      },
+      {
+       "name": "Tribunals (SFEMs, CESTAT, AA-PMLA, GSTAT)",
+       "now": 321.28,
+       "revised": 196.0,
+       "was": 0.0
+      },
+      {
+       "name": "Capital Outlay for Other Fiscal Services.",
+       "now": 139.06,
+       "revised": 125.0,
+       "was": 0.0
+      },
+      {
+       "name": "Opium and Alkaloid Factories",
+       "now": 88.28,
+       "revised": 96.75,
+       "was": 35.05
+      },
+      {
+       "name": "Narcotics Control",
+       "now": 77.32,
+       "revised": 72.01,
+       "was": 62.13
+      }
+     ]
+    },
+    {
+     "no": 36,
+     "name": "Direct Taxes",
+     "now": 15304.57,
+     "was": 10898.45,
+     "revised": 12730.08,
+     "items": [
+      {
+       "name": "Collection of Taxes on Income and Expenditure",
+       "now": 10083.29,
+       "revised": 10435.46,
+       "was": 9236.46
+      },
+      {
+       "name": "Collection of Taxes on Wealth, Securities Transaction and other Taxes",
+       "now": 3935.75,
+       "revised": 807.62,
+       "was": 774.99
+      },
+      {
+       "name": "Capital Outlay on Miscellaneous General Services",
+       "now": 1285.53,
+       "revised": 1487.0,
+       "was": 887.0
+      }
+     ]
+    },
+    {
+     "no": 37,
+     "name": "Indirect Taxes",
+     "now": 27682.63,
+     "was": 42888.83,
+     "revised": 41496.22,
+     "items": [
+      {
+       "name": "Remission of Duties and Taxes on Exported Products (RoDTEP)",
+       "now": 10000.0,
+       "revised": 18232.5,
+       "was": 18232.5
+      },
+      {
+       "name": "Union Excise Duties /Central Goods & Service Tax",
+       "now": 8617.84,
+       "revised": 9536.32,
+       "was": 8786.24
+      },
+      {
+       "name": "Rebate on State and Central Taxes and Levies (RoSCTL)",
+       "now": 5000.0,
+       "revised": 10010.38,
+       "was": 10170.0
+      },
+      {
+       "name": "Customs",
+       "now": 3465.29,
+       "revised": 3257.9,
+       "was": 3267.84
+      },
+      {
+       "name": "Onetime payment of Arrears.",
+       "now": 600.0,
+       "revised": 459.62,
+       "was": 2432.75
+      }
+     ]
+    },
+    {
+     "no": 38,
+     "name": "Indian Audit and Accounts Department",
+     "now": 6436.84,
+     "was": 6411.02,
+     "revised": 6685.09,
+     "items": [
+      {
+       "name": "Civil Audit and Accounts Offices",
+       "now": 5336.41,
+       "revised": 5298.1,
+       "was": 5382.95
+      },
+      {
+       "name": "Commercial Audit Offices",
+       "now": 347.8,
+       "revised": 329.94,
+       "was": 319.04
+      },
+      {
+       "name": "Railway Audit Offices",
+       "now": 328.1,
+       "revised": 321.23,
+       "was": 325.19
+      },
+      {
+       "name": "Comptroller and Auditor General of India",
+       "now": 318.88,
+       "revised": 309.31,
+       "was": 291.07
+      },
+      {
+       "name": "P and T Audit Offices",
+       "now": 213.79,
+       "revised": 208.24,
+       "was": 220.63
+      },
+      {
+       "name": "Defence Audit Offices",
+       "now": 194.59,
+       "revised": 192.19,
+       "was": 188.43
+      },
+      {
+       "name": "Overseas Audit Offices",
+       "now": 58.23,
+       "revised": 54.18,
+       "was": 47.39
+      },
+      {
+       "name": "Purchase of ready-built office building",
+       "now": 16.0,
+       "revised": 343.0,
+       "was": 13.0
+      }
+     ]
+    },
+    {
+     "no": 39,
+     "name": "Interest Payments",
+     "now": 1403971.79,
+     "was": 1276337.98,
+     "revised": 1274338.0,
+     "items": [
+      {
+       "name": "Interest on Internal Debt",
+       "now": 1043964.08,
+       "revised": 924800.13,
+       "was": 928300.93
+      },
+      {
+       "name": "Interest on Small Savings, Provident Funds etc.",
+       "now": 315185.53,
+       "revised": 302692.55,
+       "was": 300416.71
+      },
+      {
+       "name": "Interest on External Debt",
+       "now": 35892.82,
+       "revised": 32821.54,
+       "was": 37120.17
+      },
+      {
+       "name": "Prepayment Premium for reduction of debt",
+       "now": 4000.0,
+       "revised": 5709.6,
+       "was": 2350.0
+      },
+      {
+       "name": "Interest on other obligations",
+       "now": 3649.97,
+       "revised": 7014.04,
+       "was": 6664.82
+      },
+      {
+       "name": "Interest on Reserve Funds",
+       "now": 1279.39,
+       "revised": 1300.14,
+       "was": 1485.35
+      }
+     ]
+    },
+    {
+     "no": 40,
+     "name": "Repayment of Debt",
+     "now": 0.0,
+     "was": 0.0,
+     "revised": 0.0,
+     "items": []
+    },
+    {
+     "no": 41,
+     "name": "Pensions",
+     "now": 97500.0,
+     "was": 90186.0,
+     "revised": 91906.0,
+     "items": [
+      {
+       "name": "Pensions and other Retirement Benefits",
+       "now": 91870.45,
+       "revised": 87068.4,
+       "was": 85348.4
+      },
+      {
+       "name": "Pensionary charges of Government of National Capital Territory (NCT) of Delhi",
+       "now": 5601.5,
+       "revised": 4801.5,
+       "was": 4801.5
+      },
+      {
+       "name": "Social Security and Welfare",
+       "now": 28.05,
+       "revised": 36.1,
+       "was": 36.1
+      }
+     ]
+    },
+    {
+     "no": 42,
+     "name": "Transfers to States",
+     "now": 394183.52,
+     "was": 328042.48,
+     "revised": 356482.3,
+     "items": [
+      {
+       "name": "Special Assistance as Loan to States/UTs (with Legislature) for Capital Investment",
+       "now": 200000.0,
+       "revised": 150000.0,
+       "was": 150000.0
+      },
+      {
+       "name": "Grants for Local Bodies",
+       "now": 101181.0,
+       "revised": 80337.0,
+       "was": 74731.0
+      },
+      {
+       "name": "Additional Central Assistance for Externally Aided Projects (Back to Back Loans including Block Loans)",
+       "now": 26381.91,
+       "revised": 24953.29,
+       "was": 20595.47
+      },
+      {
+       "name": "Grants-in-Aid for State Disaster Response Fund",
+       "now": 22574.1,
+       "revised": 24257.0,
+       "was": 21575.2
+      },
+      {
+       "name": "Additional Central Assistance for Externally Aided Projects (Grants)",
+       "now": 15745.0,
+       "revised": 12957.0,
+       "was": 10000.0
+      },
+      {
+       "name": "Special Assistance",
+       "now": 15000.0,
+       "revised": 10000.0,
+       "was": 10000.0
+      },
+      {
+       "name": "Grants-in-Aid for State Disaster Mitigation Fund",
+       "now": 5641.5,
+       "revised": 9258.0,
+       "was": 5393.8
+      },
+      {
+       "name": "Assistance to States for Public Health Infrastructure",
+       "now": 4200.0,
+       "revised": 699.0,
+       "was": 0.0
+      }
+     ]
+    }
+   ],
+   "was": 1939001.26,
+   "revised": 1938864.76
+  },
+  {
+   "name": "MINISTRY OF FISHERIES, ANIMAL HUSBANDRY AND DAIRYING",
+   "total": 8915.26,
+   "departments": [
+    {
+     "no": 43,
+     "name": "Department of Fisheries",
+     "now": 2761.8,
+     "was": 2703.67,
+     "revised": 1732.95,
+     "items": [
+      {
+       "name": "Pradhan Mantri Matsya Sampada Yojana (PMMSY)",
+       "now": 2500.0,
+       "revised": 1500.0,
+       "was": 2465.0
+      },
+      {
+       "name": "Fisheries Institute",
+       "now": 152.95,
+       "revised": 125.73,
+       "was": 142.02
+      },
+      {
+       "name": "Secretariat",
+       "now": 56.75,
+       "revised": 57.35,
+       "was": 42.35
+      },
+      {
+       "name": "Fisheries and Aquaculture Infrastructure Development Fund (FIDF)",
+       "now": 30.3,
+       "revised": 30.0,
+       "was": 30.0
+      },
+      {
+       "name": "National Fisheries Development Board",
+       "now": 14.55,
+       "revised": 14.15,
+       "was": 18.0
+      },
+      {
+       "name": "Coastal Aquaculture Authority",
+       "now": 7.25,
+       "revised": 5.72,
+       "was": 6.3
+      }
+     ]
+    },
+    {
+     "no": 44,
+     "name": "Department of Animal Husbandry and Dairying",
+     "now": 6153.46,
+     "was": 4840.4,
+     "revised": 5302.83,
+     "items": [
+      {
+       "name": "Livestock Health and Disease Control Programme",
+       "now": 2010.0,
+       "revised": 1980.0,
+       "was": 1980.0
+      },
+      {
+       "name": "Dairy Development",
+       "now": 1055.0,
+       "revised": 1000.0,
+       "was": 1000.0
+      },
+      {
+       "name": "Development Programmes",
+       "now": 1043.15,
+       "revised": 909.0,
+       "was": 1050.0
+      },
+      {
+       "name": "Rashtriya Gokul Mission",
+       "now": 800.0,
+       "revised": 700.0,
+       "was": 0.01
+      },
+      {
+       "name": "Integrated Scheme for Entrepreneurship Development",
+       "now": 500.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Infrastructure Development Fund",
+       "now": 465.0,
+       "revised": 362.25,
+       "was": 460.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 83.0,
+       "revised": 80.0,
+       "was": 80.0
+      },
+      {
+       "name": "Animal Health Institute",
+       "now": 74.43,
+       "revised": 69.51,
+       "was": 100.0
+      }
+     ]
+    }
+   ],
+   "was": 7544.07,
+   "revised": 7035.78
+  },
+  {
+   "name": "MINISTRY OF FOOD PROCESSING INDUSTRIES",
+   "total": 4064.16,
+   "departments": [
+    {
+     "no": 45,
+     "name": "Ministry of Food Processing Industries",
+     "now": 4064.16,
+     "was": 4364.22,
+     "revised": 3571.57,
+     "items": [
+      {
+       "name": "Prime Minister Formalisation of Micro Food Processing Enterprises Scheme (PM FME)",
+       "now": 1700.0,
+       "revised": 1500.0,
+       "was": 2000.0
+      },
+      {
+       "name": "Production-Linked Incentive Scheme for Food Processing Industry",
+       "now": 1200.0,
+       "revised": 1200.0,
+       "was": 1200.0
+      },
+      {
+       "name": "Pradhan Mantri Kisan Sampada Yojana",
+       "now": 915.0,
+       "revised": 650.0,
+       "was": 903.38
+      },
+      {
+       "name": "National Institute of Food Technology Entrepreneurship and Management (NIFTEM)-THANJAVUR",
+       "now": 90.19,
+       "revised": 52.09,
+       "was": 98.88
+      },
+      {
+       "name": "National Institute of Food Technology Entrepreneurship and Management (NIFTEM)-KUNDLI",
+       "now": 84.0,
+       "revised": 82.67,
+       "was": 74.07
+      },
+      {
+       "name": "Secretariat",
+       "now": 74.62,
+       "revised": 86.41,
+       "was": 87.59
+      }
+     ]
+    }
+   ],
+   "was": 4364.22,
+   "revised": 3571.57
+  },
+  {
+   "name": "MINISTRY OF HEALTH AND FAMILY WELFARE",
+   "total": 106530.42,
+   "departments": [
+    {
+     "no": 46,
+     "name": "Department of Health and Family Welfare",
+     "now": 101709.21,
+     "was": 95957.87,
+     "revised": 92925.86,
+     "items": [
+      {
+       "name": "Flexible Pool for RCH & Health System Strengthening, National Health Programme and National Urban Health Mission",
+       "now": 31820.0,
+       "revised": 29867.26,
+       "was": 30009.92
+      },
+      {
+       "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PMJAY)",
+       "now": 9500.0,
+       "revised": 9000.0,
+       "was": 9406.0
+      },
+      {
+       "name": "Establishment Expenditure of New AIIMS",
+       "now": 9302.0,
+       "revised": 9400.0,
+       "was": 7639.0
+      },
+      {
+       "name": "Infrastructure Maintenance",
+       "now": 7350.0,
+       "revised": 7000.0,
+       "was": 7000.0
+      },
+      {
+       "name": "Medical Treatment of CGHS Pensioners (PORB)",
+       "now": 6340.0,
+       "revised": 5900.0,
+       "was": 5540.0
+      },
+      {
+       "name": "All India Institute of Medical Sciences, New Delhi",
+       "now": 5500.92,
+       "revised": 5238.7,
+       "was": 5200.0
+      },
+      {
+       "name": "Pradhan Mantri Ayushman Bharat Health Infrastructure Mission (PMABHIM)",
+       "now": 4200.0,
+       "revised": 2442.5,
+       "was": 4200.0
+      },
+      {
+       "name": "National AIDS and STD Control Programme",
+       "now": 3477.0,
+       "revised": 2661.5,
+       "was": 3442.77
+      }
+     ]
+    },
+    {
+     "no": 47,
+     "name": "Department of Health Research",
+     "now": 4821.21,
+     "was": 3900.69,
+     "revised": 3927.64,
+     "items": [
+      {
+       "name": "Indian Council of Medical Research, New Delhi",
+       "now": 4000.0,
+       "revised": 3150.0,
+       "was": 3125.5
+      },
+      {
+       "name": "Prime Minister's Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)-Bio Security Preparedness and strengthening Pandemic Research and Multi Sector and National Institutions and Platform for One Health",
+       "now": 351.06,
+       "revised": 325.0,
+       "was": 350.49
+      },
+      {
+       "name": "Development of Infrastructure for Promotion of Health Research",
+       "now": 171.35,
+       "revised": 175.0,
+       "was": 150.18
+      },
+      {
+       "name": "Human Resource and Capacity Development",
+       "now": 152.0,
+       "revised": 152.02,
+       "was": 149.77
+      },
+      {
+       "name": "Setting up of nation wide network of laboratories for managing epidemics and national calamities",
+       "now": 70.0,
+       "revised": 57.24,
+       "was": 57.24
+      },
+      {
+       "name": "Secretariat",
+       "now": 51.8,
+       "revised": 46.73,
+       "was": 45.27
+      },
+      {
+       "name": "Health Technology Assessment",
+       "now": 25.0,
+       "revised": 17.98,
+       "was": 18.75
+      }
+     ]
+    }
+   ],
+   "was": 99858.56,
+   "revised": 96853.5
+  },
+  {
+   "name": "MINISTRY OF HEAVY INDUSTRIES",
+   "total": 7939.9,
+   "departments": [
+    {
+     "no": 48,
+     "name": "Ministry of Heavy Industries",
+     "now": 7939.9,
+     "was": 7680.23,
+     "revised": 5293.85,
+     "items": [
+      {
+       "name": "Production Linked Incentive (PLI) Scheme for Automobiles and Auto Components",
+       "now": 5939.87,
+       "revised": 2091.26,
+       "was": 2818.85
+      },
+      {
+       "name": "PM Electric Drive Revolution in Innovative Vehicle Enhancement (PM E-DRIVE) Scheme",
+       "now": 1500.0,
+       "revised": 1300.0,
+       "was": 4000.0
+      },
+      {
+       "name": "Scheme for Enhancement of Construction and Infrastructure Equipment (CIE)",
+       "now": 200.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Enhancement of Competitiveness in the Indian Capital Goods Sector",
+       "now": 125.36,
+       "revised": 120.0,
+       "was": 120.0
+      },
+      {
+       "name": "Production Linked Incentive (PLI) Scheme for National Programme on Advanced Chemistry Cell (ACC) Battery Storage",
+       "now": 86.01,
+       "revised": 13.31,
+       "was": 155.76
+      },
+      {
+       "name": "Secretariat",
+       "now": 45.62,
+       "revised": 45.21,
+       "was": 41.36
+      },
+      {
+       "name": "Central Manufacturing Technology Institute (CMTI)",
+       "now": 22.04,
+       "revised": 20.6,
+       "was": 20.03
+      },
+      {
+       "name": "PM-eBus Sewa-Payment Security Mechanism (PSM) for procurement and operation of e-Buses by Public Transport Authorities (PTAs)",
+       "now": 12.0,
+       "revised": 510.0,
+       "was": 510.0
+      }
+     ]
+    }
+   ],
+   "was": 7680.23,
+   "revised": 5293.85
+  },
+  {
+   "name": "MINISTRY OF HOME AFFAIRS",
+   "total": 255233.53,
+   "departments": [
+    {
+     "no": 49,
+     "name": "Ministry of Home Affairs",
+     "now": 10387.35,
+     "was": 4557.19,
+     "revised": 7480.15,
+     "items": [
+      {
+       "name": "Census, Survey and Statistics/Registrar General of India(RGI)",
+       "now": 6000.0,
+       "revised": 1040.0,
+       "was": 574.8
+      },
+      {
+       "name": "National Disaster Response Force (NDRF)",
+       "now": 2002.14,
+       "revised": 1928.32,
+       "was": 1922.59
+      },
+      {
+       "name": "Secretariat",
+       "now": 937.16,
+       "revised": 891.04,
+       "was": 749.16
+      },
+      {
+       "name": "Freedom Fighters (pension and other benefits)",
+       "now": 589.97,
+       "revised": 587.95,
+       "was": 588.0
+      },
+      {
+       "name": "Other Central Miscellaneous Expenditure",
+       "now": 154.93,
+       "revised": 160.0,
+       "was": 64.17
+      },
+      {
+       "name": "Helicopter Services",
+       "now": 106.2,
+       "revised": 126.0,
+       "was": 99.0
+      },
+      {
+       "name": "Infrastructure for Disaster Management",
+       "now": 100.0,
+       "revised": 50.0,
+       "was": 100.0
+      },
+      {
+       "name": "Official Languages",
+       "now": 98.16,
+       "revised": 97.06,
+       "was": 95.84
+      }
+     ]
+    },
+    {
+     "no": 50,
+     "name": "Cabinet",
+     "now": 1102.0,
+     "was": 1024.3,
+     "revised": 978.2,
+     "items": [
+      {
+       "name": "Council of Ministers",
+       "now": 620.0,
+       "revised": 483.54,
+       "was": 619.04
+      },
+      {
+       "name": "National Security Council Secretariat",
+       "now": 256.19,
+       "revised": 279.74,
+       "was": 182.75
+      },
+      {
+       "name": "Cabinet Secretariat",
+       "now": 80.0,
+       "revised": 78.0,
+       "was": 75.68
+      },
+      {
+       "name": "Prime Minister's Office",
+       "now": 73.52,
+       "revised": 68.0,
+       "was": 70.91
+      },
+      {
+       "name": "Office of Principal Scientific Advisor",
+       "now": 65.0,
+       "revised": 61.32,
+       "was": 70.12
+      },
+      {
+       "name": "Hospitality and Entertainment Expenses",
+       "now": 5.76,
+       "revised": 6.2,
+       "was": 4.0
+      },
+      {
+       "name": "Secretariat assistance to Ex-Governors",
+       "now": 1.53,
+       "revised": 1.4,
+       "was": 1.8
+      }
+     ]
+    },
+    {
+     "no": 51,
+     "name": "Police",
+     "now": 173802.53,
+     "was": 160391.06,
+     "revised": 162283.39,
+     "items": [
+      {
+       "name": "Central Armed Police Forces",
+       "now": 116789.3,
+       "revised": 112636.16,
+       "was": 109037.05
+      },
+      {
+       "name": "Delhi Police",
+       "now": 12503.65,
+       "revised": 12405.7,
+       "was": 11931.66
+      },
+      {
+       "name": "Jammu & Kashmir Police",
+       "now": 9925.5,
+       "revised": 9097.44,
+       "was": 9325.73
+      },
+      {
+       "name": "Intelligence Bureau",
+       "now": 6782.43,
+       "revised": 4159.11,
+       "was": 3893.35
+      },
+      {
+       "name": "Border Infrastructure and Management",
+       "now": 5576.51,
+       "revised": 5472.31,
+       "was": 5597.25
+      },
+      {
+       "name": "Police Infrastructure",
+       "now": 5393.37,
+       "revised": 3684.23,
+       "was": 4379.2
+      },
+      {
+       "name": "Modernisation of Police Forces",
+       "now": 4061.34,
+       "revised": 3279.53,
+       "was": 4069.24
+      },
+      {
+       "name": "Research",
+       "now": 3875.0,
+       "revised": 3375.74,
+       "was": 3270.74
+      }
+     ]
+    },
+    {
+     "no": 52,
+     "name": "Andaman and Nicobar Islands",
+     "now": 6680.94,
+     "was": 6212.06,
+     "revised": 7387.89,
+     "items": [
+      {
+       "name": "Other Establishment",
+       "now": 3163.45,
+       "revised": 2999.08,
+       "was": 3009.37
+      },
+      {
+       "name": "Schemes of UT",
+       "now": 3109.27,
+       "revised": 3987.6,
+       "was": 2809.99
+      },
+      {
+       "name": "Tribal Area Component",
+       "now": 276.73,
+       "revised": 271.2,
+       "was": 252.55
+      },
+      {
+       "name": "Secretariat",
+       "now": 95.39,
+       "revised": 91.27,
+       "was": 91.49
+      },
+      {
+       "name": "UT's Supplement to Centrally Sponsored Schemes",
+       "now": 26.22,
+       "revised": 29.1,
+       "was": 26.8
+      },
+      {
+       "name": "Grantee / Other Bodies",
+       "now": 9.85,
+       "revised": 9.64,
+       "was": 21.83
+      }
+     ]
+    },
+    {
+     "no": 53,
+     "name": "Chandigarh",
+     "now": 5720.17,
+     "was": 6187.48,
+     "revised": 5556.42,
+     "items": [
+      {
+       "name": "Other Establishment",
+       "now": 3775.51,
+       "revised": 3771.11,
+       "was": 3543.07
+      },
+      {
+       "name": "Grantee / Other Bodies",
+       "now": 1145.25,
+       "revised": 1118.9,
+       "was": 984.41
+      },
+      {
+       "name": "Schemes of UT",
+       "now": 741.09,
+       "revised": 615.01,
+       "was": 1604.37
+      },
+      {
+       "name": "Secretariat",
+       "now": 40.12,
+       "revised": 34.7,
+       "was": 38.93
+      },
+      {
+       "name": "UT's Supplement to Centrally Sponsored Schemes",
+       "now": 18.2,
+       "revised": 16.7,
+       "was": 16.7
+      }
+     ]
+    },
+    {
+     "no": 54,
+     "name": "Dadra and Nagar Haveli and Daman and Diu",
+     "now": 2832.7,
+     "was": 2780.0,
+     "revised": 2740.64,
+     "items": [
+      {
+       "name": "Schemes of UT",
+       "now": 1296.83,
+       "revised": 1259.36,
+       "was": 1263.48
+      },
+      {
+       "name": "Other Establishment",
+       "now": 852.98,
+       "revised": 838.79,
+       "was": 825.36
+      },
+      {
+       "name": "Grantee / Other Bodies",
+       "now": 653.54,
+       "revised": 612.89,
+       "was": 662.32
+      },
+      {
+       "name": "Secretariat",
+       "now": 24.71,
+       "revised": 25.05,
+       "was": 24.1
+      },
+      {
+       "name": "Other Expenditure of UT",
+       "now": 2.68,
+       "revised": 2.64,
+       "was": 2.83
+      },
+      {
+       "name": "Tribal Area Component",
+       "now": 1.31,
+       "revised": 1.31,
+       "was": 1.31
+      }
+     ]
+    },
+    {
+     "no": 55,
+     "name": "Ladakh",
+     "now": 4869.31,
+     "was": 4692.15,
+     "revised": 7377.43,
+     "items": [
+      {
+       "name": "Tribal Area Component",
+       "now": 2369.09,
+       "revised": 2439.66,
+       "was": 2337.5
+      },
+      {
+       "name": "Other Establishment",
+       "now": 1931.64,
+       "revised": 1786.29,
+       "was": 1848.33
+      },
+      {
+       "name": "Schemes of UT",
+       "now": 449.88,
+       "revised": 552.26,
+       "was": 417.76
+      },
+      {
+       "name": "Grantee / Other Bodies",
+       "now": 65.78,
+       "revised": 43.48,
+       "was": 40.55
+      },
+      {
+       "name": "Secretariat",
+       "now": 52.56,
+       "revised": 50.72,
+       "was": 47.65
+      }
+     ]
+    },
+    {
+     "no": 56,
+     "name": "Lakshadweep",
+     "now": 1682.35,
+     "was": 1586.16,
+     "revised": 1581.1,
+     "items": [
+      {
+       "name": "Schemes of UT",
+       "now": 1180.17,
+       "revised": 1112.54,
+       "was": 1106.48
+      },
+      {
+       "name": "Other Establishment",
+       "now": 450.06,
+       "revised": 430.43,
+       "was": 437.13
+      },
+      {
+       "name": "Secretariat",
+       "now": 36.97,
+       "revised": 28.13,
+       "was": 30.9
+      },
+      {
+       "name": "Other Expenditure of UT",
+       "now": 11.58,
+       "revised": 6.48,
+       "was": 6.48
+      },
+      {
+       "name": "Grantee / Other Bodies",
+       "now": 2.17,
+       "revised": 2.6,
+       "was": 2.85
+      },
+      {
+       "name": "UT's Supplement to Centrally Sponsored Schemes",
+       "now": 1.4,
+       "revised": 0.92,
+       "was": 2.32
+      }
+     ]
+    },
+    {
+     "no": 57,
+     "name": "Transfers to Delhi",
+     "now": 1348.01,
+     "was": 1348.01,
+     "revised": 1242.0,
+     "items": [
+      {
+       "name": "Central Assistance to Union Territories",
+       "now": 951.0,
+       "revised": 951.0,
+       "was": 951.0
+      },
+      {
+       "name": "Additional Central Assistance for Externally Aided Projects (Chandrawal water treatment Plant)",
+       "now": 380.01,
+       "revised": 275.0,
+       "was": 380.01
+      },
+      {
+       "name": "Grants towards contribution to Union Territory Disaster Response Fund",
+       "now": 15.0,
+       "revised": 15.0,
+       "was": 15.0
+      },
+      {
+       "name": "Enhanced compensation to 1984 riots victims",
+       "now": 2.0,
+       "revised": 1.0,
+       "was": 2.0
+      }
+     ]
+    },
+    {
+     "no": 58,
+     "name": "Transfers to Jammu and Kashmir",
+     "now": 43290.29,
+     "was": 41000.07,
+     "revised": 41340.22,
+     "items": [
+      {
+       "name": "Central Assistance to Union Territories",
+       "now": 42650.27,
+       "revised": 40619.3,
+       "was": 40619.3
+      },
+      {
+       "name": "Grants towards contribution to Union Territory Disaster Response Fund",
+       "now": 279.0,
+       "revised": 279.0,
+       "was": 279.0
+      },
+      {
+       "name": "Grant towards JTFRP-EAP",
+       "now": 259.25,
+       "revised": 185.34,
+       "was": 0.0
+      },
+      {
+       "name": "Support for Capital Expenditure of UT",
+       "now": 101.77,
+       "revised": 101.77,
+       "was": 101.77
+      }
+     ]
+    },
+    {
+     "no": 59,
+     "name": "Transfers to Puducherry",
+     "now": 3517.88,
+     "was": 3432.2,
+     "revised": 3517.88,
+     "items": [
+      {
+       "name": "Central Assistance to Union Territories",
+       "now": 3512.86,
+       "revised": 3512.86,
+       "was": 3427.18
+      },
+      {
+       "name": "Grants towards contribution to Union Territory Disaster Response Fund",
+       "now": 5.0,
+       "revised": 5.0,
+       "was": 5.0
+      }
+     ]
+    }
+   ],
+   "was": 233210.68,
+   "revised": 241485.32
+  },
+  {
+   "name": "MINISTRY OF HOUSING AND URBAN AFFAIRS",
+   "total": 85522.39,
+   "departments": [
+    {
+     "no": 60,
+     "name": "Ministry of Housing and Urban Affairs",
+     "now": 85522.39,
+     "was": 96777.0,
+     "revised": 57203.78,
+     "items": [
+      {
+       "name": "Metro Projects",
+       "now": 28740.0,
+       "revised": 27450.0,
+       "was": 31239.28
+      },
+      {
+       "name": "PMAY-Urban & PMAY-Urban 2.0",
+       "now": 18625.05,
+       "revised": 7500.0,
+       "was": 19794.0
+      },
+      {
+       "name": "Urban Challenge Fund",
+       "now": 10000.0,
+       "revised": 1000.0,
+       "was": 10000.0
+      },
+      {
+       "name": "AMRUT (Atal Mission for Rejuvenation and Urban Transformation)",
+       "now": 8000.0,
+       "revised": 7500.0,
+       "was": 10000.0
+      },
+      {
+       "name": "Non-residential",
+       "now": 4000.0,
+       "revised": 2922.55,
+       "was": 2922.55
+      },
+      {
+       "name": "Attached Offices/ Autonomous Organizations",
+       "now": 3757.33,
+       "revised": 3655.39,
+       "was": 3584.21
+      },
+      {
+       "name": "PMAY-U 2.0 Interest Subsidy Scheme",
+       "now": 3000.0,
+       "revised": 300.0,
+       "was": 3500.0
+      },
+      {
+       "name": "Swachh Bharat Mission (SBM) - Urban",
+       "now": 2500.0,
+       "revised": 2000.0,
+       "was": 5000.0
+      }
+     ]
+    }
+   ],
+   "was": 96777.0,
+   "revised": 57203.78
+  },
+  {
+   "name": "MINISTRY OF INFORMATION AND BROADCASTING",
+   "total": 4551.94,
+   "departments": [
+    {
+     "no": 61,
+     "name": "Ministry of Information and Broadcasting",
+     "now": 4551.94,
+     "was": 4358.38,
+     "revised": 6103.02,
+     "items": [
+      {
+       "name": "Support to Autonomous Bodies",
+       "now": 2556.07,
+       "revised": 4301.56,
+       "was": 2640.39
+      },
+      {
+       "name": "Establishment Expenditure",
+       "now": 599.08,
+       "revised": 590.46,
+       "was": 582.5
+      },
+      {
+       "name": "Broadcasting Infrastructure Network Development",
+       "now": 509.24,
+       "revised": 550.0,
+       "was": 500.0
+      },
+      {
+       "name": "Development Communication and Dissemination of Filmic Content",
+       "now": 344.55,
+       "revised": 423.89,
+       "was": 363.0
+      },
+      {
+       "name": "Development Communication and Information Dissemination",
+       "now": 250.0,
+       "revised": 196.11,
+       "was": 238.09
+      },
+      {
+       "name": "Talent Development in Animation, Visual Effects, Gaming and Comics (AVGC) Sector",
+       "now": 250.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "National Film Development Corporation (NFDC)",
+       "now": 35.0,
+       "revised": 33.0,
+       "was": 17.0
+      },
+      {
+       "name": "Supporting Community Radio Movement in India",
+       "now": 8.0,
+       "revised": 8.0,
+       "was": 17.4
+      }
+     ]
+    }
+   ],
+   "was": 4358.38,
+   "revised": 6103.02
+  },
+  {
+   "name": "MINISTRY OF JAL SHAKTI",
+   "total": 94807.84,
+   "departments": [
+    {
+     "no": 62,
+     "name": "Department of Water Resources, River Development and Ganga Rejuvenation",
+     "now": 19912.98,
+     "was": 25276.83,
+     "revised": 18405.74,
+     "items": [
+      {
+       "name": "Servicing of loans from NABARD under PMKSY",
+       "now": 3592.0,
+       "revised": 3628.6,
+       "was": 3809.85
+      },
+      {
+       "name": "Revised cost for completion of the Polavaram Irrigation Project (PIP) with water storage up to EL 41.15 metres i.e. Minimum Draw Down level (MDDL)",
+       "now": 3320.39,
+       "revised": 3017.2,
+       "was": 5936.0
+      },
+      {
+       "name": "National Ganga Plan",
+       "now": 3100.0,
+       "revised": 2687.0,
+       "was": 3400.0
+      },
+      {
+       "name": "Accelerated Irrigation Benefit Programme and National/Special Projects",
+       "now": 2250.0,
+       "revised": 1700.0,
+       "was": 2500.0
+      },
+      {
+       "name": "Interlinking of Rivers",
+       "now": 1906.07,
+       "revised": 1808.29,
+       "was": 2400.0
+      },
+      {
+       "name": "Flood Management and Border Areas Programme(FMBAP)",
+       "now": 797.0,
+       "revised": 448.46,
+       "was": 450.0
+      },
+      {
+       "name": "Har Khet Ko Pani",
+       "now": 700.0,
+       "revised": 893.0,
+       "was": 1100.0
+      },
+      {
+       "name": "Modernization of Command Area Development and Water Management",
+       "now": 550.0,
+       "revised": 550.0,
+       "was": 0.0
+      }
+     ]
+    },
+    {
+     "no": 63,
+     "name": "Department of Drinking Water and Sanitation",
+     "now": 74894.86,
+     "was": 74226.02,
+     "revised": 23031.08,
+     "items": [
+      {
+       "name": "Jal Jeevan Mission (JJM)",
+       "now": 67670.0,
+       "revised": 17000.0,
+       "was": 67000.0
+      },
+      {
+       "name": "SBM-Grameen",
+       "now": 7192.0,
+       "revised": 6000.0,
+       "was": 7192.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 32.86,
+       "revised": 31.08,
+       "was": 34.02
+      }
+     ]
+    }
+   ],
+   "was": 99502.85,
+   "revised": 41436.82
+  },
+  {
+   "name": "MINISTRY OF LABOUR AND EMPLOYMENT",
+   "total": 32666.31,
+   "departments": [
+    {
+     "no": 64,
+     "name": "Ministry of Labour and Employment",
+     "now": 32666.31,
+     "was": 32646.19,
+     "revised": 12688.05,
+     "items": [
+      {
+       "name": "Pradhan Mantri Viksit Bharat Rozgar Yojana",
+       "now": 20082.7,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Employees Pension Scheme, 1995",
+       "now": 11144.0,
+       "revised": 10500.0,
+       "was": 11250.0
+      },
+      {
+       "name": "Pradhan Mantri Shram Yogi Maandhan",
+       "now": 250.0,
+       "revised": 244.02,
+       "was": 244.02
+      },
+      {
+       "name": "Directorate General of Labour Welfare Scheme",
+       "now": 160.53,
+       "revised": 157.63,
+       "was": 161.42
+      },
+      {
+       "name": "Directorate General of Mines Safety (DGMS)",
+       "now": 128.9,
+       "revised": 120.91,
+       "was": 126.53
+      },
+      {
+       "name": "Other Expenditure related to Chief Labour Commissioner,Central Government Industrial Tribunal, Research and Information Technology",
+       "now": 122.37,
+       "revised": 118.05,
+       "was": 122.7
+      },
+      {
+       "name": "Secretariat",
+       "now": 120.44,
+       "revised": 122.5,
+       "was": 106.54
+      },
+      {
+       "name": "Dattopant Thengadi National Board for Workers Education and Development",
+       "now": 109.12,
+       "revised": 105.5,
+       "was": 110.85
+      }
+     ]
+    }
+   ],
+   "was": 32646.19,
+   "revised": 12688.05
+  },
+  {
+   "name": "MINISTRY OF LAW AND JUSTICE",
+   "total": 5513.39,
+   "departments": [
+    {
+     "no": 65,
+     "name": "Law and Justice",
+     "now": 4509.06,
+     "was": 4998.24,
+     "revised": 5189.87,
+     "items": [
+      {
+       "name": "e-Courts Phase III",
+       "now": 1200.0,
+       "revised": 1200.0,
+       "was": 1500.0
+      },
+      {
+       "name": "Organs of Elections",
+       "now": 1146.75,
+       "revised": 1346.44,
+       "was": 1397.8
+      },
+      {
+       "name": "Infrastructure Facilities for Judiciary",
+       "now": 812.0,
+       "revised": 800.0,
+       "was": 1000.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 329.13,
+       "revised": 313.13,
+       "was": 299.25
+      },
+      {
+       "name": "Legal Aid Defense Counsel System (LADCS)",
+       "now": 300.0,
+       "revised": 300.0,
+       "was": 200.0
+      },
+      {
+       "name": "National Legal Services Authority",
+       "now": 250.0,
+       "revised": 220.0,
+       "was": 200.0
+      },
+      {
+       "name": "Tax Tribunals",
+       "now": 190.16,
+       "revised": 189.7,
+       "was": 180.12
+      },
+      {
+       "name": "Expansion of Supreme Court Building",
+       "now": 100.0,
+       "revised": 46.63,
+       "was": 123.75
+      }
+     ]
+    },
+    {
+     "no": 66,
+     "name": "Election Commission",
+     "now": 382.22,
+     "was": 304.98,
+     "revised": 373.29,
+     "items": [
+      {
+       "name": "Election Commission of India",
+       "now": 382.22,
+       "revised": 373.29,
+       "was": 304.98
+      }
+     ]
+    },
+    {
+     "no": 67,
+     "name": "Supreme Court of India",
+     "now": 622.11,
+     "was": 547.15,
+     "revised": 633.13,
+     "items": [
+      {
+       "name": "Supreme Court of India",
+       "now": 622.11,
+       "revised": 633.13,
+       "was": 547.15
+      }
+     ]
+    }
+   ],
+   "was": 5850.37,
+   "revised": 6196.29
+  },
+  {
+   "name": "MINISTRY OF MICRO, SMALL AND MEDIUM ENTERPRISES",
+   "total": 24566.27,
+   "departments": [
+    {
+     "no": 68,
+     "name": "Ministry of Micro, Small and Medium Enterprises",
+     "now": 24566.27,
+     "was": 23168.15,
+     "revised": 12095.98,
+     "items": [
+      {
+       "name": "Guarantee Emergency Credit Line (GECL) facility to eligible MSME borrowers",
+       "now": 9000.0,
+       "revised": 0.0,
+       "was": 9000.0
+      },
+      {
+       "name": "Prime Minister Employment Generation Programme (PMEGP)",
+       "now": 4500.0,
+       "revised": 2548.66,
+       "was": 2954.42
+      },
+      {
+       "name": "PM Vishwakarma",
+       "now": 3860.89,
+       "revised": 4400.0,
+       "was": 5100.0
+      },
+      {
+       "name": "Fund of Funds",
+       "now": 1900.0,
+       "revised": 900.0,
+       "was": 700.0
+      },
+      {
+       "name": "Raising and Accelerating MSME Performance - RAMP",
+       "now": 1500.0,
+       "revised": 1468.0,
+       "was": 1500.0
+      },
+      {
+       "name": "Khadi Gramodyog Vikas Yojana",
+       "now": 1094.51,
+       "revised": 870.04,
+       "was": 1065.77
+      },
+      {
+       "name": "Establishment of New Technology Centres",
+       "now": 531.2,
+       "revised": 150.0,
+       "was": 591.0
+      },
+      {
+       "name": "Technology Centre Systems Programme (TCSP) EAP",
+       "now": 417.84,
+       "revised": 228.5,
+       "was": 400.0
+      }
+     ]
+    }
+   ],
+   "was": 23168.15,
+   "revised": 12095.98
+  },
+  {
+   "name": "MINISTRY OF MINES",
+   "total": 3806.45,
+   "departments": [
+    {
+     "no": 69,
+     "name": "Ministry of Mines",
+     "now": 3806.45,
+     "was": 3038.0,
+     "revised": 3165.14,
+     "items": [
+      {
+       "name": "Transfer to National Mineral Exploration and Development Trust( NMEDT) Fund",
+       "now": 1500.0,
+       "revised": 1250.0,
+       "was": 925.0
+      },
+      {
+       "name": "Geological Survey of India",
+       "now": 1018.29,
+       "revised": 974.9,
+       "was": 954.44
+      },
+      {
+       "name": "Geological Survey of India Activities",
+       "now": 569.35,
+       "revised": 589.34,
+       "was": 493.01
+      },
+      {
+       "name": "Activities performed under NCMM through National Mineral Exploration and Development Trust (NMEDT) Fund",
+       "now": 500.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "National Critical Mineral Mission (NCMM)",
+       "now": 440.0,
+       "revised": 90.0,
+       "was": 410.0
+      },
+      {
+       "name": "Programme Component",
+       "now": 410.0,
+       "revised": 350.0,
+       "was": 500.0
+      },
+      {
+       "name": "Indian Bureau of Mines",
+       "now": 131.34,
+       "revised": 119.42,
+       "was": 116.42
+      },
+      {
+       "name": "Secretariat",
+       "now": 84.5,
+       "revised": 80.85,
+       "was": 81.85
+      }
+     ]
+    }
+   ],
+   "was": 3038.0,
+   "revised": 3165.14
+  },
+  {
+   "name": "MINISTRY OF MINORITY AFFAIRS",
+   "total": 3400.0,
+   "departments": [
+    {
+     "no": 70,
+     "name": "Ministry of Minority Affairs",
+     "now": 3400.0,
+     "was": 3350.0,
+     "revised": 2160.45,
+     "items": [
+      {
+       "name": "Pradhan Mantri Jan Vikas Karyakaram",
+       "now": 2000.0,
+       "revised": 1565.0,
+       "was": 1913.97
+      },
+      {
+       "name": "Education Empowerment",
+       "now": 831.7,
+       "revised": 55.03,
+       "was": 678.03
+      },
+      {
+       "name": "PM-Viraasat Ka Samvardhan (PM VIKAS)",
+       "now": 303.27,
+       "revised": 312.01,
+       "was": 517.29
+      },
+      {
+       "name": "Special Programme for Minorities",
+       "now": 137.3,
+       "revised": 132.26,
+       "was": 143.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 47.15,
+       "revised": 44.1,
+       "was": 37.81
+      },
+      {
+       "name": "Quami Waqf Board Taraqqiati Scheme and Sahari Waqf Sampati Vikas Yojna",
+       "now": 32.0,
+       "revised": 13.53,
+       "was": 13.0
+      },
+      {
+       "name": "Special Programmes of Minorities",
+       "now": 26.0,
+       "revised": 20.87,
+       "was": 26.0
+      },
+      {
+       "name": "National Commission for Minorities",
+       "now": 15.5,
+       "revised": 12.5,
+       "was": 14.89
+      }
+     ]
+    }
+   ],
+   "was": 3350.0,
+   "revised": 2160.45
+  },
+  {
+   "name": "MINISTRY OF NEW AND RENEWABLE ENERGY",
+   "total": 32914.67,
+   "departments": [
+    {
+     "no": 71,
+     "name": "Ministry of New and Renewable Energy",
+     "now": 32914.67,
+     "was": 26549.38,
+     "revised": 25301.22,
+     "items": [
+      {
+       "name": "PM Surya Ghar Muft Bijli Yojana",
+       "now": 22000.0,
+       "revised": 17000.0,
+       "was": 20000.0
+      },
+      {
+       "name": "Kisan Urja Suraksha evam Utthaan Mahabhiyan (KUSUM )",
+       "now": 5000.0,
+       "revised": 5000.0,
+       "was": 2600.0
+      },
+      {
+       "name": "Solar Power (Grid)",
+       "now": 1775.0,
+       "revised": 1000.0,
+       "was": 1500.0
+      },
+      {
+       "name": "Interest Payment and Issuing Expenses on the Bonds",
+       "now": 1764.35,
+       "revised": 124.35,
+       "was": 124.35
+      },
+      {
+       "name": "National Green Hydrogen Mission",
+       "now": 600.0,
+       "revised": 300.0,
+       "was": 600.0
+      },
+      {
+       "name": "Green Energy Corridor",
+       "now": 599.99,
+       "revised": 800.0,
+       "was": 600.0
+      },
+      {
+       "name": "Wind Power (Grid)",
+       "now": 500.0,
+       "revised": 500.0,
+       "was": 500.0
+      },
+      {
+       "name": "Bio Power (Off-Grid)",
+       "now": 200.0,
+       "revised": 125.0,
+       "was": 200.0
+      }
+     ]
+    }
+   ],
+   "was": 26549.38,
+   "revised": 25301.22
+  },
+  {
+   "name": "MINISTRY OF PANCHAYATI RAJ",
+   "total": 1190.16,
+   "departments": [
+    {
+     "no": 72,
+     "name": "Ministry of Panchayati Raj",
+     "now": 1190.16,
+     "was": 1185.0,
+     "revised": 965.96,
+     "items": [
+      {
+       "name": "Rashtriya Gram Swaraj Abhiyan (RGSA)",
+       "now": 1142.31,
+       "revised": 850.0,
+       "was": 1063.67
+      },
+      {
+       "name": "Secretariat",
+       "now": 47.85,
+       "revised": 45.96,
+       "was": 51.33
+      }
+     ]
+    }
+   ],
+   "was": 1185.0,
+   "revised": 965.96
+  },
+  {
+   "name": "MINISTRY OF PARLIAMENTARY AFFAIRS",
+   "total": 68.45,
+   "departments": [
+    {
+     "no": 73,
+     "name": "Ministry of Parliamentary Affairs",
+     "now": 68.45,
+     "was": 66.56,
+     "revised": 66.31,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 37.55,
+       "revised": 35.27,
+       "was": 35.27
+      },
+      {
+       "name": "National eVidhan Application",
+       "now": 30.9,
+       "revised": 31.04,
+       "was": 31.29
+      }
+     ]
+    }
+   ],
+   "was": 66.56,
+   "revised": 66.31
+  },
+  {
+   "name": "MINISTRY OF PERSONNEL, PUBLIC GRIEVANCES AND PENSIONS",
+   "total": 2662.01,
+   "departments": [
+    {
+     "no": 74,
+     "name": "Ministry of Personnel, Public Grievances and Pensions",
+     "now": 2607.45,
+     "was": 2656.46,
+     "revised": 2525.07,
+     "items": [
+      {
+       "name": "Attached and Subordinate Offices",
+       "now": 1988.54,
+       "revised": 1941.83,
+       "was": 1943.62
+      },
+      {
+       "name": "Secretariat",
+       "now": 242.83,
+       "revised": 231.3,
+       "was": 252.68
+      },
+      {
+       "name": "National Programme for Civil Services Capacity Building",
+       "now": 126.0,
+       "revised": 125.0,
+       "was": 110.0
+      },
+      {
+       "name": "Scheme for Administrative Reforms",
+       "now": 65.0,
+       "revised": 60.0,
+       "was": 100.0
+      },
+      {
+       "name": "Training Schemes",
+       "now": 52.2,
+       "revised": 81.01,
+       "was": 118.46
+      },
+      {
+       "name": "Indian Institute of Public Administration (IIPA) and National Centre for Good Governance(NCGG)",
+       "now": 52.07,
+       "revised": 48.13,
+       "was": 51.5
+      },
+      {
+       "name": "Integrated Building for Institute of Secretariat Training and Management (ISTM) and other Institute of Department of Personnel and Training (DoPT)",
+       "now": 40.0,
+       "revised": 15.0,
+       "was": 55.0
+      },
+      {
+       "name": "Autonomous Bodies of DoPT",
+       "now": 20.0,
+       "revised": 17.8,
+       "was": 20.2
+      }
+     ]
+    },
+    {
+     "no": 75,
+     "name": "Central Vigilance Commission",
+     "now": 54.56,
+     "was": 52.07,
+     "revised": 50.66,
+     "items": [
+      {
+       "name": "Central Vigilance Commission",
+       "now": 54.56,
+       "revised": 50.66,
+       "was": 52.07
+      }
+     ]
+    }
+   ],
+   "was": 2708.53,
+   "revised": 2575.73
+  },
+  {
+   "name": "MINISTRY OF PETROLEUM AND NATURAL GAS",
+   "total": 30443.22,
+   "departments": [
+    {
+     "no": 76,
+     "name": "Ministry of Petroleum and Natural Gas",
+     "now": 30443.22,
+     "was": 19326.9,
+     "revised": 29800.34,
+     "items": [
+      {
+       "name": "One-time Grant to PSU OMCs for under recoveries in Domestic LPG",
+       "now": 17500.0,
+       "revised": 12500.0,
+       "was": 0.0
+      },
+      {
+       "name": "LPG Connection to Poor Households",
+       "now": 9200.0,
+       "revised": 12736.0,
+       "was": 9100.0
+      },
+      {
+       "name": "Transfers to Oil Industry Development Fund (OIDF)",
+       "now": 6210.0,
+       "revised": 1940.0,
+       "was": 500.03
+      },
+      {
+       "name": "Direct Benefit Transfer - LPG",
+       "now": 1500.0,
+       "revised": 1000.0,
+       "was": 1500.0
+      },
+      {
+       "name": "Other subsidy payable including for North Eastern Region",
+       "now": 1103.0,
+       "revised": 1103.0,
+       "was": 1200.0
+      },
+      {
+       "name": "Indradhanush Gas Grid Limited(IGGL)-part of the North East Natural Gas Pipeline Grid",
+       "now": 700.0,
+       "revised": 300.0,
+       "was": 700.0
+      },
+      {
+       "name": "Indian Institute of Petroleum Energy",
+       "now": 302.0,
+       "revised": 50.0,
+       "was": 0.0
+      },
+      {
+       "name": "Feedstock Subsidy to BCPL/Assam Gas Cracker Complex",
+       "now": 281.5,
+       "revised": 281.5,
+       "was": 300.0
+      }
+     ]
+    }
+   ],
+   "was": 19326.9,
+   "revised": 29800.34
+  },
+  {
+   "name": "MINISTRY OF PLANNING",
+   "total": 1232.16,
+   "departments": [
+    {
+     "no": 77,
+     "name": "Ministry of Planning",
+     "now": 1232.16,
+     "was": 1006.06,
+     "revised": 848.24,
+     "items": [
+      {
+       "name": "Atal Innovation Mission(AIM) including Self Employment and Talent Utilization (SETU)",
+       "now": 405.0,
+       "revised": 110.0,
+       "was": 400.0
+      },
+      {
+       "name": "Aspirational Districts Programme (ADP) - Phase III",
+       "now": 270.0,
+       "revised": 220.0,
+       "was": 0.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 223.85,
+       "revised": 251.93,
+       "was": 192.75
+      },
+      {
+       "name": "Aspirational Blocks Programme (ABP)",
+       "now": 218.0,
+       "revised": 210.0,
+       "was": 353.0
+      },
+      {
+       "name": "State Support Mission",
+       "now": 100.0,
+       "revised": 39.0,
+       "was": 45.0
+      },
+      {
+       "name": "National Institute of Labour Economics Research and Development",
+       "now": 11.3,
+       "revised": 11.3,
+       "was": 11.3
+      },
+      {
+       "name": "Ongoing Programme and Schemes",
+       "now": 4.0,
+       "revised": 6.0,
+       "was": 4.0
+      }
+     ]
+    }
+   ],
+   "was": 1006.06,
+   "revised": 848.24
+  },
+  {
+   "name": "MINISTRY OF PORTS, SHIPPING AND WATERWAYS",
+   "total": 5164.8,
+   "departments": [
+    {
+     "no": 78,
+     "name": "Ministry of Ports, Shipping and Waterways",
+     "now": 5164.8,
+     "was": 3470.58,
+     "revised": 2899.11,
+     "items": [
+      {
+       "name": "IWAI",
+       "now": 1546.5,
+       "revised": 1206.5,
+       "was": 1752.31
+      },
+      {
+       "name": "Maritime Development Fund",
+       "now": 1000.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Sagarmala Schemes and Projects",
+       "now": 616.88,
+       "revised": 699.0,
+       "was": 866.0
+      },
+      {
+       "name": "Shipbuilding Financial Assistance Scheme (SBFAS) and National Shipbuilding Mission",
+       "now": 515.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Assistance to Ship Building, Research and Development",
+       "now": 340.0,
+       "revised": 195.0,
+       "was": 365.0
+      },
+      {
+       "name": "Grants to IWAI",
+       "now": 265.0,
+       "revised": 7.0,
+       "was": 15.0
+      },
+      {
+       "name": "Scheme for Capacity & Capability development and credit risk coverage for shipbuilding in India-Shipbuilding Development Scheme (SbDS)",
+       "now": 250.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Directorate General of Shipping",
+       "now": 205.0,
+       "revised": 201.24,
+       "was": 200.0
+      }
+     ]
+    }
+   ],
+   "was": 3470.58,
+   "revised": 2899.11
+  },
+  {
+   "name": "MINISTRY OF POWER",
+   "total": 29996.85,
+   "departments": [
+    {
+     "no": 79,
+     "name": "Ministry of Power",
+     "now": 29996.85,
+     "was": 21847.0,
+     "revised": 21587.66,
+     "items": [
+      {
+       "name": "Reform Linked Distribution Scheme",
+       "now": 18000.0,
+       "revised": 15671.0,
+       "was": 16021.0
+      },
+      {
+       "name": "Assistance to CPSUs",
+       "now": 7400.99,
+       "revised": 2732.18,
+       "was": 2713.11
+      },
+      {
+       "name": "Power System Development Fund",
+       "now": 1102.62,
+       "revised": 1099.58,
+       "was": 1100.08
+      },
+      {
+       "name": "Viability Gap Funding for development of Battery Energy Storage Systems",
+       "now": 1000.0,
+       "revised": 100.0,
+       "was": 200.0
+      },
+      {
+       "name": "Strengthening of Power Systems",
+       "now": 969.11,
+       "revised": 1194.32,
+       "was": 850.02
+      },
+      {
+       "name": "Carbon Capture Utilization and Storage Scheme",
+       "now": 500.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Support for flood moderation storage- Hydro Electric Projects",
+       "now": 300.0,
+       "revised": 220.0,
+       "was": 299.2
+      },
+      {
+       "name": "Statutory Authorities",
+       "now": 231.8,
+       "revised": 223.35,
+       "was": 223.55
+      }
+     ]
+    }
+   ],
+   "was": 21847.0,
+   "revised": 21587.66
+  },
+  {
+   "name": "THE PRESIDENT, PARLIAMENT, UNION PUBLIC SERVICE COMMISSION AND THE SECRETARIAT OF THE",
+   "total": 2083.83,
+   "departments": [
+    {
+     "no": 80,
+     "name": "Staff, Household and Allowances of the President",
+     "now": 137.2,
+     "was": 141.83,
+     "revised": 141.83,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 89.2,
+       "revised": 88.59,
+       "was": 93.3
+      },
+      {
+       "name": "Other Expenditure",
+       "now": 47.4,
+       "revised": 52.64,
+       "was": 47.93
+      }
+     ]
+    },
+    {
+     "no": 81,
+     "name": "Lok Sabha",
+     "now": 1009.0,
+     "was": 903.0,
+     "revised": 923.0,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 586.03,
+       "revised": 554.13,
+       "was": 558.81
+      },
+      {
+       "name": "Members",
+       "now": 416.45,
+       "revised": 363.26,
+       "was": 338.79
+      },
+      {
+       "name": "Other Expenditure",
+       "now": 4.25,
+       "revised": 3.6,
+       "was": 3.5
+      },
+      {
+       "name": "Speaker and Deputy Speaker",
+       "now": 1.56,
+       "revised": 1.3,
+       "was": 1.56
+      }
+     ]
+    },
+    {
+     "no": 82,
+     "name": "Rajya Sabha",
+     "now": 482.99,
+     "was": 413.89,
+     "revised": 481.33,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 349.37,
+       "revised": 315.43,
+       "was": 308.0
+      },
+      {
+       "name": "Members",
+       "now": 126.11,
+       "revised": 158.31,
+       "was": 98.84
+      },
+      {
+       "name": "Leader of Opposition and Secretariat",
+       "now": 3.36,
+       "revised": 3.32,
+       "was": 3.0
+      },
+      {
+       "name": "Chairman and Deputy Chairman",
+       "now": 2.55,
+       "revised": 2.72,
+       "was": 2.52
+      },
+      {
+       "name": "Other Expenditure",
+       "now": 1.2,
+       "revised": 1.17,
+       "was": 1.15
+      }
+     ]
+    },
+    {
+     "no": 83,
+     "name": "Secretariat of the Vice-President",
+     "now": 11.7,
+     "was": 12.42,
+     "revised": 12.14,
+     "items": [
+      {
+       "name": "Secretariat",
+       "now": 11.63,
+       "revised": 12.07,
+       "was": 12.35
+      }
+     ]
+    },
+    {
+     "no": 84,
+     "name": "Union Public Service Commission",
+     "now": 442.94,
+     "was": 435.76,
+     "revised": 432.89,
+     "items": [
+      {
+       "name": "Administrative Expenditure",
+       "now": 256.14,
+       "revised": 234.21,
+       "was": 224.26
+      },
+      {
+       "name": "Examinations and Selections",
+       "now": 186.8,
+       "revised": 198.68,
+       "was": 211.5
+      }
+     ]
+    }
+   ],
+   "was": 1906.9,
+   "revised": 1991.19
+  },
+  {
+   "name": "MINISTRY OF RAILWAYS",
+   "total": 281377.32,
+   "departments": [
+    {
+     "no": 85,
+     "name": "Ministry of Railways",
+     "now": 281377.32,
+     "was": 255445.18,
+     "revised": 255466.32,
+     "items": [
+      {
+       "name": "Other Ordinary Working Expenses",
+       "now": 173577.37,
+       "revised": 155247.26,
+       "was": 168748.83
+      },
+      {
+       "name": "Working Expenses",
+       "now": 125922.63,
+       "revised": 121752.74,
+       "was": 130309.86
+      },
+      {
+       "name": "Manufacturing Suspense",
+       "now": 73631.52,
+       "revised": 64905.68,
+       "was": 64224.28
+      },
+      {
+       "name": "Rolling Stock",
+       "now": 52108.73,
+       "revised": 50007.77,
+       "was": 45530.15
+      },
+      {
+       "name": "Transfer to Railway Safety Fund",
+       "now": 45000.0,
+       "revised": 45000.0,
+       "was": 45000.0
+      },
+      {
+       "name": "Leased assets - Payment of Capital Component",
+       "now": 39650.0,
+       "revised": 28157.13,
+       "was": 27904.65
+      },
+      {
+       "name": "Doubling",
+       "now": 37750.0,
+       "revised": 29026.0,
+       "was": 32000.0
+      },
+      {
+       "name": "New Lines",
+       "now": 36721.55,
+       "revised": 30631.5,
+       "was": 32235.24
+      }
+     ]
+    }
+   ],
+   "was": 255445.18,
+   "revised": 255466.32
+  },
+  {
+   "name": "MINISTRY OF ROAD TRANSPORT AND HIGHWAYS",
+   "total": 309875.3,
+   "departments": [
+    {
+     "no": 86,
+     "name": "Ministry of Road Transport and Highways",
+     "now": 309875.3,
+     "was": 287333.16,
+     "revised": 287141.87,
+     "items": [
+      {
+       "name": "National Highways Authority of India",
+       "now": 187293.16,
+       "revised": 170266.0,
+       "was": 170266.0
+      },
+      {
+       "name": "Road Works",
+       "now": 121998.61,
+       "revised": 116337.14,
+       "was": 116292.1
+      },
+      {
+       "name": "Research, Training, Studies and Other Road Safety Schemes",
+       "now": 400.0,
+       "revised": 360.0,
+       "was": 595.02
+      },
+      {
+       "name": "Secretariat",
+       "now": 183.53,
+       "revised": 178.73,
+       "was": 180.04
+      }
+     ]
+    }
+   ],
+   "was": 287333.16,
+   "revised": 287141.87
+  },
+  {
+   "name": "MINISTRY OF RURAL DEVELOPMENT",
+   "total": 197023.14,
+   "departments": [
+    {
+     "no": 87,
+     "name": "Department of Rural Development",
+     "now": 194368.81,
+     "was": 187754.53,
+     "revised": 186995.61,
+     "items": [
+      {
+       "name": "Viksit Bharat-Guarantee for Rozgar and Ajeevika Mission (Gramin)-VB-G RAM G Scheme",
+       "now": 95692.31,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Pradhan Mantri Awaas Yojana-Gramin (PMAY-G)",
+       "now": 54916.7,
+       "revised": 32500.01,
+       "was": 54832.0
+      },
+      {
+       "name": "MGNREGA-Programme Component",
+       "now": 30000.0,
+       "revised": 88000.0,
+       "was": 86000.0
+      },
+      {
+       "name": "Deendayal Antyodaya Yojana-National Rural Livelihoods Mission (DAY- NRLM)",
+       "now": 19200.0,
+       "revised": 16000.0,
+       "was": 19005.0
+      },
+      {
+       "name": "Pradhan Mantri Gram Sadak Yojna",
+       "now": 19000.0,
+       "revised": 11000.0,
+       "was": 19000.0
+      },
+      {
+       "name": "National Social Assistance Progamme",
+       "now": 9671.0,
+       "revised": 9197.1,
+       "was": 9652.0
+      },
+      {
+       "name": "Management Support to Rural Development Programs and Strengthening of District Planning Process",
+       "now": 155.0,
+       "revised": 170.0,
+       "was": 153.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 133.8,
+       "revised": 128.5,
+       "was": 112.52
+      }
+     ]
+    },
+    {
+     "no": 88,
+     "name": "Department of Land Resources",
+     "now": 2654.33,
+     "was": 2651.0,
+     "revised": 1757.4,
+     "items": [
+      {
+       "name": "Watershed Development Component-Pradhan Mantri Krishi Sinchai Yojana",
+       "now": 2500.0,
+       "revised": 1500.0,
+       "was": 2505.0
+      },
+      {
+       "name": "Land Records Modernization Programme",
+       "now": 125.0,
+       "revised": 229.61,
+       "was": 120.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 29.33,
+       "revised": 27.79,
+       "was": 26.0
+      }
+     ]
+    }
+   ],
+   "was": 190405.53,
+   "revised": 188753.01
+  },
+  {
+   "name": "MINISTRY OF SCIENCE AND TECHNOLOGY",
+   "total": 38260.94,
+   "departments": [
+    {
+     "no": 89,
+     "name": "Department of Science and Technology",
+     "now": 28049.32,
+     "was": 28508.9,
+     "revised": 11921.58,
+     "items": [
+      {
+       "name": "Research, Development and Innovation (RDI) scheme",
+       "now": 20000.0,
+       "revised": 3000.0,
+       "was": 20000.0
+      },
+      {
+       "name": "National Research Foundation (NRF)",
+       "now": 2000.0,
+       "revised": 1948.0,
+       "was": 2000.0
+      },
+      {
+       "name": "Assistance to Autonomous Bodies",
+       "now": 1643.87,
+       "revised": 1624.81,
+       "was": 1746.8
+      },
+      {
+       "name": "Vigyan Dhara",
+       "now": 1425.0,
+       "revised": 2009.14,
+       "was": 1425.0
+      },
+      {
+       "name": "National Quantum Mission (NQM)",
+       "now": 900.0,
+       "revised": 755.15,
+       "was": 600.0
+      },
+      {
+       "name": "National Mission on Interdisciplinary Cyber Physical Systems",
+       "now": 700.0,
+       "revised": 750.6,
+       "was": 900.0
+      },
+      {
+       "name": "Survey of India",
+       "now": 561.3,
+       "revised": 548.24,
+       "was": 597.49
+      },
+      {
+       "name": "Science and Engineering Research Board",
+       "now": 543.25,
+       "revised": 543.25,
+       "was": 693.25
+      }
+     ]
+    },
+    {
+     "no": 90,
+     "name": "Department of Biotechnology",
+     "now": 3446.0,
+     "was": 3446.64,
+     "revised": 2830.45,
+     "items": [
+      {
+       "name": "Biotechnology Research Innovation and Entrepreneurship Development (Bio-RIDE)",
+       "now": 2300.0,
+       "revised": 1717.0,
+       "was": 2300.0
+      },
+      {
+       "name": "Assistance to Autonomous Institutions",
+       "now": 1002.13,
+       "revised": 976.68,
+       "was": 994.16
+      },
+      {
+       "name": "International Centre for Genetic Engineering and Biotechnology (ICGEB)",
+       "now": 55.0,
+       "revised": 50.0,
+       "was": 55.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 50.87,
+       "revised": 48.77,
+       "was": 55.48
+      },
+      {
+       "name": "Biotechnology Industry Research Assistance Council (BIRAC)",
+       "now": 38.0,
+       "revised": 38.0,
+       "was": 42.0
+      }
+     ]
+    },
+    {
+     "no": 91,
+     "name": "Department of Scientific and Industrial Research",
+     "now": 6765.62,
+     "was": 6657.78,
+     "revised": 6433.16,
+     "items": [
+      {
+       "name": "Council of Scientific and Industrial Research (CSIR)",
+       "now": 6710.61,
+       "revised": 6375.48,
+       "was": 6600.65
+      },
+      {
+       "name": "Industrial Research and Development",
+       "now": 17.0,
+       "revised": 18.0,
+       "was": 16.5
+      },
+      {
+       "name": "Secretariat",
+       "now": 16.79,
+       "revised": 15.91,
+       "was": 17.33
+      },
+      {
+       "name": "Assistance to PSEs for Other Scientific Research Schemes",
+       "now": 13.42,
+       "revised": 15.5,
+       "was": 15.5
+      },
+      {
+       "name": "Contribution to Asian & Pacific Centre for Transfer of Technology (UN Body)",
+       "now": 7.8,
+       "revised": 8.27,
+       "was": 7.8
+      }
+     ]
+    }
+   ],
+   "was": 38613.32,
+   "revised": 21185.19
+  },
+  {
+   "name": "MINISTRY OF SKILL DEVELOPMENT AND ENTREPRENEURSHIP",
+   "total": 9885.8,
+   "departments": [
+    {
+     "no": 92,
+     "name": "Ministry of Skill Development and Entrepreneurship",
+     "now": 9885.8,
+     "was": 6100.1,
+     "revised": 2703.54
+    }
+   ],
+   "was": 6100.1,
+   "revised": 2703.54
+  },
+  {
+   "name": "MINISTRY OF SOCIAL JUSTICE AND EMPOWERMENT",
+   "total": 15357.31,
+   "departments": [
+    {
+     "no": 93,
+     "name": "Department of Social Justice and Empowerment",
+     "now": 13687.59,
+     "was": 13611.0,
+     "revised": 11402.74,
+     "items": [
+      {
+       "name": "Post Matric Scholarship for SCs",
+       "now": 6360.0,
+       "revised": 6000.0,
+       "was": 6360.0
+      },
+      {
+       "name": "PM Young Achievers Scholarship Award Scheme for Vibrant India (PM YASASVI) for OBCs, EBCs and DNTs",
+       "now": 2320.0,
+       "revised": 1500.0,
+       "was": 2190.0
+      },
+      {
+       "name": "Pradhan Mantri Anusuchit Jaati Abhyuday Yojana (PM AJAY)",
+       "now": 2140.0,
+       "revised": 1250.0,
+       "was": 2140.0
+      },
+      {
+       "name": "Pre Matric Scholarship for SCs and Others",
+       "now": 577.96,
+       "revised": 577.96,
+       "was": 577.96
+      },
+      {
+       "name": "Strengthening of Machinery for Enforcement of Protection of Civil Rights Act, 1995 and Prevention of Atrocities Act, 1989",
+       "now": 550.0,
+       "revised": 468.0,
+       "was": 463.0
+      },
+      {
+       "name": "Scholarships for Higher Education for Young Achievers Scheme (SHREYAS) for SCs",
+       "now": 495.0,
+       "revised": 449.0,
+       "was": 472.0
+      },
+      {
+       "name": "National Action Plan for Drug Demand Reduction (NAPDDR)",
+       "now": 333.0,
+       "revised": 420.0,
+       "was": 333.0
+      },
+      {
+       "name": "Scholarships for Higher Education for Young Achievers Scheme (SHREYAS) for OBCs and EBCs",
+       "now": 181.25,
+       "revised": 105.48,
+       "was": 250.13
+      }
+     ]
+    },
+    {
+     "no": 94,
+     "name": "Department of Empowerment of Persons with Disabilities",
+     "now": 1669.72,
+     "was": 1275.0,
+     "revised": 1291.6,
+     "items": [
+      {
+       "name": "Support to National Institutes",
+       "now": 439.21,
+       "revised": 381.44,
+       "was": 430.19
+      },
+      {
+       "name": "Assistance to Disabled Persons for Purchase/Fitting of Aids and Appliances",
+       "now": 375.0,
+       "revised": 330.6,
+       "was": 316.7
+      },
+      {
+       "name": "Divyangjan Kaushal Yojana",
+       "now": 200.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Deendayal Disabled Rehabilitation Scheme",
+       "now": 167.0,
+       "revised": 145.0,
+       "was": 165.0
+      },
+      {
+       "name": "Scholarship for Students with Disabilities",
+       "now": 150.0,
+       "revised": 135.0,
+       "was": 145.0
+      },
+      {
+       "name": "Scheme for implementation of Persons with Disability Act",
+       "now": 125.0,
+       "revised": 200.0,
+       "was": 115.1
+      },
+      {
+       "name": "Divyangjan Sahara Yojana",
+       "now": 100.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 40.8,
+       "revised": 37.8,
+       "was": 37.8
+      }
+     ]
+    }
+   ],
+   "was": 14886.0,
+   "revised": 12694.34
+  },
+  {
+   "name": "DEPARTMENT OF SPACE",
+   "total": 13705.63,
+   "departments": [
+    {
+     "no": 95,
+     "name": "Department of Space",
+     "now": 13705.63,
+     "was": 13416.2,
+     "revised": 12448.6,
+     "items": [
+      {
+       "name": "Space Technology",
+       "now": 10397.06,
+       "revised": 9601.98,
+       "was": 10230.21
+      },
+      {
+       "name": "Space Applications",
+       "now": 1725.06,
+       "revised": 1596.27,
+       "was": 1706.79
+      },
+      {
+       "name": "Space Sciences",
+       "now": 569.76,
+       "revised": 184.62,
+       "was": 371.0
+      },
+      {
+       "name": "Physical Research Laboratory (PRL)",
+       "now": 235.06,
+       "revised": 233.54,
+       "was": 240.0
+      },
+      {
+       "name": "Indian Space Research Organisation (ISRO) Head Quarters",
+       "now": 194.57,
+       "revised": 187.95,
+       "was": 215.05
+      },
+      {
+       "name": "Secretariat",
+       "now": 156.25,
+       "revised": 153.89,
+       "was": 113.8
+      },
+      {
+       "name": "Indian Institute of Space Science and Technology (IIST)",
+       "now": 147.5,
+       "revised": 144.6,
+       "was": 150.0
+      },
+      {
+       "name": "INSAT Satellite Systems",
+       "now": 130.93,
+       "revised": 205.95,
+       "was": 207.0
+      }
+     ]
+    }
+   ],
+   "was": 13416.2,
+   "revised": 12448.6
+  },
+  {
+   "name": "MINISTRY OF STATISTICS AND PROGRAMME IMPLEMENTATION",
+   "total": 5502.89,
+   "departments": [
+    {
+     "no": 96,
+     "name": "Ministry of Statistics and Programme Implementation",
+     "now": 5502.89,
+     "was": 5471.06,
+     "revised": 5551.29,
+     "items": [
+      {
+       "name": "Member of Parliament Local Area Development Scheme (MPLAD)",
+       "now": 3952.25,
+       "revised": 3941.48,
+       "was": 3952.25
+      },
+      {
+       "name": "Attached Offices",
+       "now": 606.18,
+       "revised": 579.19,
+       "was": 562.06
+      },
+      {
+       "name": "Capacity Development (CD)",
+       "now": 570.0,
+       "revised": 660.77,
+       "was": 565.01
+      },
+      {
+       "name": "Indian Statistical Institute (ISI)",
+       "now": 332.0,
+       "revised": 329.39,
+       "was": 349.39
+      },
+      {
+       "name": "Secretariat",
+       "now": 42.46,
+       "revised": 40.46,
+       "was": 42.35
+      }
+     ]
+    }
+   ],
+   "was": 5471.06,
+   "revised": 5551.29
+  },
+  {
+   "name": "MINISTRY OF STEEL",
+   "total": 443.18,
+   "departments": [
+    {
+     "no": 97,
+     "name": "Ministry of Steel",
+     "now": 443.18,
+     "was": 3362.0,
+     "revised": 3272.44,
+     "items": [
+      {
+       "name": "Product Linked Incentive (PLI) Scheme for Specialty Steel in India",
+       "now": 380.0,
+       "revised": 192.5,
+       "was": 305.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 46.78,
+       "revised": 46.15,
+       "was": 46.64
+      },
+      {
+       "name": "Flagging of Merchant Ships in India",
+       "now": 7.0,
+       "revised": 7.0,
+       "was": 7.0
+      },
+      {
+       "name": "Scheme for Promotion of Research and Development in Iron and Steel sector",
+       "now": 6.0,
+       "revised": 6.0,
+       "was": 6.0
+      },
+      {
+       "name": "Other Programmes",
+       "now": 3.4,
+       "revised": 3.78,
+       "was": 2.36
+      }
+     ]
+    }
+   ],
+   "was": 3362.0,
+   "revised": 3272.44
+  },
+  {
+   "name": "MINISTRY OF TEXTILES",
+   "total": 5279.01,
+   "departments": [
+    {
+     "no": 98,
+     "name": "Ministry of Textiles",
+     "now": 5279.01,
+     "was": 5272.0,
+     "revised": 5766.68,
+     "items": [
+      {
+       "name": "Integrated Textile Program",
+       "now": 1500.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Central Silk Board",
+       "now": 960.0,
+       "revised": 854.34,
+       "was": 956.84
+      },
+      {
+       "name": "Production Linked Incentive (PLI) Scheme for Textiles",
+       "now": 405.0,
+       "revised": 400.0,
+       "was": 1148.0
+      },
+      {
+       "name": "PM - MITRA",
+       "now": 300.0,
+       "revised": 200.0,
+       "was": 300.0
+      },
+      {
+       "name": "Integrated Scheme for Skill Development",
+       "now": 299.96,
+       "revised": 260.0,
+       "was": 330.0
+      },
+      {
+       "name": "National Technical Textiles Mission.",
+       "now": 256.0,
+       "revised": 300.0,
+       "was": 370.0
+      },
+      {
+       "name": "National Handloom Development Programme",
+       "now": 205.0,
+       "revised": 234.84,
+       "was": 200.0
+      },
+      {
+       "name": "National Handicrafts Development Programme (NHDP)",
+       "now": 205.0,
+       "revised": 225.0,
+       "was": 200.0
+      }
+     ]
+    }
+   ],
+   "was": 5272.0,
+   "revised": 5766.68
+  },
+  {
+   "name": "MINISTRY OF TOURISM",
+   "total": 2438.4,
+   "departments": [
+    {
+     "no": 99,
+     "name": "Ministry of Tourism",
+     "now": 2438.4,
+     "was": 2541.06,
+     "revised": 1310.3,
+     "items": [
+      {
+       "name": "Integrated Development of Tourist Circuits around specific themes (Swadesh Darshan)",
+       "now": 1905.0,
+       "revised": 517.0,
+       "was": 1900.0
+      },
+      {
+       "name": "Pilgrimage Rejuvenation and Spiritual, Heritage Augmentation Drive (PRASHAD)",
+       "now": 245.0,
+       "revised": 132.0,
+       "was": 240.0
+      },
+      {
+       "name": "Director General of Tourism",
+       "now": 91.06,
+       "revised": 115.89,
+       "was": 98.91
+      },
+      {
+       "name": "Assistance to Central Agencies for Tourism Infrastructure Development",
+       "now": 86.5,
+       "revised": 29.0,
+       "was": 90.0
+      },
+      {
+       "name": "Capacity Building for Service Providers",
+       "now": 50.0,
+       "revised": 80.0,
+       "was": 25.0
+      },
+      {
+       "name": "Assistance to IHMS/FCIs/IITTM/NIWS",
+       "now": 45.0,
+       "revised": 31.0,
+       "was": 35.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 12.33,
+       "revised": 14.37,
+       "was": 12.14
+      },
+      {
+       "name": "Overseas Promotion and Publicity including Market Development Assistance",
+       "now": 3.5,
+       "revised": 43.48,
+       "was": 3.07
+      }
+     ]
+    }
+   ],
+   "was": 2541.06,
+   "revised": 1310.3
+  },
+  {
+   "name": "MINISTRY OF TRIBAL AFFAIRS",
+   "total": 15421.97,
+   "departments": [
+    {
+     "no": 100,
+     "name": "Ministry of Tribal Affairs",
+     "now": 15421.97,
+     "was": 14925.81,
+     "revised": 10824.18,
+     "items": [
+      {
+       "name": "Eklavya Model Residential Schools (EMRS)",
+       "now": 7150.01,
+       "revised": 4900.0,
+       "was": 7088.6
+      },
+      {
+       "name": "Programme for Development of Scheduled Tribes(PM Vanbandhu Kalyan Yojna)",
+       "now": 5700.01,
+       "revised": 4023.34,
+       "was": 5582.45
+      },
+      {
+       "name": "Grants under proviso to Article 275(1) of the Constitution",
+       "now": 1542.0,
+       "revised": 1171.0,
+       "was": 1541.47
+      },
+      {
+       "name": "National Tribal Welfare Programme",
+       "now": 939.0,
+       "revised": 650.82,
+       "was": 649.43
+      },
+      {
+       "name": "Secretariat",
+       "now": 47.58,
+       "revised": 43.99,
+       "was": 44.17
+      },
+      {
+       "name": "National Commission for Scheduled Tribes",
+       "now": 43.36,
+       "revised": 35.03,
+       "was": 19.68
+      }
+     ]
+    }
+   ],
+   "was": 14925.81,
+   "revised": 10824.18
+  },
+  {
+   "name": "MINISTRY OF WOMEN AND CHILD DEVELOPMENT",
+   "total": 28183.06,
+   "departments": [
+    {
+     "no": 101,
+     "name": "Ministry of Women and Child Development",
+     "now": 28183.06,
+     "was": 26889.69,
+     "revised": 24373.91,
+     "items": [
+      {
+       "name": "Saksham Anganwadi and POSHAN 2.0 (Umbrella ICDS - Anganwadi Services, Poshan Abhiyan, Scheme for Adolescent Girls)",
+       "now": 23100.0,
+       "revised": 20949.47,
+       "was": 21960.0
+      },
+      {
+       "name": "Mission Shakti (Mission for Protection and Empowerment for Women)",
+       "now": 3200.0,
+       "revised": 2000.0,
+       "was": 3150.0
+      },
+      {
+       "name": "Mission VATSALYA (Child Protection Services and Child Welfare Services)",
+       "now": 1550.0,
+       "revised": 1100.0,
+       "was": 1500.0
+      },
+      {
+       "name": "Savitribai Phule National Institute of Women and Child Development (SPNIWCD)",
+       "now": 110.0,
+       "revised": 103.0,
+       "was": 90.0
+      },
+      {
+       "name": "Secretariat",
+       "now": 90.08,
+       "revised": 84.8,
+       "was": 85.0
+      },
+      {
+       "name": "Other schemes funded from Nirbhaya Fund",
+       "now": 40.0,
+       "revised": 30.0,
+       "was": 30.0
+      },
+      {
+       "name": "National Commission for Women",
+       "now": 36.0,
+       "revised": 38.41,
+       "was": 28.0
+      },
+      {
+       "name": "National Commission for Protection of Child Rights (NCPCR)",
+       "now": 28.44,
+       "revised": 26.8,
+       "was": 25.0
+      }
+     ]
+    }
+   ],
+   "was": 26889.69,
+   "revised": 24373.91
+  },
+  {
+   "name": "MINISTRY OF YOUTH AFFAIRS AND SPORTS",
+   "total": 4479.88,
+   "departments": [
+    {
+     "no": 102,
+     "name": "Ministry of Youth Affairs and Sports",
+     "now": 4479.88,
+     "was": 3794.3,
+     "revised": 3346.54,
+     "items": [
+      {
+       "name": "Khelo India",
+       "now": 924.35,
+       "revised": 700.0,
+       "was": 1000.0
+      },
+      {
+       "name": "Sports Authority of India",
+       "now": 917.38,
+       "revised": 880.0,
+       "was": 830.0
+      },
+      {
+       "name": "Mera Yuva Bharat",
+       "now": 655.22,
+       "revised": 66.78,
+       "was": 82.48
+      },
+      {
+       "name": "Promotion of Sports Goods Manufacturing",
+       "now": 500.0,
+       "revised": 0.0,
+       "was": 0.0
+      },
+      {
+       "name": "Assistance to National Sports Federations",
+       "now": 425.0,
+       "revised": 400.0,
+       "was": 400.0
+      },
+      {
+       "name": "National Service Scheme",
+       "now": 357.39,
+       "revised": 275.0,
+       "was": 450.0
+      },
+      {
+       "name": "Rashtriya Yuva Sashaktikaran Karyakaram",
+       "now": 292.61,
+       "revised": 160.44,
+       "was": 250.0
+      },
+      {
+       "name": "Laxmi Bai National Institute of Physical Education",
+       "now": 87.5,
+       "revised": 79.96,
+       "was": 85.0
+      }
+     ]
+    }
+   ],
+   "was": 3794.3,
+   "revised": 3346.54
+  }
+ ]
+}

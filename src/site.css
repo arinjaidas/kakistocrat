@@ -529,3 +529,8 @@ main .xr-sec .meta a{text-decoration:underline;text-underline-offset:3px}
 .wr li a{font:500 17px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}.wr li a:hover{text-decoration:underline;text-underline-offset:4px}.wr li span{font:400 14.5px/1.5 var(--sans);color:var(--slate)}
 .wr-s{margin:4px 0 0;font:400 16px/1.5 var(--sans);color:var(--slate)}.wr-min{columns:3;column-gap:36px;margin-top:12px}.wr-min a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);break-inside:avoid;font:500 15.5px/1.35 var(--sans);color:var(--ink)}.wr-min a:hover span{text-decoration:underline;text-underline-offset:4px}.wr-min b{font-weight:600}
 @media (max-width:900px){.wr-min{columns:2}}@media (max-width:640px){.wr-f{grid-template-columns:minmax(0,1fr)}.wr li{grid-template-columns:minmax(0,1fr)}.wr-min{columns:1}}
+
+/* ministries */
+.wr-s a{text-decoration:underline;text-underline-offset:3px}
+.mn-t td.num,.mn-t th.num{white-space:nowrap}
+@media (max-width:480px){.mn-t .o{display:none}}
