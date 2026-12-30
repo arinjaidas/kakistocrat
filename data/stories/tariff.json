@@ -1,0 +1,162 @@
+{
+ "scene": "tariff",
+ "article": "/a/india-us-interim-trade-deal-17-percent-tariff-not-in-force-december-2026/",
+ "backgrounds": [
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#FF9DB4",
+  "#79C6F0",
+  "#79C6F0",
+  "#F6B800"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "Is 17% really a cut?",
+   "text": "India and the US have nearly finished a trade deal. Some headlines call its 17% tariff a cut. Follow one Indian shirt and see.",
+   "next": "First stop: a US port, today.",
+   "foot": "India–US joint statement, 14 December 2026"
+  },
+  {
+   "title": "Today, the extra is 10%",
+   "text": "The US has charged it since 24 July on Indian goods that aren’t exempt. Normal duty comes on top.",
+   "next": "And if the deal is signed?",
+   "foot": "Source: US Trade Representative, 23 July 2026"
+  },
+  {
+   "title": "With the deal: 17%",
+   "text": "That’s seven points more than today. Nobody pays it yet, because the deal isn’t signed.",
+   "next": "So why call it a cut?",
+   "foot": "Source: US Trade Representative, 3 December 2026"
+  },
+  {
+   "title": "Without it: up to 25%",
+   "text": "That’s what the US has proposed. So 17% is a cut from a threat, and a rise from today’s bill.",
+   "next": "Now put it in dollars.",
+   "foot": "Source: US Trade Representative, 3 December 2026. Still a proposal."
+  },
+  {
+   "title": "Three bills, one $100 shirt",
+   "text": "Duty of $29.70 today. $36.70 with the deal. $44.70 at worst.",
+   "next": "Who pays the extra $7?",
+   "foot": "A worked example: 19.7% normal duty on men’s cotton shirts, plus the extra"
+  },
+  {
+   "title": "The factory gets the call",
+   "text": "The importer pays customs, but may ask for a discount. Holding the buyer’s cost takes a 5.1% price cut.",
+   "next": "Does everyone get this call?",
+   "foot": "A worked example, own calculation: $100 falls to $94.88"
+  },
+  {
+   "title": "No. About half would",
+   "text": "Each crate is 1% of what India sells to the US. Medicines, phones and fuels may be exempt.",
+   "next": "So who else sells shirts?",
+   "foot": "Source: GTRI estimates, December 2026",
+   "labels": [
+    [
+     18.5,
+     81.5,
+     "53",
+     "could pay 17%"
+    ],
+    [
+     52,
+     81.5,
+     "40",
+     "may be exempt"
+    ],
+    [
+     84,
+     81.5,
+     "7",
+     "other duties"
+    ]
+   ]
+  },
+  {
+   "title": "A small lead on some rivals",
+   "text": "India’s rate would be the lowest of the five. On Bangladesh and Indonesia, by a single point.",
+   "next": "But two rivals are missing here.",
+   "foot": "Rate with a deal, or the most proposed. China also pays older duties. USTR",
+   "labels": [
+    [
+     13.3,
+     81.5,
+     "",
+     "India"
+    ],
+    [
+     31.6,
+     81.5,
+     "",
+     "Bangladesh"
+    ],
+    [
+     50,
+     81.5,
+     "",
+     "Indonesia"
+    ],
+    [
+     68.4,
+     81.5,
+     "",
+     "Vietnam"
+    ],
+    [
+     86.7,
+     81.5,
+     "",
+     "China"
+    ]
+   ]
+  },
+  {
+   "title": "And seven points behind two",
+   "text": "Pakistan and Sri Lanka pay 10%, the same as India today. They aren’t in the new US case.",
+   "next": "So is it a good deal?",
+   "foot": "Source: US Trade Representative, July and December 2026",
+   "labels": [
+    [
+     19.8,
+     81.5,
+     "",
+     "India"
+    ],
+    [
+     50,
+     81.5,
+     "",
+     "Pakistan"
+    ],
+    [
+     80.2,
+     81.5,
+     "",
+     "Sri Lanka"
+    ]
+   ]
+  },
+  {
+   "title": "Better than 25%. Worse than today.",
+   "text": "Comments close on 5 January, hearings start on 25 January, and a US decision is due by 11 March.",
+   "next": "Would you cut your price or lose the order?",
+   "foot": "11 March is how trade lawyers read US law. Full story: kakistocrat.pages.dev"
+  }
+ ]
+}
