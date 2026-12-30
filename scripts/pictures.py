@@ -565,6 +565,18 @@ def debt(A):  # a small economy under a heavy load
 def school(A):  # care, learning and pay
     for i, (w, c) in enumerate(((3.0, RED), (2.7, BLUE), (2.9, GOLD), (2.5, GREEN))): box(-.8 + .08 * (i % 2), .4, i * .5, w, 2.0, .46, c, .05, rot=.08 * (i - 1)); box(-.8 + .08 * (i % 2) + .05, .36, i * .5 + .06, w - .02, 2.0, .34, WHITE, .02, rot=.08 * (i - 1))
     person(-.8, .4, WHITE, 1.35, 2.0); person(1.9, -.4, RED, 1.35); person(2.75, .1, BLUE, 1.0); person(-1.7, -1.8, GOLD, 1.1); return view((0, 0, 1.6), 8.2)
+def dryfield(A):  # crop relief is paid on the land: coins on a dried field, an empty ring by the worker who owns none
+    import random; R = random.Random(8)
+    box(-1.55, .45, 0, 3.9, 3.1, .34, '#C9985A', .05)
+    for pts in ([(-3.3, -.5), (-2.6, -.1), (-2.5, .7), (-1.8, 1.1), (-1.7, 1.9)], [(-2.5, .7), (-3.3, 1.2)], [(-1.8, 1.1), (-.9, .8), (.3, 1.25)], [(-.9, .8), (-.7, -.2), (.3, -.6)], [(-.7, -.2), (-1.5, -.9)]):
+        for a, b in zip(pts, pts[1:]): rod((*a, .345), (*b, .345), .042, '#6B4423')
+    for _ in range(46):
+        x, y = -1.55 + R.uniform(-1.75, 1.75), .45 + R.uniform(-1.3, 1.35)
+        if (x + 1.6) ** 2 + (y - .1) ** 2 < .8: continue
+        for k in range(3): rod((x, y, .34), (x + (k - 1) * .1 + R.uniform(-.04, .04), y, .34 + R.uniform(.22, .42)), .022, '#F0CF7A')
+    coins(-1.6, .1, 13, .62)
+    person(2.05, -.35, RED, 1.7); spade(2.8, -.25, 0, .82, 0, .12); tor(1.55, -1.65, .06, .55, .075, WHITE, (0, 0, 0))
+    return view((-.1, 0, .72), 8.1, el=29)
 SCENES = {k: v for k, v in dict(solar=solar_, tags=tags_, stairs=stairs_, table=table_, growth=growthq, horn=horn_, sayno=sayno, outlet=outlet, coop=coop, layers=twolayers, gates=twogates, goldgate=goldgate, vault=vault, letter=letter, duty=duty,
     prices=prices, percent=percent, bank=bankhouse, rupee=rupee, oil=oil, gold=goldbars, trade=trade, tariff=tariff, jobs=jobs, budget=budget, tax=tax, farm=farm, power=power, factory=factory, digital=digital, care=care, markets=markets, city=city, states=states, world=world, rivals=rivals, institution=institution, moon=moon, minerals=minerals, balance=balance, debt=debt, school=school).items()}
 
@@ -576,6 +588,8 @@ SCENES.update({k: globals()[k] for k in NEW_nov2.split()})
 
 NEW_nov3 = 'goodsgap passedon pastsix onebag kepthome threechecks deskfield nutrients brokenpipe evening moonorders fivedays twolanders satellite manysources hourglass seawall leftover lookthrough duedates ledger'
 SCENES.update({k: globals()[k] for k in NEW_nov3.split()})
+
+SCENES['dryfield'] = dryfield
 
 def render(name, out, w, h, n):
     S = bpy.context.scene; L.MATS.clear()
