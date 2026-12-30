@@ -1,0 +1,69 @@
+{
+ "post": 2103,
+ "cover": {
+  "title": "A 17% US tariff on India would be a rise",
+  "text": "The headlines call it a cut. For goods that aren't exempt, the bill would go up. Here is the deal in five pages.",
+  "source": "US Trade Representative, 23 July and 3 December 2026"
+ },
+ "number": {
+  "title": "The number to remember",
+  "show": "+7",
+  "text": "Indian goods that aren't exempt pay an extra 10% today. The deal would make that 17%. Nothing is signed, so 17% isn't being charged.",
+  "source": "US Trade Representative, July and December 2026",
+  "unit": "percentage points"
+ },
+ "bars": {
+  "title": "The same $100 shirt, three bills",
+  "text": "Extra US duty on Indian cotton shirts worth $100, on top of the normal $19.70.",
+  "rows": [
+   {
+    "label": "Today",
+    "value": 10,
+    "show": "$10",
+    "on": true
+   },
+   {
+    "label": "With the deal",
+    "value": 17,
+    "show": "$17"
+   },
+   {
+    "label": "Without it, at most",
+    "value": 25,
+    "show": "$25"
+   }
+  ],
+  "source": "US tariff schedule and US Trade Representative; a worked example, own calculation"
+ },
+ "sides": {
+  "gainTitle": "Who would gain",
+  "gain": [
+   "Medicines, phones and fuels, about 40% of exports, which may be exempt",
+   "Clothing makers, by one point over Bangladesh and Indonesia"
+  ],
+  "payTitle": "Who would pay",
+  "pay": [
+   "American buyers, who will ask Indian factories to share the cost",
+   "Exporters competing with Pakistan and Sri Lanka, which could stay at 10%"
+  ],
+  "source": "GTRI estimates, December 2026; US proposals; own calculation"
+ },
+ "watch": {
+  "title": "What to watch",
+  "dates": [
+   [
+    "5 January",
+    "Written comments to the US close"
+   ],
+   [
+    "25 January",
+    "US hearings begin"
+   ],
+   [
+    "11 March",
+    "Final US decision due, as trade lawyers read the law"
+   ]
+  ],
+  "question": "Would you cut your price or lose the order?"
+ }
+}

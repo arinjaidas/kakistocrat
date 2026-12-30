@@ -247,7 +247,7 @@ function findRelated(articles, keys, n = 3) {
 const tapeVal = (ind, v) => `${ind.prefix || ''}${Number(v).toLocaleString('en-IN', { minimumFractionDigits: ind.decimals, maximumFractionDigits: ind.decimals })}${ind.unit === '%' ? '%' : ''}`;
 const tickPeriod = (iso, label = '') => `<span class="p">${esc(isoOrMonth(iso))}${label ? ' · ' + esc(label) : ''}</span>`;
 // The logo: a crown knocked on its side, which reads as a K. Files for other uses are in static/brand.
-const LOGO = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='180' fill='#F6B801'/><rect x='226' y='222' width='140' height='556' rx='18' fill='#15171A'/><path d='M432 412 690 262 576 500 690 738 432 588Z' fill='#15171A' stroke='#15171A' stroke-width='40' stroke-linejoin='round'/><circle cx='752' cy='236' r='56' fill='#DE2A22'/><circle cx='752' cy='764' r='56' fill='#DE2A22'/></svg>`);
+const LOGO = '/brand/tab.svg?v=3';
 const MARK = `<svg class="mark" viewBox="200 170 620 660" aria-hidden="true"><rect x="226" y="222" width="140" height="556" rx="18" fill="currentColor"/><path d="M432 412 690 262 576 500 690 738 432 588Z" fill="currentColor" stroke="currentColor" stroke-width="40" stroke-linejoin="round"/><circle cx="752" cy="236" r="56" fill="#DE2A22"/><circle cx="752" cy="764" r="56" fill="#DE2A22"/></svg>`;
 // Search engines cut titles at about 60 characters and descriptions at about 160.
 const TAGLINE = 'India’s economy, explained with the official numbers';
@@ -306,7 +306,7 @@ function layout({ title, description = '', path = '/', body = '', canonical, tap
 <meta property="og:title" content="${esc(title || 'The Kakistocrat')}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${esc(BASE_URL + path)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 
 <link rel="stylesheet" href="/styles.css?v=${BUILT.getTime()}"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#F6B801">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}<script src="/chartkit.js?v=${BUILT.getTime()}" defer></script><link rel="alternate" type="application/rss+xml" title="The Kakistocrat" href="https://${SITE}/feed/">
-<link rel="icon" href="${LOGO}"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32"><link rel="icon" type="image/svg+xml" href="${LOGO}" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/brand/tab-dark.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head><body class="sec-${cls}"${topicStyle}>
 <a class="sr skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
