@@ -75,6 +75,221 @@
    "pic": "vault.webp",
    "bg": "#79C6F0",
    "alt": "A heavy safe with stacks of gold coins in front of it"
+  },
+  "1837": {
+   "pic": "chipmatch.webp",
+   "bg": "#FF9DB4",
+   "alt": "A large computer chip beside ten thick discs, six white and four gold, for a company's share and the state's"
+  },
+  "1835": {
+   "pic": "origin.webp",
+   "bg": "#F6B801",
+   "alt": "A crate of red and green apples beside a certificate with a red seal"
+  },
+  "1834": {
+   "pic": "tenlakh.webp",
+   "bg": "#2556D6",
+   "alt": "A short stack of coins under a red bar and a tall stack that passes it, with a form beside the tall one"
+  },
+  "1833": {
+   "pic": "citygap.webp",
+   "bg": "#79C6F0",
+   "alt": "Two figures on blocks drawn to scale: a red one marked 25% beside city towers and a white one marked 14% beside a village house"
+  },
+  "1831": {
+   "pic": "retained.webp",
+   "bg": "#FF8A3D",
+   "alt": "Two glass jars of the same size, one a quarter full of coins and marked 25%, the other a tenth full and marked 10%"
+  },
+  "1830": {
+   "pic": "casks.webp",
+   "bg": "#0F7953",
+   "alt": "Five wooden casks held behind a chain and padlock, with stacks of coins beside them"
+  },
+  "1829": {
+   "pic": "remedy.webp",
+   "bg": "#FF9DB4",
+   "alt": "A blue complaint box with a form going in and a coin coming out, two workers, and a spade in a mound of earth"
+  },
+  "1828": {
+   "pic": "shelter.webp",
+   "bg": "#79C6F0",
+   "alt": "White fertiliser bags under a red and white umbrella, beside rows of young plants"
+  },
+  "1827": {
+   "pic": "exits.webp",
+   "bg": "#F6B801",
+   "alt": "A round disc cut in two, to scale: 42% in blue with a factory on it, and 58% in white with a figure carrying a briefcase"
+  },
+  "1825": {
+   "pic": "twocrops.webp",
+   "bg": "#2556D6",
+   "alt": "A crate piled high with potatoes beside a crate with only a few onions"
+  },
+  "1823": {
+   "pic": "threetargets.webp",
+   "bg": "#FF8A3D",
+   "alt": "Three blocks to scale against a bar that marks the full target: 76% with a factory, 64% with boxes, and a red one of 28% with a single worker"
+  },
+  "1822": {
+   "pic": "squeeze.webp",
+   "bg": "#FF9DB4",
+   "alt": "A factory on a conveyor belt, with a tall stack of red coins going in and a short stack of gold coins coming out, to scale"
+  },
+  "1821": {
+   "pic": "hurdles.webp",
+   "bg": "#79C6F0",
+   "alt": "Three hurdles in front of three boxes, to scale: a red one marked 25% and two white ones marked 20% and 19%"
+  },
+  "1816": {
+   "pic": "cushioned.webp",
+   "bg": "#0F7953",
+   "alt": "A large rupee coin resting on two thick cushions, with stacks of white coins around them"
+  },
+  "1782": {
+   "pic": "falling.webp",
+   "bg": "#FF9DB4",
+   "alt": "A tilting rupee coin on a board held up by three figures, with a car, an oil barrel and a government building in front"
+  },
+  "1814": {
+   "pic": "longbill.webp",
+   "bg": "#FF8A3D",
+   "alt": "A tall green tree beside a long bill that runs down on to the floor, with three figures looking at it"
+  },
+  "1809": {
+   "pic": "shortbridge.webp",
+   "bg": "#2556D6",
+   "alt": "A road bridge with two cars on it and a short length missing, 4.6% of the whole, to scale"
+  },
+  "1808": {
+   "pic": "rulebook.webp",
+   "bg": "#F6B801",
+   "alt": "A red safety helmet on two thick rule books, with two figures and a sealed document"
+  },
+  "1804": {
+   "pic": "latefigures.webp",
+   "bg": "#FF9DB4",
+   "alt": "A calendar with one date marked in yellow and the same day a week later in red, beside a clock and a pile of papers"
+  },
+  "1803": {
+   "pic": "inspected.webp",
+   "bg": "#0F7953",
+   "alt": "Three shipping boxes under a large magnifying glass, beside a sealed document"
+  },
+  "1799": {
+   "pic": "onhold.webp",
+   "bg": "#79C6F0",
+   "alt": "Two tall red bars, like a pause button, beside three houses on blocks that step down"
+  },
+  "1797": {
+   "pic": "pricetwo.webp",
+   "bg": "#FF8A3D",
+   "alt": "A blue car under a green arrow pointing down, and a crate of groceries under a red arrow pointing up"
+  },
+  "1789": {
+   "pic": "goodsgap.webp",
+   "bg": "#2556D6",
+   "alt": "Two stacks of shipping containers, to scale: five in white and blue for exports, and nearly nine in red and gold for imports"
+  },
+  "1788": {
+   "pic": "passedon.webp",
+   "bg": "#FF9DB4",
+   "alt": "A bank, a small lender's shop and a family car in a row, with a stack of coins between each"
+  },
+  "1786": {
+   "pic": "pastsix.webp",
+   "bg": "#79C6F0",
+   "alt": "Two blocks marked Sep and Oct, to scale. The red October block passes a sheet of glass, with two onions on top"
+  },
+  "1406": {
+   "pic": "onebag.webp",
+   "bg": "#FF8A3D",
+   "alt": "A queue of figures in front of one fertiliser bag on a red stand, while three other bags have no queue"
+  },
+  "1408": {
+   "pic": "kepthome.webp",
+   "bg": "#0F7953",
+   "alt": "A heap of black powder and used batteries behind a closed red and white barrier"
+  },
+  "1410": {
+   "pic": "threechecks.webp",
+   "bg": "#FF9DB4",
+   "alt": "Three boxes on a conveyor belt, passing a magnifying glass, a globe and a rupee coin"
+  },
+  "1122": {
+   "pic": "deskfield.webp",
+   "bg": "#F6B801",
+   "alt": "Four workers with spades in a planted field, and one at a desk with a computer"
+  },
+  "1120": {
+   "pic": "nutrients.webp",
+   "bg": "#2556D6",
+   "alt": "Three blocks to scale behind rows of plants: a very tall red one marked N, a shorter white one marked P and a thin gold one marked K"
+  },
+  "1625": {
+   "pic": "brokenpipe.webp",
+   "bg": "#FF8A3D",
+   "alt": "A large tank with coins on its lid and a pipe that breaks off before it reaches two village houses"
+  },
+  "1578": {
+   "pic": "evening.webp",
+   "bg": "#FF9DB4",
+   "alt": "A large battery, a clock at seven, and a house with a street lamp lit"
+  },
+  "1646": {
+   "pic": "moonorders.webp",
+   "bg": "#2556D6",
+   "alt": "A stack of see-through boxes with only two solid ones, beside the moon"
+  },
+  "1493": {
+   "pic": "fivedays.webp",
+   "bg": "#0F7953",
+   "alt": "Six numbered day blocks from 5 to 10, with a stack of coins on the 5 and an empty ring on the 10, in front of three government buildings"
+  },
+  "1647": {
+   "pic": "twolanders.webp",
+   "bg": "#FF8A3D",
+   "alt": "Two spacecraft of different designs side by side on landing pads, one tall and white, one squat in blue and gold"
+  },
+  "1507": {
+   "pic": "satellite.webp",
+   "bg": "#FF9DB4",
+   "alt": "A satellite above green hills and a house with a dish beside it"
+  },
+  "1119": {
+   "pic": "manysources.webp",
+   "bg": "#F6B801",
+   "alt": "A processing plant fed by three piles of ore, one of them crossed out, with batteries at the far end"
+  },
+  "1640": {
+   "pic": "hourglass.webp",
+   "bg": "#79C6F0",
+   "alt": "A large hourglass filled with gold coins beside a bank and three uneven stacks of coins"
+  },
+  "1621": {
+   "pic": "seawall.webp",
+   "bg": "#FF8A3D",
+   "alt": "A row of houses facing the sea, behind a wall of ten panels of which only one has been built"
+  },
+  "1471": {
+   "pic": "leftover.webp",
+   "bg": "#FF9DB4",
+   "alt": "A patient in a hospital bed, two relatives, a taxi and a few coins still to be paid"
+  },
+  "1482": {
+   "pic": "lookthrough.webp",
+   "bg": "#0F7953",
+   "alt": "A see-through bank with a smaller lender inside it, and a family and a stack of coins inside that"
+  },
+  "1518": {
+   "pic": "duedates.webp",
+   "bg": "#2556D6",
+   "alt": "Two dollar coins of the same size, one on a stack of 60 calendar sheets and the other on only three"
+  },
+  "1617": {
+   "pic": "ledger.webp",
+   "bg": "#F6B801",
+   "alt": "An open account book beside stacks of coins and a water tower"
   }
  },
  "subjects": {

@@ -132,6 +132,313 @@ def duty(A):  # one shirt, three extra US duties, to scale from zero: 10% today 
         x, h = (i - 1) * 2.3, r * .125; box(x, 0, 0, 2.0, 1.5, h, c, .04); text(f'{r}%', x, -.76, .62, .74, ink, (math.pi / 2, 0, 0), .012); group(shirt, (x, 0, h), 0, 1.08)
     return view((.25, 0, 2.3), 9.0, az=-68, el=18)
 
+# <nov1>
+# articles of November 2026 ------------------------------------------------
+def upright(o, x, y, z): o.rotation_euler = (math.pi / 2, 0, 0); o.location = (x, y, z); return o
+def apple(x, y, z, r=.4, c=RED): o = ball(x, y, z, r, c, rough=.3); o.scale = (1, 1, .9); cyl(x, y, z + r * 1.7, .035, r * .55, '#6B4226', 0, n=12); o = ball(x + r * .32, y, z + r * 1.85, r * .26, GREEN); o.scale = (1.5, .7, .4)
+def sheet(x, y, z, w=1.8, h=2.5, lines=5, seal=None, rot=0, c=WHITE, head=INK):  # a form standing up
+    def f():
+        box(0, 0, 0, w, .08, h, c, .02); box(-w * .12, -.05, h * .84, w * .56, .03, h * .06, head, .005)
+        for i in range(lines): box(0 if i % 3 else -w * .06, -.05, h * (.72 - i * .1), w * (.76 if i % 3 else .64), .03, h * .025, GREY, 0)
+        if seal: upright(cyl(0, 0, 0, w * .16, .08, seal, .02), w * .24, -.06, h * .16)
+    return group(f, (x, y, z), rot)
+def wedge(x, y, z, a, b, r, h, c, out=0):  # a slice of a disc, from share a to share b of the whole
+    n = max(8, int((b - a) * 90)); m = math.radians(90) - (a + b) * math.pi; x += out * math.cos(m); y += out * math.sin(m)
+    p = [(x, y)] + [(x + r * math.cos(t), y + r * math.sin(t)) for t in (math.pi / 2 - 2 * math.pi * (a + (b - a) * i / n) for i in range(n + 1))][::-1]; k = len(p)
+    return poly([(u, v, z) for u, v in p] + [(u, v, z + h) for u, v in p], [tuple(range(k))[::-1], tuple(range(k, 2 * k))] + [(i, (i + 1) % k, (i + 1) % k + k, i + k) for i in range(k)], c, .03)
+def cask(x, y, z, r=.8, l=1.9, rot=0):  # a wooden cask on its side
+    def f():
+        for s in (-1, 1): o = cyl(0, 0, 0, r, l / 2, '#A8703F', .02, r2=r * .82); o.rotation_euler = (math.pi / 2 * s, 0, 0); o.location = (0, -s * l / 4, 0)
+        for q, k in ((-.9, .87), (-.42, .96), (.42, .96), (.9, .87)): upright(cyl(0, 0, 0, r * k, .1, DARK, .01), 0, q * l / 2, 0)
+        upright(cyl(0, 0, 0, r * .74, .06, '#C68E55', .01), 0, -l / 2, 0); upright(cyl(0, 0, 0, .09, .1, INK, .01), 0, -l / 2 - .03, -.1)
+    return group(f, (x, y, z + r), rot)
+def umbrella(x, y, z, r, c=RED, h=2.6, c2=WHITE):
+    cyl(x, y, z, .06, h, INK, 0, n=20); n = 8
+    for i in range(n):
+        a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n; q = lambda t, s, d: (x + r * s * math.cos(t), y + r * s * math.sin(t), z + h + d)
+        poly([q(a, 0, 0), q(a, .55, -.22), q(b, .55, -.22), q(a, 1, -.85), q(b, 1, -.85)], [(0, 1, 2), (1, 3, 4, 2)], c if i % 2 else c2, 0)
+    ball(x, y, z + h - .02, .09, INK)
+def spade(x, y, z=0, s=1.0, rot=0, lean=.18):
+    def f(): cyl(0, 0, .55, .06, 1.9, '#A8703F', 0, n=20); box(0, 0, 0, .62, .1, .8, GREY, .05); box(0, 0, 2.4, .5, .12, .12, RED, .03)
+    P = group(f, (x, y, z), rot, s); P.rotation_euler = (0, lean, rot); return P
+
+def chipmatch(A):  # ten parts of a chip plant's bill: six from the company first, four from the state, to scale
+    chip(-1.45, .5, .9, 2.5, BLUE, mark=None); box(-1.45, .5, 0, 3.3, 3.3, .5, WHITE, .05); box(-1.45, .5, .5, 2.6, 2.6, .4, GREY, .04); box(-1.45, .5, 1.24, 1.2, 1.2, .1, SKY, .03)
+    for i in range(10): cyl(2.45 + .03 * math.sin(i * 2.3), -.1, i * .37, .85, .33, WHITE if i < 6 else GOLD, .05, metal=0 if i < 6 else .3, rough=.4)
+    person(.55, -1.85, RED, 1.15); return view((.4, 0, 1.45), 8.6, el=26)
+def origin(A):  # fruit at the border, and the certificate it needs
+    crate(-1.1, 0, 3.2, 2.0, 1.05, .08)
+    for i, (a, b, z) in enumerate([(-2.2, -.4, .6), (-1.4, -.5, .6), (-.6, -.4, .6), (.1, -.25, .6), (-2.2, .4, .6), (-1.4, .4, .6), (-.6, .5, .6), (0, .5, .62), (-1.8, 0, 1.15), (-1.0, 0, 1.15), (-.25, .1, 1.1)]): apple(a, b, z, .44, RED if i % 4 else '#8DBB3C')
+    apple(-2.6, -1.9, 0, .44); apple(-1.7, -2.0, 0, .4, '#8DBB3C'); sheet(2.1, .1, 0, 2.2, 3.1, 5, RED, -.12); return view((.1, 0, 1.35), 8.4)
+def tenlakh(A):  # one payment under the line, one over it, which needs a form
+    for x in (-2.9, .55): cyl(x, .1, 0, .07, 2.35, WHITE, .01)
+    box(-1.17, .1, 2.0, 3.6, .1, .14, RED, .02); coins(-1.75, .1, 11, .62); coins(-.35, .1, 34, .62, seed=5); sheet(2.1, .25, 0, 2.0, 2.9, 5, GOLD, -.1); person(-1.75, -1.6, GOLD, 1.1); person(1.0, -1.7, RED, 1.1); return view((-.1, 0, 1.5), 8.4)
+def citygap(A):  # jobless rate of young women: 25.1% in towns, 13.9% in villages, to scale from zero
+    for x, v, c, t in ((-.95, 25.1, RED, '25%'), (1.35, 13.9, WHITE, '14%')): h = v * .1; box(x, -.6, 0, 1.6, 1.5, h, c, .04); text(t, x, -1.37, .5, .7, WHITE if c == RED else INK, (math.pi / 2, 0, 0), .012); person(x, -.6, GOLD if c == RED else BLUE, 1.35, h)
+    tower(-3.0, 1.0, 1.2, 1.1, 8, WHITE, BLUE); tower(-1.6, 1.7, 1.1, 1.0, 6, GOLD, WHITE); house(3.2, .6, 0, 1.5, WHITE, GREEN, INK); L.tree(2.6, 1.9, 1.3); return view((.05, 0, 1.95), 9.0, az=-68, el=20)
+def retained(A):  # what must stay in a provident fund account: 25% before, 10% now, to scale
+    for x, n in ((-1.35, 25), (1.35, 10)):
+        cyl(x, .2, 0, 1.12, .12, INK, .02); H = 3.6
+        for i in range(n): cyl(x + .03 * math.sin(i * 2.1), .2 + .03 * math.cos(i * 3), .12 + i * H / 100 * 1.0, .88, H / 100 * .86, GOLD, .008, metal=.3, rough=.4)
+        cyl(x, .2, .12, 1.0, H, '#F4FAFF', .02, rough=.03, glass=.97); tor(x, .2, .12 + H, 1.0, .06, WHITE, (0, 0, 0))
+        text(f'{n}%', x + .12, -1.0, 1.75, .8, INK, (math.pi / 2, 0, 0), .02)
+    person(3.0, -1.0, BLUE, 1.2); coins(-3.0, -1.2, 5, .42); return view((0, 0, 1.75), 8.6, az=-70, el=20)
+def casks(A):  # casks of whisky held under chain until the duty is settled
+    for x, z in ((-1.95, 0), (-.25, 0), (1.45, 0), (-1.1, 1.4), (.6, 1.4)): cask(x, .4, z, .82, 2.0)
+    box(-.25, .4, -.0, 5.3, .3, .12, INK, .02)
+    for i in range(17): tor(-3.0 + i * .34, -.85 - .06 * math.sin(i), 1.62 - .55 * math.sin(math.pi * i / 16) , .2, .055, GREY, (math.pi / 2 if i % 2 else 0, 0, 0))
+    box(-.25, -1.12, .35, .85, .3, .72, GOLD, .08); tor(-.25, -1.05, 1.05, .28, .07, WHITE); upright(cyl(0, 0, 0, .09, .06, INK, 0), -.25, -1.28, .75)
+    coins(2.7, -1.2, 9, .46); coins(3.3, -.5, 19, .46, seed=5); return view((.1, 0, 1.35), 8.6)
+def remedy(A):  # a complaint goes in at the top; what matters is the wage that comes out
+    box(-1.1, .3, 0, 2.3, 1.5, 2.5, BLUE, .08); box(-1.1, .3, 2.5, 2.5, 1.7, .18, WHITE, .04); box(-1.1, -.47, 1.85, 1.4, .05, .16, INK, .01)
+    o = sheet(-1.1, -.5, 1.9, 1.05, 1.2, 4, None); box(-1.1, -.5, .2, 1.3, .1, .6, INK, .02); box(-1.1, -.95, 0, 1.6, .9, .14, WHITE, .03); coins(-1.35, -.98, 3, .3); 
+    person(1.0, -1.1, RED, 1.35); person(1.9, -.5, GOLD, 1.35); o = ball(2.5, 1.5, 0, 1.0, '#8A5A33', rough=.95); o.scale = (1.2, 1, .62); o.location.z = .1; spade(2.55, 1.3, .55, 1.0, 0, .12); return view((.1, 0, 1.45), 8.2)
+def shelter(A):  # the price of a fertiliser bag, kept dry; the bag still has to reach the field
+    sack(-1.55, .5, WHITE, 1.35, GREEN, .1); sack(-.25, .5, WHITE, 1.35, GREEN, -.08); sack(-.95, -.55, WHITE, 1.35, GREEN, .02); umbrella(-.85, .35, 0, 2.35, RED, 3.9)
+    for i in range(5): box(2.65, 1.7 - i * .72, 0, 2.0, .36, .15, '#8A5A33', .05); [cyl(1.9 + j * .4, 1.7 - i * .72, .13, .1, .4, '#2FA866' if (i + j) % 2 else '#1E9A5A', 0, r2=.01) for j in range(5)]
+    return view((.45, 0, 1.75), 8.8, el=22)
+def exits(A):  # one year's IPO money: 42.4% reached companies, 57.6% went to selling shareholders, to scale
+    wedge(0, 0, 0, .788, 1.212, 2.7, .6, BLUE, .16); wedge(0, 0, 0, .212, .788, 2.7, .6, WHITE, .16); text('42%', -1.0, .95, .61, .8, WHITE, (0, 0, 0), .01); text('58%', -.75, -1.6, .61, .95, INK, (0, 0, 0), .01)
+    box(.75, 1.35, .6, 1.3, .8, .8, WHITE, .03); [cyl(.45 + k * .5, 1.4, 1.4, .13, .8, RED, .01) for k in (0, 1)]; person(1.0, -1.0, RED, 1.25, .6); box(1.65, -1.1, .6, .6, .22, .42, INK, .04); tor(1.65, -1.1, 1.02, .12, .03, INK)
+    return view((0, 0, .75), 8.0, el=40, az=-84)
+def twocrops(A):  # more potatoes than expected, fewer onions
+    import random; R = random.Random(4); crate(-1.35, .2, 3.0, 2.1, 1.0, .06)
+    for z, n, w in ((.6, 5, 2.4), (1.05, 4, 1.9), (1.5, 3, 1.2), (1.95, 2, .5)):
+        for i in range(n):
+            for j in range(3 if z < 1.5 else 2): potato(-1.35 - w / 2 + w * i / max(1, n - 1), -.45 + j * .6 + .05 * i, z, .4 + .05 * R.random(), i * 1.3 + j)
+    potato(-2.9, -1.7, 0, .42, 1); potato(-2.0, -1.95, 0, .38, 2); crate(2.0, .2, 2.2, 2.0, 1.0, -.08); onion(1.6, .1, .25, .45); onion(2.45, .3, .25, .45); onion(1.3, -1.8, 0, .45); return view((.15, 0, 1.3), 8.4, el=28)
+def threetargets(A):  # share of the full target reached: investment 76%, sales 64%, jobs 28%, to scale from zero
+    for i, (v, c) in enumerate(((76, WHITE), (64, WHITE), (28, RED))):
+        x = (i - 1) * 2.2; h = v * .034; box(x, 0, 0, 1.6, 1.4, h, c, .04); text(f'{v}%', x, -.71, .42, .56, INK if c == WHITE else WHITE, (math.pi / 2, 0, 0), .012)
+        if i == 0: box(x, .1, h, 1.1, .8, .5, BLUE, .02); [cyl(x - .25 + k * .5, .1, h + .5, .1, .55, INK, .01) for k in (0, 1)]
+        if i == 1: box(x - .25, 0, h, .6, .6, .55, '#D9A066', .03); box(x + .35, .1, h, .5, .5, .45, '#D9A066', .03)
+        if i == 2: person(x, 0, GOLD, 1.3, h)
+    for x in (-3.35, 3.35): cyl(x, .95, 0, .07, 3.6, INK, .01)
+    box(0, .95, 3.4 - .06, 6.8, .1, .12, INK, .01); return view((.05, 0, 1.75), 8.8, az=-72, el=18)
+# </nov1>
+
+# <nov2>
+def lens(x, y, z, r, rot=0):  # a magnifying glass, upright
+    def f():
+        tor(0, 0, 0, r, r * .11, INK); upright(cyl(0, 0, 0, r * .95, .05, '#EAF6FF', .01, rough=.02, glass=.96), 0, 0, 0); a = math.radians(-50); rod((r * 1.05 * math.cos(a), 0, r * 1.05 * math.sin(a)), (r * 2.3 * math.cos(a), 0, r * 2.3 * math.sin(a)), r * .14, RED)
+    return group(f, (x, y, z), rot)
+
+def squeeze(A):  # one month in the factories: input prices up 1.98%, selling prices up 0.63%, to scale: ten coins for each per cent
+    box(0, 0, 0, 7.4, 1.3, .45, INK, .06); [upright(cyl(0, 0, 0, .13, .06, GREY, .01), -3.3 + i * .6, -.67, .22) for i in range(12)]
+    box(0, .15, .45, 2.3, 1.7, 2.5, WHITE, .06); box(0, -.71, 1.75, 1.5, .05, .62, SKY, .02); box(-1.17, .1, .5, .05, 1.1, 1.9, DARK, 0); box(1.17, .1, .5, .05, 1.1, .9, DARK, 0)
+    cyl(-.55, .4, 2.95, .2, 1.0, RED, .02); cyl(.35, .4, 2.95, .2, .7, RED, .02)
+    for x, n, c in ((-2.5, 20, RED), (2.5, 6, GOLD)):
+        for i in range(n): cyl(x + .02 * math.sin(i * 2), -.05, .45 + i * .115, .52, .108, c, .012)
+    return view((0, 0, 1.6), 8.8)
+def hurdles(A):  # extra US duty in the order of July 2025, to scale from zero: India 25%, Bangladesh and Vietnam 20%, Pakistan 19%
+    for i, (v, c) in enumerate(((25, RED), (20, WHITE), (19, WHITE))):
+        x = (i - 1) * 2.45; h = v * .11
+        for d in (-.92, .92): box(x + d, 0, 0, .13, .13, h, INK, .01); box(x + d, -.35, 0, .16, 1.1, .1, INK, .01)
+        box(x, -.02, h - .62, 2.06, .1, .62, c, .02); text(f'{v}%', x, -.085, h - .31, .5, WHITE if c == RED else INK, (math.pi / 2, 0, 0), .01)
+        box(x, -2.0, 0, .85, .8, .72, '#D9A066', .03); box(x, -2.0, .005, .18, .82, .725, '#F3E3CC', .03)
+    return view((0, -.5, 1.15), 9.0, az=-70, el=22)
+def cushioned(A):  # a rupee resting on a cushion of deposited dollars
+    box(0, .2, 0, 4.6, 2.9, 1.25, RED, .55); box(0, .2, 1.05, 3.9, 2.4, .95, WHITE, .42)
+    for a in (-1, 1):
+        for b in (-1, 1): ball(a * 2.2, .2 + b * 1.35, .42, .17, GOLD)
+    coin(0, .2, 1.85, 1.2, '₹', rot=.08); [coins(x, y, n, .42, c=WHITE, seed=n) for x, y, n in ((-3.0, -1.0, 5), (2.75, -1.6, 7), (3.3, -.7, 12))]; return view((.1, 0, 1.75), 8.8)
+def falling(A):  # a falling rupee, and three who may have to hold it up: the driver, the oil company, the government
+    box(0, .3, 1.93, 5.4, 1.9, .18, WHITE, .04)
+    for x, c in ((-1.8, BLUE), (0, GREEN), (1.8, ORANGE)): person(x, .1, c, 1.62)
+    P = coin(0, 0, 0, 1.2, '₹'); P.rotation_euler = (0, .38, 0); P.location = (-.35, .3, 2.17)
+    L.car(-2.3, -1.9, RED, .62); cyl(.2, -1.9, 0, .4, .95, INK, .03); [cyl(.2, -1.9, q, .43, .06, GREY, .01) for q in (.05, .45, .85)]; group(lambda: bank(2.2, WHITE, BLUE, 4), (2.5, -1.7, 0), 0, .5); return view((.1, 0, 1.85), 8.8)
+def longbill(A):  # a tree that kept growing, and the bill for the year
+    n = 26; pts = []
+    for i in range(n + 1): t = i / n; pts.append((0, -.1 - 2.3 * max(0, (t - .55) / .45), 3.6 * (1 - t / .5)) if t < .5 else (0, -.12 - 2.5 * (t - .5) / .5, .05 + .12 * abs(math.sin((t - .5) * 12))))
+    V = [(x, y, z) for x in (-2.1, .1) for _, y, z in pts]; k = n + 1; o = poly(V, [(i, i + 1, i + 1 + k, i + k) for i in range(n)], WHITE, 0); s = o.modifiers.new('t', 'SOLIDIFY'); s.thickness = .05
+    for i in range(6): box(-1.35, -.16, 3.0 - i * .42, .95, .04, .12, GREY, 0); box(-.3, -.16, 3.0 - i * .42, .45, .04, .12, INK if i != 2 else RED, 0)
+    box(-1, .02, 0, 2.5, .18, 3.75, INK, .04); L.tree(1.9, .5, 2.7); person(.75, -1.6, RED, 1.15); person(1.65, -1.95, GOLD, 1.15); person(2.55, -1.5, BLUE, 1.15); return view((.2, 0, 1.7), 8.6)
+def shortbridge(A):  # the capital budget as a bridge: 95.4% of it was spent, so 4.6% of the length is missing, to scale
+    W = 7.4; a = -W / 2; cut = a + W * .70; gap = W * .046
+    for x0, x1, c in ((a, cut, WHITE), (cut + gap, W / 2, WHITE)): box((x0 + x1) / 2, 0, 1.75, x1 - x0, 1.7, .32, c, .02); box((x0 + x1) / 2, 0, 2.07, x1 - x0, 1.3, .03, INK, 0); [box((x0 + x1) / 2, s * .78, 2.07, x1 - x0, .08, .24, RED, .01) for s in (-1, 1)]
+    for x in (-3.2, -1.1, 1.0, 2.9): box(x, 0, 0, .5, 1.3, 1.75, GREY, .04)
+    group(lambda: L.car(0, 0, GOLD, .62), (-.6, 0, 2.1)); group(lambda: L.car(0, 0, SKY, .62), (-2.6, 0, 2.1)); coins(cut + gap / 2, -1.9, 5, .42); return view((0, 0, 1.45), 8.8, el=22)
+def rulebook(A):  # the rules are written; the helmet is the person they are for
+    for i, (w, c, r) in enumerate(((3.6, BLUE, .03), (3.3, WHITE, -.06))): box(-.5, .2, i * .75, w, 2.5, .7, c, .06, rot=r); box(-.42, .14, i * .75 + .1, w + .02, 2.5, .5, '#EDE7DA' if c == BLUE else GREY, .02, rot=r)
+    def dome():
+        n, m = 40, 10; v = [(1.12 * math.cos(e) * math.cos(t), math.cos(e) * math.sin(t), .95 * math.sin(e)) for e in (math.pi / 2 * j / m for j in range(m + 1)) for t in (2 * math.pi * i / n for i in range(n))]
+        o = poly(v, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)], RED, 0, rough=.3); [setattr(p, 'use_smooth', True) for p in o.data.polygons]
+        cyl(0, -.12, 0, 1.36, .09, RED, .04, rough=.3); 
+        for k in (-1, 0, 1): q = math.sqrt(1 - (k * .36 / 1.12) ** 2) + .045; o = ball(0, 0, 0, 1, '#C4221B', rough=.3); o.scale = (.07, q, .95 * q); o.location = (k * .36, 0, 0)
+    group(dome, (-.55, .15, 1.45), -.15, 1.12); person(2.2, -.6, WHITE, 1.35); person(3.0, .1, BLUE, 1.35); sheet(2.6, 1.2, 0, 1.7, 2.6, 5, RED, -.12); return view((.1, 0, 1.35), 8.4)
+def latefigures(A):  # a release date moved a week, so that the accounts could arrive
+    def cal():
+        box(0, 0, 0, 3.5, .3, 3.5, WHITE, .06); box(0, -.17, 2.75, 3.5, .06, .75, BLUE, .02); [cyl(k, -.02, 3.35, .09, .35, INK, .01) for k in (-1.0, 1.0)]
+        for r in range(4):
+            for c in range(7): q = r * 7 + c; box(-1.38 + c * .46, -.17, 2.2 - r * .58, .34, .05, .4, RED if q == 24 else GOLD if q == 17 else GREY, .02)
+    group(cal, (-1.35, .3, 0), .1); L.clock(1.9, .6, 1.5, 1.3, 11, 50); box(1.9, .6, 0, 1.3, .7, .28, INK, .04)
+    for i in range(5): box(.9 + .05 * (i % 2), -1.7, i * .1, 1.3, .95, .08, WHITE if i % 2 else GREY, .01, rot=.1 * math.sin(i * 2))
+    person(2.4, -1.6, GOLD, 1.15); return view((.05, 0, 1.65), 8.4)
+def inspected(A):  # a shipment under examination
+    for x, y, z, r in ((-1.5, .7, 0, .06), (.2, .9, 0, -.05), (-.7, .8, 1.35, .04)): box(x, y, z, 1.45, 1.35, 1.3, '#D9A066', .03, rot=r); box(x, y, z + .005, .3, 1.37, 1.3, '#F3E3CC', .03, rot=r)
+    lens(.75, -1.0, 2.35, 1.05, -.05); sheet(2.75, .5, 0, 1.6, 2.3, 5, RED, -.12); return view((.3, 0, 1.55), 8.2)
+def onhold(A):  # the policy rate on pause; loan rates still moving beside it
+    for x in (-2.75, -1.6): box(x, .4, .3, .75, .8, 3.2, RED, .08)
+    box(-2.18, .4, 0, 2.6, 1.4, .3, WHITE, .05)
+    for i, h in enumerate((1.5, 1.05, .6)): x = .35 + i * 1.35; box(x, .2, 0, 1.25, 1.5, h, WHITE, .04); house(x, .2, h, .82, GOLD if i == 1 else WHITE, INK if i == 1 else BLUE, RED if i == 1 else INK)
+    coins(-.7, -1.7, 4, .42); coins(.3, -1.8, 8, .42, seed=5); return view((.1, 0, 1.6), 8.6)
+def pricetwo(A):  # after the tax cut: dearer cars and machines got cheaper, groceries often did not
+    box(-1.9, .1, 0, 3.4, 2.4, .5, WHITE, .05); group(lambda: L.car(0, 0, BLUE, 1.05), (-1.9, .1, .5)); L.arrow(-1.9, .35, 2.55, .62, GREEN, True)
+    box(1.95, .1, 0, 3.2, 2.4, .5, WHITE, .05)
+    def basket(): crate(0, 0, 2.2, 1.5, .85, 0); [f(a, b, .6, .4) for f, a, b in ((tomato, -.7, -.3), (onion, 0, -.3), (tomato, .7, -.25), (onion, -.5, .35), (tomato, .3, .35))]; box(.75, .4, .3, .5, .4, 1.1, GOLD, .04)
+    group(basket, (1.95, .1, .5)); L.arrow(1.95, .6, 2.75, .62, RED); return view((0, 0, 1.6), 8.8)
+# </nov2>
+
+# <nov3>
+def pipe(pts, r=.22, c=GREY):  # a run of pipe through the points
+    for a, b in zip(pts, pts[1:]): rod(a, b, r, c)
+    for p in pts: ball(p[0], p[1], p[2] - r * 1.12, r * 1.12, c)
+def field(x, y, rows, cols, gap=.62, step=.4):
+    for i in range(rows): box(x, y - i * gap, 0, cols * step + .2, .32, .14, '#8A5A33', .04); [cyl(x + (j - (cols - 1) / 2) * step, y - i * gap, .12, .1, .42, '#2FA866' if (i + j) % 2 else '#1E9A5A', 0, r2=.01) for j in range(cols)]
+def cargo(x, y, z, s, rot=0): box(x, y, z, s, s, s * .92, '#D9A066', .03, rot=rot); box(x, y, z + .005, s * .2, s * 1.02, s * .92, '#F3E3CC', .03, rot=rot)
+
+def goodsgap(A):  # October's goods trade, to scale from zero: exports $49.5 billion, imports $89.4 billion; a full container is $10 billion
+    for x, v, cs in ((-1.75, 49.47, (WHITE, SKY, WHITE, SKY, WHITE)), (1.75, 89.35, (RED, GOLD, RED, GOLD, RED, GOLD, RED, GOLD, RED))):
+        z = 0
+        for i, c in enumerate(cs): f = min(1, v / 10 - i); P = container(x, .2, z, c, 0, 2.7); P.scale = (1, 1.25, .5 * f); z += .54 * f
+    person(-.25, -1.6, GOLD, 1.0); return view((0, 0, 2.2), 8.8, el=18)
+def passedon(A):  # one loan, passed on: a bank, the lender it funds, and the family that finally owes it
+    group(lambda: bank(2.6, WHITE, BLUE, 4), (-2.55, .9, 0), .05, .9)
+    box(.55, .6, 0, 1.6, 1.3, 1.5, WHITE, .04); box(.55, -.07, .55, 1.0, .05, .6, DARK, .01); [box(-.14 + i * .276, -.3, 1.45, .276, .8, .1, GREEN if i % 2 == 0 else WHITE, .01) for i in range(6)]
+    L.car(3.0, .1, RED, .72); person(2.75, -1.25, GOLD, 1.0); coins(-1.0, -.9, 10, .4); coins(1.55, -1.3, 10, .4, seed=6); return view((.15, 0, 1.2), 8.8, el=26)
+def pastsix(A):  # inflation: 5.54% in September, 6.09% in October, to scale from zero, and the RBI's 6% limit as a sheet of glass
+    k = .52
+    for x, v, c, t in ((-1.25, 5.54, WHITE, 'Sep'), (1.25, 6.09, RED, 'Oct')): box(x, 0, 0, 1.5, 1.4, v * k, c, .03); text(t, x, -.71, .5, .62, INK if c == WHITE else WHITE, (math.pi / 2, 0, 0), .01)
+    box(0, 0, 6 * k, 6.2, 3.0, .03, '#D8ECFF', .005, rough=.02, glass=.9); [cyl(a * 3.0, b * 1.4, 0, .05, 6 * k, INK, 0) for a in (-1, 1) for b in (-1, 1)]
+    onion(1.0, -.1, 6.09 * k, .42); onion(1.65, .25, 6.09 * k, .36); tomato(-1.2, -1.95, 0, .36); return view((0, 0, 1.75), 8.6, el=17)
+def onebag(A):  # the one bag with a fixed price draws the queue
+    cyl(-1.9, .7, 0, 1.0, .4, RED, .04); 
+    group(lambda: sack(0, 0, WHITE, 1.25, GREEN), (-1.9, .7, .4), .08)
+    for i in range(3): sack(.35 + i * 1.25, 1.35, '#E6D2B0', 1.0, BLUE, .06 * (i - 1))
+    for i in range(7): person(-1.35 + i * .78, -.75 - .1 * i + .25 * math.sin(i), (GOLD, WHITE, BLUE)[i % 3], 1.05)
+    return view((.25, 0, 1.05), 8.4)
+def kepthome(A):  # used batteries and the powder from them, kept behind a closed bar
+    bpy.ops.mesh.primitive_cone_add(radius1=1.45, radius2=.12, depth=1.35, vertices=64, location=(-1.7, .9, .67)); done(bpy.context.object, '#14171C', .08, True, rough=.95)
+    def cell(c): cyl(0, 0, 0, .34, 1.15, c, .04); cyl(0, 0, .85, .345, .22, GOLD, .01); cyl(0, 0, 1.15, .13, .12, GREY, .02)
+    for x, y, c in ((.35, 1.0, RED), (1.1, 1.25, BLUE), (1.8, .95, WHITE), (.75, .35, BLUE), (1.5, .3, RED)): group(lambda: cell(c), (x, y, 0))
+    for x in (-3.2, 3.2): box(x, -1.35, 0, .4, .4, 1.5, INK, .03)
+    for i in range(11): box(-2.75 + i * .55, -1.35, .95, .55, .16, .3, RED if i % 2 == 0 else WHITE, .01)
+    return view((.05, 0, .95), 8.4, el=24)
+def threechecks(A):  # three questions at the border: what is it, where was it made, what is it worth
+    box(0, -1.35, 0, 7.6, 1.2, .35, INK, .05)
+    for i in range(3): cargo(-2.5 + i * 2.5, -1.35, .35, .85)
+    for i in range(3): x = -2.5 + i * 2.5; box(x, .7, 0, 1.9, 1.3, .9, WHITE, .05)
+    lens(-2.65, .6, 2.0, .62); cyl(0, .7, .9, .42, .1, INK, .02); globe(0, .7, 1.0, .68); coin(2.5, .7, .9, .72, '₹', rot=0); return view((.05, 0, 1.3), 9.0, el=24)
+def deskfield(A):  # most of the new work was in the fields; the desk is still the smaller part
+    field(-1.3, 1.9, 5, 9, .75, .46)
+    for x, y, c in ((-2.9, .75, RED), (-1.7, .05, WHITE), (-.5, .75, BLUE), (-2.3, -.75, WHITE)): person(x, y, c, 1.2); spade(x + .42, y - .05, 0, .52, 0, .1)
+    def desk(): box(0, 0, .95, 1.9, .95, .1, WHITE, .03); [box(a * .85, b * .38, 0, .1, .1, .95, INK, .01) for a in (-1, 1) for b in (-1, 1)]; box(-.1, .1, 1.05, .5, .3, .05, GREY, .01); box(-.1, .12, 1.1, .95, .07, .62, INK, .02); box(-.1, .08, 1.16, .84, .02, .5, SKY, 0)
+    group(desk, (2.4, -.7, 0), -.05); L.chair(2.4, .4, RED, 1.35); person(2.4, .35, GOLD, 1.15, .66); return view((.15, 0, 1.0), 8.8, el=28)
+def nutrients(A):  # what fields get, in 2023-24: 10.9 parts nitrogen and 4.4 phosphate for each part of potash, to scale from zero
+    for x, v, c, t in ((-2.1, 10.9, RED, 'N'), (0, 4.4, WHITE, 'P'), (2.1, 1.0, GOLD, 'K')):
+        h = v * .36; box(x, .3, 0, 1.55, 1.35, h, c, .04)
+        if v > 2: text(t, x, -.385, .75, 1.0, WHITE if c == RED else INK, (math.pi / 2, 0, 0), .012)
+        else: text(t, x, .3, h + .01, .8, INK, (0, 0, 0), .012)
+    for i in range(2): box(0, -1.35 - i * .7, 0, 6.6, .34, .14, '#8A5A33', .04); [cyl(-3.0 + j * .5, -1.35 - i * .7, .12, .11, .46, '#2FA866', 0, r2=.01) for j in range(13)]
+    return view((.05, 0, 1.7), 9.0, el=22)
+def brokenpipe(A):  # money pledged at one end, a village at the other, and a missing length between them
+    cyl(-2.6, .5, 0, 1.05, 2.3, BLUE, .06); cyl(-2.6, .5, 2.3, 1.12, .14, WHITE, .03); [cyl(-2.6 + a, .5 + b, 2.42, .3, .1, GOLD, .02, metal=.3) for a, b in ((0, .42), (.5, -.2), (-.45, -.25))]
+    pipe([(-1.6, .3, .55), (-.35, .3, .55)], .24); pipe([(.95, .3, .55), (1.75, .3, .55)], .24); [group(lambda: upright(cyl(0, 0, 0, .36, .16, RED, .02), 0, 0, 0), (x, .3, .55), math.pi / 2) for x in (-.32, .92)]
+    house(2.6, .5, 0, 1.4, WHITE, RED, INK); house(3.3, -1.0, 0, 1.0, WHITE, GREEN, INK); L.tree(1.75, 1.8, 1.2); person(1.7, -1.35, GOLD, 1.0); person(2.25, -1.75, BLUE, 1.0); rod((-.15, -1.3, .24), (1.05, -1.6, .24), .24, GREY); return view((.2, 0, 1.2), 8.8, el=25)
+def evening(A):  # stored power for the hours that need it
+    def f():
+        box(0, 0, 0, 2.2, 1.4, 3.1, INK, .14); box(0, 0, 3.1, .9, .6, .28, GREY, .04)
+        for i in range(4): box(0, -.71, .32 + i * .68, 1.7, .05, .5, '#2FC57F' if i < 3 else DARK, .03)
+    group(f, (-2.0, .5, 0), .08); L.clock(.65, .9, 1.35, 1.2, 7, 0); box(.65, .9, 0, 1.2, .6, .25, INK, .04)
+    h = house(2.75, .2, 0, 1.35, WHITE, BLUE, INK); pipe([(-.85, -1.0, .07), (1.2, -1.3, .07), (2.1, -.55, .07)], .06, GREEN); cyl(3.55, -1.3, 0, .06, 1.5, INK, 0); ball(3.55, -1.3, 1.4, .26, '#FFE27A', rough=.2); return view((.2, 0, 1.6), 8.6)
+def moonorders(A):  # orders placed, as solid boxes; the rest of the ceiling is only room for more
+    ball(2.15, 1.6, 1.0, 1.35, GREY, rough=.95); o = Vector((2.15, 1.6, 2.35))
+    for d, q in (((-.5, -1, .35), .3), ((.35, -1, -.1), .36), ((-.05, -1, .75), .2), ((-.75, -1, -.45), .22), ((.75, -1, .55), .18)): d = Vector(d).normalized(); tor(*(o + d * 1.33), q, .055, '#AEB7C4', d.to_track_quat('Z', 'Y').to_euler())
+    k = 0
+    for r in range(3):
+        for i in range(4 - r):
+            x = -.75 + (i - (3 - r) / 2) * 1.12; z = r * 1.0
+            if k < 2: cargo(x, -.3, z, .95)
+            else: box(x, -.3, z, .95, .95, .92, '#EAF4FF', .03, rough=.02, glass=.95)
+            k += 1
+    return view((.15, 0, 1.6), 8.6, el=20)
+def fivedays(A):  # the same money, paid on the 5th instead of the 10th
+    for i in range(6): x = -2.9 + i * 1.16; box(x, -.75, 0, 1.06, 1.3, .34, RED if i == 0 else WHITE, .03); text(str(5 + i), x, -1.41, .16, .4, WHITE if i == 0 else INK, (math.pi / 2, 0, 0), .008)
+    for j in range(16): cyl(-2.9 + .02 * math.sin(j * 2), -.65, .34 + j * .1, .43, .094, GOLD, .012, metal=.35, rough=.35)
+    tor(2.9, -.65, .36, .36, .045, GREY, (0, 0, 0))
+    for x, r in ((-1.9, BLUE), (.1, GOLD), (2.1, RED)): group(lambda: bank(2.4, WHITE, r, 4), (x, 1.35, 0), 0, .68)
+    return view((0, 0, 1.1), 8.8, el=27)
+def twolanders(A):  # two different designs for the same job
+    for x, r in ((-1.8, .0), (1.8, .0)): cyl(x, .2, 0, 1.45, .22, GREY, .05)
+    def tall(): cyl(0, 0, .75, .55, 2.6, WHITE, .04); cyl(0, 0, 3.35, .55, .95, WHITE, 0, r2=.06); cyl(0, 0, 1.4, .56, .2, INK, .01); upright(cyl(0, 0, 0, .22, .1, SKY, .01), 0, -.53, 2.8); [rod((.4 * math.cos(t), .4 * math.sin(t), 1.0), (1.0 * math.cos(t), 1.0 * math.sin(t), .05), .07, INK) for t in (k * math.pi / 2 + .6 for k in range(4))]; cyl(0, 0, .45, .4, .32, INK, .02, r2=.25)
+    def squat(): cyl(0, 0, .75, .95, .8, GOLD, .05, n=8, metal=.3, rough=.4); cyl(0, 0, 1.55, .7, .95, BLUE, .06); ball(0, 0, 2.05, .62, BLUE); upright(cyl(0, 0, 0, .24, .1, SKY, .01), 0, -.68, 2.05); [(rod((.7 * math.cos(t), .7 * math.sin(t), 1.1), (1.25 * math.cos(t), 1.25 * math.sin(t), .05), .07, INK), cyl(1.25 * math.cos(t), 1.25 * math.sin(t), 0, .18, .06, INK, .01)) for t in (k * math.pi / 2 + .6 for k in range(4))]; cyl(0, 0, .42, .5, .34, INK, .02, r2=.3)
+    group(tall, (-1.8, .2, .22)); group(squat, (1.8, .2, .22)); return view((0, 0, 2.0), 8.6, el=18)
+def satellite(A):  # a clinic beyond the cables, and the dish that reaches it
+    def sat():
+        box(0, 0, -.35, .75, .7, .8, GOLD, .04, metal=.3, rough=.4)
+        for k in (-1, 1): rod((k * .3, 0, .05), (k * .75, 0, .05), .04, INK); [box(k * (1.05 + i * .62), 0, -.3, .57, .05, .75, BLUE, .01) for i in range(2)]
+        cyl(0, -.1, -.6, .08, .3, INK, 0); cyl(0, -.1, -.78, .34, .16, WHITE, .01, r2=.1)
+    P = group(sat, (-1.1, .2, 3.75), .1); P.rotation_euler = (.1, .28, .1)
+    for x, y, r, c in ((-2.5, 1.7, 1.5, GREEN), (-.6, 2.4, 1.9, '#1E9A5A')): o = ball(x, y, 0, r, c, rough=.9); o.scale = (1.2, 1, .75); o.location.z = 0
+    house(.95, .3, 0, 1.75, WHITE, RED, INK)
+    def dish(): cyl(0, 0, 0, .07, .75, INK, 0); o = cyl(0, 0, 0, .15, .32, WHITE, .01, r2=.62); o.rotation_euler = (0, -.75, 0); o.location = (-.12, 0, .95); rod((-.1, 0, .95), (-.55, 0, 1.4), .025, INK); ball(-.55, 0, 1.33, .07, RED)
+    group(dish, (3.3, -1.0, 0), .15, 1.3); person(-.1, -1.5, GOLD, 1.0); person(-.8, -1.2, BLUE, 1.0); return view((.2, 0, 2.05), 9.0, el=18)
+def manysources(A):  # a refinery that can switch: three sources of ore, one of them cut off
+    for i, (x, c) in enumerate(((-2.75, '#2FA3A8'), (-.95, RED), (.85, '#8E6FD8'))):
+        for a, b, r in ((-.32, .1, .42), (.3, .15, .38), (0, -.3, .36), (.02, .05, .3)): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r, location=(x + a, -1.25 + b, r * .8 + (.5 if r == .3 else 0)), rotation=(a * 9, b * 7, i)); done(bpy.context.object, c, .02, rough=.35)
+        pipe([(x, -.55, .35), (x, .35, .35), (x, .35, .9)], .14, GREY if i != 1 else DARK)
+    for s in (-1, 1): P = box(0, 0, 0, 1.1, .12, .2, RED, .02); P.location = (-.95, -.62, .75); P.rotation_euler = (0, s * math.pi / 4, 0)
+    box(-.95, .9, .6, 4.9, 1.3, .8, WHITE, .05); [cyl(-2.5 + i * 1.55, 1.0, 1.4, .55, 1.5, (WHITE, GREY, WHITE)[i], .06) for i in range(3)]; [cyl(-2.5 + i * 1.55, 1.0, 2.6, .56, .12, BLUE, .01) for i in range(3)]; pipe([(1.5, .8, 1.0), (2.6, .8, 1.0), (2.6, .2, 1.0), (2.6, .2, .5)], .14)
+    for i in range(3): box(2.25 + i * .42, -.9 - i * .1, 0, .34, .5, 1.0, INK, .04); box(2.25 + i * .42, -1.16 - i * .1, .15, .24, .03, .55, '#2FC57F', .01); box(2.25 + i * .42, -.9 - i * .1, 1.0, .14, .2, .08, GREY, .01)
+    return view((.1, 0, 1.25), 8.8, el=24)
+def hourglass(A):  # what matters is not the size of the debt but when each payment falls due
+    def f():
+        for z in (0, 3.55): cyl(0, 0, z, 1.35, .24, INK, .05)
+        for k in range(3): t = k * 2.094 + .5; cyl(1.15 * math.cos(t), 1.15 * math.sin(t), .24, .07, 3.31, RED, 0)
+        cyl(0, 0, .28, .98, 1.55, '#F4FAFF', .04, r2=.13, rough=.02, glass=.97); cyl(0, 0, 1.9, .13, 1.6, '#F4FAFF', .04, r2=.98, rough=.02, glass=.97)
+        for i in range(5): cyl(.03 * math.sin(i * 2), .02, .33 + i * .12, .74 - i * .06, .11, GOLD, .012, metal=.3, rough=.4)
+        for i in range(6): cyl(.02 * math.sin(i), .02, 2.3 + i * .12, .28 + i * .065, .11, GOLD, .012, metal=.3, rough=.4)
+        for i in range(3): cyl(0, 0, 1.15 + i * .33, .09, .05, GOLD, .01, metal=.3)
+    group(f, (-1.35, .3, 0)); group(lambda: bank(2.6, WHITE, BLUE, 4), (1.95, .7, 0), -.03, .85); [coins(.7 + i * .95, -1.6 + .1 * i, n, .42, seed=i) for i, n in enumerate((8, 3, 12))]; return view((.1, 0, 1.75), 8.6)
+def seawall(A):  # about $30 billion a year reaches poorer countries for protection against a need of about $305 billion: one panel in ten, to scale
+    n, m = 90, 24; X = lambda i: -3.85 + 7.7 * i / n; Y = lambda j: -2.75 + 2.1 * j / m; Z = lambda i, j: .42 + .13 * math.sin(X(i) * 1.9 + Y(j) * 2.4) + .06 * math.sin(X(i) * 3.7 - Y(j) * 3)
+    v = [(X(i), Y(j), Z(i, j)) for j in range(m + 1) for i in range(n + 1)]; k = n + 1; o = poly(v, [(j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i) for j in range(m) for i in range(n)], '#2F7FE0', 0, rough=.12); [setattr(p, 'use_smooth', True) for p in o.data.polygons]
+    e = [(X(i), Y(0), Z(i, 0)) for i in range(n + 1)]; poly(e + [(x, y, 0) for x, y, _ in e], [(i, i + k, i + k + 1, i + 1) for i in range(n)], '#2F7FE0', 0, rough=.3); e = [(X(n), Y(j), Z(n, j)) for j in range(m + 1)]; q = m + 1; poly(e + [(x, y, 0) for x, y, _ in e], [(j, j + q, j + q + 1, j + 1) for j in range(m)], '#2F7FE0', 0, rough=.3)
+    for i in range(10):
+        x = -3.42 + i * .76
+        if i == 0: box(x, -.45, 0, .7, .3, 1.5, WHITE, .03)
+        else: box(x, -.45, 0, .7, .3, 1.5, '#EAF4FF', .02, rough=.02, glass=.93)
+    for x, y, s, r in ((-2.5, 1.0, 1.25, RED), (-.6, 1.3, 1.35, BLUE), (1.4, 1.0, 1.25, GREEN), (3.0, 1.4, 1.15, RED)): house(x, y, 0, s, WHITE, r, INK)
+    L.tree(.4, 2.2, 1.2); person(-1.55, .45, GOLD, .9); person(2.3, .4, BLUE, .9); return view((0, 0, .85), 9.8, el=27)
+def leftover(A):  # a hospital stay that is covered, and the smaller costs that are not
+    def bed():
+        box(0, 0, .75, 3.5, 1.6, .16, GREY, .03); box(0, 0, .91, 3.4, 1.5, .34, WHITE, .12); box(.55, 0, 1.0, 2.35, 1.62, .36, BLUE, .12); box(-1.3, 0, 1.22, .65, 1.1, .24, WHITE, .1)
+        for a, h in ((-1.8, 2.0), (1.8, 1.45)): box(a, 0, .3, .1, 1.65, h - .3, WHITE, .04)
+        for a in (-1.6, 1.6):
+            for b in (-.65, .65): box(a, b, .15, .09, .09, .62, INK, 0); upright(cyl(0, 0, 0, .15, .08, INK, .01), a, b, .15)
+        o = ball(-1.12, 0, 1.36, .3, GOLD); 
+    group(bed, (-.95, .7, 0), .04); cyl(-3.15, 1.4, 0, .05, 2.9, GREY, 0); box(-2.95, 1.4, 2.75, .5, .05, .05, GREY, 0); box(-2.75, 1.4, 2.1, .32, .16, .55, SKY, .06)
+    person(1.7, .1, RED, 1.35); person(2.5, -.4, GREEN, 1.2); L.car(1.9, -1.9, GOLD, .55); coins(-.2, -1.6, 4, .4); coins(-1.1, -1.75, 2, .4, seed=6); return view((0, 0, 1.25), 8.4, el=24)
+def lookthrough(A):  # a bank's loan, seen through the lender it funds to the family at the end
+    G = '#EDF6FF'
+    box(-.2, .2, 0, 5.4, 3.0, .2, BLUE, .04); box(-.2, .2, .2, 5.2, 2.8, 2.9, G, .04, rough=.02, glass=.96); a = 2.85; v = [(x - .2, y + .2, z) for y in (-1.55, 1.55) for x, z in ((-a, 3.12), (a, 3.12), (0, 4.1))]; poly(v, [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], BLUE, .02)
+    box(.1, .2, .2, 3.2, 2.0, .14, RED, .03); box(.1, .2, .34, 3.0, 1.8, 1.65, G, .03, rough=.02, glass=.96); box(.1, .2, 2.0, 3.25, 2.05, .16, RED, .03)
+    person(.45, 0, GOLD, 1.15, .34); person(1.0, .1, WHITE, .8, .34); [cyl(-.65, .1, .34 + i * .1, .34, .094, GOLD, .01, metal=.35, rough=.35) for i in range(6)]
+    coins(3.1, -1.0, 7, .42); return view((.05, 0, 1.75), 8.8, el=17)
+def duedates(A):  # the same dollar debt: one due in 60 months, one in 3, a sheet of the calendar for each month, to scale
+    for x, n, c in ((-1.75, 60, WHITE), (1.75, 3, RED)):
+        for i in range(n): box(x + .02 * math.sin(i * 1.9), .2 + .02 * math.cos(i * 1.3), i * .04, 2.1, 1.7, .036, c if (i % 6 or n < 6) else SKY, 0, rot=.02 * math.sin(i))
+        coin(x, .2, n * .04, .85, '$', GOLD, INK)
+    person(-.0, -1.4, GREEN, 1.1); person(3.1, -1.4, WHITE, 1.1); return view((0, 0, 1.95), 8.6, el=18)
+def ledger(A):  # an account of what was paid and what it kept running
+    def book():
+        box(0, 0, 0, 4.6, 3.1, .12, BLUE, .04)
+        for s in (-1, 1):
+            P = box(0, 0, 0, 2.15, 2.85, .2, WHITE, .05); P.location = (s * 1.1, 0, .22); P.rotation_euler = (0, s * .06, 0)
+            for i in range(6): box(s * 1.1 - .35, 1.0 - i * .4, .335, .95, .09, .02, GREY, 0); box(s * 1.1 + .55, 1.0 - i * .4, .335, .5, .09, .02, INK if (i + s) % 4 else GREEN, 0)
+    group(book, (-.75, -.2, 0), .08); coins(2.25, -1.1, 9, .44); coins(3.0, -.5, 15, .44, seed=4); cyl(2.4, 1.5, 0, .07, 1.5, INK, 0); cyl(2.75, 1.7, 0, .07, 1.5, INK, 0); cyl(2.05, 1.7, 0, .07, 1.5, INK, 0); cyl(2.4, 1.6, 1.5, .72, 1.0, WHITE, .05); cyl(2.4, 1.6, 2.5, .78, .45, GREY, .01, r2=.05); return view((.2, 0, .95), 8.0, el=36)
+# </nov3>
+
 # subjects -----------------------------------------------------------------
 def prices(A):  # a week's shopping, and what it takes to pay for it
     crate(-1.2, .2, 3.0, 1.9, 1.0, .1)
@@ -260,6 +567,15 @@ def school(A):  # care, learning and pay
     person(-.8, .4, WHITE, 1.35, 2.0); person(1.9, -.4, RED, 1.35); person(2.75, .1, BLUE, 1.0); person(-1.7, -1.8, GOLD, 1.1); return view((0, 0, 1.6), 8.2)
 SCENES = {k: v for k, v in dict(solar=solar_, tags=tags_, stairs=stairs_, table=table_, growth=growthq, horn=horn_, sayno=sayno, outlet=outlet, coop=coop, layers=twolayers, gates=twogates, goldgate=goldgate, vault=vault, letter=letter, duty=duty,
     prices=prices, percent=percent, bank=bankhouse, rupee=rupee, oil=oil, gold=goldbars, trade=trade, tariff=tariff, jobs=jobs, budget=budget, tax=tax, farm=farm, power=power, factory=factory, digital=digital, care=care, markets=markets, city=city, states=states, world=world, rivals=rivals, institution=institution, moon=moon, minerals=minerals, balance=balance, debt=debt, school=school).items()}
+
+NEW_nov1 = 'chipmatch origin tenlakh citygap retained casks remedy shelter exits twocrops threetargets'
+SCENES.update({k: globals()[k] for k in NEW_nov1.split()})
+
+NEW_nov2 = 'squeeze hurdles cushioned falling longbill shortbridge rulebook latefigures inspected onhold pricetwo'
+SCENES.update({k: globals()[k] for k in NEW_nov2.split()})
+
+NEW_nov3 = 'goodsgap passedon pastsix onebag kepthome threechecks deskfield nutrients brokenpipe evening moonorders fivedays twolanders satellite manysources hourglass seawall leftover lookthrough duedates ledger'
+SCENES.update({k: globals()[k] for k in NEW_nov3.split()})
 
 def render(name, out, w, h, n):
     S = bpy.context.scene; L.MATS.clear()
