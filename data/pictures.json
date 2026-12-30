@@ -1,7 +1,7 @@
 {
  "note": "One picture per article. posts: a picture of its own, by WordPress post number. subjects: shared pictures, for articles without one; chosen by 'pick' first, then by the words in 'rules'. pic is a file in static/pic made by scripts/pictures.py. bg is the flat colour behind it. alt says what it shows, for readers who can't see it. After adding or changing a record run: python3 scripts/crops.py",
  "posts": {
-    "2157": {"pic": "dryfield.webp", "bg": "#2556D6", "alt": "A dried-out field with cracks and a stack of coins on it, and beside it a worker with a spade and an empty ring where coins would be"},
+    "2157": {"pic": "drought.webp", "bg": "#2556D6", "alt": "A dry, cracked paddy field with a tall stack of 17 coins, and beside it two farm workers with spades and a much shorter stack of 6 coins, to scale, under a hot sun"},
   "2103": {
    "pic": "duty.webp",
    "bg": "#FF9DB4",

@@ -565,31 +565,41 @@ def debt(A):  # a small economy under a heavy load
 def school(A):  # care, learning and pay
     for i, (w, c) in enumerate(((3.0, RED), (2.7, BLUE), (2.9, GOLD), (2.5, GREEN))): box(-.8 + .08 * (i % 2), .4, i * .5, w, 2.0, .46, c, .05, rot=.08 * (i - 1)); box(-.8 + .08 * (i % 2) + .05, .36, i * .5 + .06, w - .02, 2.0, .34, WHITE, .02, rot=.08 * (i - 1))
     person(-.8, .4, WHITE, 1.35, 2.0); person(1.9, -.4, RED, 1.35); person(2.75, .1, BLUE, 1.0); person(-1.7, -1.8, GOLD, 1.1); return view((0, 0, 1.6), 8.2)
-def dryfield(A):  # crop relief is paid on the land: coins on a dried field, an empty ring by the worker who owns none
-    import random; R = random.Random(8)
-    box(-1.55, .45, 0, 3.9, 3.1, .34, '#C9985A', .05)
-    for pts in ([(-3.3, -.5), (-2.6, -.1), (-2.5, .7), (-1.8, 1.1), (-1.7, 1.9)], [(-2.5, .7), (-3.3, 1.2)], [(-1.8, 1.1), (-.9, .8), (.3, 1.25)], [(-.9, .8), (-.7, -.2), (.3, -.6)], [(-.7, -.2), (-1.5, -.9)]):
-        for a, b in zip(pts, pts[1:]): rod((*a, .345), (*b, .345), .042, '#6B4423')
-    for _ in range(46):
-        x, y = -1.55 + R.uniform(-1.75, 1.75), .45 + R.uniform(-1.3, 1.35)
-        if (x + 1.6) ** 2 + (y - .1) ** 2 < .8: continue
-        for k in range(3): rod((x, y, .34), (x + (k - 1) * .1 + R.uniform(-.04, .04), y, .34 + R.uniform(.22, .42)), .022, '#F0CF7A')
-    coins(-1.6, .1, 13, .62)
-    person(2.05, -.35, RED, 1.7); spade(2.8, -.25, 0, .82, 0, .12); tor(1.55, -1.65, .06, .55, .075, WHITE, (0, 0, 0))
-    return view((-.1, 0, .72), 8.1, el=29)
-SCENES = {k: v for k, v in dict(solar=solar_, tags=tags_, stairs=stairs_, table=table_, growth=growthq, horn=horn_, sayno=sayno, outlet=outlet, coop=coop, layers=twolayers, gates=twogates, goldgate=goldgate, vault=vault, letter=letter, duty=duty,
-    prices=prices, percent=percent, bank=bankhouse, rupee=rupee, oil=oil, gold=goldbars, trade=trade, tariff=tariff, jobs=jobs, budget=budget, tax=tax, farm=farm, power=power, factory=factory, digital=digital, care=care, markets=markets, city=city, states=states, world=world, rivals=rivals, institution=institution, moon=moon, minerals=minerals, balance=balance, debt=debt, school=school).items()}
-
-NEW_nov1 = 'chipmatch origin tenlakh citygap retained casks remedy shelter exits twocrops threetargets'
-SCENES.update({k: globals()[k] for k in NEW_nov1.split()})
-
-NEW_nov2 = 'squeeze hurdles cushioned falling longbill shortbridge rulebook latefigures inspected onhold pricetwo'
-SCENES.update({k: globals()[k] for k in NEW_nov2.split()})
-
-NEW_nov3 = 'goodsgap passedon pastsix onebag kepthome threechecks deskfield nutrients brokenpipe evening moonorders fivedays twolanders satellite manysources hourglass seawall leftover lookthrough duedates ledger'
-SCENES.update({k: globals()[k] for k in NEW_nov3.split()})
-
-SCENES['dryfield'] = dryfield
+def cracked(cx, cy, w, d, z, nx=4, ny=3, seed=11):  # dried earth: a thick bed of soil, broken on top into plates
+    import random; R = random.Random(seed); box(cx, cy, 0, w, d, z, '#7A4A28', .07); box(cx, cy, z - .02, w - .14, d - .14, .06, '#4A2A14', .01)
+    pts = [(cx - w / 2 + w * (i + .5 + R.uniform(-.3, .3)) / nx, cy - d / 2 + d * (j + .5 + R.uniform(-.3, .3)) / ny) for i in range(nx) for j in range(ny)]
+    for p in pts:
+        P = [(cx - w / 2 + .09, cy - d / 2 + .09), (cx + w / 2 - .09, cy - d / 2 + .09), (cx + w / 2 - .09, cy + d / 2 - .09), (cx - w / 2 + .09, cy + d / 2 - .09)]
+        for q in pts:
+            if q == p: continue
+            nxy = (q[0] - p[0], q[1] - p[1]); L_ = math.hypot(*nxy); n = (nxy[0] / L_, nxy[1] / L_); m = ((p[0] + q[0]) / 2 - n[0] * .065, (p[1] + q[1]) / 2 - n[1] * .065)
+            side = lambda a: (a[0] - m[0]) * n[0] + (a[1] - m[1]) * n[1]
+            Q = []
+            for i, a in enumerate(P):
+                b = P[(i + 1) % len(P)]; u, v = side(a), side(b)
+                if u <= 0: Q.append(a)
+                if u * v < 0: t = u / (u - v); Q.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+            P = Q
+        k = len(P); h = z + .16 + R.uniform(-.015, .02)
+        poly([(x, y, z) for x, y in P] + [(x, y, h) for x, y in P], [tuple(range(k - 1, -1, -1)), tuple(range(k, 2 * k))] + [(i, (i + 1) % k, (i + 1) % k + k, i + k) for i in range(k)], '#D69A5C' if R.random() < .6 else '#C98B4F', .035)
+def paddy(x, y, z, s=1.0, seed=1):  # a clump of paddy that dried before it filled, its tips bent over
+    import random; R = random.Random(seed)
+    for i in range(9):
+        t = i * 2.4 + R.random(); r = .08 + .2 * R.random(); h = s * (.75 + .4 * R.random())
+        d = Vector((math.cos(t), math.sin(t), 0)); P = Vector((x, y, z)) + d * .05
+        pts = [P, P + d * r * .45 + Vector((0, 0, h * .65)), P + d * r + Vector((0, 0, h)), P + d * (r + .17 * s) + Vector((0, 0, h - .05 * s))]
+        for u, v in zip(pts, pts[1:]): rod(u, v, .034, '#E9BE55')
+        e = d * .09 + Vector((0, 0, -.3)); e.normalize(); o = ball(0, 0, 0, .075 * s, '#F4CF6A'); o.scale = (1, 1, 2.6); o.location = pts[-1] + e * .17 * s; o.rotation_euler = e.to_track_quat('Z', 'Y').to_euler()
+def drought(A):  # crop relief for one lost irrigated acre (8,900 rupees) and the jobs money per farm labourer (3,125), to scale: 17 coins and 6
+    cracked(-1.55, .45, 4.0, 3.2, .42)
+    for i, (x, y) in enumerate([(-3.05, 1.45), (-2.05, 1.6), (-1.05, 1.5), (-.15, 1.35), (-3.0, .35), (-2.95, -.65), (-.05, -.1)]): paddy(x, y, .55, 1.0 + .12 * (i % 3), i)
+    group(lambda: coins(0, 0, 17, .66, .15, seed=2), (-1.55, .05, .595))
+    box(2.25, -.35, 0, 2.7, 2.3, .2, WHITE, .06)
+    group(lambda: coins(0, 0, 6, .66, .15, seed=7), (1.7, -.75, .2))
+    person(2.75, .25, RED, 1.6, .2); spade(3.33, .12, .2, .8, 0, .13); person(1.9, .5, GOLD, 1.35, .2); spade(1.2, .95, .2, .72, 0, -.13)
+    o = ball(1.9, 1.6, 3.45, .6, '#FF9F1C', rough=.5)
+    return view((.05, 0, 1.55), 9.0, el=25)
+SCENES['drought'] = drought
 
 def render(name, out, w, h, n):
     S = bpy.context.scene; L.MATS.clear()
