@@ -2107,6 +2107,138 @@
    "ministry": [
     "corporate-affairs"
    ]
+  },
+  {
+   "id": "2026-12-01-trai-qos",
+   "date": "2026-12-01",
+   "by": "regulator",
+   "body": "Telecom Regulatory Authority of India",
+   "what": "The telecom regulator tightens service rules for mobile and broadband firms from 1 January",
+   "who": "Phone and broadband users. Firms must show clearer coverage maps and 4G and 5G speeds, and report large outages. Some rules start on 1 April.",
+   "stage": "Ordered",
+   "source": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No167of2026.pdf",
+   "sourceName": "TRAI",
+   "tags": [
+    "/industry/telecommunication/",
+    "/daily-life/"
+   ],
+   "starts": "2027-01-01",
+   "ministry": [
+    "communications"
+   ]
+  },
+  {
+   "id": "2026-12-03-up-disability-pension",
+   "date": "2026-12-03",
+   "by": "state",
+   "body": "Uttar Pradesh government",
+   "what": "Uttar Pradesh says it will raise the disability pension from ₹1,000 to ₹1,500 a month",
+   "who": "About 12 lakh people who get the pension. The chief minister announced it; no start date was given.",
+   "stage": "Announced",
+   "source": "https://ddindia.co.in/2026/12/up-govt-to-raise-monthly-disability-pension-to-rs-1500-announces-yogi-adityanath/",
+   "sourceName": "DD India",
+   "tags": [
+    "/state/uttar-pradesh/"
+   ],
+   "claim": true
+  },
+  {
+   "id": "2026-12-12-raw-sugar",
+   "date": "2026-12-12",
+   "by": "centre",
+   "body": "Commerce ministry",
+   "what": "Raw sugar can be imported duty-free with no quantity limit until 31 July 2027",
+   "who": "Sugar mills and importers, who need a registration certificate, and cane farmers. The earlier duty-free route was capped at 10 lakh tonnes.",
+   "stage": "In force",
+   "source": "https://theprint.in/economy/govt-allows-duty-free-raw-sugar-imports-without-volume-cap-until-july-2027/3125044/",
+   "sourceName": "ThePrint",
+   "tags": [
+    "/industry/fast-moving-consumer-goods/",
+    "/daily-life/"
+   ],
+   "ministry": [
+    "commerce",
+    "food-and-consumer-affairs"
+   ]
+  },
+  {
+   "id": "2026-12-14-petronet-qatar",
+   "date": "2026-12-14",
+   "by": "world",
+   "body": "QatarEnergy",
+   "what": "Qatar will send Petronet a third less gas in 2027: about 5 million tonnes instead of 7.5",
+   "who": "Petronet and the firms it sells to, BPCL, GAIL and Indian Oil. QatarEnergy blames damage to its production plants.",
+   "stage": "Announced",
+   "source": "https://pgjonline.com/news/2026/december/25-million-metric-tons-qatarenergy-cuts-petronets-2027-lng-supply-by-a-third",
+   "sourceName": "Pipeline & Gas Journal",
+   "tags": [
+    "/company/petronet/",
+    "/industry/oil-gas-and-consumable-fuels/"
+   ],
+   "big": true,
+   "starts": "2027-01-01",
+   "ministry": [
+    "petroleum"
+   ]
+  },
+  {
+   "id": "2026-12-30-uk-second-cut",
+   "date": "2026-12-30",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "Import duties on British whisky, gin and cars fall again from 1 January under the UK trade deal",
+   "who": "Buyers and Indian makers of drinks and cars. Duty on Scotch falls from 75% to 71.1%. More British cars can come in at a lower rate, up to a yearly limit.",
+   "stage": "Ordered",
+   "source": "https://upstox.com/news/business-news/latest-updates/india-notifies-2nd-phase-of-uk-trade-pact-concessions-from-jan-1-cuts-tariffs-on-whisky-beer-gin/article-205908/",
+   "sourceName": "PTI on Upstox",
+   "tags": [
+    "/industry/fast-moving-consumer-goods/",
+    "/industry/automobile-and-auto-components/"
+   ],
+   "big": true,
+   "starts": "2027-01-01",
+   "ministry": [
+    "finance",
+    "commerce"
+   ]
+  },
+  {
+   "id": "2026-12-31-fta-cuts",
+   "date": "2026-12-31",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "Further duty cuts under deals with Australia, New Zealand and four European states start on 1 January",
+   "who": "Buyers and rival Indian makers. Duty on Australian wine, for one, falls from 75% to 70%, or from 50% to 45% for costlier bottles.",
+   "stage": "Ordered",
+   "source": "https://www.businesstoday.in/india/story/new-year-cheer-scotch-swiss-watches-chocolates-cars-get-cheaper-under-trade-deals-576626-2026-12-31",
+   "sourceName": "Business Today",
+   "tags": [
+    "/industry/fast-moving-consumer-goods/"
+   ],
+   "starts": "2027-01-01",
+   "ministry": [
+    "finance",
+    "commerce"
+   ]
+  },
+  {
+   "id": "2026-12-31-small-savings",
+   "date": "2026-12-31",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "Interest on small savings schemes stays the same from January to March",
+   "who": "Savers. The Public Provident Fund pays 7.1%, the senior citizens’ and girl child schemes 8.2%, and the National Savings Certificate 7.7%.",
+   "stage": "Ordered",
+   "source": "https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31",
+   "sourceName": "Business Today",
+   "tags": [
+    "/daily-life/",
+    "/industry/financial-services/"
+   ],
+   "starts": "2027-01-01",
+   "ministry": [
+    "finance"
+   ]
   }
  ]
 }

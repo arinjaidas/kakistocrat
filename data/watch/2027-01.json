@@ -1,0 +1,20 @@
+{
+ "note": "Decisions that matter, one entry each. 'by': centre, parliament, regulator, court, company, state, world. 'tags' are the pages an entry also appears on. 'claim' marks a hope or figure that is the announcer's own.",
+ "entries": [
+  {
+   "id": "2027-01-01-ambuja-merger",
+   "date": "2027-01-01",
+   "by": "company",
+   "body": "Ambuja Cements",
+   "what": "ACC and Orient Cement cease to exist as separate firms and become part of Ambuja Cements",
+   "who": "Their shareholders. For every 100 shares, ACC holders get 328 Ambuja shares and Orient holders get 33. The record date is 13 January.",
+   "stage": "In force",
+   "source": "https://nsearchives.nseindia.in/corporate/AMBUJACEM_01012027020206_ACL_Effectiveness.pdf",
+   "sourceName": "Company filing",
+   "tags": [
+    "/company/ambujacem/",
+    "/industry/construction-materials/"
+   ]
+  }
+ ]
+}

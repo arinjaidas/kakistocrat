@@ -74,7 +74,7 @@
    "id": "hormuz",
    "name": "Hormuz and India’s fuel",
    "question": "How exposed are India’s oil and cooking gas?",
-   "stand": "Two or three ships a day passed through the strait in the week to 27 December, by the IMF’s tracker. In mid-December 2025 it was close to fifty. A barrel of Brent crude cost $88 on 29 December.",
+   "stand": "Two or three ships a day passed through the strait in the week to 27 December, by the IMF’s tracker. In mid-December 2025 it was close to fifty. A barrel of Brent crude cost $88 on 29 December. Petronet has said QatarEnergy will send it a third less gas in 2027.",
    "next": [],
    "watch": "More ships through the strait, and where India’s cooking gas comes from.",
    "articles": [],
@@ -83,7 +83,7 @@
     "/hormuz/",
     "Ships through the strait, every day"
    ],
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   {
    "id": "rates",
