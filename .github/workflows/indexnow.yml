@@ -1,0 +1,18 @@
+name: Tell search engines
+on:
+  schedule:
+    - cron: '20 2 * * *'   # 7:50 am in India, after the morning article is on the site
+  workflow_dispatch:
+    inputs:
+      scope: { description: 'recent or all', default: 'recent' }
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/indexnow.mjs "$SCOPE"
+        env: { SCOPE: "${{ inputs.scope || 'recent' }}" }
