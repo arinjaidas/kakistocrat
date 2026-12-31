@@ -1,0 +1,90 @@
+{
+ "scene": "dry",
+ "article": "/a/tamil-nadu-drought-relief-farm-labourers-wages-december-2026/",
+ "backgrounds": [
+  "#F6B800",
+  "#79C6F0",
+  "#FF6A2B",
+  "#0E7A54",
+  "#FF9DB4",
+  "#2456D6",
+  "#F4F5F7",
+  "#F6B800",
+  "#14181F",
+  "#79C6F0"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#fff",
+  "#14181F",
+  "#fff",
+  "#14181F",
+  "#14181F",
+  "#fff",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "The harvest that didn’t happen",
+   "text": "A paddy field dries up in Tamil Nadu. The farmer loses a crop. The woman who would have cut it loses her pay.",
+   "next": "Follow the woman in red.",
+   "foot": "Both people are illustrations."
+  },
+  {
+   "title": "The second rain failed",
+   "text": "From 1 October to 29 December, 311 mm of rain fell. The normal is 440.7 mm. That is 29% short.",
+   "next": "Is there any water stored?",
+   "foot": "Tamil Nadu and Puducherry. Source: weather office data, via DT Next"
+  },
+  {
+   "title": "Little in the tank",
+   "text": "In December, the south’s big reservoirs held 49% less water than normal. Less water means less paddy, and less work.",
+   "next": "Then the state steps in.",
+   "foot": "Southern region. Source: Lok Sabha reply, via PTI, December 2026"
+  },
+  {
+   "title": "One package, two doors",
+   "text": "Tamil Nadu set aside ₹6,000 crore. Half is for crop damage and water. Half is for paid rural work.",
+   "next": "Start with the farmer’s door.",
+   "foot": "Source: state release, via The News Minute, 29 December 2026"
+  },
+  {
+   "title": "The farmer is paid for land",
+   "text": "At the national rate, one lost irrigated acre brings about ₹8,900. The state hasn’t named its own rate.",
+   "next": "She has no acre. So?",
+   "foot": "₹22,000 a hectare, up to two hectares. Per acre: my calculation"
+  },
+  {
+   "title": "She gets a shovel",
+   "text": "Her help comes as work, such as clearing canals, under the rural jobs scheme. In Tamil Nadu it pays ₹345 a day.",
+   "next": "How much work is that?",
+   "foot": "VB-G RAM G wage from 1 July 2026"
+  },
+  {
+   "title": "About nine days",
+   "text": "₹3,000 crore shared by 96 lakh farm labourers is ₹3,125 each. That is nine days’ pay.",
+   "next": "And then she goes to buy rice.",
+   "foot": "A rough average, my calculation. Labourers counted in the 2011 Census"
+  },
+  {
+   "title": "Rice got there first",
+   "text": "Rice cost 17% more in November than a year before. If work dries up too, she loses twice.",
+   "next": "Won’t Delhi send more?",
+   "foot": "A worked example of ₹100 of rice. Source: Business Standard, December 2026"
+  },
+  {
+   "title": "Asking isn’t receiving",
+   "text": "In the 2016-17 drought, the state asked the Centre for ₹39,565 crore. It got ₹1,748 crore for drought.",
+   "next": "So what should she do now?",
+   "foot": "Each wagon is about ₹1,720 crore. Source: PTI, April 2017"
+  },
+  {
+   "title": "Ask for work. Keep the date.",
+   "text": "Then watch January and February: how many days are worked in the delta, and are wages paid on time?",
+   "next": "Should drought relief pay for lost wages too?",
+   "foot": "Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}
