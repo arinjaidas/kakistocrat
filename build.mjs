@@ -404,7 +404,8 @@ function researchFront() {
 }
 
 // Two parts a new article can carry, written in WordPress as an ordinary heading and list: "In short" and "What this means for you".
-const boxes = h => h.replace(/<h[23][^>]*>\s*(In short|What this means for you)\s*<\/h[23]>\s*(<ul[\s\S]*?<\/ul>)/gi, (x, t, ul) => `<section class="${/short/i.test(t) ? 'short' : 'foryou'}"><h2>${t}</h2>${ul}</section>`);
+const unbox = h => h.replace(/<div class="wp-block-group[^"]*" style="background-color:#(?:F6B801|E6F1F8)[^"]*"[^>]*>((?:(?!<div)[\s\S])*?<\/ul>)\s*(?:<\/div>)/gi, '$1'); // the colour is for WordPress; here the box has its own
+const boxes = h => unbox(h).replace(/<h[23][^>]*>\s*(In short|What this means for you)\s*<\/h[23]>\s*(<ul[\s\S]*?<\/ul>)/gi, (x, t, ul) => `<section class="${/short/i.test(t) ? 'short' : 'foryou'}"><h2>${t}</h2>${ul}</section>`);
 function articlePage(a, m) {
   const t = TOPICS[a.topic];
   const sameTopic = m.articles.filter(x => x.topic === a.topic && x.id !== a.id).slice(0, 5);

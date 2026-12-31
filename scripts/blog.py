@@ -4,6 +4,7 @@ Writes header.html, footer.html, home.html, single.html and article-<colour>.htm
   header, footer                 template parts pub/twentytwentyfive//header and //footer
   home                           template pub/twentytwentyfive//home. SAVE IT AGAIN EVERY MORNING, after the new article has its picture: the top four stories and the four figures are written into it
   single, article-<colour>       templates for one article. An article with a picture of its own uses article-<colour>, set in the post's "template" field; `python3 scripts/blog.py template <post>` says which
+  python3 scripts/blog.py polish <raw content file> <new file>   the "In short" box and light tables, for an article's own text
 WordPress resizes plain pixel type sizes by itself; sizes written as clamp() are left alone, so every size that matters is a clamp()."""
 import json,re,os,sys,html
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));os.chdir(ROOT)
@@ -104,9 +105,9 @@ DOORS=[('Today',D+'/desk/'),('Government',D+'/government/'),('Industry',D+'/indu
 PICKS=[('Magazine',D+'/magazine/'),('Ten charts',D+'/magazine/#ten-charts'),('Series',B+'/series/'),('Beat the RBI',D+'/beat-the-rbi/'),('Quiz',D+'/quiz/')]
 TAG='India’s economy, explained with the official numbers'
 def header():
-    name=flex(img(D+'/brand/mark-tight.svg','',B+'/','26px')+p(f'<a href="{B}/">{nb("The Kakistocrat")}</a>','clamp(25px, 6.6vw, 29px)',500,'1.1',INK,SERIF,link(INK),ls='-0.022em'),'9px','nowrap')
+    name=flex(img(D+'/brand/mark-tight.svg','',B+'/','26px').replace('"style":{"spacing"','"style":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"26px"},"spacing"',1)+p(f'<a href="{B}/">{nb("The Kakistocrat")}</a>','clamp(21px, 6vw, 29px)',500,'1.1',INK,SERIF,link(INK),ls='-0.022em'),'9px','nowrap')
     left=flex(name+p(TAG,WIDEONLY(15.5),400,'1.35',INK),'0 22px','wrap')
-    right=button(nb('Sunday email'),B+'/join/',fix='128px').replace('"left":"18px","right":"18px"','"left":"14px","right":"14px"').replace('padding-right:18px','padding-right:14px').replace('padding-left:18px','padding-left:14px')
+    right=button(nb('Sunday email'),B+'/join/',fix='122px').replace('"left":"18px","right":"18px"','"left":"12px","right":"12px"').replace('padding-right:18px','padding-right:12px').replace('padding-left:18px','padding-left:12px').replace('font-size:16px','font-size:15.5px').replace('"fontSize":"16px"','"fontSize":"15.5px"')
     top=band(flex(left+right,'10px','nowrap','space-between'),SUN,INK,'11px','11px')
     row=lambda xs,c:p('&nbsp;&nbsp;&nbsp; '.join(f'<a href="{u}">{nb(t)}</a>' for t,u in xs),'clamp(15px, 1.18vw, 15.2px)',600,'2.3',links=link(c))
     return top+'\n'+band(flex(row(DOORS+[('Search',D+'/archive/')],INK)+row(PICKS,RED),'0 20px','wrap','space-between'),'#FFFFFF',INK,'4px','4px',border={'bottom':{'color':INK,'width':'1px','style':'solid'}})
@@ -129,7 +130,7 @@ def home():
     F=json.load(open('/tmp/kak-front.json'));lead,*three=F['top']
     def words(a,size,lv,c): return h(f'<a href="{a["wp"]}">{esc(a["title"])}</a>',lv,size,c,lh='1.06' if lv==2 else '1.15',ls='-0.022em' if lv==2 else '-0.012em',links=link(c))
     c=on(lead['bg'])
-    top=band(ccols(ccol('56%',words(lead,'clamp(34px, 4.2vw, 54px)',2,c)+p(esc(lead['excerpt']),'clamp(18px, 1.6vw, 20.5px)',400,'1.45',c,SERIF,mt='16px')+p(f'{esc(lead["topic"])}, {lead["day"]}','15px',400,'1.4',c,mt='16px'),valign='center')+ccol('44%',img(f'{D}/pic/{lead["pic"]}',lead['alt'],lead['wp']) if lead['pic'] else '',valign='center'),'40px','center'),lead['bg'],c,'30px','22px')
+    top=band(ccols(ccol('56%',words(lead,'clamp(34px, 4.2vw, 54px)',2,c)+p(esc(lead['excerpt']),'clamp(18px, 1.6vw, 20.5px)',400,'1.45',c,SERIF,mt='16px')+p(f'{esc(lead["topic"])}, {lead["day"]}','15px',400,'1.4',c,mt='16px'),valign='center')+ccol('44%',img(f'{D}/pic/{lead["pic"]}',lead['alt'],lead['wp'],'520px','center') if lead['pic'] else '',valign='center'),'40px','center'),lead['bg'],c,'30px','22px')
     cards=''
     for a in three:
         c=on(a['bg']);cards+=ccol(None,words(a,'clamp(23px, 2vw, 25px)',3,c)+p(f'{esc(a["topic"])}, {a["day"].rsplit(" ",1)[0]}','14.5px',400,'1.4',c,mt='9px')+(img(f'{D}/pic/{a["pic"].replace(".webp","-s.webp")}','',a['wp'],'262px','center') if a['pic'] else ''),{'color':{'background':a['bg'],'text':c},'spacing':{'padding':{'top':'18px','bottom':'12px','left':'20px','right':'20px'}}})
@@ -144,14 +145,29 @@ def article(bg):
     T=lambda name,o,size,font,w='400',links=True,**t:f'<!-- wp:{name} {J({**o,"style":{"typography":{"fontSize":size,"fontWeight":w,**t},"color":{"text":c},**({"elements":link(c)} if links else {}),"spacing":Z0},"fontFamily":font})} /-->'
     words=group(T('post-terms',{'term':'category'},'16px',SANS,'600')+T('post-title',{'level':1},'clamp(33px, 4.1vw, 52px)',SERIF,'500',False,lineHeight='1.06',letterSpacing='-0.024em')+T('post-excerpt',{'moreText':'','excerptLength':60},'clamp(18px, 1.6vw, 20.5px)',SERIF,links=False,lineHeight='1.45')
       +flex(p('By','15px',400,'1.4',c)+T('post-author-name',{},'15px',SANS,'600',False)+T('post-date',{'format':'j F Y'},'15px',SANS,links=False)+T('post-terms',{'term':'post_tag','separator':', '},'15px',SANS),'4px 9px'),{'spacing':{'blockGap':'13px'}},{'type':'flex','orientation':'vertical'})
-    pic='<!-- wp:post-featured-image '+J({"aspectRatio":"5/4","scale":"cover","style":{"spacing":Z0,"border":{"radius":"0px"}}})+' /-->'
+    pic='<!-- wp:post-featured-image '+J({"aspectRatio":"5/4","width":"520px","scale":"cover","align":"center","style":{"spacing":Z0,"border":{"radius":"0px"}}})+' /-->'
     head=band(ccols(ccol('58%',words,valign='center')+ccol('42%',pic,valign='center'),'36px','center'),bg,c,'24px','24px')
     BODY=BODY.replace('"elements":{"link":{"color":{"text":"#15171A"},"typography":{"textDecoration":"underline"}}}','"elements":{"link":{"color":{"text":"#15171A"},"typography":{"textDecoration":"underline"}},"heading":{"color":{"text":"#15171A"},"typography":{"fontWeight":"500","letterSpacing":"-0.012em","lineHeight":"1.18"}}}').replace('"fontSize":"18.5px","fontWeight":"400","lineHeight":"1.65"','"fontSize":"clamp(18.5px, 1.6vw, 20px)","fontWeight":"400","lineHeight":"1.62"').replace('"fontSize":"15px","fontWeight":"700","letterSpacing":"0.08em","textTransform":"uppercase"','"fontSize":"19px","fontWeight":"600"')
-    main=band(cols([('72%',BODY),('28%','<!-- wp:template-part {"slug":"side-panel","theme":"pub/twentytwentyfive"} /-->')],'56px'),top='4px',bot='0px')
+    main=band(cols([('72%',BODY),('28%','<!-- wp:template-part {"slug":"side-panel","theme":"pub/twentytwentyfive"} /-->')],'56px'),top='30px',bot='0px')
     return TP('header','header')+'\n'+group(head+main,{'spacing':{'margin':{'top':'0','bottom':'0'},'blockGap':'0'},'color':{'text':INK}},{'type':'default'},'main','full')+'\n'+TAIL+'\n'+TP('footer','footer')
+def polish(t):
+    """Raw WordPress content in, raw content out: "In short" and "What this means for you" become boxes, tables get thin grey lines. Words are not touched. Running it twice changes nothing."""
+    def box(m):
+        gold='short' in m[2].lower();bg=SUN if gold else '#E6F1F8';st={'color':{'background':bg},'spacing':{'padding':{'top':'18px','right':'24px','bottom':'20px','left':'24px'}}}
+        return f'<!-- wp:group {J({"style":st,"layout":{"type":"default"}})} -->\n<div class="wp-block-group has-background" style="background-color:{bg};padding-top:18px;padding-right:24px;padding-bottom:20px;padding-left:24px">{m[1]}</div>\n<!-- /wp:group -->'
+    t=re.sub(r'(?<!">)(<!-- wp:heading[^>]*-->\s*<h[23][^>]*>\s*(In short|What this means for you)\s*</h[23]>\s*<!-- /wp:heading -->\s*<!-- wp:list[^>]*-->.*?<!-- /wp:list -->)',box,t,flags=re.S)
+    def table(m):
+        a=json.loads(m[1] or '{}')
+        if a.get('style'): return m[0]
+        a.update(style={'border':{'width':'1px','color':RULE},'typography':{'fontSize':'16px','lineHeight':'1.4'}},fontFamily=SANS)
+        x=m[2].replace('<figure class="wp-block-table','<figure class="wp-block-table has-ibm-plex-sans-font-family',1).replace('"><table','" style="font-size:16px;line-height:1.4"><table',1)
+        x=re.sub(r'<table(?: class="([^"]*)")?>',lambda k:f'<table class="{("has-border-color "+(k[1] or "")).strip()}" style="border-color:{RULE};border-width:1px">',x,count=1)
+        return f'<!-- wp:table {J(a)} -->{x}'
+    return re.sub(r'<!-- wp:table (\{.*?\} )?-->(.*?<!-- /wp:table -->)',table,t,flags=re.S)
 if __name__=='__main__':
     own=json.load(open('data/pictures.json'))['posts']
     if sys.argv[1]=='template': r=own.get(sys.argv[2]);print('article-'+COLOURS[r['bg']] if r else '(leave empty)');sys.exit()
+    if sys.argv[1]=='polish': t=open(sys.argv[2]).read();n=polish(t);assert re.sub(r'<[^>]+>|\s+','',t)==re.sub(r'<[^>]+>|\s+','',n);open(sys.argv[3],'w').write(n);print('changed' if n!=t else 'nothing to change');sys.exit()
     out=sys.argv[1];os.makedirs(out,exist_ok=True);X={'header':header(),'footer':footer(),'home':home(),'single':article(INK),**{'article-'+n:article(bg) for bg,n in COLOURS.items()}}
     for n,t in X.items():
         for k in('group','columns','column','query'): assert len(re.findall(rf'<!-- wp:{k}[ >]',t))==len(re.findall(rf'<!-- /wp:{k} -->',t)),(n,k)
