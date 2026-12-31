@@ -612,7 +612,128 @@ def tariff_(A):  # ten slides: one red shirt goes from an Indian factory to an A
 def racer(x, y, name, r, c, ink, lead=False):  # a small cargo ship in the race; its bow is at x + 1.3
     ship(x, y, .52, c, name, [[SKY, PINK, GREEN] if c == GOLD else [GOLD, SKY, PINK]], ink, .8, .62); up(f'{r}%', x + 1.95, y - .2, .3, .62, WHITE); waves(x - 1.95, y - .1, 1, .5)
     if lead: shirt_(x + .16, y, (.95 + .5) * .52, .32, RED)
-SCENES = {'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def woman(x, y, s=1.0, z=0):  # the farm worker the story follows, always in red
+    cyl(x, y, z, .36 * s, .95 * s, RED, .05 * s, r2=.15 * s); ball(x, y, z + .9 * s, .21 * s, '#9A6446'); ball(x, y + .07 * s, z + .99 * s, .22 * s, RED); ball(x, y + .28 * s, z + .93 * s, .11 * s, INK)
+    for d in (-1, 1): o = box(x + d * .27 * s, y - .05 * s, z + .35 * s, .09 * s, .09 * s, .48 * s, RED, .03 * s); o.rotation_euler = (0, d * .35, 0)
+def farmer(x, y, s=1.0, z=0):
+    cyl(x, y, z, .3 * s, .9 * s, WHITE, .05 * s, r2=.18 * s); ball(x, y, z + .86 * s, .2 * s, '#9A6446'); cyl(x, y, z + 1.14 * s, .23 * s, .13 * s, GREEN, .04 * s)
+def rod(a, b, r, c):  # a straight stick from a to b
+    a, b = Vector(a), Vector(b); d = b - a; bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=r, depth=d.length, location=(a + b) / 2); o = bpy.context.object
+    o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); return done(o, c, 0, smooth=True)
+def stalks(x, y, c, h=.55, n=5, seed=0):
+    for i in range(n):
+        a = i * 1.26 + seed; rod((x, y, 0), (x + .2 * math.cos(a), y + .14 * math.sin(a), h * (.8 + .2 * math.sin(a * 3))), .025, c)
+def cracks(x, y, w, d, seed=1):  # a dry patch of ground with cracks across it
+    box(x, y, 0, w, d, .09, '#B98555', .02)
+    for i in range(int(w * 2.4)):
+        px, py = x - w / 2 + .25 + (i * .83 + seed) % (w - .5), y - d / 2 + .2 + (i * 1.37) % (d - .4)
+        for k in range(3):
+            a = i * 2.3 + k * 2.1; qx, qy = px + .34 * math.cos(a), py + .24 * math.sin(a)
+            if abs(qx - x) < w / 2 - .06 and abs(qy - y) < d / 2 - .06: rod((px, py, .095), (qx, qy, .095), .016, '#5A3A22')
+def cloud(x, y, z, s, c):
+    for dx, dz, r in ((-.6, 0, .42), (0, .18, .6), (.62, 0, .46), (.1, -.08, .5)): ball(x + dx * s, y, z + dz * s - r * s, r * s, c)
+def coinpile(x, y, seed=0):  # the same pile each time: each is 3,000 crore
+    for dx, dy, n in ((-.34, .15, 8), (.34, .15, 8), (0, -.32, 8)): coins(x + dx, y + dy, n, .33, .12, seed=seed)
+def dry_(A):  # ten slides: a farm worker in red walks from a dried paddy field to a work site. Rain gauges, water level, calendar, price columns and wagons are to scale
+    U, n = 8.6, 10; X = [(i - (n - 1) / 2) * U for i in range(n)]; GREY = '#C9D0DB'; MUD = '#8A5A34'; WATER = '#2B7FD0'
+    x = X[0]; cracks(x, .2, 7.6, 3.6)
+    for j in range(4):
+        for i in range(9): stalks(x - 3.3 + i * .72 + (j % 2) * .3, 1.55 - j * .62, '#D9B25A' if (i + j) % 4 else '#7A5A2A', .75, 5, i + j)
+    farmer(x - 1.55, -1.05, 1.75); woman(x + 1.35, -1.05, 1.75)
+    sun(x + 3.1, 2.4, 1.5, .62, '#FF6A2B')
+    rod((x + 1.95, -1.35, .55), (x + 2.35, -1.35, 1.2), .05, MUD)  # the sickle she didn't need
+    for k in range(8): a, b = math.radians(30 + k * 22), math.radians(52 + k * 22); rod((x + 2.35 + .42 * (math.cos(a) - .87), -1.35, 1.2 + .42 * (math.sin(a) - .5)), (x + 2.35 + .42 * (math.cos(b) - .87), -1.35, 1.2 + .42 * (math.sin(b) - .5)), .045, INK)
+    x = X[1]; H = 3.0 / 440.7  # two rain gauges, height is millimetres from zero
+    cloud(x + 3.1, 1.2, 2.6, .75, '#8E99A8'); cloud(x - 3.25, 1.6, 2.2, .55, WHITE)
+    for q, mm, c, lab, name in ((-1.55, 440.7, '#9AA6B8', '440.7 mm', 'Normal'), (1.05, 311, WATER, '311 mm', 'This season')):
+        box(x + q, -.3, 0, 1.9, 1.3, .14, INK, .03); box(x + q, -.3, .14, 1.15, .85, mm * H, c, .04)
+        for k in range(1, 9): box(x + q - .72, -.72, .14 + k * 50 * H - .012, .26, .06, .025, INK, 0)
+        box(x + q - .86, -.72, 0, .07, .07, 3.3, INK, .01); up(lab, x + q, -.735, .14 + mm * H - .34, .34, INK if c != WATER else WHITE); up(name, x + q, -.99, .42, .33 if name == 'Normal' else .29, WHITE if c == WATER else INK)
+    woman(x + 3.0, -1.15, 1.45)
+    x = X[2]; Hn = 3.1  # a reservoir: the dashed line is the normal level, the water is 51 percent of it
+    box(x - .55, 1.05, 0, 5.6, .3, 3.75, '#8E6A4A', .03); box(x - .55, .1, 0, 5.6, 1.5, Hn * .5089, WATER, .03)
+    for d in (-3.55, 2.45): box(x + d, .45, 0, .5, 1.6, 3.75, WHITE, .05)
+    for i in range(14): box(x - 3.1 + i * .39, -.68, Hn, .24, .07, .06, WHITE, 0)
+    up('normal level', x - .55, .86, Hn + .32, .36, WHITE); up('held: about half', x - .55, -.68, .72, .36, WHITE)
+    woman(x + 3.3, -1.1, 1.4); ball(x + 3.3, -1.1, 1.86, .26, '#C9A23A')  # an empty pot on her head
+    x = X[3]  # the state's office: two doors, two equal piles
+    box(x, 1.5, 0, 7.4, .9, 2.9, WHITE, .05); box(x, 1.5, 2.9, 7.8, 1.1, .2, GOLD, .03)
+    up('₹6,000 crore', x, .98, 2.48, .52, INK)
+    for q, lab, c in ((-1.95, 'CROPS + WATER', ORANGE), (1.95, 'RURAL WORK', RED)):
+        box(x + q, 1.02, 0, 1.6, .08, 1.65, INK, .02); box(x + q, .9, 1.4, 2.9, .12, .92, c, .03); up(lab, x + q, .82, 2.03, .29, WHITE); up('₹3,000 cr', x + q, .82, 1.66, .42, WHITE)
+        coinpile(x + q - .25 * (1 if q > 0 else -1), -.25, 2)
+    farmer(x - 3.45, -.9, 1.2); woman(x + 3.45, -.9, 1.3)
+    x = X[4]  # surveyed plots: relief is counted in land
+    for j in range(2):
+        for i in range(4):
+            px, py = x - 2.75 + i * 1.82 , .75 - j * 1.6; hit = (i, j) == (1, 1)
+            box(px, py, 0, 1.7, 1.45, .14 if hit else .09, GOLD if hit else '#9C7A4E', .02)
+            for k in range(4): stalks(px - .55 + k * .37, py + .25, '#6E5322' if hit else '#C9A85A', .42, 4, k)
+            for d in (-.83, .83): cyl(px + d, py - .7, 0, .04, .42, WHITE, 0, n=10)
+    px, py = x - .93, -.85
+    for d in (-.95, .95): cyl(px + d, py - .1, 0, .05, 1.75, INK, 0, n=12)
+    box(px, py - .1, 1.55, 3.3, .14, 1.35, WHITE, .06); up('≈ ₹8,900', px, py - .2, 2.47, .6, INK); up('for one lost acre', px, py - .2, 1.9, .31, INK)
+    farmer(x + 2.2, -1.55, 1.2); woman(x + 3.55, -1.6, 1.3)
+    x = X[5]  # the work site: a canal being cleared
+    box(x + .4, .55, 0, 8.4, .5, .5, MUD, .12); box(x + .4, -1.35, 0, 8.4, .45, .36, MUD, .12); box(x + .4, -.4, 0, 8.4, 1.4, .06, '#6B4327', .01)
+    box(x + 2.9, -.4, .06, 3.3, 1.3, .06, WATER, .01)
+    for k in range(3): ball(x - 2.8 + k * .75, .75, .3, .42 - k * .06, MUD)
+    woman(x - .7, -.55, 1.7)
+    rod((x + .2, -1.0, .72), (x - .55, -.9, 1.65), .055, '#D9A066'); box(x + .34, -1.05, .36, .5, .12, .5, GREY, .06).rotation_euler = (0, -.68, 0)
+    for k, (q, yy) in enumerate(((-2.7, -.3), (1.6, .45))):
+        farmer(x + q, yy, 1.1); rod((x + q + .25, yy - .2, .95), (x + q + .85, yy - .2, .15), .035, '#D9A066')
+    box(x + 3.0, .9, 0, .12, .12, 2.1, INK, .01); box(x + 3.0, .86, 1.65, 2.0, .12, .85, WHITE, .04); up('₹345', x + 3.0, .78, 2.22, .46, INK); up('a day', x + 3.0, .78, 1.83, .27, INK)
+    x = X[6]  # a wall calendar: nine days of thirty are paid
+    box(x - .5, .9, 0, 5.3, .3, 3.95, INK, .06); box(x - .5, .72, .18, 5.0, .06, 3.1, WHITE, .02); up('ONE MONTH', x - .5, .7, 3.62, .34, WHITE)
+    for k in range(30):
+        col, row = k % 6, k // 6; on = k < 9
+        box(x - .5 + (col - 2.5) * .78, .62, 2.7 - row * .57, .66, .12, .46, RED if on else GREY, .03)
+        up(str(k + 1), x - .5 + (col - 2.5) * .78, .54, 2.93 - row * .57, .23, WHITE if on else INK)
+    woman(x + 3.25, -.6, 1.75)
+    x = X[7]  # the rice shop: 100 rupees a year ago, 117.21 now, columns from zero
+    box(x, 1.5, 0, 7.6, .4, 3.2, '#D9A066', .03); box(x, .9, 3.2, 8.0, 1.6, .22, RED, .03)
+    for i in range(12): box(x - 3.63 + i * .66, .08, 2.98, .62, .06, .24, WHITE if i % 2 else RED, .01)
+    def sack(px, py, pz, s=1.0):
+        cyl(px, py, pz, .42 * s, .62 * s, '#EDE3CF', .1 * s, r2=.34 * s); cyl(px, py, pz + .62 * s, .2 * s, .16 * s, '#C7B48C', .03, r2=.27 * s); up('RICE', px, py - .43 * s, pz + .3 * s, .2 * s, INK)
+    for i in range(3): sack(x + 1.75 + i * .82, .35, 0, 1.15)
+    for i in range(2): sack(x + 2.16 + i * .82, .4, .92, 1.15)
+    H = 2.0 / 100
+    for q, v, c, lab, when in ((-2.75, 100, GREY, '₹100', 'Nov 2025'), (-1.2, 117.21, RED, '₹117', 'Nov 2026')):
+        box(x + q, -.55, 0, 1.15, .7, v * H, c, .03); up(lab, x + q, -.93, v * H - .4, .4, INK if c == GREY else WHITE); up(when, x + q, -.93, .3, .23, INK if c == GREY else WHITE)
+    woman(x + .45, -1.15, 1.55)
+    x = X[8]  # the 2016-17 goods train: 23 wagons asked, about one arrived
+    for row, m in enumerate((8, 8, 7)):
+        y = 2.1 - row * 1.6
+        for d in (-.22, .22): box(x, y + d, 0, 8.0, .07, .07, '#93A0B5', .005)
+        for i in range(m):
+            px = x - 3.45 + i * .9; full = row == 2 and i == 6
+            box(px, y, .24, .76, .62, .1, WHITE, .01)
+            for d in (-.23, .23): hcyl(px + d, y - .33, .17, .13, .08, WHITE)
+            if full:
+                box(px, y, .34, .76, .62, .5, GOLD, .02)
+                for k in range(3): coins(px - .24 + k * .24, y, 3, .13, .09)
+            else:
+                for dx, dy, w, d in ((0, .29, .76, .04), (0, -.29, .76, .04), (.36, 0, .04, .62), (-.36, 0, .04, .62)): box(px + dx, y + dy, .34, w, d, .34, '#6E7A90', .005)
+    y = 2.1 - 2 * 1.6; e = x + 3.15
+    box(e, y, .24, 1.3, .66, .2, INK, .02); hcyl(e - .18, y, .74, .3, .85, RED, axis='x'); box(e + .42, y, .44, .48, .66, .72, RED, .04); cyl(e - .42, y, .9, .09, .38, INK, .02); box(e + .42, y - .34, .72, .28, .02, .26, SKY, .01)
+    for d in (-.4, .02, .42): hcyl(e + d, y - .36, .2, .17, .08, WHITE)
+    for d in (-1.9, 1.9): box(x + d, 3.1, 0, .1, .1, 1.7, '#93A0B5', .01)
+    box(x, 3.1, 1.55, 5.6, .14, 1.0, WHITE, .05); up('ASKED: 23 WAGONS', x, 3.02, 2.25, .38, INK); up('ARRIVED: ABOUT 1', x, 3.02, 1.8, .38, RED)
+    woman(x - 3.55, -2.15, 1.15)
+    x = X[9]  # the panchayat window: ask for work and keep the dated slip
+    box(x + .9, 1.3, 0, 4.6, .8, 3.0, WHITE, .05); box(x + .9, 1.1, 3.0, 5.0, 1.4, .22, GREEN, .03); box(x + .9, .86, 1.0, 1.9, .08, 1.25, INK, .02); box(x + .9, .7, .92, 2.2, .45, .1, GOLD, .02)
+    up('WORK REQUESTS', x + .9, .86, 2.62, .36, INK); farmer(x + .9, .72, .8, 1.02)
+    woman(x - 1.6, -.6, 1.9)
+    box(x - .2, -1.0, .8, 1.65, .06, 1.5, WHITE, .02); up('I ASKED', x - .2, -1.05, 2.05, .26, INK); up('FOR WORK', x - .2, -1.05, 1.73, .26, INK); up('Date: ____', x - .2, -1.05, 1.37, .24, RED)
+    for k in range(2): box(x - .2, -1.04, .96 + k * .14, 1.2, .01, .035, GREY, 0)
+    for k in range(3): box(x + 3.55, -.2, k * .2, .9 - k * .05, .6, .18, MUD, .03)
+    for i in range(n - 1):  # her footsteps across each edge
+        e = (X[i] + X[i + 1]) / 2
+        trail([(e - .75, -2.05), (e, -2.2), (e + .75, -2.05)], c=RED if i not in (8,) else '#FF6A5E')
+    for o in bpy.data.objects:
+        if o.type == 'FONT': o.visible_shadow = False  # or signs read double
+    return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
+SCENES = {'dry': (dry_, WHITE), 'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)
