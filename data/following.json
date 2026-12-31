@@ -1,0 +1,218 @@
+{
+ "note": "Stories I’m following, at /following/. One entry per ongoing issue, most pressing first. A story is here only if the site has an article on it. \"stand\" is what is known on the \"checked\" date, from an official source or the site’s own articles and data, never from a headline alone; say when something is only reported. \"next\" holds dated events; past ones drop off by themselves at the next build. \"watch\" is what would change the answer. \"articles\" are WordPress post numbers, newest first; \"series\" is a series slug. Change an entry only when something really happened, and set \"checked\" to that day. Closed stories get \"closed\": \"YYYY-MM-DD\" and one line in \"stand\" on how it ended.",
+ "stories": [
+  {
+   "id": "us-deal",
+   "name": "The India–US trade deal",
+   "question": "Who pays the tariff, and which orders move?",
+   "stand": "Talks were “substantially concluded” on 14 December, but nothing is signed. Most Indian goods still pay the extra 10% that began in July. America proposes 17% if there is a deal, and up to 25% if there isn’t.",
+   "next": [
+    {
+     "date": "2027-01-05",
+     "what": "American comments on the new tariff close"
+    },
+    {
+     "date": "2027-01-25",
+     "what": "Public hearing in the United States"
+    }
+   ],
+   "watch": "A signed text with its list of exempt goods, and a start date.",
+   "articles": [
+    2183,
+    2103
+   ],
+   "series": "two-big-deals",
+   "page": null,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "dry-year",
+   "name": "The dry year",
+   "question": "When the rain fails, who pays, and does it reach your plate?",
+   "stand": "The monsoon brought 87% of its usual rain. The south’s big reservoirs were 34.6% full on 17 December. Tamil Nadu declared drought in all 38 districts on 29 December, and set aside ₹6,000 crore.",
+   "next": [
+    {
+     "date": "2027-01-12",
+     "what": "December’s inflation, with food prices"
+    }
+   ],
+   "watch": "How much wheat is sown, relief money that is actually paid, and grain sold from government stocks.",
+   "articles": [
+    2157
+   ],
+   "series": "the-dry-year",
+   "page": [
+    "/economy/food/",
+    "Rain, reservoirs and food prices"
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "solar",
+   "name": "Rooftop solar",
+   "question": "Who gets the panels before the money runs out?",
+   "stand": "New applications stopped on 18 December, because the scheme had reached its target of one crore homes. Parliament then added ₹27,455 crore, more than the whole original budget.",
+   "next": [
+    {
+     "date": "2027-01-04",
+     "what": "Applications reopen at 4 pm, for places freed by clearing stalled ones"
+    },
+    {
+     "date": "2027-03-31",
+     "what": "Last day for a finished system to earn the subsidy"
+    }
+   ],
+   "watch": "How many poorer homes get panels under the route that states help to fund.",
+   "articles": [
+    1900
+   ],
+   "series": null,
+   "page": null,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "hormuz",
+   "name": "Hormuz and India’s fuel",
+   "question": "How exposed are India’s oil and cooking gas?",
+   "stand": "Two or three ships a day passed through the strait in the week to 27 December, by the IMF’s tracker. In mid-December 2025 it was close to fifty. A barrel of Brent crude cost $88 on 29 December.",
+   "next": [],
+   "watch": "More ships through the strait, and where India’s cooking gas comes from.",
+   "articles": [],
+   "series": "the-2026-oil-shock",
+   "page": [
+    "/hormuz/",
+    "Ships through the strait, every day"
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "rates",
+   "name": "Prices and interest rates",
+   "question": "Will loans get dearer again?",
+   "stand": "Inflation was 6.17% in November, above the RBI’s 6% limit. The RBI has raised its rate twice since October, to 6.00%.",
+   "next": [
+    {
+     "date": "2027-01-12",
+     "what": "December’s inflation"
+    },
+    {
+     "date": "2027-02-05",
+     "what": "The RBI’s next decision"
+    }
+   ],
+   "watch": "Inflation back under 6%, or a third rise.",
+   "articles": [
+    1845,
+    1860,
+    1856
+   ],
+   "series": "when-central-banks-diverge",
+   "page": [
+    "/history/repo-rate/",
+    "Every rate change since 2019"
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "gdp",
+   "name": "India’s growth figures",
+   "question": "How fast is India growing, and how much of it is method?",
+   "stand": "The economy grew 7.9% in July to September, after inflation. Household spending rose 7.1%, and the government’s day-to-day spending fell 0.9%.",
+   "next": [
+    {
+     "date": "2027-01-07",
+     "what": "First official estimate for the whole of 2026-27"
+    },
+    {
+     "date": "2027-02-26",
+     "what": "October to December, and revised figures for earlier years"
+    }
+   ],
+   "watch": "Big revisions to past years, and whether households keep spending.",
+   "articles": [
+    1844,
+    1804
+   ],
+   "series": null,
+   "page": [
+    "/economy/growth/",
+    "Growth, quarter by quarter"
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "budget",
+   "name": "The Budget",
+   "question": "What gets cut to pay for what?",
+   "stand": "Parliament approved ₹1.10 lakh crore of extra cash spending in December. Rooftop solar, fertiliser, defence and food took most of it.",
+   "next": [
+    {
+     "date": "2027-02-01",
+     "what": "Budget day, expected; the date isn’t announced yet"
+    }
+   ],
+   "watch": "The revised figures for this year, which show what was not spent.",
+   "articles": [
+    1900,
+    1113,
+    1079
+   ],
+   "series": "the-politics-of-public-money",
+   "page": [
+    "/economy/budget/",
+    "The Budget, line by line"
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "women-jobs",
+   "name": "Work for young women",
+   "question": "Are more of them finding paid work?",
+   "stand": "In towns and cities, 25.1% of women aged 15 to 29 who wanted work had none in October. For everyone aged 15 and over, the figure was 4.7% in November.",
+   "next": [
+    {
+     "date": "2027-01-15",
+     "what": "December’s jobs bulletin"
+    }
+   ],
+   "watch": "More regular paid jobs, not only a lower unemployment rate.",
+   "articles": [
+    1833
+   ],
+   "series": null,
+   "page": [
+    "/economy/jobs/",
+    "Jobs and pay"
+   ],
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "eu-deal",
+   "name": "The India–EU trade deal",
+   "question": "What gets cheaper, for whom, and when?",
+   "stand": "Signed on 16 December, but not in force. The European Commission is aiming for around the summer of 2027.",
+   "next": [],
+   "watch": "The European Parliament’s vote, and India’s own approval.",
+   "articles": [
+    2183
+   ],
+   "series": "two-big-deals",
+   "page": null,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "chips",
+   "name": "Chip factories and public money",
+   "question": "Do the subsidies build anything lasting?",
+   "stand": "The second programme, worth ₹1,27,500 crore, opened for applications on 6 November. Opening applications doesn’t approve a project or pay out money.",
+   "next": [],
+   "watch": "Names of approved projects, and plants that are working rather than promised.",
+   "articles": [
+    1837
+   ],
+   "series": null,
+   "page": null,
+   "checked": "2026-12-31"
+  }
+ ]
+}

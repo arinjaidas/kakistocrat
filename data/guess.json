@@ -1,0 +1,586 @@
+{
+ "note": "Guess the number, one a day at /guess/. Day 1 is 31 December 2026; the list starts again when it runs out, so keep it long. The answer is never typed here: \"from\" says where the build finds it, and the build stops if it is missing. \"why\" must stay true for good: name the period, and use {v} for the answer. Two hints each: the first is shown from the start, the second after three misses. Add new ones at the END only, so past days keep their number.",
+ "start": "2026-12-31",
+ "items": [
+  {
+   "id": "upi-2026-11",
+   "q": "How many payments did Indians make by UPI in November 2026?",
+   "from": {
+    "series": "upi-volume",
+    "date": "2026-11"
+   },
+   "scale": 0.001,
+   "dp": 1,
+   "pre": "",
+   "unit": "billion",
+   "hints": [
+    "That is one month, for the whole country.",
+    "It is more than 20 billion."
+   ],
+   "why": "UPI carried {v} payments in the month. That is roughly 17 for every person in India.",
+   "url": "/economy/activity/",
+   "page": "Payments and fuel"
+  },
+  {
+   "id": "hormuz-2025-12",
+   "q": "How many ships passed through the Strait of Hormuz on 15 December 2025?",
+   "from": {
+    "series": "pw-strait-of-hormuz",
+    "date": "2025-12-15"
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "",
+   "unit": "ships",
+   "hints": [
+    "The strait is the way out for most of the Gulf’s oil.",
+    "It is about two an hour."
+   ],
+   "why": "The IMF’s ship tracker counted {v} that day. The page shows how few pass now.",
+   "url": "/hormuz/",
+   "page": "Ships through Hormuz"
+  },
+  {
+   "id": "rate-low",
+   "q": "What was the RBI’s repo rate in June 2021?",
+   "from": {
+    "series": "india-repo",
+    "date": "2021-06"
+   },
+   "scale": 1,
+   "dp": 2,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "Money was unusually cheap after the first Covid lockdown.",
+    "It is less than 5%."
+   ],
+   "why": "It was {v}, the lowest in this record, from May 2020 to May 2022.",
+   "url": "/history/repo-rate/",
+   "page": "Repo rate history"
+  },
+  {
+   "id": "pc-bihar",
+   "q": "What was the average income per person in Bihar in 2025-26, for the whole year?",
+   "from": {
+    "state": "Bihar",
+    "field": "pcIncome26"
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "₹",
+   "unit": "",
+   "hints": [
+    "The figure for all of India is ₹2,19,575.",
+    "It is about a third of the Indian average."
+   ],
+   "why": "It was {v}, against ₹2,19,575 for India as a whole.",
+   "url": "/state/bihar/",
+   "page": "Bihar"
+  },
+  {
+   "id": "usa-x",
+   "q": "How much did India sell to the United States in 2025, in goods?",
+   "from": {
+    "trade": "USA",
+    "way": "X",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "$",
+   "unit": "billion dollars",
+   "hints": [
+    "It is India’s biggest customer.",
+    "It is about a fifth of everything India sells abroad."
+   ],
+   "why": "India sold goods worth {v} there, by its own trade records.",
+   "url": "/trade/",
+   "page": "India’s trade"
+  },
+  {
+   "id": "cpi-2013",
+   "q": "What was India’s inflation rate in February 2013?",
+   "from": {
+    "series": "india-cpi",
+    "date": "2013-02"
+   },
+   "scale": 1,
+   "dp": 2,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "Prices were rising much faster than they are now.",
+    "It was in double figures."
+   ],
+   "why": "Prices were {v} higher than a year earlier, the highest in this record, which starts in 2012.",
+   "url": "/history/inflation/",
+   "page": "Inflation history"
+  },
+  {
+   "id": "chn-pc",
+   "q": "What was China’s output per person in 2025, in US dollars?",
+   "from": {
+    "imf": "NGDPDPC",
+    "country": "CHN",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "$",
+   "unit": "dollars",
+   "hints": [
+    "India’s was about $2,700.",
+    "It is about five times India’s."
+   ],
+   "why": "The IMF puts it at {v}.",
+   "url": "/country/china/",
+   "page": "China beside India"
+  },
+  {
+   "id": "tn-growth",
+   "q": "How fast did Tamil Nadu’s economy grow in 2024-25, after inflation?",
+   "from": {
+    "state": "Tamil Nadu",
+    "field": "growth"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "It was one of the fastest of the large states.",
+    "It was in double figures."
+   ],
+   "why": "It grew {v}, by the RBI’s state tables.",
+   "url": "/state/tamil-nadu/",
+   "page": "Tamil Nadu"
+  },
+  {
+   "id": "gst-2020-04",
+   "q": "How much GST was collected in April 2020, the first full month of lockdown?",
+   "from": {
+    "series": "gst-gross",
+    "date": "2020-04"
+   },
+   "scale": 1,
+   "dp": 2,
+   "pre": "",
+   "unit": "lakh crore rupees",
+   "hints": [
+    "A normal month then brought about ₹1 lakh crore.",
+    "It fell by more than half."
+   ],
+   "why": "Only ₹{v} was collected. April 2026 brought ₹2.43 lakh crore.",
+   "url": "/history/gst/",
+   "page": "GST history"
+  },
+  {
+   "id": "chn-m",
+   "q": "How much did India buy from China in 2025, in goods?",
+   "from": {
+    "trade": "CHN",
+    "way": "M",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "$",
+   "unit": "billion dollars",
+   "hints": [
+    "India buys far more from China than it sells there.",
+    "It is more than $100 billion."
+   ],
+   "why": "India bought goods worth {v}.",
+   "url": "/trade/",
+   "page": "India’s trade"
+  },
+  {
+   "id": "jobs-youth",
+   "q": "What share of Indians aged 15 to 29 who wanted work had none in November 2026?",
+   "from": {
+    "series": "jobs-ur-youth",
+    "date": "2026-11"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "For everyone aged 15 and over it was 4.7%.",
+    "It is about three times that."
+   ],
+   "why": "It was {v} of those working or looking for work.",
+   "url": "/economy/jobs/",
+   "page": "Jobs and pay"
+  },
+  {
+   "id": "jpn-debt",
+   "q": "How large was Japan’s government debt in 2025, as a share of its yearly output?",
+   "from": {
+    "imf": "GGXWDG_NGDP",
+    "country": "JPN",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "India’s was about 84%.",
+    "It is more than twice the size of the whole economy."
+   ],
+   "why": "It was {v} of a year’s output, by the IMF’s estimate.",
+   "url": "/world/",
+   "page": "India in the world"
+  },
+  {
+   "id": "ka-pc",
+   "q": "What was the average income per person in Karnataka in 2025-26, for the whole year?",
+   "from": {
+    "state": "Karnataka",
+    "field": "pcIncome26"
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "₹",
+   "unit": "",
+   "hints": [
+    "The figure for all of India is ₹2,19,575.",
+    "It is nearly twice the Indian average."
+   ],
+   "why": "It was {v}, among the highest of the large states.",
+   "url": "/state/karnataka/",
+   "page": "Karnataka"
+  },
+  {
+   "id": "oil-2020",
+   "q": "What did a barrel of Brent crude oil cost in April 2020?",
+   "from": {
+    "series": "wb-brent",
+    "date": "2020-04"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "$",
+   "unit": "dollars",
+   "hints": [
+    "Planes were grounded and roads were empty.",
+    "It was less than half the price of a few months earlier."
+   ],
+   "why": "It averaged {v}. In November 2026 it averaged $95.3.",
+   "url": "/commodities/",
+   "page": "Commodities"
+  },
+  {
+   "id": "ban-pop",
+   "q": "How many people lived in Bangladesh in 2025?",
+   "from": {
+    "imf": "LP",
+    "country": "BGD",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "",
+   "unit": "million",
+   "hints": [
+    "It has about a tenth as many people as India, or a little more.",
+    "It is between 150 and 200 million."
+   ],
+   "why": "About {v} people, by the IMF’s figures.",
+   "url": "/country/bangladesh/",
+   "page": "Bangladesh beside India"
+  },
+  {
+   "id": "pb-debt",
+   "q": "How much did Punjab’s government owe in March 2026, as a share of the state’s yearly output?",
+   "from": {
+    "state": "Punjab",
+    "field": "debt"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "For all states together it was 29.2%.",
+    "It is among the highest of the large states."
+   ],
+   "why": "It owed {v} of the state’s output, by its own budget estimate.",
+   "url": "/state/punjab/",
+   "page": "Punjab"
+  },
+  {
+   "id": "inr-2013",
+   "q": "What did one US dollar cost in rupees in 2013, on average?",
+   "from": {
+    "rupee": "2013"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "₹",
+   "unit": "",
+   "hints": [
+    "The rupee fell sharply that summer.",
+    "It is between ₹50 and ₹70."
+   ],
+   "why": "It averaged {v}. In 2026 the average was about ₹94.",
+   "url": "/history/rupee-dollar/",
+   "page": "Dollar to rupee"
+  },
+  {
+   "id": "uae-x",
+   "q": "How much did India sell to the United Arab Emirates in 2025, in goods?",
+   "from": {
+    "trade": "ARE",
+    "way": "X",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "$",
+   "unit": "billion dollars",
+   "hints": [
+    "It is one of India’s biggest customers.",
+    "It is less than half of what the US buys."
+   ],
+   "why": "India sold goods worth {v} there.",
+   "url": "/trade/",
+   "page": "India’s trade"
+  },
+  {
+   "id": "food-2023-07",
+   "q": "How much dearer was food in July 2023 than a year before?",
+   "from": {
+    "series": "cpi-food",
+    "date": "2023-07"
+   },
+   "scale": 1,
+   "dp": 2,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "Tomatoes crossed ₹100 a kilo that month.",
+    "It was in double figures."
+   ],
+   "why": "Food cost {v} more. In November 2026 the rise was 9.04%.",
+   "url": "/economy/prices/",
+   "page": "Inflation"
+  },
+  {
+   "id": "vnm-pc",
+   "q": "What was Vietnam’s output per person in 2025, in US dollars?",
+   "from": {
+    "imf": "NGDPDPC",
+    "country": "VNM",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "$",
+   "unit": "dollars",
+   "hints": [
+    "India’s was about $2,700.",
+    "It is less than twice India’s."
+   ],
+   "why": "The IMF puts it at {v}.",
+   "url": "/country/vietnam/",
+   "page": "Vietnam beside India"
+  },
+  {
+   "id": "ka-cpi",
+   "q": "How fast were prices rising in Karnataka in November 2026, on a year earlier?",
+   "from": {
+    "state": "Karnataka",
+    "field": "cpi"
+   },
+   "scale": 1,
+   "dp": 2,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "For India as a whole it was 6.17%.",
+    "It was one of the highest of the large states."
+   ],
+   "why": "Prices there were {v} higher than a year before.",
+   "url": "/state/karnataka/",
+   "page": "Karnataka"
+  },
+  {
+   "id": "rus-m",
+   "q": "How much did India buy from Russia in 2025, in goods?",
+   "from": {
+    "trade": "RUS",
+    "way": "M",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "$",
+   "unit": "billion dollars",
+   "hints": [
+    "Most of it was oil.",
+    "In 2021 it was under $10 billion."
+   ],
+   "why": "India bought goods worth {v}.",
+   "url": "/trade/",
+   "page": "India’s trade"
+  },
+  {
+   "id": "gdp-2026-q2",
+   "q": "How much bigger was India’s economy in July to September 2026 than a year before, after inflation?",
+   "from": {
+    "series": "gdp-q",
+    "date": "2026-09"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "The quarter before, the figure was 7.8%.",
+    "It is between 7% and 9%."
+   ],
+   "why": "It grew {v}, by the official estimate of 30 November 2026.",
+   "url": "/economy/growth/",
+   "page": "Growth"
+  },
+  {
+   "id": "uk-pc",
+   "q": "What was the average income per person in Uttarakhand in 2025-26, for the whole year?",
+   "from": {
+    "state": "Uttarakhand",
+    "field": "pcIncome26"
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "₹",
+   "unit": "",
+   "hints": [
+    "The figure for all of India is ₹2,19,575.",
+    "It is above the Indian average."
+   ],
+   "why": "It was {v}.",
+   "url": "/state/uttarakhand/",
+   "page": "Uttarakhand"
+  },
+  {
+   "id": "usa-debt",
+   "q": "How large was America’s government debt in 2025, as a share of its yearly output?",
+   "from": {
+    "imf": "GGXWDG_NGDP",
+    "country": "USA",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "India’s was about 84%.",
+    "It is more than one whole year of output."
+   ],
+   "why": "It was {v} of a year’s output, by the IMF’s estimate.",
+   "url": "/world/",
+   "page": "India in the world"
+  },
+  {
+   "id": "gold-2016",
+   "q": "What did an ounce of gold cost in January 2016?",
+   "from": {
+    "series": "wb-gold",
+    "date": "2016-01"
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "$",
+   "unit": "dollars",
+   "hints": [
+    "An ounce is about 31 grams.",
+    "It was a little over $1,000."
+   ],
+   "why": "It cost {v}. See the page for what it costs now.",
+   "url": "/commodities/",
+   "page": "Commodities"
+  },
+  {
+   "id": "gj-debt",
+   "q": "How much did Gujarat’s government owe in March 2026, as a share of the state’s yearly output?",
+   "from": {
+    "state": "Gujarat",
+    "field": "debt"
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "For all states together it was 29.2%.",
+    "It is well below the average."
+   ],
+   "why": "It owed {v}, by its own budget estimate.",
+   "url": "/state/gujarat/",
+   "page": "Gujarat"
+  },
+  {
+   "id": "gbr-x",
+   "q": "How much did India sell to Britain in 2025, in goods?",
+   "from": {
+    "trade": "GBR",
+    "way": "X",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 1,
+   "pre": "$",
+   "unit": "billion dollars",
+   "hints": [
+    "A trade deal between them began in July 2026.",
+    "It is between $10 billion and $20 billion."
+   ],
+   "why": "India sold goods worth {v} there.",
+   "url": "/trade/",
+   "page": "India’s trade"
+  },
+  {
+   "id": "repo-2023",
+   "q": "What was the RBI’s repo rate in June 2023?",
+   "from": {
+    "series": "india-repo",
+    "date": "2023-06"
+   },
+   "scale": 1,
+   "dp": 2,
+   "pre": "",
+   "unit": "%",
+   "hints": [
+    "It had risen six times in ten months.",
+    "It stayed there for two years."
+   ],
+   "why": "It was {v}, and did not move until February 2025.",
+   "url": "/history/repo-rate/",
+   "page": "Repo rate history"
+  },
+  {
+   "id": "ind-pop",
+   "q": "How many people lived in India in 2025?",
+   "from": {
+    "imf": "LP",
+    "country": "IND",
+    "year": 2025
+   },
+   "scale": 1,
+   "dp": 0,
+   "pre": "",
+   "unit": "million",
+   "hints": [
+    "China has slightly fewer.",
+    "It is between 1,400 and 1,500 million."
+   ],
+   "why": "About {v} people, by the IMF’s figures.",
+   "url": "/world/",
+   "page": "India in the world"
+  }
+ ]
+}
