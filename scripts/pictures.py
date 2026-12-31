@@ -601,6 +601,34 @@ def drought(A):  # crop relief for one lost irrigated acre (8,900 rupees) and th
     return view((.05, 0, 1.55), 9.0, el=25)
 SCENES['drought'] = drought
 
+def notyet(A):  # the deal is signed, and the customs barrier is still down: the lorry waits at the old duty
+    def signed():  # the agreement on its table, two signatures, a seal and the pen
+        for a in (-1.0, 1.0):
+            for b in (-.55, .55): cyl(a, b, 0, .08, .9, INK, .01, n=20)
+        box(0, 0, .9, 2.5, 1.5, .14, WHITE, .04)
+        sheet(0, .25, 1.04, 1.7, 2.1, 4, None)
+        upright(cyl(0, 0, 0, .24, .08, RED, .02), .45, .18, 1.5)
+        for x in (-.55, -.02): 
+            pts = [(x + i * .05, .19, 1.55 + .08 * math.sin(i * 1.9) * (1 - i / 14)) for i in range(9)]
+            for u, v in zip(pts, pts[1:]): rod(u, v, .022, BLUE)
+        rod((-.7, -.45, 1.11), (.55, -.3, 1.11), .075, INK); rod((.55, -.3, 1.11), (.8, -.27, 1.11), .03, GOLD)
+    group(signed, (-2.3, -1.2, 0), .08)
+    box(1.45, .55, 0, 4.7, 2.0, .1, DARK, .02)  # the road
+    for i in range(5): box(-.45 + i * .95, .55, .1, .45, .1, .02, WHITE, 0)
+    crate_ = lambda x, z: (box(x, .55, z, 1.0, 1.2, .8, '#D9A066', .03), box(x, .55, z + .005, .2, 1.22, .8, '#F3E3CC', .03))
+    box(2.6, .55, .55, 2.3, 1.35, .18, INK, .03); crate_(2.0, .73); crate_(3.1, .73); group(lambda: crate(0, 0, 1.5, 1.1, .42), (2.55, .55, 1.53))
+    for i, (a, b, z) in enumerate([(2.1, .2, 1.65), (2.55, .2, 1.65), (3.0, .2, 1.65), (2.1, .9, 1.65), (2.55, .9, 1.65), (3.0, .9, 1.65), (2.32, .55, 1.95), (2.8, .55, 1.95)]): apple(a, b, z, .27, RED)
+    box(.95, .55, .55, .85, 1.3, 1.35, RED, .14); box(.95, -.12, 1.25, .55, .04, .5, SKY, .01); box(.51, .55, 1.25, .04, .95, .5, SKY, .01)
+    for x in (.95, 2.1, 3.2):
+        for y in (-.13, 1.23): upright(cyl(0, 0, 0, .36, .24, INK, .06), x, y, .46); upright(cyl(0, 0, 0, .14, .27, GREY, .02), x, y, .46)
+    box(-.15, -.7, 0, .34, .34, 1.45, INK, .04)  # the barrier, down across the road
+    def arm():
+        for i in range(7): box(0, i * .42, 0, .18, .42, .24, RED if i % 2 == 0 else WHITE, .01)
+    group(arm, (-.15, -.55, 1.22))
+    box(.1, 2.2, 0, 1.2, 1.0, 2.0, WHITE, .04); box(.1, 2.2, 2.0, 1.5, 1.3, .18, RED, .04); box(.1, 1.68, .95, .75, .04, .65, SKY, .01)
+    return view((.1, 0, 1.35), 9.0, az=-68, el=25)
+SCENES['notyet'] = notyet
+
 def render(name, out, w, h, n):
     S = bpy.context.scene; L.MATS.clear()
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
