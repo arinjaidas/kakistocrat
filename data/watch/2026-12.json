@@ -2239,6 +2239,143 @@
    "ministry": [
     "finance"
    ]
+  },
+  {
+   "id": "2026-12-31-up-old-age-pension",
+   "date": "2026-12-31",
+   "by": "state",
+   "body": "Uttar Pradesh cabinet",
+   "what": "Uttar Pradesh approves raising the old-age pension from ₹1,000 to ₹1,500 a month",
+   "who": "Older people on the state pension, which is to cover up to 75 lakh instead of 67.50 lakh. Pensions for disabled people and destitute women also rise.",
+   "stage": "Approved",
+   "big": true,
+   "source": "https://indianmasterminds.com/news/up-cabinet-approves-32-proposals-semiconductor-policy-expressway-pension-hike-263196/",
+   "sourceName": "Indian Masterminds",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/states/government/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-31-up-health-cover",
+   "date": "2026-12-31",
+   "by": "state",
+   "body": "Uttar Pradesh cabinet",
+   "what": "Uttar Pradesh approves adding 2.04 crore ration-card families to its free treatment scheme",
+   "who": "Families covered by the food security law who were not yet in the Chief Minister’s health scheme.",
+   "stage": "Approved",
+   "big": true,
+   "source": "https://indianmasterminds.com/news/up-cabinet-approves-32-proposals-semiconductor-policy-expressway-pension-hike-263196/",
+   "sourceName": "Indian Masterminds",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/states/government/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2026-12-31-up-chip-policy",
+   "date": "2026-12-31",
+   "by": "state",
+   "body": "Uttar Pradesh cabinet",
+   "what": "Uttar Pradesh approves a semiconductor policy to draw chip factories",
+   "who": "Chip makers. The state policy is lined up with the Centre’s proposed second chip programme.",
+   "stage": "Approved",
+   "source": "https://indianmasterminds.com/news/up-cabinet-approves-32-proposals-semiconductor-policy-expressway-pension-hike-263196/",
+   "sourceName": "Indian Masterminds",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/states/government/"
+   ]
+  },
+  {
+   "id": "2026-12-31-up-expressways",
+   "date": "2026-12-31",
+   "by": "state",
+   "body": "Uttar Pradesh cabinet",
+   "what": "Uttar Pradesh clears a 117 km link expressway and an extension of the Ganga Expressway to Haridwar",
+   "who": "Travellers and landowners along the routes. The link road is to have six lanes and join the Vindhya and Purvanchal sides.",
+   "stage": "Approved",
+   "source": "https://indianmasterminds.com/news/up-cabinet-approves-32-proposals-semiconductor-policy-expressway-pension-hike-263196/",
+   "sourceName": "Indian Masterminds",
+   "tags": [
+    "/state/uttar-pradesh/",
+    "/states/government/",
+    "/industry/construction/"
+   ]
+  },
+  {
+   "id": "2026-12-31-gst-assent",
+   "date": "2026-12-31",
+   "by": "parliament",
+   "body": "The President",
+   "what": "The President signs the laws that end GST officers’ power to arrest taxpayers",
+   "who": "Businesses. The main central changes start on 1 April 2027, and prosecution begins at ₹5 crore instead of ₹1 crore.",
+   "stage": "Signed",
+   "starts": "2027-04-01",
+   "big": true,
+   "source": "https://currentaffairs.adda247.com/president-droupadi-murmu-gives-assent-to-three-gst-amendment-bills/",
+   "sourceName": "Adda247",
+   "ministry": [
+    "finance"
+   ],
+   "tags": [
+    "/economy/gst/",
+    "/government/"
+   ]
+  },
+  {
+   "id": "2026-12-31-broadcast-rules",
+   "date": "2026-12-31",
+   "by": "centre",
+   "body": "Information and broadcasting ministry",
+   "what": "New TV and radio rules replace old licences and let channels be sent over the internet",
+   "who": "TV channels, satellite TV firms and private FM radio. Satellite TV firms pay 8% of adjusted revenue, at least ₹1 crore a year.",
+   "stage": "In force",
+   "source": "https://www.exchange4media.com/media-tv-news/new-broadcast-rules-open-cloud-route-for-tv-channels-dth-operators-face-setback-161855.html",
+   "sourceName": "exchange4media",
+   "ministry": [
+    "information-and-broadcasting"
+   ],
+   "tags": [
+    "/government/"
+   ]
+  },
+  {
+   "id": "2026-12-30-tripura-da",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Tripura cabinet",
+   "what": "Tripura raises dearness allowance by 3 points to 47% from 1 January, about ₹300 crore a year",
+   "who": "State government employees and pensioners. Central government staff get 63%.",
+   "stage": "Approved",
+   "crore": 300,
+   "starts": "2027-01-01",
+   "source": "https://www.nationpress.com/all/tripura-raises-da-dr-to-47percent-from-january",
+   "sourceName": "NationPress",
+   "tags": [
+    "/state/tripura/",
+    "/states/government/"
+   ]
+  },
+  {
+   "id": "2026-12-30-godhna-power",
+   "date": "2026-12-30",
+   "by": "state",
+   "body": "Karnataka Power Corporation",
+   "what": "Karnataka’s power company and JSW Energy sign for a ₹19,200 crore coal power plant in Chhattisgarh",
+   "who": "Karnataka’s power users. The 1,600 MW plant is 74% JSW’s and is meant to start in 2030-31, once it gets clearances.",
+   "stage": "Signed",
+   "crore": 19200,
+   "claim": true,
+   "source": "https://thebengalurulive.com/kpcl-jsw-energy-joint-venture-agreement-1600-mw-godhna-chhattisgarh-thermal-plant-19200-crore-shivakumar/",
+   "sourceName": "The Bengaluru Live",
+   "tags": [
+    "/state/karnataka/",
+    "/state/chhattisgarh/",
+    "/industry/power/"
+   ]
   }
  ]
 }
