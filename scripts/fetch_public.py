@@ -177,7 +177,10 @@ def gst():
     c['source'] = 'Goods and Services Tax Network, state-wise GST collection workbooks (tutorial.gst.gov.in)'; save('gst', c)
     print('GST:', len(c['months']), 'months to', max(c['months'], default=''), len(c['states']), 'states')
 
+def bills():
+    import parliament; parliament.parliament()
+
 if __name__ == '__main__':
-    for f in (sys.argv[1:] or ['plfs', 'gst', 'rbi_releases']):
+    for f in (sys.argv[1:] or ['plfs', 'gst', 'rbi_releases', 'bills']):
         try: globals()[f]()
         except Exception as e: print(f, 'failed:', repr(e))
