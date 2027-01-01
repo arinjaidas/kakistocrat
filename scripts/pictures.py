@@ -629,6 +629,38 @@ def notyet(A):  # the deal is signed, and the customs barrier is still down: the
     return view((.1, 0, 1.35), 9.0, az=-68, el=25)
 SCENES['notyet'] = notyet
 
+def rock(x, y, z, sx, sy, sz, seed, c='#C7A27C'):  # a rough boulder, flat faces
+    import random; r = random.Random(seed); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=(x, y, z)); o = bpy.context.object
+    for v in o.data.vertices: v.co *= r.uniform(.72, 1.18); v.co.z = max(v.co.z, -.05)
+    o.scale = (sx, sy, sz); return done(o, c, 0, rough=.85)
+def gascylinder(x, y, z, s=1.0):  # a kitchen cylinder: foot ring, red body, guard ring and valve
+    def f():
+        cyl(0, 0, 0, .52, .16, RED, .02); cyl(0, 0, .14, .66, 1.25, RED, .26)
+        cyl(0, 0, 1.36, .1, .18, '#C9A24A', .01, metal=.5); ball(0, 0, 1.46, .12, INK)
+        for a in (.3, 2.4, 4.5): box(.36 * math.cos(a), .36 * math.sin(a), 1.34, .07, .16, .38, RED, .01, rot=a)
+        tor(0, 0, 1.72, .38, .055, RED, (0, 0, 0))
+    return group(f, (x, y, z), 0, s)
+def hormuz(A):  # a gas carrier passing a narrow rocky strait, and the kitchen at the other end of the voyage
+    box(.25, 1.05, 0, 7.4, 2.5, .16, '#2E7FD6', .04, rough=.25)
+    for i, (a, b, k) in enumerate(((-2.6, .35, 1.0), (.2, .15, .8), (2.9, .5, 1.1), (-.9, 1.9, .9), (1.9, 1.85, .7))): box(a, b, .17, .55 * k, .05, .012, WHITE, 0)
+    for i, (a, b, sx, sy, sz) in enumerate(((-2.7, 2.75, 1.1, .75, 1.35), (-1.35, 2.85, .9, .6, .85), (2.2, 2.75, .9, .65, .9), (3.35, 2.6, .85, .8, 1.6))): rock(a, b, .05, sx, sy, sz, i + 3)
+    for a, b, sx, sy, sz, k in ((2.55, -.5, .8, .5, .8, 11), (3.55, -.15, .65, .5, .55, 14), (1.65, -.45, .42, .34, .34, 17)): rock(a, b, .05, sx, sy, sz, k)
+    ship(.55, 1.05, 1.0, INK, cargo=())
+    for i in range(3): ball(-.35 + i * .95, 1.05, .78, .45, WHITE, rough=.3)
+    box(-1.75, -1.5, 0, 3.4, 1.7, .22, WHITE, .05)
+    gascylinder(-2.6, -1.4, .22, 1.18)
+    box(-.95, -1.5, .22, 1.7, 1.15, .34, '#B9C2CF', .08, metal=.6, rough=.3)
+    for a in (-1.35, -.55):
+        tor(a, -1.5, .6, .24, .045, INK, (0, 0, 0))
+    for i in range(7):
+        a = i * 2 * math.pi / 7; cyl(-1.35 + .17 * math.cos(a), -1.5 + .17 * math.sin(a), .56, .055, .26, '#3E8BFF', 0, n=12, r2=.005)
+    cyl(-.55, -1.5, .64, .38, .42, '#C9D0DB', .06, metal=.5, rough=.3); cyl(-.55, -1.5, 1.06, .41, .06, GREY, .02, metal=.5); ball(-.55, -1.5, 1.1, .09, INK)
+    for a in (-1.35, -.55): upright(cyl(0, 0, 0, .09, .1, INK, .02), a, -2.1, .38)
+    pts = [(-2.6, -1.4, 2.0), (-2.15, -1.75, 2.05), (-1.9, -2.0, 1.1), (-1.75, -1.9, .45), (-1.6, -1.6, .42)]
+    for u, v in zip(pts, pts[1:]): rod(u, v, .05, DARK); ball(v[0], v[1], v[2] - .05, .05, DARK)
+    return view((.2, .3, 1.15), 9.7, az=-66, el=28)
+SCENES['hormuz'] = hormuz
+
 def render(name, out, w, h, n):
     S = bpy.context.scene; L.MATS.clear()
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
