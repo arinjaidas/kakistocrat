@@ -15,6 +15,78 @@
     "/company/ambujacem/",
     "/industry/construction-materials/"
    ]
+  },
+  {
+   "id": "2027-01-01-jet-fuel",
+   "date": "2027-01-01",
+   "by": "company",
+   "body": "State oil companies",
+   "what": "State oil firms cut jet fuel by ₹19,681 a kilolitre; petrol, diesel and cooking gas stay the same",
+   "who": "Airlines. The home-market price of jet fuel falls from ₹1,15,008 to ₹95,327 a kilolitre, the second monthly cut.",
+   "stage": "In force",
+   "big": true,
+   "source": "https://www.indiatvnews.com/business/news/oil-companies-reduce-price-of-aviation-fuel-rates-of-petrol-diesel-and-cooking-gas-remain-unchanged-2027-01-01-1063353",
+   "sourceName": "India TV",
+   "tags": [
+    "/industry/oil-gas-and-consumable-fuels/",
+    "/daily-life/"
+   ]
+  },
+  {
+   "id": "2027-01-01-diesel-export-tax",
+   "date": "2027-01-01",
+   "by": "centre",
+   "body": "Finance ministry",
+   "what": "The Centre ends the windfall tax on diesel exports, which was 50 paise a litre",
+   "who": "Refiners that sell diesel abroad. The tax on jet fuel exports was already zero.",
+   "stage": "In force",
+   "source": "https://www.nationpress.com/business/diesel-export-windfall-tax-cut-to-zero",
+   "sourceName": "NationPress",
+   "ministry": [
+    "finance"
+   ],
+   "tags": [
+    "/industry/oil-gas-and-consumable-fuels/",
+    "/trade/"
+   ]
+  },
+  {
+   "id": "2027-01-01-cotton-duty",
+   "date": "2027-01-01",
+   "by": "centre",
+   "body": "Central government",
+   "what": "Imported cotton stays free of customs duty for six more months, until 30 June 2027",
+   "who": "Textile and clothing makers, and cotton farmers who compete with imports. The exemption was due to end on 31 December.",
+   "stage": "Ordered",
+   "big": true,
+   "source": "https://www.angelone.in/news/economy/indian-government-extends-cotton-import-duty-exemption-until-june-30-2027",
+   "sourceName": "Angel One",
+   "ministry": [
+    "finance",
+    "textiles"
+   ],
+   "tags": [
+    "/industry/textiles/",
+    "/trade/"
+   ]
+  },
+  {
+   "id": "2027-01-01-telangana-drought",
+   "date": "2027-01-01",
+   "by": "state",
+   "body": "Telangana government",
+   "what": "Telangana orders a ₹30,000 crore drought programme for every village and ward, to 12 June",
+   "who": "The 365 drought-hit mandals come first. Rythu Bharosa money is due to reach 71 lakh farmers on 8 February.",
+   "stage": "Ordered",
+   "crore": 30000,
+   "big": true,
+   "source": "https://www.deccanherald.com/india/telangana/telangana-to-roll-out-el-nino-linked-drought-mitigation-programme-4274555",
+   "sourceName": "Deccan Herald",
+   "tags": [
+    "/state/telangana/",
+    "/states/government/",
+    "/economy/food/"
+   ]
   }
  ]
 }

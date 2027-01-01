@@ -29,7 +29,7 @@
    "id": "dry-year",
    "name": "The dry year",
    "question": "When the rain fails, who pays, and does it reach your plate?",
-   "stand": "The monsoon brought 87% of its usual rain. The south’s big reservoirs were 34.6% full on 17 December. Tamil Nadu declared drought in all 38 districts on 29 December, and set aside ₹6,000 crore.",
+   "stand": "The monsoon brought 87% of its usual rain. The south’s big reservoirs were 34.6% full on 17 December. Tamil Nadu declared drought in all 38 districts on 29 December, and set aside ₹6,000 crore. Telangana ordered a ₹30,000 crore drought programme on 1 January.",
    "next": [
     {
      "date": "2027-01-12",
@@ -45,7 +45,7 @@
     "/economy/food/",
     "Rain, reservoirs and food prices"
    ],
-   "checked": "2026-12-31"
+   "checked": "2027-01-02"
   },
   {
    "id": "solar",
