@@ -1,35 +1,35 @@
 {
   "title": "Union Budget 2026-27",
-  "through": "October 2026",
-  "monthsElapsed": 7,
-  "released": "2026-11-30",
-  "checked": "2026-12-01",
+  "through": "November 2026",
+  "monthsElapsed": 8,
+  "released": "2026-12-31",
+  "checked": "2027-01-01",
   "gdpBE": 39300393,
-  "note": "All figures in ₹ crore. Actuals are the Controller General of Accounts' unaudited provisional figures for April–October 2026. Budget Estimates are from Budget at a Glance 2026-27.",
+  "note": "All figures in ₹ crore. Actuals are the Controller General of Accounts' unaudited provisional figures for April–November 2026. Budget Estimates are from Budget at a Glance 2026-27.",
   "items": [
-    { "id": "receipts", "label": "Total receipts (non-debt)", "group": "receipts", "be": 3651547, "actual": 1951045, "prevPct": 51.5, "lead": true },
-    { "id": "nettax", "label": "Net tax revenue (Centre)", "group": "receipts", "be": 2866922, "actual": 1357055, "note": "In April–September, gross tax collections grew about 6% year on year. Excise duty fell about 22% after the cut on petrol and diesel; income tax grew about 7%." },
-    { "id": "nontax", "label": "Non-tax revenue", "group": "receipts", "be": 666228, "actual": 510793, "note": "Front-loaded by the RBI's record ₹2.87 lakh crore surplus transfer in May." },
-    { "id": "ndcr", "label": "Non-debt capital receipts", "group": "receipts", "be": 118397, "actual": 83197, "note": "Mainly loan recoveries and disinvestment." },
-    { "id": "expenditure", "label": "Total expenditure", "group": "spending", "be": 5347315, "actual": 2905415, "prevPct": 51.8, "lead": true },
-    { "id": "revexp", "label": "Revenue expenditure", "group": "spending", "be": 4125494, "actual": 2200485, "note": "In April–September, up about 10% year on year, led by subsidies." },
-    { "id": "interest", "label": "Interest payments", "group": "spending", "be": 1403972, "actual": 749814 },
-    { "id": "capex", "label": "Capital expenditure", "group": "spending", "be": 1221821, "actual": 704930, "note": "Up about 13% year on year in the first half, but September alone fell about 3%." },
-    { "id": "fd", "label": "Fiscal deficit", "group": "deficit", "be": 1695768, "actual": 954370, "prevPct": 52.6, "lead": true, "note": "Total expenditure minus non-debt receipts." }
+    { "id": "receipts", "label": "Total receipts (non-debt)", "group": "receipts", "be": 3651547, "actual": 2133979, "prevPct": 55.7, "lead": true },
+    { "id": "nettax", "label": "Net tax revenue (Centre)", "group": "receipts", "be": 2866922, "actual": 1505722, "note": "In April–September, gross tax collections grew about 6% year on year. Excise duty fell about 22% after the cut on petrol and diesel; income tax grew about 7%." },
+    { "id": "nontax", "label": "Non-tax revenue", "group": "receipts", "be": 666228, "actual": 542480, "note": "Front-loaded by the RBI's record ₹2.87 lakh crore surplus transfer in May." },
+    { "id": "ndcr", "label": "Non-debt capital receipts", "group": "receipts", "be": 118397, "actual": 85777, "note": "Mainly loan recoveries and disinvestment." },
+    { "id": "expenditure", "label": "Total expenditure", "group": "spending", "be": 5347315, "actual": 3205378, "prevPct": 57.8, "lead": true },
+    { "id": "revexp", "label": "Revenue expenditure", "group": "spending", "be": 4125494, "actual": 2450886, "note": "In April–September, up about 10% year on year, led by subsidies." },
+    { "id": "interest", "label": "Interest payments", "group": "spending", "be": 1403972, "actual": 837153 },
+    { "id": "capex", "label": "Capital expenditure", "group": "spending", "be": 1221821, "actual": 754492, "note": "Up about 13% year on year in the first half, but September alone fell about 3%." },
+    { "id": "fd", "label": "Fiscal deficit", "group": "deficit", "be": 1695768, "actual": 1071399, "prevPct": 62.3, "lead": true, "note": "Total expenditure minus non-debt receipts." }
   ],
   "extra": [
-    { "label": "Major subsidies", "actual": 252305, "note": "Urea at 77% and nutrient-based fertiliser subsidy at 76% of their budgets by October." },
-    { "label": "Tax devolution to states", "actual": 917445, "note": "₹82,488 crore more than in April–October 2025." }
+    { "label": "Major subsidies", "actual": 286534, "note": "Urea at 77% and nutrient-based fertiliser subsidy at 76% of their budgets by October." },
+    { "label": "Tax devolution to states", "actual": 1026464, "note": "₹89,903 crore more than in April–November 2025." }
   ],
   "fdPath": {
-    "months": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
-    "fy27": [21.4, 9.6, 18.2, 26.8, 41.9, 42.1, 56.3],
-    "fy27amt": [362303, 162354, 307833, 455144, 710249, 714413, 954370],
-    "fy26": [11.9, 0.8, 17.9, 29.9, 38.1, 36.5, 52.6]
+    "months": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+    "fy27": [21.4, 9.6, 18.2, 26.8, 41.9, 42.1, 56.3, 63.2],
+    "fy27amt": [362303, 162354, 307833, 455144, 710249, 714413, 954370, 1071399],
+    "fy26": [11.9, 0.8, 17.9, 29.9, 38.1, 36.5, 52.6, 62.3]
   },
   "sources": [
-    { "name": "Controller General of Accounts, Union Government Accounts at a Glance as at the end of October 2026", "url": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm" },
-    { "name": "Ministry of Finance, Monthly review of accounts up to October 2026 (PIB, 30 Nov 2026)", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343804" },
+    { "name": "Ministry of Finance, Monthly review of accounts up to November 2026 (PIB summary of the CGA accounts, 31 Dec 2026)", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357716" },
+    { "name": "Controller General of Accounts, Union Government Accounts at a Glance as at the end of November 2025 (last year's shares)", "url": "https://cga.nic.in/writereaddata/MonthAccount/112025/DATA2526.htm" },
     { "name": "Budget at a Glance 2026-27, Department of Expenditure", "url": "https://doe.gov.in/files/whats_new_documents/budget_at_a_glance.pdf" },
     { "name": "PRS Legislative Research, Union Budget 2026-27 Analysis", "url": "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf" },
     { "name": "RBI Bulletin, Central government finances, April–May 2026", "url": "https://rbi.org.in/ScriptS/BS_ViewBulletin.aspx?Id=24333" },
