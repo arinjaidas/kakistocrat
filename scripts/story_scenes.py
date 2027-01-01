@@ -733,7 +733,104 @@ def dry_(A):  # ten slides: a farm worker in red walks from a dried paddy field 
     for o in bpy.data.objects:
         if o.type == 'FONT': o.visible_shadow = False  # or signs read double
     return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
-SCENES = {'dry': (dry_, WHITE), 'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def apple(x, y, z, r=.2):  # z is the bottom
+    ball(x, y, z, r, RED, rough=.3); rod((x, y, z + r * 1.85), (x + r * .2, y, z + r * 2.45), r * .09, '#5A3A22')
+    o = box(x + r * .42, y, z + r * 2.12, r * .55, r * .3, r * .1, '#3BAF4A', 0); o.rotation_euler = (0, -.4, 0)
+def apples(x, y, s=1.0, z=0):  # the crate the story follows: slats, and red apples heaped on top
+    for d in (-.5, .5): box(x, y + d * s, z, 1.7 * s, .09 * s, .24 * s, '#D9A066', .01); box(x, y + d * s, z + .34 * s, 1.7 * s, .09 * s, .24 * s, '#D9A066', .01)
+    for d in (-.82, .82): box(x + d * s, y, z, .09 * s, 1.08 * s, .66 * s, '#A9733F', .01)
+    box(x, y, z, 1.6 * s, 1.0 * s, .08 * s, '#A9733F', .01)
+    for j, q in enumerate((-.28, .05, .32)):
+        for i in range(5): apple(x + (i - 2) * .32 * s + (j % 2) * .06 * s, y + q * s, z + (.42 + .05 * j) * s, .19 * s)
+    for i in range(3): apple(x + (i - 1) * .36 * s, y + .05 * s, z + .72 * s, .19 * s)
+def hands(x, y, s, a, b):  # two people shaking hands
+    for d, c in ((-1, a), (1, b)):
+        person(x + d * .72 * s, y, c, 1.75 * s); rod((x + d * .68 * s, y - .18 * s, 1.08 * s), (x, y - .38 * s, .84 * s), .075 * s, c)
+    ball(x, y - .38 * s, .74 * s, .11 * s, '#9A6446')
+def deal_(A):  # ten slides: one crate of apples goes from a New Zealand orchard to an Indian fruit shop. Road lengths, calendar months and coins are to scale
+    U, n = 8.6, 10; X = [(i - (n - 1) / 2) * U for i in range(n)]; GREY = '#C9D0DB'; WOOD = '#D9A066'; BROWN = '#8A5A34'
+    x = X[0]; box(x - .3, .4, 0, 7.4, 3.6, .08, '#3F9B52', .03)  # the orchard
+    for px, py, s in ((-2.9, 1.55, 1.15), (-.5, 1.75, 1.0), (1.9, 1.55, 1.2)):
+        cyl(x + px, py, 0, .16 * s, 1.1 * s, BROWN, .02)
+        for dx, dz, r in ((-.48, 1.0, .52), (.48, 1.02, .5), (0, 1.35, .68)): ball(x + px + dx * s, py, dz * s, r * s, '#1E7A46')
+        for dx, dz in ((-.6, 1.4), (.15, 1.35), (.55, 1.55), (-.15, 2.05), (.25, 2.0)): apple(x + px + dx * s, py - .68 * s, dz * s, .13 * s)
+    apples(x + .9, -1.0, 1.45, .08); farmer(x - 1.65, -.9, 1.75, .08); apple(x - 1.0, -1.25, 1.05, .2)
+    x = X[1]  # two meeting rooms: a handshake in each
+    for q, name, when, c in ((-2.05, 'CANADA', 'talks done', RED), (2.05, 'UNITED STATES', 'nearly done', BLUE)):
+        box(x + q, 1.25, 0, 3.7, .2, 2.9, WHITE, .04); up(name, x + q, 1.13, 2.52, .38 if name == 'CANADA' else .33, INK); up(when, x + q, 1.13, 2.05, .3, '#5B6472')
+        box(x + q, .1, 0, 3.5, 2.0, .07, WOOD, .01); hands(x + q, -.1, 1.0, INK, c)
+    apples(x, -1.75, .8)
+    x = X[2]  # the signing table
+    box(x, .1, 1.0, 5.4, 1.7, .2, BROWN, .04)
+    for d in (-2.4, 2.4): box(x + d, .1, 0, .22, 1.4, 1.0, BROWN, .02)
+    box(x - .25, .75, 1.2, 3.0, .12, 2.15, WHITE, .02); up('INDIA – EU', x - .25, .66, 2.98, .4, INK); up('16 December', x - .25, .66, 2.52, .3, '#5B6472')
+    for k, w in enumerate((2.3, 1.9)): box(x - .25, .67, 2.12 - k * .2, w, .01, .05, GREY, 0)
+    pts = [(-1.15 + i * .075, 1.5 + .13 * math.sin(i * .95) * (1 - i / 30)) for i in range(25)]
+    for (a, b), (c_, d) in zip(pts, pts[1:]): rod((x + a, .66, b), (x + c_, .66, d), .03, BLUE)
+    rod((x + .66, .55, 1.55), (x + 1.45, .2, 2.75), .09, INK); rod((x + .66, .55, 1.55), (x + .52, .6, 1.34), .045, GOLD)
+    person(x - 3.35, -.1, INK, 2.0); person(x + 3.35, -.1, BLUE, 2.0); apples(x + 1.45, -1.55, .85); 
+    x = X[3]  # the parliament: a half ring of seats facing the crate
+    for k, (r, h) in enumerate(((1.75, .35), (2.6, .75), (3.45, 1.15))):
+        m = 7 + k * 3
+        for i in range(m):
+            a = math.radians(8 + 164 * i / (m - 1)); px, py = x + r * math.cos(a), -.75 + r * .82 * math.sin(a)
+            box(px, py, 0, .46, .4, h, '#C9A45C', .03); person(px, py, (WHITE, GOLD, SKY)[(i + k) % 3], .62, h)
+    apples(x, -1.35, 1.05)
+    x = X[4]  # two roads from the pen to the customs barrier, length to scale: 356 days and 176 days
+    D_ = 6.6 / 356
+    for y, days, nm, c in ((2.1, 356, 'UK: 356 days', WHITE), (-1.85, 176, 'New Zealand: 176 days', GOLD)):
+        L = days * D_; a = x - 3.55
+        box(a + L / 2, y, 0, L, 1.05, .16, '#6B7386', .02)
+        for i in range(int(L / .42)): box(a + .25 + i * .42, y, .16, .2, .09, .012, WHITE, 0)
+        rod((a + .04, y + .1, .16), (a + .5, y - .12, 1.15), .11, c); rod((a + .04, y + .1, .16), (a - .06, y + .15, -.02), .045, RED)
+        box(a + L + .1, y + .62, 0, .18, .18, 1.1, WHITE, .01)
+        for i in range(5): rod((a + L + .1 + i * .035, y + .55, 1.05 + i * .22), (a + L + .1 + (i + 1) * .035, y + .55, 1.27 + i * .22), .075, RED if i % 2 else WHITE)
+        w = 2.35; z = 1.15 if days == 356 else .55; q = a + .8 + w / 2
+        box(q, y + .5, z, w, .1, 1.15, c, .04); up('UK' if days == 356 else 'New Zealand', q, y + .42, z + .82, .34, INK); up(f'{days} days', q, y + .42, z + .36, .46, INK)
+        for d in (-w / 2 + .25, w / 2 - .25): box(q + d, y + .52, 0, .09, .09, z, '#93A0B5', .01)
+    person(x + 1.6, 1.95, SKY, 1.05, .16); apples(x - 3.55 + 176 * D_ + 1.25, -1.9, .95)
+    x = X[5]  # the port: the deal is in force, the gate still says 50%
+    box(x, .2, 0, 8.0, 3.4, .06, '#93A0B5', .01)
+    gate_(x + .8, .7, '50%', 'duty on apples', WHITE, True, 3.1, 2.1)
+    ship(x - 2.5, 1.7, .62, WHITE, 'NZ', [[SKY, GOLD, GREEN]], INK, .9, .7)
+    apples(x + .35, -1.05, 1.15, .06); farmer(x - 1.6, -1.0, 1.35, .06); person(x + 2.9, -.7, INK, 1.5)
+    x = X[6]  # the year on a wall: the lower rate works in five months of twelve
+    box(x, 1.25, 0, 7.6, .25, 3.55, WHITE, .05); up('2027', x, 1.1, 3.17, .45, INK)
+    for i, m in enumerate(('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')):
+        col, row = i % 4, i // 4; on = 3 <= i <= 7; q, z = x - 2.7 + col * 1.8, 2.15 - row * .88
+        box(q, 1.05, z, 1.62, .14, .76, GREEN if on else GREY, .03); up(m, q, .96, z + .52, .26, WHITE if on else INK); up('25%' if on else '50%', q, .96, z + .2, .3, WHITE if on else INK)
+    apples(x - 1.4, -1.25, 1.1); person(x + 1.5, -1.0, INK, 1.35)
+    x = X[7]  # the importer's bill for one kilo: one coin is 12.50 rupees; the apple in white, the duty in red
+    H = .16
+    for q, duty, total, when in ((-2.1, 6, '₹225', 'today'), (.55, 3, '₹187.50', 'in April')):
+        for j in range(12 + duty): cyl(x + q + .02 * math.sin(j * 2.1), .3, j * H, .82, H * .88, WHITE if j < 12 else RED, .02, metal=.15, rough=.4)
+        up(total, x + q, .3, (12 + duty) * H + 1.0, .62, INK)
+        box(x + q, -1.0, 0, 1.9, .12, .62, INK, .03); up(when, x + q, -1.08, .31, .32, WHITE)
+    apples(x + 2.95, -.5, .95)
+    x = X[8]  # the customs desk: no proof of origin, no lower rate
+    box(x - .2, .2, 0, 5.2, 1.5, 1.05, BROWN, .04); box(x - .2, .2, 1.05, 5.5, 1.75, .14, WOOD, .03)
+    person(x - 2.35, 1.5, INK, 2.1)
+    box(x - .45, .55, 1.19, 2.7, .12, 2.0, WHITE, .02); up('PROOF OF', x - .45, .46, 2.88, .36, INK); up('ORIGIN', x - .45, .46, 2.45, .42, INK)
+    for k, w in enumerate((2.0, 1.6, 1.8)): box(x - .45, .47, 2.04 - k * .2, w, .01, .045, GREY, 0)
+    hcyl(x + .42, .45, 1.55, .25, .05, RED); hcyl(x + .42, .42, 1.55, .15, .02, WHITE)
+    cyl(x + 1.75, -.1, 1.19, .3, .16, RED, .03); cyl(x + 1.75, -.1, 1.35, .11, .55, INK, .02); ball(x + 1.75, -.1, 1.82, .18, INK)
+    apples(x + 2.7, -1.35, 1.0); farmer(x - 3.1, -1.1, 1.35)
+    x = X[9]  # the fruit shop: what will the price board say
+    box(x - .5, 1.4, 0, 6.2, .3, 3.0, WHITE, .04); box(x - .5, .8, 3.0, 6.7, 1.5, .18, BLUE, .03)
+    for i in range(10): box(x - 3.55 + i * .68, .03, 2.78, .64, .06, .26, WHITE if i % 2 else BLUE, .01)
+    box(x - 1.9, 1.2, .85, 2.4, .1, 1.15, INK, .04); up('APPLES', x - 1.9, 1.12, 1.72, .34, WHITE); up('₹ ? a kilo', x - 1.9, 1.12, 1.22, .42, GOLD)
+    for k, (m, d) in enumerate(((7, 0), (6, 1), (5, 2))):
+        for i in range(m): apple(x - .35 + i * .34 + d * .17, .25, 1.02 + k * .27, .17)
+    box(x + .67, .25, 0, 2.7, .9, 1.02, WOOD, .03); farmer(x + 2.0, .85, 1.5)
+    apples(x - 1.9, -.9, 1.15); woman(x + .6, -1.2, 1.55); 
+    for i in range(n - 1):  # apples rolling over each edge
+        if i == 4: continue
+        e = (X[i] + X[i + 1]) / 2
+        for q, y in ((-.5, -2.05), (.06, -2.2), (.62, -2.05)): apple(e + q, y, 0, .19)
+    for o in bpy.data.objects:
+        if o.type == 'FONT': o.visible_shadow = False
+    return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
+SCENES = {'deal': (deal_, WHITE), 'dry': (dry_, WHITE), 'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)

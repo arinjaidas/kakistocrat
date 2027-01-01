@@ -1,0 +1,90 @@
+{
+ "scene": "deal",
+ "article": "/a/when-does-a-trade-deal-start-signed-ratified-in-force-india-december-2026/",
+ "backgrounds": [
+  "#79C6F0",
+  "#F6B800",
+  "#FF9DB4",
+  "#2456D6",
+  "#14181F",
+  "#79C6F0",
+  "#F6B800",
+  "#79C6F0",
+  "#FF9DB4",
+  "#F6B800"
+ ],
+ "ink": [
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#fff",
+  "#fff",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F",
+  "#14181F"
+ ],
+ "slides": [
+  {
+   "title": "Signed is not the same as cheaper",
+   "text": "When does a trade deal cut a duty? Follow one crate of New Zealand apples.",
+   "next": "First stop: the meeting room.",
+   "foot": "Road lengths, months and coins are drawn to scale"
+  },
+  {
+   "title": "A handshake cuts nothing",
+   "text": "In December India finished talks with Canada and nearly finished with the US. Neither deal is signed.",
+   "next": "Surely a signature does it?",
+   "foot": "Sources: Commerce Ministry, PIB, December 2026"
+  },
+  {
+   "title": "Neither does a signature",
+   "text": "India and the EU signed on 16 December. Goods still pay the old rates.",
+   "next": "Next, the lawmakers.",
+   "foot": "Source: Press Information Bureau, December 2026"
+  },
+  {
+   "title": "Now parliament has a say",
+   "text": "Europe’s Parliament must consent, and India has its own steps. The EU is aiming for about mid-2027.",
+   "next": "How long can this take?",
+   "foot": "Source: European Commission"
+  },
+  {
+   "title": "Ask the calendar",
+   "text": "From signing to start, the UK deal took 356 days. New Zealand’s took 176.",
+   "next": "New Zealand’s is live. Go to the port.",
+   "foot": "Own day counts from the signing and start dates"
+  },
+  {
+   "title": "In force. Still 50%",
+   "text": "The New Zealand deal began on 20 October. But apples had no low-duty quota in 2026.",
+   "next": "So when does the apple cut open?",
+   "foot": "Sources: DGFT notice, 17 October 2026"
+  },
+  {
+   "title": "Five months a year",
+   "text": "The 25% rate runs from April to August, for up to 35,000 tonnes in 2027, on apples worth $1.25 a kilo or more.",
+   "next": "What is that worth on one kilo?",
+   "foot": "Sources: DGFT notice, 17 October 2026"
+  },
+  {
+   "title": "₹37.50 off a kilo",
+   "text": "Say a kilo reaches port at ₹150. Duty falls from ₹75 to ₹37.50. Each coin is ₹12.50.",
+   "next": "One more thing stands in the way.",
+   "foot": "A worked example, not a market price"
+  },
+  {
+   "title": "No paper, no discount",
+   "text": "Shipping from New Zealand isn’t enough. The importer needs proof that the apples originate there.",
+   "next": "Last stop: your fruit seller.",
+   "foot": "Source: India–New Zealand rules of origin, October 2026"
+  },
+  {
+   "title": "Will your apple cost less?",
+   "text": "Not before April, and only if the importer and the seller pass the saving on.",
+   "next": "When a deal makes news, do you ask when it starts?",
+   "foot": "Full story and sources: kakistocrat.pages.dev"
+  }
+ ]
+}
