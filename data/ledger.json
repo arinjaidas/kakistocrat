@@ -33,7 +33,8 @@
       "nextCheck": "2027-01-15",
       "nextCheckWhat": "Department of Fertilizers production and sales data for November–December 2026",
       "status": "Watching",
-      "article": "india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap"
+      "article": "india-rabi-2026-fertiliser-subsidy-nbs-dap-price-cap",
+      "checked": "2027-01-02"
     },
     {
       "id": "black-mass-ban",
@@ -61,7 +62,8 @@
       "nextCheck": "2027-05-10",
       "nextCheckWhat": "Six months of payables and collection data",
       "status": "Watching",
-      "article": "india-black-mass-export-ban-indonesia-nickel-eu-comparison"
+      "article": "india-black-mass-export-ban-indonesia-nickel-eu-comparison",
+      "checked": "2027-01-02"
     },
     {
       "id": "mineral-processing-capex",
@@ -132,6 +134,10 @@
         {
           "name": "CBIC instruction 528/13/2026-STO (TU), 7 December 2026, as reported by SCC Online",
           "url": "https://www.scconline.com/blog/post/2026/12/15/bulk-scotch-whisky-under-india-uk-ceta-cbic-provisional-release-without-security/"
+        },
+        {
+          "name": "Second-year duty cuts from 1 January 2027, Press Trust of India report, 31 December 2026",
+          "url": "https://upstox.com/news/business-news/latest-updates/india-notifies-2nd-phase-of-uk-trade-pact-concessions-from-jan-1-cuts-tariffs-on-whisky-beer-gin/article-205908/"
         }
       ],
       "stage": {
@@ -143,13 +149,14 @@
       },
       "stageNotes": {
         "Funded": "A tariff concession; the cost is forgone customs revenue.",
-        "Implemented": "In force from 15 July 2026. Since 7 December, customs releases bulk Scotch provisionally at the lower rate, against a bond, while it decides whether it qualifies."
+        "Implemented": "In force from 15 July 2026. Since 7 December, customs releases bulk Scotch provisionally at the lower rate, against a bond, while it decides whether it qualifies. From 1 January 2027 the total duty on eligible whisky fell from 75 to 71.1 per cent; for bulk Scotch this still depends on how it is classified."
       },
-      "tracking": "Whether customs settles that bulk Scotch, about four-fifths of volumes, counts as whisky (75 per cent duty) or as a compound preparation (150 per cent). Importers would owe the difference if it is the second.",
+      "tracking": "Whether customs settles that bulk Scotch, about four-fifths of volumes, counts as whisky (71.1 per cent duty from 2027) or as a compound preparation (150 per cent). Importers would owe the difference if it is the second.",
       "nextCheck": "2027-02-28",
       "nextCheckWhat": "A final CBIC ruling on heading 2208.30 versus 2106",
       "status": "Disputed",
-      "article": "trade-deal-tariff-cuts-classification-origin-valuation-explained"
+      "article": "trade-deal-tariff-cuts-classification-origin-valuation-explained",
+      "checked": "2027-01-02"
     },
     {
       "id": "rural-work-guarantee",
@@ -164,6 +171,10 @@
         {
           "name": "21 July parliamentary reply and state funding annex",
           "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287304&lang=1&reg=48"
+        },
+        {
+          "name": "Rural development ministry: 50 more days in drought areas, 24 December 2026",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354713&reg=48&lang=2"
         }
       ],
       "stage": {
@@ -174,13 +185,15 @@
         "Measured": null
       },
       "stageNotes": {
-        "Funded": "The 21 July reply reports allocations and releases. Wage payments depend on muster rolls and fund transfer orders."
+        "Funded": "The 21 July reply reports allocations and releases. Wage payments depend on muster rolls and fund transfer orders.",
+        "Implemented": "On 24 December the government approved 50 more days, 175 in all, for 2026–27 in notified drought areas of Karnataka, Andhra Pradesh, Rajasthan, Telangana and Maharashtra."
       },
       "tracking": "Households seeking work, work provided, person-days and delayed wage payments.",
-      "nextCheck": null,
-      "nextCheckWhat": "Next comparable administrative release across states",
+      "nextCheck": "2027-04-30",
+      "nextCheckWhat": "Days of work actually given in 2026–27, including in the notified drought areas",
       "status": "Watching",
-      "article": "india-rural-employment-guarantee-work-applications-july-2026"
+      "article": "india-rural-employment-guarantee-work-applications-july-2026",
+      "checked": "2027-01-02"
     },
     {
       "id": "semicon-two",
@@ -297,6 +310,71 @@
       "nextCheckWhat": "Next comparable EPFO enrolment release",
       "status": "Watching",
       "article": "india-epfo-wage-ceiling-25000-payroll-savings-incidence"
+    },
+    {
+      "id": "nh65-six-lane",
+      "title": "Six lanes between Hyderabad and Vijayawada",
+      "topic": "government",
+      "promise": "Widen 226.30 km of National Highway 65 to six lanes at a capital cost of ₹10,287.08 crore, built in 2.5 years by a private firm that collects tolls, and cut the journey from about 4.5 hours to 3.",
+      "documents": [
+        {
+          "name": "Cabinet committee decision, 24 December 2026",
+          "url": "https://www.pib.gov.in/PressReleasepage.aspx?PRID=2354579&reg=48&lang=1"
+        }
+      ],
+      "stage": {
+        "Announced": "2026-12-24",
+        "Notified": null,
+        "Funded": null,
+        "Implemented": null,
+        "Measured": null
+      },
+      "stageNotes": {
+        "Announced": "Approved by the Cabinet Committee on Economic Affairs.",
+        "Funded": "To be built on a build, operate and transfer (toll) basis, over a 20-year concession. The release names no builder."
+      },
+      "tracking": "Bids invited and awarded for the two packages, the date work starts, the date all 226.30 km open and the travel time after that.",
+      "nextCheck": "2027-06-30",
+      "nextCheckWhat": "Whether bids for the two packages have been invited",
+      "status": "Early",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "edrive-chargers",
+      "title": "Public chargers under PM E-DRIVE",
+      "topic": "government",
+      "promise": "Put ₹2,000 crore into public charging. The plan approved in 2024 was for 22,100 fast chargers for electric cars, 1,800 for buses and 48,400 for two- and three-wheelers. The scheme was to end in March 2026 and now runs to March 2028.",
+      "documents": [
+        {
+          "name": "Cabinet approval, 11 September 2024",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2053889&reg=3&lang=2"
+        },
+        {
+          "name": "Government note on the scheme’s start on 1 October 2024",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc2024109412701.pdf"
+        },
+        {
+          "name": "Heavy industries ministry: chargers sanctioned, 29 December 2026",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356543&reg=48&lang=2"
+        }
+      ],
+      "stage": {
+        "Announced": "2024-09-11",
+        "Notified": null,
+        "Funded": "2024-09-11",
+        "Implemented": "2024-10-01",
+        "Measured": null
+      },
+      "stageNotes": {
+        "Notified": "The notification date is not given in the documents below.",
+        "Funded": "The Cabinet set aside ₹2,000 crore for charging. By 29 December 2026, 11,864 chargers costing ₹1,177 crore had been sanctioned.",
+        "Implemented": "The scheme took effect on 1 October 2024. A sanctioned charger is not yet a working one; the December release gives no count of chargers installed."
+      },
+      "tracking": "Chargers installed and working, against 11,864 sanctioned and the 72,300 in the three 2024 targets added together.",
+      "nextCheck": "2027-03-31",
+      "nextCheckWhat": "A published count of chargers installed and working",
+      "status": "Watching",
+      "checked": "2027-01-02"
     }
   ]
 }
