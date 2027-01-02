@@ -830,7 +830,104 @@ def deal_(A):  # ten slides: one crate of apples goes from a New Zealand orchard
     for o in bpy.data.objects:
         if o.type == 'FONT': o.visible_shadow = False
     return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
-SCENES = {'deal': (deal_, WHITE), 'dry': (dry_, WHITE), 'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
+def lpg(x, y, z, s=1.0, c=RED):  # a kitchen gas cylinder standing at z; about 1 wide and 1.65 high at s=1
+    cyl(x, y, z, .36 * s, .12 * s, '#8F1712' if c == RED else '#93A0B5', .02)
+    cyl(x, y, z + .1 * s, .5 * s, 1.02 * s, c, .2 * s, rough=.35)
+    cyl(x, y, z + 1.08 * s, .5 * s, .22 * s, c, .03 * s, r2=.22 * s, rough=.35)
+    cyl(x, y, z + 1.28 * s, .1 * s, .16 * s, GOLD, .01)
+    for d in (-.23, .23): box(x + d * s, y, z + 1.22 * s, .07 * s, .12 * s, .36 * s, c, .02 * s)
+    tor(x, y, z + 1.6 * s, .28 * s, .045 * s, c, (0, 0, 0))
+def flame(x, y, z, s, c=BLUE, k=5):
+    for i in range(k): cyl(x + (i - (k - 1) / 2) * .16 * s, y, z, .08 * s, (.3 - .04 * abs(i - (k - 1) / 2)) * s, c, 0, n=16, r2=0)
+def hose(pts, r=.06, c=INK):
+    for a, b in zip(pts, pts[1:]): rod(a, b, r, c)
+def hormuz_(A):  # ten slides: one red cylinder, from a kitchen to the strait and back. Cylinder counts, tank levels, sea lanes and coin stacks are to scale
+    U, n = 8.6, 10; X = [(i - (n - 1) / 2) * U for i in range(n)]; GREY = '#C9D0DB'; WOOD = '#D9A066'; SEA = '#1B6FB8'; ROCK = '#C98A4B'; STEEL = '#93A0B5'
+    x = X[0]  # the kitchen
+    for i in range(11):
+        for j in range(4): box(x - 3.6 + i * .62, 1.55, .05 + j * .62, .58, .12, .58, WHITE if (i + j) % 2 else '#DDE3EC', .02)
+    box(x + .75, .6, 1.3, 4.6, 1.6, .18, INK, .04)
+    for d in (-1.35, 2.85): box(x + d, .6, 0, .3, 1.4, 1.3, WOOD, .03)
+    box(x + .9, .5, 1.48, 2.6, 1.1, .22, STEEL, .06)
+    for d in (.25, 1.55): cyl(x + d, .5, 1.7, .38, .07, INK, .01)
+    flame(x + .25, .5, 1.75, 1.2); cyl(x + 1.55, .5, 1.98, .52, .62, '#DDE3EC', .08, metal=.5, rough=.3); flame(x + 1.55, .5, 1.74, .9); box(x + 2.25, .5, 2.4, .5, .14, .1, INK, .02)
+    lpg(x - 2.45, -.35, 0, 1.55); hose([(x - 2.45, -.35, 2.15), (x - 1.75, -.2, 2.35), (x - .9, -.1, 1.9), (x - .4, .1, 1.62)], .07)
+    x = X[1]  # the strait, and ten cylinders: six came by sea
+    box(x, 1.1, 0, 8.2, 2.9, .06, SEA, .01)
+    for q, w in ((-3.35, 1.5), (3.35, 1.5)):
+        d = 1 if q < 0 else -1
+        for k, (dx, dy_, ww, dd, h, c) in enumerate(((0, 0, 1.5, 2.4, .6, ROCK), (-.1, .15, 1.25, 2.0, 1.15, '#B5763A'), (-.25, .3, .85, 1.5, 1.7, ROCK), (-.4, .4, .45, .9, 2.25, '#B5763A'))): box(x + q + dx * d, 1.25 + dy_, 0, ww, dd, h, c, .07, rot=d * .08 * k)
+    ship(x - .15, 1.15, .9, WHITE, 'HORMUZ', [[RED, RED, RED]], INK, 1.15, .52); waves(x - 2.4, 2.35, 3, .7)
+    for i in range(10): lpg(x - 3.45 + i * .72 + (.45 if i >= 6 else 0), -1.35, 0, .62, RED if i < 6 else WHITE)
+    for a, w, t, c in ((-3.45 + 2.5 * .72, 4.1, 'by sea', GOLD), (-3.45 + 7.5 * .72 + .45, 2.6, 'made here', WHITE)):
+        box(x + a, -2.05, 0, w, .5, .06, INK, .01); flat(t, x + a, -2.05, .3, c)
+    x = X[2]  # the barrier, and two tanks: 749,000 and 129,000 barrels a day to one scale
+    Hf = 3.1
+    for q, v, when in ((-2.0, 749, 'February'), (1.15, 129, 'July')):
+        h = Hf * v / 749; cyl(x + q, .6, 0, 1.17, h, RED, .03)
+        for a in range(8): an = math.radians(22 + a * 45); cyl(x + q + 1.24 * math.cos(an), .6 + 1.24 * math.sin(an), 0, .045, Hf, WHITE, 0, n=12)
+        tor(x + q, .6, Hf, 1.24, .06, WHITE, (0, 0, 0)); box(x + q, -1.25, 0, 2.5, .14, .95, INK, .03); up(f'{v},000', x + q, -1.34, .62, .46, WHITE); up(when, x + q, -1.34, .22, .28, GOLD)
+    box(x + 3.4, .2, 0, .36, .36, 1.5, WHITE, .02)
+    for i in range(6): rod((x + 3.4 - i * .3, -.05, 1.35), (x + 3.4 - (i + 1) * .3, -.05, 1.35), .13, RED if i % 2 else WHITE)
+    lpg(x + 3.35, -1.35, 0, .85)
+    x = X[3]  # two sea lanes, one day to one length: 7 to 10 days, 30 to 45 days
+    D_ = 6.9 / 45
+    for y, lo, hi, nm, dy_ in ((1.7, 7, 10, 'From the Gulf: 7–10 days', 0), (-1.0, 30, 45, 'From America: 30–45 days', 0)):
+        a = x - 3.55
+        box(a + lo * D_ / 2, y, 0, lo * D_, .85, .1, WHITE, .02); box(a + (lo + hi) * D_ / 2, y, 0, (hi - lo) * D_, .85, .06, '#8FB1F2', .01)
+        ship(a + hi * D_ - .75, y + 1.05, .42, INK if hi == 10 else GREEN, '', [[RED, RED, RED]], WHITE, .9)
+        flat(nm, x - .2, y - .86, .36, WHITE)
+        for d in range(0, hi + 1, 5): box(a + d * D_, y - .36, .1, .04, .14, .015, INK, 0)
+    lpg(x + 2.7, 1.7, 0, 1.05)
+    x = X[4]  # night: lights off, and the gas passed from ship to ship
+    box(x, .6, 0, 8.2, 4.4, .05, '#123456', .01)
+    ship(x - 1.65, 1.35, .74, '#3A4456', 'lights off', [[RED, RED]], '#C9D0DB', 1.1, .5); ship(x + 1.75, -.9, .74, '#5B6472', '', [[RED]], WHITE, 1.1)
+    hose([(x - 1.2, .95, 1.5), (x - .35, .45, 2.2), (x + .55, -.1, 2.15), (x + 1.4, -.65, 1.45)], .08, GOLD)
+    ball(x + 3.0, 1.8, 2.75, .34, '#F4EBC8')
+    waves(x - 3.6, -1.45, 3, .8, '#8FB1F2'); waves(x + .2, 2.2, 2, .7, '#8FB1F2'); lpg(x - 3.05, -1.0, .05, .8)
+    x = X[5]  # four lorries: three loads in four came from the Middle East
+    for i, (q, y) in enumerate(((-2.25, 1.5), (2.0, 1.5), (-2.25, -1.5), (2.0, -1.5))):
+        gulf = i < 3; truck(x + q, y, 1.0, INK if gulf else STEEL)
+        for k in (-.95, -.25, .45): lpg(x + q + k, y, .48, .62, RED if gulf else WHITE)
+        z, d = (1.75, .62) if y > 0 else (.02, -.66); box(x + q - .25, y + d, z, 2.3, .06, .5, WHITE, .01); up('Middle East' if gulf else 'elsewhere', x + q - .25, y + d - .04, z + .25, .33, INK)
+        if y > 0: box(x + q - .25, y + d + .06, .4, .08, .05, 1.4, INK, 0)
+    x = X[6]  # the strait again, with a gate and a new rule
+    box(x, 1.2, 0, 8.2, 2.6, .06, SEA, .01); gate_(x + .55, .55, '24', 'month ban', WHITE, True, 3.2, 2.0)
+    ship(x - 2.75, 1.75, .55, INK, '', [[SKY, GOLD]], WHITE, 1.0)
+    box(x + 3.35, -.4, 0, .14, .14, 1.5, INK, .01); box(x + 3.15, -.45, 1.5, 1.75, .1, .95, INK, .03); up('from', x + 3.15, -.53, 2.18, .26, GOLD); up('1 January', x + 3.15, -.53, 1.78, .33, WHITE)
+    lpg(x - 2.5, -1.15, 0, 1.2); person(x - 1.2, -1.1, INK, 1.15)
+    x = X[7]  # the shop counter: what is paid, and what is lost on the same cylinder, to one scale
+    H = .25  # one coin is 100 rupees
+    for q, v, c, t, who in ((-1.05, 942, WHITE, '₹942', 'you pay'), (1.35, 339.4, RED, '₹339', 'lost in November')):
+        m = v / 100
+        for j in range(int(math.ceil(m))): f = min(1, m - j); cyl(x + q + .02 * math.sin(j * 2.1), .25, j * H, .8, H * .9 * f, c, .015, metal=.15, rough=.4)
+        up(t, x + q, .25, m * H + .95, .6, WHITE); box(x + q, -1.05, 0, 2.15, .12, .55, INK, .03); up(who, x + q, -1.13, .28, .27, WHITE)
+    lpg(x - 3.15, -.5, 0, 1.25); person(x + 3.25, -.35, GOLD, 1.45)
+    x = X[8]  # twenty cylinders, three missing: LPG use 15% lower; a wood stove beside them
+    for j in range(4):
+        for i in range(5):
+            q, y = x - 3.5 + i * .82, 1.7 - j * .88
+            if j == 3 and i >= 2: tor(q, y, .03, .33, .035, INK, (0, 0, 0))
+            else: lpg(q, y, 0, .56)
+    for d in (-.55, .55): box(x + 2.65 + d, .1, 0, .5, .9, .75, '#B0603A', .12)
+    box(x + 2.65, .45, 0, 1.6, .25, .75, '#B0603A', .1)
+    for a, b in (((1.5, -.8, .1), (2.75, .1, .22)), ((3.8, -.8, .1), (2.55, .1, .22)), ((2.65, -1.0, .1), (2.65, .1, .3))): rod((x + a[0], a[1], a[2]), (x + b[0], b[1], b[2]), .12, '#7A4E2B')
+    flame(x + 2.65, .05, .22, 2.1, ORANGE); flame(x + 2.65, -.05, .22, 1.3, GOLD, 3); cyl(x + 2.65, .1, .78, .68, .6, INK, .12)
+    woman(x + 3.4, 1.4, 1.5)
+    x = X[9]  # the oil company's office and the bill running out of it
+    box(x - 1.75, 1.15, 0, 3.4, 1.4, 2.65, WHITE, .05); box(x - 1.75, 1.15, 2.65, 3.7, 1.6, .18, INK, .03); up('OIL COMPANY', x - 1.75, .43, 2.32, .34, INK)
+    for i in range(3):
+        for j in range(2): box(x - 2.8 + i * 1.05, .43, .55 + j * .72, .6, .05, .5, SKY, .01)
+    pts = [(.15, .35, 1.75), (.85, .0, 1.7), (1.25, -.45, .35), (1.7, -1.0, .06)]
+    box(x + 1.35, .15, 0, 2.6, .14, 2.55, WHITE, .03); up('UNPAID', x + 1.35, .06, 2.2, .36, RED); up('over', x + 1.35, .06, 1.72, .3, INK); up('₹74,000', x + 1.35, .06, 1.22, .55, INK); up('crore', x + 1.35, .06, .72, .36, INK); up('30 November', x + 1.35, .06, .28, .24, '#5B6472')
+    lpg(x + 3.45, -.75, 0, 1.15); person(x - .2, -1.25, INK, 1.2); person(x - 1.2, -1.15, GOLD, 1.05); person(x - 2.2, -1.25, GREEN, 1.15)
+    for i in range(n - 1):  # the red trail from slide to slide
+        e = (X[i] + X[i + 1]) / 2
+        trail([(e - .75, -2.35), (e, -2.5), (e + .75, -2.35)], c=WHITE if i + 1 in (2, 4, 7) else RED)
+    for o in bpy.data.objects:
+        if o.type == 'FONT': o.visible_shadow = False
+    return cam((0, 0, 1.0), 60, -90, 30, ortho=n * U)
+SCENES = {'hormuz': (hormuz_, WHITE), 'deal': (deal_, WHITE), 'dry': (dry_, WHITE), 'tariff': (tariff_, WHITE), 'street': (street_, WHITE), 'bank': (bank_, WHITE), 'petrol': (petrol_, WHITE), 'gst': (gst_, WHITE), 'jobs': (jobs_, WHITE), 'metro': (metro_, WHITE), 'onions': (onions_, WHITE), 'world': (world_, WHITE), 'gate': (gate, GREEN), 'tenbars': (tenbars, WHITE), 'side': (side, INK), 'spend': (spend, PINK), 'quiz': (quiz, PINK), 'horn': (horn, GOLD), 'ten': (ten, ORANGE), 'stairs': (stairs, GOLD), 'ceiling': (ceiling, BLUE), 'table': (table, GREEN), 'growth': (growth, ORANGE), 'solar': (solar, SKY), 'tags': (tags, PINK), 'target': (target, GOLD), 'receipts': (receipts, GREEN), 'tanks': (tanks, SKY)}
 
 def main():
     name, out = sys.argv[1], os.path.abspath(sys.argv[2]); num = [int(a) for a in sys.argv[3:] if a.isdigit()]; A = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); w, h, n = (num + [1240, 1754, 64])[:3] if len(num) == 3 else (*(num or [1240, 1754]), 64)

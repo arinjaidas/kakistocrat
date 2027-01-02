@@ -1,0 +1,18 @@
+{
+ "scene": "hormuz",
+ "article": "/a/india-cooking-gas-lpg-back-on-hormuz-route-january-2027/",
+ "backgrounds": ["#F6B800","#79C6F0","#FF6A2B","#2456D6","#14181F","#F6B800","#FF9DB4","#0E7A54","#79C6F0","#F6B800"],
+ "ink": ["#14181F","#14181F","#14181F","#fff","#fff","#14181F","#14181F","#fff","#14181F","#14181F"],
+ "slides": [
+  {"title":"Your cooking gas has gone back","text":"After the war began, India found gas far from the Gulf. By November, much of the supply had returned there.","next":"Follow the red cylinder.","foot":"Drawings of cylinder counts, tanks, sea lanes and coins are to scale."},
+  {"title":"It used one narrow door","text":"Before the war, 6 in 10 cylinders’ worth of gas was imported. About 9 in 10 of those imports came through Hormuz.","next":"Then war reached the door.","foot":"Source: Petroleum Ministry review, December 2026, via PSU Connect"},
+  {"title":"The door nearly shut","text":"Gas from the Middle East fell from 749,000 barrels a day in February to 129,000 in July.","next":"Who could fill the gap?","foot":"Source: Kpler ship tracking, via Construction World, 23 December 2026"},
+  {"title":"America helped. But it’s far.","text":"North America’s supply rose from 128,000 barrels a day to 379,000 by July. Each trip takes weeks longer.","next":"So the Gulf crept back.","foot":"Sources: Kpler; S&P Global and Argus, via Baird Maritime"},
+  {"title":"It came back in the dark","text":"Tankers crossed with tracking signals off, then passed the gas to other ships outside the strait.","next":"How much came back?","foot":"Source: Construction World, 23 December 2026. Transfers reportedly slowed in December."},
+  {"title":"Three loads in four","text":"In November the Middle East sent 74% of India’s imported cooking gas. In 2025 it had sent about 94%.","next":"And now there’s a new rule.","foot":"My calculation from Kpler data; S&P Global for January to November 2025"},
+  {"title":"A new rule at the door","text":"Iran said ships calling at Israeli ports from 1 January would be barred from Hormuz for 24 months.","next":"Back home, what changed?","foot":"The Defense Post, 11 December 2026. I’ve found no report yet of a ship turned back."},
+  {"title":"The price didn’t move","text":"A cylinder in Delhi has been ₹942 since June. In November, state oil firms lost ₹339 on each one.","next":"But kitchens did change.","foot":"Source: government reply in Parliament, via DeshGujarat. Each coin is ₹100."},
+  {"title":"Less gas got used","text":"India used 15% less LPG from April to October than a year before. In spring, some migrant families went back to firewood.","next":"And the losses keep a tab.","foot":"All LPG. Sources: government data via PTI; Oxford Institute for Energy Studies"},
+  {"title":"Someone still has to pay","text":"Taxpayers, oil firms or later buyers. Watch the import figures in mid-January, then the Budget.","next":"Would you rather pay now, or later?","foot":"Full story and sources: kakistocrat.pages.dev"}
+ ]
+}
