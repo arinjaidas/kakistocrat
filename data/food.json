@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2027-01-02",
  "monsoon": {
   "years": {
    "2019": 110,
@@ -117,40 +117,30 @@
  },
  "sowing": {
   "season": "Rabi 2026-27",
-  "date": "2026-12-18",
+  "date": "2026-12-25",
   "rows": [
    [
     "All rabi crops",
-    554.06,
-    586.66
+    582.53,
+    630.7
    ],
    [
     "Wheat",
-    281.98,
-    302.26
+    296.43,
+    330.6
    ],
    [
     "Pulses",
-    113.16,
-    124.79
+    118.11,
+    130.7
    ],
    [
     "Oilseeds",
-    106.28,
-    101.17
-   ],
-   [
-    "Coarse cereals",
-    40.99,
-    43.67
-   ],
-   [
-    "Rice",
-    11.66,
-    14.79
+    109.08,
+    103.99
    ]
   ],
-  "source": "Unified Portal for Agricultural Statistics (UPAg), as reported by ChiniMandi",
-  "url": "https://www.chinimandi.com/rabi-sowing-falls-5-6-year-on-year-in-week-to-december-18-2026-upag/"
+  "source": "Ministry of Agriculture and Farmers Welfare, as reported by Kedia Advisory on Investing.com",
+  "url": "https://in.investing.com/news/commodities-news/indias-rabi-sowing-falls-76-oilseeds-gain-49-5773226"
  }
 }
