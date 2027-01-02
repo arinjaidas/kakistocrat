@@ -661,6 +661,29 @@ def hormuz(A):  # a gas carrier passing a narrow rocky strait, and the kitchen a
     return view((.2, .3, 1.15), 9.7, az=-66, el=28)
 SCENES['hormuz'] = hormuz
 
+def rainyears(A):  # food inflation, to scale from zero: 65 coins under a little rain (6.5%, weak monsoons), 76 under heavy rain (7.6%, other years); one coin is 0.1%
+    def drops(x, z, cols, rows):
+        for i in range(cols):
+            for j in range(rows):
+                a = x + (i - (cols - 1) / 2) * .42 + (.14 if j % 2 else 0); b = z - j * .46
+                ball(a, .35, b, .11, '#1F4FC4', rough=.2); cyl(a, .35, b + .03, .097, .26, '#1F4FC4', 0, n=20, r2=.004)
+    cracked(-1.75, .45, 2.8, 2.5, .2)
+    box(1.75, .45, 0, 2.8, 2.5, .2, '#1E9A5A', .03)
+    for x, n, seed in ((-1.75, 65, 2), (1.75, 76, 5)):
+        group(lambda n=n, seed=seed: coins(0, 0, n, .76, .036, seed=seed), (x, .45, .21))
+    for i, (x, y) in enumerate(((-2.85, 1.3), (-.65, 1.35), (-2.9, .15))): paddy(x, y, .33, .85, i)
+    for i, (x, y) in enumerate(((.65, 1.35), (2.85, 1.3), (2.9, .15), (.62, .2))): stalks(x, y, '#5FD07A', .75, 7, i)
+    cloud(-1.75, .45, 4.55, .8, '#FFFFFF'); drops(-1.75, 3.72, 2, 1)
+    cloud(1.75, .45, 4.75, 1.15, '#7F8DA6'); drops(1.75, 3.88, 5, 2)
+    cyl(-3.0, -1.05, 0, .52, .95, '#E6D2B0', .16, r2=.46); tor(-3.0, -1.05, .95, .45, .09, '#D3BB92', (0, 0, 0))  # an open sack of grain
+    o = ball(-3.0, -1.05, .84, .42, '#F4CF6A', rough=.9); o.scale = (1, 1, .62)
+    onion(-1.75, -1.35, 0, .45); onion(-1.05, -1.0, 0, .38)
+    potato(-.35, -1.5, 0, .36, .5); potato(.35, -1.15, 0, .32, 1.9)
+    crate(1.75, -1.25, 1.5, 1.0, .45, .08)
+    for i, (a, b, z) in enumerate(((1.28, -1.45, .2), (1.75, -1.43, .22), (2.22, -1.4, .2), (1.35, -1.05, .2), (1.85, -1.03, .24), (2.25, -1.05, .2), (1.55, -1.25, .45), (2.02, -1.22, .45))): tomato(a, b, z, .24)
+    return view((0, 0, 2.15), 9.9, az=-80, el=22)
+SCENES['rainyears'] = rainyears
+
 def render(name, out, w, h, n):
     S = bpy.context.scene; L.MATS.clear()
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)

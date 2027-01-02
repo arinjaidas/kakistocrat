@@ -297,7 +297,8 @@
    "pic": "hormuz.webp",
    "bg": "#F6B801",
    "alt": "A gas tanker passing through a narrow rocky strait, and in front of it a red cooking gas cylinder feeding a stove with a pot"
-  }
+  },
+  "2232": {"pic": "rainyears.webp", "bg": "#FF8A3D", "alt": "A short stack of coins under a small cloud with little rain on cracked earth, and a slightly taller stack under a heavy rain cloud on green ground, to scale: food inflation of 6.5% after weak monsoons and 7.6% in other years. Grain, onions, potatoes and tomatoes lie in front."}
  },
  "subjects": {
   "horn": {
